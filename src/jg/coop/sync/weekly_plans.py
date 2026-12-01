@@ -29,7 +29,7 @@ WEEK_RE = re.compile(
         (\s*.\s*)?
         0?(?P<start_month>\d+)?
         (\s*.\s*)?
-        \s*-\s*
+        \s*[-–—]\s*
         0?(?P<end_day>\d+)
         (\s*.\s*)?
         0?(?P<end_month>\d+)
