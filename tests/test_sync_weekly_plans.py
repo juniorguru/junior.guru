@@ -15,6 +15,8 @@ from jg.coop.sync.weekly_plans import parse_week
         ("Týden 27.11. - 3.12.", date(2023, 11, 27), date(2023, 11, 27)),
         ("Týden 2-8.1. 2023", date(2023, 1, 2), date(2023, 1, 2)),
         ("Týden 3-9.1. 2000", date(2023, 1, 3), date(2000, 1, 3)),
+        ("Týden 30.11. – 6.12.", date(2026, 12, 1), date(2026, 11, 30)),
+        ("Týden 30.11. — 6.12.", date(2026, 12, 1), date(2026, 11, 30)),
         ("Týden 18. - 24. 9.", date(2023, 9, 18), date(2023, 9, 18)),
         ("Týden 22-28.1", date(2024, 1, 22), date(2024, 1, 22)),
         # Year boundary: in January, December thread should use previous year
