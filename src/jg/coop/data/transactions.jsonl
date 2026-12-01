@@ -1445,3 +1445,6 @@
 {"_id": "27961265430", "amount": 7265, "category": "memberships", "happened_on": "2026-11-23"}
 {"_id": "27961265714", "amount": 3504, "category": "donations", "happened_on": "2026-11-23"}
 {"_id": "27965641901", "amount": 6, "category": "donations", "happened_on": "2026-11-25"}
+{"_id": "27969038762", "amount": -2000, "category": "office", "happened_on": "2026-11-27"}
+{"_id": "27970544295", "amount": -4000, "category": "production", "happened_on": "2026-11-28"}
+{"_id": "27972630386", "amount": 3697, "category": "memberships", "happened_on": "2026-11-30"}

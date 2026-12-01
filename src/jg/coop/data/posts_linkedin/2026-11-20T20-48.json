@@ -147,6 +147,17 @@
   ],
   "reactions": [
     {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Bára",
+        "lastName": "Drbohlavová",
+        "occupation": "data – events – community",
+        "id": "138678453",
+        "publicId": "baradrb",
+        "profileId": "ACoAAAhEELUBh00AQMpcqeGwUSsN_Kuc2a0w0G8"
+      }
+    },
+    {
       "type": "EMPATHY",
       "profile": {
         "firstName": "Martin",
@@ -244,21 +255,10 @@
         "publicId": "vachapetr",
         "profileId": "ACoAAASJbYEBMeOmhTR-EWaXg0q9HUTng5HCt9E"
       }
-    },
-    {
-      "type": "LIKE",
-      "profile": {
-        "firstName": "Monika",
-        "lastName": "Kvapilová",
-        "occupation": "🎤 Moderátorka | Podcasterka | Zviditelňuji podnikatele i firmy ve svém🎙️PODCASTU Moni ON AIR, který se zaměřuje na úspěch, růst a inspiraci v podnikání, marketingu či osobním rozvoji! Buďte dalším hostem!",
-        "id": "455786315",
-        "publicId": "monika-kvapilova",
-        "profileId": "ACoAABsqv0sBPIbFghQbKci6xr0Xm9coUGwBI5s"
-      }
     }
   ],
   "numShares": 1,
-  "numLikes": 41,
+  "numLikes": 42,
   "numComments": 7,
   "canReact": true,
   "canPostComments": true,

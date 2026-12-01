@@ -21,6 +21,28 @@
     {
       "type": "LIKE",
       "profile": {
+        "firstName": "Radek",
+        "lastName": "Holý",
+        "occupation": "Test Automation Engineer | Python Devotee | Open Source Hippie | Chasing Edge Cases & Fairness",
+        "id": "56523553",
+        "publicId": "jmenemradek",
+        "profileId": "ACoAAANeeyEB64ERPMylSJEByw6iLTk9SWwioOE"
+      }
+    },
+    {
+      "type": "EMPATHY",
+      "profile": {
+        "firstName": "Jakub",
+        "lastName": "Vysoky",
+        "occupation": "Founder & CTO at Roomstorm",
+        "id": "15425730",
+        "publicId": "jakubvysoky",
+        "profileId": "ACoAAADrYMIB-G1Ga_9z6wmfEDMsav3918zrFVs"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
         "firstName": "Lukáš",
         "lastName": "Šuser",
         "occupation": "„Budoucnost netvoří ti, kdo čekají, ale ti, kdo tvoří.“",
@@ -67,7 +89,7 @@
       "profile": {
         "firstName": "Jan",
         "lastName": "Pipek",
-        "occupation": "Looking for a job with a positive social impact | PyData Prague co-organiser",
+        "occupation": "[SW/data] [engineer/scientist], looking for an interesting job with a positive social impact | PyData Prague co-organiser",
         "id": "166702429",
         "publicId": "janpipek",
         "profileId": "ACoAAAnvrV0BOWOb1jKqOcasSN5hFHbgTeS9jXA"
@@ -105,32 +127,10 @@
         "publicId": "nizarakbarm",
         "profileId": "ACoAAB5c-rIBPMnuS4pHUyTMZLYzie1ulcFvBY8"
       }
-    },
-    {
-      "type": "EMPATHY",
-      "profile": {
-        "firstName": "Bojan",
-        "lastName": "Jovanovic",
-        "occupation": "Elasticsearch & OpenSearch experts who design, fix and scale search infrastructure | Official Elastic Partner | Founder, PyCon Balkan",
-        "id": "94458396",
-        "publicId": "bojovanovic",
-        "profileId": "ACoAAAWhUhwBqJRTQqxuC7DddplqLvj1odHp4rw"
-      }
-    },
-    {
-      "type": "EMPATHY",
-      "profile": {
-        "firstName": "Eva",
-        "lastName": "Bohnova",
-        "occupation": "Power BI Developer | PL-300 Certified | SQL • Data Modeling • Analytics & Automation | PyCon CZ Volunteer",
-        "id": "462766551",
-        "publicId": "eva-bohnova-873b9010a",
-        "profileId": "ACoAABuVQdcB_sDsFeGHmC-uQ-e1-MpuDl4GT-0"
-      }
     }
   ],
   "numShares": 4,
-  "numLikes": 13,
+  "numLikes": 15,
   "numComments": 0,
   "canReact": true,
   "canPostComments": true,

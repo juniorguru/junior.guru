@@ -329,7 +329,7 @@
         "id": "518481128",
         "publicId": "nseetim",
         "profileId": "ACoAAB7nZOgBPpgOCZzDuzZq-trD2UIx5GLKHow",
-        "distance": "OUT_OF_NETWORK",
+        "distance": "DISTANCE_2",
         "profileUrl": "https://www.linkedin.com/in/nseetim"
       },
       "authorType": "Person"
@@ -355,7 +355,7 @@
       "author": {
         "firstName": "Antonio",
         "lastName": "Spadaro",
-        "occupation": "Software Engineer | DevOps Engineer @ Par-Tec S.p.A. | OSS Maintainer | Competitive Programmer",
+        "occupation": "Software Architect | DevOps Engineer @ Par-Tec S.p.A. | OSS Maintainer | Competitive Programmer",
         "id": "799349292",
         "publicId": "antonio-spadaro",
         "profileId": "ACoAAC-lGiwBBeqtjn5J_5M50_TC3jO5c3561gU",
