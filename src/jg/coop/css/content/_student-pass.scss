@@ -1,27 +1,38 @@
-.student-pass-benefits {
-  padding: 0;
-  margin-bottom: $main-spacer;
-  list-style: none;
+.student-pass-intro {
+  padding-bottom: $spacer;
 }
 
-.student-pass-benefits .bi {
-  color: $jg-blue;
+.student-pass-intro h1 {
+  margin-top: 0;
 }
 
 .student-pass {
-  padding: $spacer;
-  margin-bottom: $main-spacer;
-  background: $jg-blue-light;
-  border-radius: $border-radius;
+  max-width: 48rem;
+  padding: 2 * $spacer;
+  margin: 0 auto;
+  background: $jg-white;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow;
+}
+
+.student-pass-heading {
+  margin-top: 0;
+  margin-bottom: $spacer;
+}
+
+.student-pass-heading .bi {
+  color: $jg-blue;
 }
 
 .student-pass-label {
   @extend .form-label;
   display: block;
+  font-size: $font-size-lg;
 }
 
 .student-pass-row {
   @extend .input-group;
+  @extend .input-group-lg;
 }
 
 .student-pass-input {
@@ -33,19 +44,21 @@
 .student-pass-button {
   @extend .btn;
   @extend .btn-primary;
+  @extend .btn-lg;
 }
 
 .student-pass-verifying {
   margin: 0;
+  font-size: $font-size-lg;
+  text-align: center;
 }
 
 .student-pass-ticket {
   text-align: center;
 }
 
-.student-pass-ticket-heading {
-  @extend .h3;
-  margin-top: 0;
+.student-pass-text {
+  font-size: $font-size-lg;
 }
 
 .student-pass-ticket-button {
@@ -55,7 +68,7 @@
   margin-bottom: $spacer;
 }
 
-.student-pass-ticket-note {
+.student-pass-note {
   @extend .text-muted;
   margin: 0;
 }

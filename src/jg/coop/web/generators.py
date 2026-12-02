@@ -193,12 +193,13 @@ def generate_student_pass_pages() -> Generator[GeneratedDocument]:
 
 def build_student_pass_meta(name: str, slug: str) -> dict[str, Any]:
     return {
-        "title": f"Propustka do\u00a0klubu pro studenty {name}",
+        "title": f"Studuješ {name}? Máš měsíc v\u00a0klubu zdarma!",
         "description": (
             f"Studenti {name} mají v\u00a0klubu junior.guru "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc zdarma."
         ),
         "course_provider_slug": slug,
+        "template": "main_sections.html",
         "noindex": True,
     }
 
