@@ -60,6 +60,18 @@
 # - https://www.fotor.com/photo-editor-app/editor/beauty
 
 registry:
+  - id: 68
+    title: "Téma o kariérní změně a o tom, jak do toho zasahuje AI (bude upřesněno)"
+    date: "2027-01-19"
+    description: |
+    (bude upřesněno)
+    bio_name: Šimon Podhajský
+    bio_title: "AI @ Curebase | Builder | Evals.cz"
+    bio: |
+      (bude upřesněno)  
+    bio_links:
+      - https://www.linkedin.com/in/simonpodhajsky/
+
   - id: 67
     # Trh práce pro juniory v roce 2026: co změnila AI a kde jsou příležitosti
     title: "Trh práce pro juniory: co změnila AI (odsunuto, nemoc, datum bude upřesněno)"
