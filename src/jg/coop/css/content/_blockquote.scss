@@ -182,4 +182,13 @@ $blockquote-toxic-color: $danger;
   .blockquotes-roll.animated .blockquotes-roll-track > .blockquote-container {
     flex-basis: calc((100% - #{$spacer}) / 2);
   }
+
+  // Always one testimonial at a time, e.g. in a narrow column
+  .blockquotes-roll.single {
+    grid-template-columns: 1fr;
+  }
+
+  .blockquotes-roll.animated.single .blockquotes-roll-track > .blockquote-container {
+    flex-basis: 100%;
+  }
 }

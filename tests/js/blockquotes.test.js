@@ -3,6 +3,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   debounce,
   getActiveIndex,
+  getColumnsCount,
   parseCssDuration,
 } from "../../src/jg/coop/js/blockquotes";
 
@@ -31,6 +32,20 @@ describe("blockquotes.js", () => {
     ])("returns active index for %i", (index, expected) => {
       expect(getActiveIndex(index, 3)).toBe(expected);
     });
+  });
+
+  describe("getColumnsCount()", () => {
+    it.each([
+      [true, false, 2],
+      [false, false, 1],
+      [true, true, 1],
+      [false, true, 1],
+    ])(
+      "returns columns for wide=%s single=%s",
+      (isWide, isSingle, expected) => {
+        expect(getColumnsCount(isWide, isSingle)).toBe(expected);
+      },
+    );
   });
 
   describe("debounce()", () => {

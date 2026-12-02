@@ -39,10 +39,6 @@ function setupAnimatedBlockquotesRoll(roll) {
     return parseCssDuration(value, 4000);
   }
 
-  function getColumnsCount() {
-    return breakpoint.matches ? 2 : 1;
-  }
-
   function updateActiveDot() {
     dots.querySelectorAll(".blockquotes-roll-dot").forEach((dot, index) => {
       const isActive =
@@ -86,7 +82,11 @@ function setupAnimatedBlockquotesRoll(roll) {
   function ensureClones() {
     clearClones();
 
-    for (let index = 0; index < getColumnsCount(); index += 1) {
+    const columnsCount = getColumnsCount(
+      breakpoint.matches,
+      roll.classList.contains("single"),
+    );
+    for (let index = 0; index < columnsCount; index += 1) {
       const source = testimonials[index % testimonials.length];
       const clone = source.cloneNode(true);
       clone.classList.add("is-clone");
@@ -218,6 +218,13 @@ export function parseCssDuration(value, fallbackMs) {
  * After the last testimonial, the track shows clones of the first ones,
  * so the index can get past the number of testimonials for a moment.
  */
+/**
+ * Returns how many testimonials the roll shows side by side
+ */
+export function getColumnsCount(isWide, isSingle) {
+  return isWide && !isSingle ? 2 : 1;
+}
+
 export function getActiveIndex(firstVisibleIndex, count) {
   return firstVisibleIndex % count;
 }
