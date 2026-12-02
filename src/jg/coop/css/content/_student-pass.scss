@@ -20,6 +20,28 @@
   margin-bottom: $spacer;
 }
 
+// Mimics the chick in the GitHub profile form on the homepage
+.student-pass-title {
+  display: flex;
+  gap: $spacer;
+  align-items: flex-start;
+  margin-bottom: $spacer;
+}
+
+.student-pass-title .student-pass-heading {
+  min-width: 0;
+  margin: 0;
+}
+
+.student-pass-logo {
+  flex-shrink: 0;
+  width: 25%;
+  max-width: 8rem;
+  height: auto;
+  margin-left: auto;
+  transform: rotate(-1deg);
+}
+
 .student-pass-heading .bi {
   flex-shrink: 0;
   color: $jg-blue;
