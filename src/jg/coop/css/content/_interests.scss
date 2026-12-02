@@ -10,6 +10,13 @@ $interests-shades: 7;
   justify-content: space-around;
 }
 
+// Even rows instead of e.g. six cards and then two
+.interests.rows-of-four {
+  max-width: calc(4 * 10em + 3 * #{$spacer});
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .interests-item {
   display: flex;
   flex-direction: column;
