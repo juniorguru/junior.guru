@@ -25,6 +25,11 @@ def test_build_student_pass_meta():
             "Studenti Czechitas mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
+        "thumbnail_title": (
+            "Studuješ s\u00a0Czechitas? "
+            "Máš měsíc v\u00a0klubu na\u00a0junior.guru zdarma!"
+        ),
+        "thumbnail_subheading": None,
         "thumbnail_image_path": "logos/czechitas.svg",
         "thumbnail_image_fit": "contain",
         "thumbnail_background_color": "#eb008b",
