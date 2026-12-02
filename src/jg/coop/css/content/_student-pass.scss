@@ -1,14 +1,17 @@
 @use "sass:map";
 
-// Card in the masthead, made to look like the GitHub profile form on the homepage
+// Card in the masthead, made to look like the GitHub profile form on the homepage.
+// Set --student-pass-brand-color to tint it with the course provider's color.
 .student-pass {
+  --student-pass-color: var(--student-pass-brand-color, #{$jg-blue});
+
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 14rem;  // keeps the card from collapsing while verifying
   padding: map.get($spacers, 4);
   background: $jg-white;
-  border: 1px solid $jg-yellow;
+  border: 1px solid var(--student-pass-brand-color, #{$jg-yellow});
   border-radius: $border-radius;
 
   @include media-breakpoint-up(lg) {
@@ -46,7 +49,7 @@
 
 .student-pass-heading .bi {
   flex-shrink: 0;
-  color: $jg-blue;
+  color: var(--student-pass-color);
 }
 
 .student-pass-label {
@@ -67,13 +70,23 @@
 
 .student-pass-input {
   @extend .form-control;
-  border-color: $jg-blue;
+  border-color: var(--student-pass-color);
   border-width: 2px;
 }
 
 .student-pass-button {
   @extend .btn;
   @extend .btn-primary;
+}
+
+.student-pass-button,
+.student-pass-ticket-button {
+  --#{$prefix}btn-bg: var(--student-pass-color);
+  --#{$prefix}btn-border-color: var(--student-pass-color);
+  --#{$prefix}btn-hover-bg: color-mix(in srgb, var(--student-pass-color), #{$black} 15%);
+  --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-hover-bg);
+  --#{$prefix}btn-active-bg: color-mix(in srgb, var(--student-pass-color), #{$black} 20%);
+  --#{$prefix}btn-active-border-color: var(--#{$prefix}btn-active-bg);
 }
 
 // Fills the card, so that the spinner ends up in its vertical middle
