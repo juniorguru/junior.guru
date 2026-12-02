@@ -1,7 +1,3 @@
-@use "sass:math";
-
-$interests-shades: 7;
-
 .interests {
   @extend .list-unstyled;
   display: flex;
@@ -22,26 +18,6 @@ $interests-shades: 7;
 
 .interests.yellow .interests-item {
   background-color: $jg-yellow-light;
-}
-
-@for $i from 1 through $interests-shades {
-  .interests.yellow .interests-item.shade-#{$i} {
-    background-color:
-      mix(
-        $jg-white,
-        $jg-yellow,
-        math.div($i, $interests-shades) * 100%
-      );
-  }
-
-  .interests.blue .interests-item.shade-#{$i} {
-    background-color:
-      mix(
-        $jg-white,
-        $jg-blue-light,
-        math.div($i, $interests-shades) * 100%
-      );
-  }
 }
 
 .interests.yellow .interests-item,

@@ -1064,10 +1064,8 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Podívej se, co o svých zájmech prozradili sami členové.
 {% endcall %}
 <ul class="interests blue standout-top">
-{% set max_members_count = interests|map(attribute=1)|max %}
 {% for role, members_count in interests[:limit] %}
-  {% set shade_index = 7 - ((members_count / max_members_count) * 6)|round(0, 'floor')|int %}
-  <li class="interests-item shade-{{ shade_index }}">
+  <li class="interests-item">
     <span class="interests-icon-container">
       {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
     </span>
