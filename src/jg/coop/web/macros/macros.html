@@ -1122,8 +1122,8 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
 {% endmacro %}
 
 
-{% macro club_testimonials() %}
-<div class="blockquotes-roll standout-top animated">
+{% macro club_testimonials(in_club_section=False) %}
+<div class="blockquotes-roll animated {{ 'single' if in_club_section else 'standout-top' }}">
 {{ blockquote_avatar(
   'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
   'josef-b.jpg',
@@ -1161,6 +1161,9 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
   'Vojta Mádr',
   'Vojta Mádr'
 ) }}
+{% if in_club_section %}
+{{ club_section_testimonials() }}
+{% endif %}
 </div>
 {% endmacro %}
 
@@ -1251,7 +1254,23 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% endmacro %}
 
 
-{% macro club_section(cta=True, heading="Přidej se do klubu") %}
+{% macro club_section_testimonials() %}
+{{ blockquote_avatar(
+  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
+  'ampercz.jpg',
+  'Ampercz',
+  'Ampercz'
+) }}
+{{ blockquote_avatar(
+  'Hromada materiálů 👍 Zbloudilá duše se může zeptat na cestu, tipy a triky 👍 Může se pochlubit, postěžovat si, zafňukat 😅 Naprosto super!',
+  'andrea-k.jpg',
+  'Andrea K.',
+  'Andrea K.'
+) }}
+{% endmacro %}
+
+
+{% macro club_section(cta=True, heading="Přidej se do klubu", testimonials=False) %}
 <h2>
   {{ heading }}
 </h2>
@@ -1291,18 +1310,11 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 </ul></div>
 </div>
 <div class="club-section-column club-section-column-right">
-{{ blockquote_avatar(
-  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
-  'ampercz.jpg',
-  'Ampercz',
-  'Ampercz'
-) }}
-{{ blockquote_avatar(
-  'Hromada materiálů 👍 Zbloudilá duše se může zeptat na cestu, tipy a triky 👍 Může se pochlubit, postěžovat si, zafňukat 😅 Naprosto super!',
-  'andrea-k.jpg',
-  'Andrea K.',
-  'Andrea K.'
-) }}
+{% if testimonials %}
+{{ club_testimonials(in_club_section=True) }}
+{% else %}
+{{ club_section_testimonials() }}
+{% endif %}
 </div>
 </div>
 {% if cta %}
