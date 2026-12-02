@@ -187,18 +187,22 @@ def generate_student_pass_pages() -> Generator[GeneratedDocument]:
     for course_provider in CourseProvider.student_pass_listing():
         yield GeneratedDocument(
             path=course_provider.student_pass_page_url,
-            meta=build_student_pass_meta(course_provider.name, course_provider.slug),
+            meta=build_student_pass_meta(
+                course_provider.name, course_provider.slug, course_provider.logo_path
+            ),
             content=(DOCS_DIR / "student_pass.jinja").read_text(),
         )
 
 
-def build_student_pass_meta(name: str, slug: str) -> dict[str, Any]:
+def build_student_pass_meta(name: str, slug: str, logo_path: str) -> dict[str, Any]:
     return {
         "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma!",
         "description": (
-            f"Studenti {name} mají v\u00a0klubu junior.guru "
-            "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc zdarma."
+            f"Studenti {name} mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
+            "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
+        "thumbnail_image_path": logo_path,
+        "thumbnail_image_fit": "contain",
         "course_provider_slug": slug,
         "template": "main_club.html",
         "noindex": True,
