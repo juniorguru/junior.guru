@@ -1,11 +1,15 @@
-"""Finds today's CircleCI nightly and tells the GitHub workflow whether Claude should investigate it"""
+"""Finds the latest finished CircleCI nightly and tells the GitHub workflow whether Claude should investigate it
+
+GitHub Actions schedules can be delayed by many hours, so the workflow may run before
+today's nightly even starts. Looking for the latest finished nightly instead of today's
+makes the check independent of when exactly it runs.
+"""
 
 import json
 import os
 import sys
 import urllib.parse
 import urllib.request
-from datetime import UTC, datetime
 
 
 API_URL = "https://circleci.com/api/v3"
@@ -21,7 +25,7 @@ def get(path: str, params: dict) -> dict:
         return json.load(response)
 
 
-def find_nightly(date: str) -> dict:
+def find_latest_finished_nightly() -> dict:
     params = {"filter[project_id]": PROJECT_ID, "page[limit]": 20}
     for _ in range(RUNS_PAGES):
         page = get("/runs", params)
@@ -29,15 +33,12 @@ def find_nightly(date: str) -> dict:
             if not is_scheduled_on_main(run):
                 continue
             for workflow in get("/workflows", {"filter[run_id]": run["id"]})["data"]:
-                attributes = workflow["attributes"]
-                if attributes["name"] == "nightly" and attributes[
-                    "created_at"
-                ].startswith(date):
+                if is_finished_nightly(workflow):
                     return {"run_number": run["attributes"]["number"], **workflow}
         if not (cursor := page.get("page", {}).get("next")):
             break
         params["page[cursor]"] = cursor
-    sys.exit(f"No nightly found for {date}")
+    sys.exit("No finished nightly found")
 
 
 def is_scheduled_on_main(run: dict) -> bool:
@@ -47,20 +48,23 @@ def is_scheduled_on_main(run: dict) -> bool:
     return event_source == "schedule" and branch == "main"
 
 
+def is_finished_nightly(workflow: dict) -> bool:
+    attributes = workflow["attributes"]
+    return attributes["name"] == "nightly" and attributes["phase"] == "ended"
+
+
 def output(**values: str) -> None:
     with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as file:
         file.writelines(f"{key}={value}\n" for key, value in values.items())
 
 
 def main() -> None:
-    date = datetime.now(UTC).date().isoformat()
-    workflow = find_nightly(date)
+    workflow = find_latest_finished_nightly()
     attributes = workflow["attributes"]
-    if attributes["phase"] != "ended":
-        sys.exit(f"Nightly for {date} has not finished yet")
+    date = attributes["created_at"][:10]
 
     url = f"https://app.circleci.com/pipelines/{PROJECT_URL_PATH}/{workflow['run_number']}/workflows/{workflow['id']}"
-    print(f"Nightly {attributes['outcome']}: {url}")
+    print(f"Nightly {date} {attributes['outcome']}: {url}")
     jobs = get("/jobs", {"filter[workflow_id]": workflow["id"]})["data"]
     failed = sorted(
         job["attributes"]["name"]
