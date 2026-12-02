@@ -37,12 +37,16 @@
   margin: 0;
 }
 
+// Wide logos fill the width, the less horizontal ones are capped by the height
 .student-pass-logo {
   flex-shrink: 0;
   width: 25%;
   max-width: 7rem;
   height: auto;
+  max-height: 2.75rem;
   margin-left: auto;
+  object-fit: contain;
+  object-position: right top;
 }
 
 .student-pass-heading .bi {
