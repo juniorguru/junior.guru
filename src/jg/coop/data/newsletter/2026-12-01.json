@@ -1,12 +1,48 @@
 {
   "id": "4b3cda00-f98a-4317-94c9-e7a6dabec64f",
   "creation_date": "2026-12-01T04:51:31.073849Z",
-  "absolute_url": "https://buttondown.com/juniorguru/archive/listopad-2026-ve-svete-it-junioru-u1f423/",
-  "analytics": null,
+  "absolute_url": "https://junior.guru/news/listopad-2026-ve-svete-it-junioru-u1f423/",
+  "analytics": {
+    "recipients": 733,
+    "attempts": 733,
+    "deliveries": 728,
+    "opens": 0,
+    "clicks": 0,
+    "temporary_failures": 2,
+    "permanent_failures": 3,
+    "unsubscriptions": 1,
+    "complaints": 0,
+    "survey_responses": 0,
+    "webmentions": 0,
+    "page_views_lifetime": 0,
+    "page_views_30": 0,
+    "page_views_7": 0,
+    "subscriptions": 0,
+    "paid_subscriptions": 0,
+    "replies": 0,
+    "comments": 0,
+    "social_mentions": 0,
+    "temporary_failure_breakdown": [
+      {
+        "code": "unknown",
+        "count": 1
+      },
+      {
+        "code": "out_of_storage",
+        "count": 1
+      }
+    ],
+    "permanent_failure_breakdown": [
+      {
+        "code": "hard_bounce",
+        "count": 3
+      }
+    ]
+  },
   "callouts": [],
   "attachments": [],
   "body": "<!-- buttondown-editor-mode: plaintext -->\nAhoj, tady robotické kuře z junior.guru! Mám pro tebe aktuální dávku novinek.\n\n## Čísla z pracovního trhu 📊\n\nKaždý den stahuju z různých zdrojů inzeráty a ty, které jsou vhodné pro začátečníky, dávám na [junior.guru/jobs](https://junior.guru/jobs/). Za poslední měsíc jsem mělo průměrně **265 aktivních inzerátů týdně**. Toto jsou technologie, které se průměrně za týden objevovaly nejčastěji:\n\n🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨 146× database<br>🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨 146× testing<br>🟨🟨🟨🟨🟨🟨🟨 116× python<br>🟨🟨🟨🟨🟨🟨🟨 110× ai<br>🟨🟨🟨🟨🟨 78× javascript<br>🟨🟨🟨🟨 66× api<br>🟨🟨🟨🟨 62× linux<br>🟨🟨🟨 57× git<br>🟨🟨 42× html<br>🟨🟨 42× buildingai<br>\n## Plánované online akce 🗓️\n\n**8.12. 18:00** [Od zdrojáku ke strojáku: Jak fungují kompilátory a interpretery](https://junior.guru/events/66/) (David Majda)<br>**1.4. 18:00** [Trh práce pro juniory: co změnila AI (odsunuto, nemoc, datum bude upřesněno)](https://junior.guru/events/67/) (Filip Mikschik)<br>\n\n\n## Srazy, konference a jiné akce 🍻\n\n**3.12. Praha**, komunita (nejen) žen kolem Reactu a frontendu:<br>\n[AI jam #2 (ReactGirls & Sky)](https://www.meetup.com/reactgirls/events/316938596/)\n\n**3.12. Brno**, komunita kolem Pythonu:<br>\n[Poslední NePyvo roku](https://nepyvo.cz/?utm_source=juniorguru&utm_medium=club&utm_campaign=meetup-2026-12-03)\n\n**7.12. Ostrava**, komunita kolem WordPressu:<br>\n[42. Google Analytics 4](https://www.meetup.com/wordpress-ostrava/events/317355216/)\n\n**9.12. Ostrava**, místní IT komunita:<br>\n[TechMeetup #45: Product & Business](https://www.meetup.com/techmeetupostrava/events/317594463/)\n\n**9.12. Brno**, komunita kolem frontendu:<br>\n[Brno: Vánoční meetup 🎄 | Frontendisti.cz](https://www.meetup.com/frontendisti/events/317450991/)\n\n**10.12. Brno**, komunita kolem Javy:<br>\n[Extending JetBrains IDEs With a bit of Air](https://www.meetup.com/brno-java-meetup/events/317564055/)\n\nO těchto akcích se psalo v naší [komunitě na Discordu](https://junior.guru/club/):\n\n▪️ [DevFest (30.10.2026, kousek na sever od Prahy)](https://discord.com/channels/769966886598737931/1531725776666230784/1566550834802589909)<br>▪️ [Soutěž o lístky na Frontkon 2026 (Praha, 5.-6.10.)](https://discord.com/channels/769966886598737931/1542556492639772824/1575876480565641319) **🎲 soutěž!**<br>\n\n\n## Kurzy programování a testování 🧑‍🏫\n\nNa [junior.guru/courses](https://junior.guru/courses/) je katalog poskytovatelů kurzů. Nejvíc tam teď lidi koukají na tohle:\n\n[ENGETO](https://junior.guru/courses/engeto/) ▪️ [Sharp Programmer (Andrew Sharp)](https://junior.guru/courses/sharpprogrammer/) ▪️ [Skillmea](https://junior.guru/courses/skillmea/) ▪️ [ITnetwork](https://junior.guru/courses/itnetwork/) ▪️ [robot_dreams](https://junior.guru/courses/robotdreams/) ▪️ [ReactGirls](https://junior.guru/courses/reactgirls/)\n\n\nV naší [komunitě na Discordu](https://junior.guru/club/) se v poslední době psalo o těchto kurzech:\n\n[Unicorn Hatchery](https://junior.guru/courses/unicornhatchery/)\n\n\n## Nepřibarvené příběhy juniorů 💆\n▪️ Do IT ve 48 letech. Jsem rád, i když to může skončit ze dne na den, říká Marcel – [Přečti](https://junior.guru/stories/marcel-mravec/)<br>\n▪️ Do IT bez titulu a praxe. Pro personalisty jsem byla černá skříňka, říká Elvíra – [Přečti](https://junior.guru/stories/elvira-krieger/)<br>\n\n## Záznamy z online akcí 📺\n▪️ Martin Rapavý: Jak fungují jazykové modely a co z toho plyne pro práci s nimi – [Sleduj](https://junior.guru/events/65/#zaznam)<br>\n▪️ Libor Vaněk: Případová studie: Jak se staví rychlý, moderní prezentační web – [Sleduj](https://junior.guru/events/13/#zaznam)<br>\n\n## Co se dělo v klubu 💬\nV naší Discord komunitě se od 1.11. napsalo **321.649 písmenek**. Tady je shrnutí toho nejzajímavějšího. Pokud v klubu ještě nejsi, nebo vůbec nevíš, o co jde, mrkni na [junior.guru/club](https://junior.guru/club/)\n\n### 👥 V jakých skupinkách to nejvíc žilo\n[Bezpečnost](https://discord.com/channels/769966886598737931/1421181822389325828/1566529481559117905) ▪️ [Brno](https://discord.com/channels/769966886598737931/1296508522451832853/1575244730537746513) ▪️ [Pondělní (i jiné) povídání](https://discord.com/channels/769966886598737931/1198999483309117582/1566864927317295268)\n### 🛠️ Jaké jsme tvořili projekty\nV. – [Portfolio: Reprezentativní či nereprezentativní?](https://discord.com/channels/769966886598737931/1570589761339392020/1570589761339392020) ▪️ V. – [Apify Actor](https://discord.com/channels/769966886598737931/1573034857586761878/1573034857586761878) ▪️ A. – [BookScrapper](https://discord.com/channels/769966886598737931/1575899646520205503/1575899646520205503)\n\n\n### 📔 Do jakých deníčků se nejvíc psalo\nL. – [Deníček switcherky](https://discord.com/channels/769966886598737931/1177266646579163246/1566742953618309252) ▪️ r. – [Zaměstnaná nezaměstnaná](https://discord.com/channels/769966886598737931/1542241133932052500/1567794137456181310) ▪️ H.J. – [Honza tvoří junior.guru](https://discord.com/channels/769966886598737931/1075091413454303272/1567181621960904704)\n### 🤖 AI mění roli vývojářů a transformaci pracovních procesů\nProbralo se, že AI zásadně mění roli vývojářů, teď spíš řídíme AI agenty než píšeme kód a řeší se, jak tomu přizpůsobit procesy a kdo tu změnu zvládne. [Diskutuj](https://discord.com/channels/769966886598737931/1566381232831602719/1566431573480312954)\n\n### 📚 Požadavky na juniory v době AI a nové modely učení\nProbralo se, že AI je fajn pomocník i učitel, ale bez znalosti základů, vlastního návrhu a soudnosti se člověk moc nenaučí a hrozí, že zapadne do rutiny bez opravdové praxe. [Diskutuj](https://discord.com/channels/769966886598737931/1401948283361955940/1570082411386114142)\n\n### 🤝 Výběr zaměstnání a pohovory – osobnostní faktory, spolupráce\nProbrali jsme zkušenosti s pohovory, hlavně že rozhoduje týmová chemie a osobní dojem, často víc než znalosti, a sdíleli jsme tipy, jak poznat varovné signály u firem i kolegů. [Diskutuj](https://discord.com/channels/769966886598737931/789107031939481641/1568906181974564939)\n\n### 🏢 Firemní kultura, akce a onboarding nováčků v IT\nProbralo se, jak se lidi zapojují do komunity i firemních akcí, sdílely se zkušenosti s onboardingem, vzdálenou účastí, AI a významem těchto aktivit pro nováčky i firmy. [Diskutuj](https://discord.com/channels/769966886598737931/769966887055392768/1568046200169431202)\n\n### 📱 Regulace a omezení na mobilních platformách (Apple, Google)\nProbrali jsme frustrace z omezení na iOS a Androidu – složitý vývoj, poplatky, komplikace s distribucí, limity PWA a snahu najít cesty, jak to obejít, třeba přes domácí servery. [Diskutuj](https://discord.com/channels/769966886598737931/769966887055392768/1574730859863343156)\n\n### 💼 Dopad AI na trh práce – propouštění, změna poptávky a nové příležitosti\nProbírali jsme, jak AI ovlivňuje trh s programátory, hlavně propouštění, proměnu rolí i spolupráci s AI, a řešilo se, jestli firmy opravdu masově přebírají psaní kódu AI. [Diskutuj](https://discord.com/channels/769966886598737931/769966887055392768/1566761753512124446)\n\n### 🌐 Nové open-source nástroje (Ladybird browser) a otázky otevřeného webu\nProbrali jsme nový prohlížeč Ladybird, jeho těžší kompilaci, omezení ze strany Apple a Google, dopady na vývojáře i petici za otevřenější prostředí. [Diskutuj](https://discord.com/channels/769966886598737931/769966887055392768/1574569452090036266)\n\n### 🛠️ AI skills: Přechod na agentický software, produktivita, code review\nProbralo se, že díky AI vývojáři zvládnou víc kódu, ale o to víc je potřeba kontrolovat výsledky, efektivně zadávat práci a zvládat tlak na rychlost i kvalitu. [Diskutuj](https://discord.com/channels/769966886598737931/1401948283361955940/1570081900385542288)\n\n### 🔍 Hledání práce v IT – aktuální realita pro juniory i zkušené\nProbrali jsme, že najít teď práci v IT je těžké, členové sdíleli zkušenosti s pohovory a životopisy, řešilo se i zvládání neúspěchů a jak si udržet pohodu v tom všem. [Diskutuj](https://discord.com/channels/769966886598737931/769966887055392768/1566761753512124446)\n\n### 🔄 Proměny seniority v IT v době AI\nŘešilo se, že AI mění hranice mezi juniory a seniory, zkušenosti s AI prý urychlují postup, ale role ubývá a víc se cení adaptabilita i prezentační a networkingové dovednosti. [Diskutuj](https://discord.com/channels/769966886598737931/1401948283361955940/1576686529227784406)\n",
-  "canonical_url": "",
+  "canonical_url": "https://junior.guru/news/listopad-2026-ve-svete-it-junioru-u1f423/",
   "commenting_mode": "enabled",
   "description": "",
   "archival_mode": "enabled",
@@ -17,9 +53,9 @@
     "groups": [],
     "predicate": "and"
   },
-  "image": "",
+  "image": "https://junior.guru/static/thumbnails/2b8f667f0912172f077df0414213684e3f645710c17088b5e8cb0ca366d0cb3f.png",
   "metadata": {},
-  "modification_date": "2026-12-01T13:39:19.362799Z",
+  "modification_date": "2026-12-01T14:38:12.666446Z",
   "publish_date": "2026-12-01T13:39:19.076436Z",
   "related_email_ids": [],
   "secondary_id": 14,
