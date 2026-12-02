@@ -16,14 +16,6 @@
   border-radius: $border-radius;
 }
 
-.interests.yellow .interests-item {
-  background-color: $jg-yellow-light;
-}
-
-.interests.yellow .interests-item,
-.interests.yellow .interests-icon-container {
-  border-color: $jg-yellow;
-}
 
 .interests.blue .interests-item {
   background-color: $jg-blue-white;
@@ -32,6 +24,16 @@
 .interests.blue .interests-item,
 .interests.blue .interests-icon-container {
   border-color: $jg-blue-light;
+}
+
+// Hot topics stand out in yellow
+.interests .interests-item.hot {
+  background-color: $jg-yellow-light;
+}
+
+.interests .interests-item.hot,
+.interests .interests-item.hot .interests-icon-container {
+  border-color: $jg-yellow;
 }
 
 .interests-icon-container {

@@ -1046,9 +1046,9 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 {% endcall %}
 {% set top_topic_discussions = topic_discussions[:6] %}
 {% if top_topic_discussions %}
-<ul class="interests yellow standout">
+<ul class="interests blue standout">
 {% for topic_discussion in top_topic_discussions %}
-  <li class="interests-item">
+  <li class="interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
     <span class="interests-icon-container">
       {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
     </span>
