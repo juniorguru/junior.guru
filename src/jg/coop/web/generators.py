@@ -206,10 +206,8 @@ def build_student_pass_meta(
             f"Studenti {name} mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
-        "thumbnail_title": (
-            f"Studuješ {with_s(name)}? "
-            "Máš měsíc v\u00a0klubu na\u00a0junior.guru zdarma!"
-        ),
+        "thumbnail_title": f"Studuješ {with_s(name.replace(' ', '\u00a0'))}?",
+        "thumbnail_lead": "Máš měsíc v\u00a0klubu na\u00a0junior.guru zdarma!",
         "thumbnail_subheading": None,
         "thumbnail_image_path": logo_path,
         "thumbnail_image_fit": "contain",
