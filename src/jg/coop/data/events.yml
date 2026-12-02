@@ -65,6 +65,7 @@ registry:
     date: "2027-01-19"
     description: |
       (bude upřesněno)
+    avatar_path: avatars-participants/simon-podhajsky.jpg
     bio_name: Šimon Podhajský
     bio_title: "AI engineer v Curebase, organizátor Evals.cz"
     bio: |
