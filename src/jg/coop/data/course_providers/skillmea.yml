@@ -1,6 +1,7 @@
 name: Skillmea
 url: https://skillmea.cz/
 student_pass: true
+brand_color: "#039ca6"
 cz_business_id: 17163587
 sk_business_id: 54640229
 # ---

@@ -297,17 +297,7 @@ def test_student_pass_page_url(test_db: SqliteDatabase):
     assert cp.student_pass_page_url == "club/czechitas.jinja"
 
 
-def test_logo_path(test_db: SqliteDatabase, tmp_path, monkeypatch):
-    monkeypatch.setattr("jg.coop.models.course_provider.IMAGES_DIR", tmp_path)
-    (tmp_path / "logos").mkdir()
-    (tmp_path / "logos" / "czechitas.svg").write_text("<svg></svg>")
+def test_logo_path(test_db: SqliteDatabase):
     cp = create_course_provider(1, slug="czechitas")
 
     assert cp.logo_path == "logos/czechitas.svg"
-
-
-def test_logo_path_missing(test_db: SqliteDatabase, tmp_path, monkeypatch):
-    monkeypatch.setattr("jg.coop.models.course_provider.IMAGES_DIR", tmp_path)
-    cp = create_course_provider(1, slug="czechitas")
-
-    assert cp.logo_path is None

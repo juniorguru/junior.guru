@@ -1,6 +1,7 @@
 name: Czechitas
 url: https://www.czechitas.cz/
 student_pass: true
+brand_color: "#eb008b"
 questions:
   - Jaká je ta jejich Digitální akademie?
 cz_business_id: 22834958

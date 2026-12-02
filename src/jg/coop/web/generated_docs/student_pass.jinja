@@ -21,14 +21,11 @@
 </div>
 </div></div>
 <div class="masthead-column masthead-object-container">
-{# TODO: Engeto's color everywhere for now, just to see how it looks #}
-<div id="mesic-zdarma" class="student-pass" style="--student-pass-brand-color: #1e7ff5">
+<div id="mesic-zdarma" class="student-pass" style="--student-pass-brand-color: {{ course_provider.brand_color }}">
   <form id="student-pass-form" class="student-pass-form" data-slug="{{ course_provider.slug }}">
     <div class="student-pass-title">
       <h4 class="student-pass-heading">{{ 'gift-fill'|icon }} Získej měsíc v klubu zdarma</h4>
-      {% if course_provider.logo_path %}
       {{ img('static/' + course_provider.logo_path, 'Logo ' + course_provider.name, class='student-pass-logo', lazy=False) }}
-      {% endif %}
     </div>
     <label for="student-pass-input" class="student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
     <div class="student-pass-row">

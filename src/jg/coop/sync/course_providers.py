@@ -3,14 +3,16 @@ from collections.abc import Callable
 from datetime import date, timedelta
 from functools import wraps
 from pathlib import Path
+from typing import Self
 
 import httpx2
 import yaml
-from pydantic import HttpUrl
+from pydantic import Field, HttpUrl, model_validator
 from tenacity import retry_if_exception_type
 
 from jg.coop.cli.sync import main as cli
 from jg.coop.lib import apify, loggers
+from jg.coop.lib.images import IMAGES_DIR
 from jg.coop.lib.retrying import retry
 from jg.coop.lib.yaml import YAMLConfig
 from jg.coop.models.base import db
@@ -18,6 +20,8 @@ from jg.coop.models.course_provider import CourseProvider
 
 
 YAML_DIR_PATH = Path("src/jg/coop/data/course_providers")
+
+LOGOS_DIR = IMAGES_DIR / "logos"
 
 STRING_LENGTH_SEO_LIMIT = 150
 
@@ -36,6 +40,13 @@ class CourseProviderConfig(YAMLConfig):
     sk_business_id: int | None = None
     is_gone: bool = False
     student_pass: bool = False
+    brand_color: str | None = Field(default=None, pattern=r"^#[0-9a-f]{6}$")
+
+    @model_validator(mode="after")
+    def check_student_pass_brand_color(self) -> Self:
+        if self.student_pass and not self.brand_color:
+            raise ValueError("brand_color is required when student_pass is true")
+        return self
 
 
 @cli.sync_command()
@@ -55,6 +66,11 @@ def main():
         yaml_data = yaml.safe_load(yaml_path.read_text())
         config = CourseProviderConfig(**yaml_data)
         slug = yaml_path.stem
+        check_student_pass_logo(
+            slug,
+            student_pass=config.student_pass,
+            logo_exists=(LOGOS_DIR / f"{slug}.svg").exists(),
+        )
 
         logger.debug(f"Pairing {slug!r} with company data")
         cz_company = (
@@ -137,6 +153,14 @@ def fetch_course_pageviews(days: int) -> list[dict]:
     logger.debug(f"API URL: {response.url}")
     response.raise_for_status()
     return response.json()["pages"]
+
+
+def check_student_pass_logo(slug: str, student_pass: bool, logo_exists: bool) -> None:
+    if student_pass and not logo_exists:
+        raise ValueError(
+            f"Course provider {slug!r} has a student pass, but no logo at "
+            f"{LOGOS_DIR / f'{slug}.svg'}"
+        )
 
 
 def raise_if_too_long(fn: Callable[..., str]) -> Callable[..., str]:

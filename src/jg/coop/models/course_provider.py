@@ -3,14 +3,12 @@ from collections.abc import Iterable
 from enum import StrEnum
 from itertools import groupby
 from operator import attrgetter
-from pathlib import Path
 from typing import Self
 
 import czech_sort
 from peewee import BooleanField, CharField, IntegerField, TextField, fn
 
 from jg.coop.lib.brand import site_url, static_url
-from jg.coop.lib.images import IMAGES_DIR
 from jg.coop.lib.memberful import (
     MONTHLY_PLAN_ID,
     checkout_url,
@@ -76,6 +74,7 @@ class CourseProvider(BaseModel):
     page_last_month_pageviews = IntegerField(null=True)
     usp_description = TextField(null=True)  # unique selling proposition
     student_pass = BooleanField(default=False)
+    brand_color = CharField(null=True)
 
     @property
     def topic_mention(self) -> TopicMention:
@@ -90,10 +89,9 @@ class CourseProvider(BaseModel):
         return f"courses/{self.slug}.md"
 
     @property
-    def logo_path(self) -> str | None:
-        """Path to the logo relative to the images directory, if there is one"""
-        path = Path("logos") / f"{self.slug}.svg"
-        return str(path) if (IMAGES_DIR / path).exists() else None
+    def logo_path(self) -> str:
+        """Path to the logo relative to the images directory"""
+        return f"logos/{self.slug}.svg"
 
     @property
     def student_pass_coupon(self) -> str:
