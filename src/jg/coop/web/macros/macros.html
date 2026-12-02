@@ -1122,35 +1122,7 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
 {% endmacro %}
 
 
-{% macro club_advice_section(full=True) %}
-<section class="section">
-<h2>Nech si radit od profíků</h2>
-{% if full %}
-{% call lead() %}
-Vycházíme z <a href="{{ pages|docs_url('handbook/index.md')|url }}">postupu</a>, který je založen na reálných zkušenostech a **osvědčil se mnohým začátečníkům**. Snažíme se však radit objektivně a brát ohled i na tvou konkrétní situaci. Než abychom tě utopili v možnostech, **pomůžeme ti s rozhodováním**. Poskytneme ti sice různé pohledy, ale taky **jasný směr**. Profíci, kteří šli do klubu, to udělali ze zájmu o juniory a **s chutí pomáhat**, nejsou to náhodní kolemjdoucí.
-{% endcall %}
-
-<div class="standout"><div class="comparison">
-{% call markdown() %}
-{% set check = 'check-circle-fill'|icon('text-success') %}
-{% set cross = 'x-square-fill'|icon('text-danger') %}
-
-| Veřejné skupiny                      | Klub junior.guru                              | Osobní mentor                  |
-|--------------------------------------|-----------------------------------------------|--------------------------------|
-| {{ cross }} kvantita                 | {{ check }} dostatečná kvalita                | {{ check }} exkluzivní kvalita |
-| {{ check }} zdarma                   | {{ check }} dostupné                          | {{ cross }} drahé              |
-| {{ cross }} ko&shy;lemjdoucí         | {{ check }} komunita                          | {{ check }} osobní vztah       |
-| {{ cross }} radí kdokoliv            | {{ check }} radí anga&shy;žo&shy;vaní profíci | {{ check }} radí odborník      |
-| {{ cross }} správce dobro&shy;volník | {{ check }} správce na plný úvazek            | {{ check }} na plný úvazek     |
-| {{ check }} všudy&shy;přítomné       | {{ check }} dostupné                          | {{ cross }} obtížně dostupné   |
-{% endcall %}
-</div></div>
-
-{% endif %}
-
-{% call lead() %}
-Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
-{% endcall %}
+{% macro club_testimonials() %}
 <div class="blockquotes-roll standout-top animated">
 {{ blockquote_avatar(
   'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
@@ -1190,6 +1162,36 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
   'Vojta Mádr'
 ) }}
 </div>
+{% endmacro %}
+
+
+{% macro club_advice_section() %}
+<section class="section">
+<h2>Nech si radit od profíků</h2>
+{% call lead() %}
+Vycházíme z <a href="{{ pages|docs_url('handbook/index.md')|url }}">postupu</a>, který je založen na reálných zkušenostech a **osvědčil se mnohým začátečníkům**. Snažíme se však radit objektivně a brát ohled i na tvou konkrétní situaci. Než abychom tě utopili v možnostech, **pomůžeme ti s rozhodováním**. Poskytneme ti sice různé pohledy, ale taky **jasný směr**. Profíci, kteří šli do klubu, to udělali ze zájmu o juniory a **s chutí pomáhat**, nejsou to náhodní kolemjdoucí.
+{% endcall %}
+
+<div class="standout"><div class="comparison">
+{% call markdown() %}
+{% set check = 'check-circle-fill'|icon('text-success') %}
+{% set cross = 'x-square-fill'|icon('text-danger') %}
+
+| Veřejné skupiny                      | Klub junior.guru                              | Osobní mentor                  |
+|--------------------------------------|-----------------------------------------------|--------------------------------|
+| {{ cross }} kvantita                 | {{ check }} dostatečná kvalita                | {{ check }} exkluzivní kvalita |
+| {{ check }} zdarma                   | {{ check }} dostupné                          | {{ cross }} drahé              |
+| {{ cross }} ko&shy;lemjdoucí         | {{ check }} komunita                          | {{ check }} osobní vztah       |
+| {{ cross }} radí kdokoliv            | {{ check }} radí anga&shy;žo&shy;vaní profíci | {{ check }} radí odborník      |
+| {{ cross }} správce dobro&shy;volník | {{ check }} správce na plný úvazek            | {{ check }} na plný úvazek     |
+| {{ check }} všudy&shy;přítomné       | {{ check }} dostupné                          | {{ cross }} obtížně dostupné   |
+{% endcall %}
+</div></div>
+
+{% call lead() %}
+Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
+{% endcall %}
+{{ club_testimonials() }}
 </section>
 {% endmacro %}
 

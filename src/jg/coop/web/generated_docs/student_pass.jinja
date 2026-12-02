@@ -1,4 +1,4 @@
-{% from 'macros.html' import club_advice_section, club_events_section, club_interests_section, club_safety_section, club_section, explainer_cards_club, img with context %}
+{% from 'macros.html' import club_events_section, club_interests_section, club_safety_section, club_section, club_testimonials, explainer_cards_club, img with context %}
 
 {% macro student_pass_form(id) %}
 <div id="{{ id }}" class="student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
@@ -68,14 +68,13 @@
 
 {{ club_events_section() }}
 
-{{ club_advice_section(full=False) }}
-
 {{ club_safety_section() }}
 
 <section class="section">
 <div class="student-pass-bottom">
 {{ student_pass_form('mesic-zdarma-dole') }}
 </div>
+{{ club_testimonials() }}
 </section>
 
 {#
