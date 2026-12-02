@@ -958,13 +958,20 @@
 {% endmacro %}
 
 
-{% macro explainer_cards_club() %}
+{% macro explainer_cards_club(student_pass=False) %}
   <div class="explainer-cards">
     <article class="explainer-card">
       <div class="explainer-card-icon">
         {{ "shuffle"|icon }}
       </div>
       <div class="explainer-card-content">
+        {% if student_pass %}
+        <h2 class="explainer-card-title">Hledáš funkční komunitu?</h2>
+        <p class="explainer-card-text">
+          Začátečníci potřebují víc než jen kurz. A nejvíc je posune, když v tom všem nejsou sami.
+          Když jim někdo může pomoci se zapeklitou situací, dát zpětnou vazbu, dodat motivaci.
+        </p>
+        {% else %}
         <h2 class="explainer-card-title">Nevíš, kde začít?</h2>
         <p class="explainer-card-text">
           Reklamy tě lákají na kurzy, ale neznají tvoje touhy, záměry, možnosti,
@@ -972,6 +979,7 @@
           Které kurzy sednou právě tobě? Pojď si přečíst <strong>nezávislé recenze
           a probrat tvou konkrétní situaci</strong>.
         </p>
+        {% endif %}
       </div>
     </article>
 
