@@ -201,7 +201,7 @@ def build_student_pass_meta(
     name: str, slug: str, logo_path: str, brand_color: str
 ) -> dict[str, Any]:
     return {
-        "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma!",
+        "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma",
         "description": (
             f"Studenti {name} mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."

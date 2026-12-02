@@ -28,7 +28,7 @@ def test_build_student_pass_meta():
     assert build_student_pass_meta(
         "Czechitas", "czechitas", "logos/czechitas.svg", "#eb008b"
     ) == {
-        "title": "Studuješ s\u00a0Czechitas? Máš měsíc v\u00a0klubu zdarma!",
+        "title": "Studuješ s\u00a0Czechitas? Máš měsíc v\u00a0klubu zdarma",
         "description": (
             "Studenti Czechitas mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
