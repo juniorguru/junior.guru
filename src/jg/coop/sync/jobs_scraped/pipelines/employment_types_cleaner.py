@@ -42,6 +42,7 @@ EMPLOYMENT_TYPES_MAPPING = {
     "other": None,
     "paid internship": EmploymentTypes.INTERNSHIP,
     "part time": EmploymentTypes.PARTTIME,
+    "part time job": EmploymentTypes.PARTTIME,
     "parttime": EmploymentTypes.PARTTIME,
     "placená stáž": EmploymentTypes.INTERNSHIP,
     "plný úvazek": EmploymentTypes.FULLTIME,
