@@ -1,30 +1,38 @@
+@use "sass:map";
+
+// Card in the masthead, made to look like the GitHub profile form on the homepage
 .student-pass {
-  max-width: 48rem;
-  padding: 2 * $spacer;
-  margin: 0 auto;
+  width: 100%;
+  padding: map.get($spacers, 4);
   background: $jg-white;
-  border-radius: $border-radius-lg;
-  box-shadow: $box-shadow;
+  border: 1px solid $jg-yellow;
+  border-radius: $border-radius;
+
+  @include media-breakpoint-up(lg) {
+    animation: pulse 3s infinite;  // cannot @extend in media query
+  }
 }
 
 .student-pass-heading {
+  display: flex;
+  gap: map.get($spacers, 2);
   margin-top: 0;
   margin-bottom: $spacer;
 }
 
 .student-pass-heading .bi {
+  flex-shrink: 0;
   color: $jg-blue;
 }
 
 .student-pass-label {
   @extend .form-label;
   display: block;
-  font-size: $font-size-lg;
+  font-size: $font-size-sm;
 }
 
 .student-pass-row {
   @extend .input-group;
-  @extend .input-group-lg;
 }
 
 .student-pass-input {
@@ -36,21 +44,19 @@
 .student-pass-button {
   @extend .btn;
   @extend .btn-primary;
-  @extend .btn-lg;
 }
 
 .student-pass-verifying {
   margin: 0;
-  font-size: $font-size-lg;
   text-align: center;
+}
+
+.student-pass-ticket .student-pass-heading {
+  justify-content: center;
 }
 
 .student-pass-ticket {
   text-align: center;
-}
-
-.student-pass-text {
-  font-size: $font-size-lg;
 }
 
 .student-pass-ticket-button {

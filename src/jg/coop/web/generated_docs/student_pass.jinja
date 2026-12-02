@@ -22,26 +22,9 @@
 </div>
 </div></div>
 <div class="masthead-column masthead-object-container">
-  <lite-youtube class="video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
-    <a href="https://www.youtube.com/watch?v=d5Uu1jhaaBg" target="_blank" rel="noopener noreferrer" class="lyt-playbtn" title="Přehrát představení klubu">
-      <span class="lyt-visually-hidden">Přehrát představení klubu</span>
-    </a>
-  </lite-youtube>
-</div>
-</div></header>
-
-<section class="section pt-3">
-{{ explainer_cards_club() }}
-</section>
-
-<div class="section-background blue-light"><section class="section">
-{{ club_section(cta=False) }}
-</section></div>
-
-<div id="mesic-zdarma" class="section-background yellow"><section class="section">
-<div class="student-pass">
+<div id="mesic-zdarma" class="student-pass">
   <form id="student-pass-form" class="student-pass-form" data-slug="{{ course_provider.slug }}">
-    <h2 class="student-pass-heading">{{ 'gift'|icon }} Získej měsíc v klubu zdarma</h2>
+    <h4 class="student-pass-heading">{{ 'gift'|icon }} Získej měsíc v klubu zdarma</h4>
     <label for="student-pass-input" class="student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
     <div class="student-pass-row">
       <input id="student-pass-input" class="student-pass-input" required placeholder="Název kurzu nebo odkaz na něj">
@@ -53,12 +36,21 @@
     Ověřuji…
   </p>
   <div id="student-pass-ticket" class="student-pass-ticket" tabindex="-1" hidden>
-    <h2 class="student-pass-heading">{{ 'check-circle-fill'|icon }} Hotovo, měsíc zdarma je tvůj</h2>
+    <h4 class="student-pass-heading">{{ 'check-circle-fill'|icon }} Hotovo, měsíc zdarma je tvůj</h4>
     <p class="student-pass-text">Dva týdny na vyzkoušení a potom měsíc zdarma. Slevový kód {{ course_provider.student_pass_coupon }} je v odkazu už vyplněný.</p>
     <a class="student-pass-ticket-button" href="{{ course_provider.student_pass_checkout_url }}">Přidat se do klubu {{ "arrow-right"|icon }}</a>
     <p class="student-pass-note"><small>Kartu nezadáváš. Pokud ti klub nesedne, prostě akorát nedoplníš platební údaje a systém tě po šesti týdnech automaticky odebere.</small></p>
   </div>
 </div>
+</div>
+</div></header>
+
+<section class="section pt-3">
+{{ explainer_cards_club() }}
+</section>
+
+<div class="section-background blue-light"><section class="section">
+{{ club_section(cta=False) }}
 </section></div>
 
 {#
