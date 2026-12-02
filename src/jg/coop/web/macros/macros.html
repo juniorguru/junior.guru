@@ -1061,9 +1061,10 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 </ul>
 {% endif %}
 {% call lead() %}
-Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Podívej se, co o svých zájmech prozradili sami členové.
+Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Toto je {{ limit }} věcí, které v klubu zajímají nejvíc lidí:
 {% endcall %}
-<ul class="interests blue standout-top">
+{% set other_interests = interests[limit:limit + 6]|map(attribute=0)|map(attribute='interest_name')|list %}
+<ul class="interests blue {{ 'standout' if other_interests|length > 1 else 'standout-top' }}">
 {% for role, members_count in interests[:limit] %}
   <li class="interests-item">
     <span class="interests-icon-container">
@@ -1074,6 +1075,11 @@ Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? 
   </li>
 {% endfor %}
 </ul>
+{% if other_interests|length > 1 %}
+{% call lead() %}
+Další zájmy jsou třeba {{ other_interests[:-1]|join(', ')|replace(' a ', ' a ') }}, nebo {{ other_interests[-1]|replace(' a ', ' a ') }}.
+{% endcall %}
+{% endif %}
 </section>
 {% endmacro %}
 
