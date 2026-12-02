@@ -1,0 +1,189 @@
+@use "sass:map";
+
+// Card in the masthead, made to look like the GitHub profile form on the homepage.
+// The template sets --student-pass-color to the course provider's brand color.
+.student-pass {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 14rem;  // keeps the card from collapsing while preparing the code
+  padding: map.get($spacers, 4);
+  background: $jg-white;
+  border: 5px solid var(--student-pass-color);
+  border-radius: $border-radius;
+
+  @include media-breakpoint-up(lg) {
+    animation: pulse 3s infinite;  // cannot @extend in media query
+  }
+}
+
+// The form again at the end of the page, with extra room around it
+.section.student-pass-section {
+  padding-top: 2 * $main-spacer;
+  padding-bottom: 2 * $main-spacer;
+}
+
+// Standard section spacing between the longest testimonial and the form
+.student-pass-section .blockquotes-roll {
+  margin-bottom: 2 * $main-spacer;
+}
+
+.student-pass-bottom {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.student-pass-heading {
+  display: flex;
+  gap: map.get($spacers, 2);
+  margin-top: 0;
+  margin-bottom: $spacer;
+}
+
+// Mimics the chick in the GitHub profile form on the homepage
+.student-pass-title {
+  display: flex;
+  gap: $spacer;
+  align-items: flex-start;
+  margin-bottom: $spacer;
+}
+
+.student-pass-title .student-pass-heading {
+  min-width: 0;
+  margin: 0;
+}
+
+// Wide logos fill the width, the less horizontal ones are capped by the height
+.student-pass-logo {
+  flex-shrink: 0;
+  width: 25%;
+  max-width: 7rem;
+  height: auto;
+  max-height: 2.75rem;
+  margin-left: auto;
+  object-fit: contain;
+  object-position: right top;
+}
+
+.student-pass-heading .bi {
+  flex-shrink: 0;
+  color: var(--student-pass-color);
+}
+
+// The regular price, crossed out
+.student-pass-price {
+  margin-bottom: 2 * $spacer;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  text-align: center;
+}
+
+// A thin diagonal line, so that the price stays readable
+.student-pass-price del {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.student-pass-price del::after {
+  position: absolute;
+  top: 50%;
+  right: -.15em;
+  left: -.15em;
+  content: "";
+  border-top: 2px solid $danger;
+  transform: rotate(-12deg);
+}
+
+.student-pass-label {
+  @extend .form-label;
+  display: block;
+  font-size: $font-size-sm;
+}
+
+.student-pass-row {
+  @extend .input-group;
+  margin-bottom: $spacer;
+}
+
+.student-pass-help {
+  @extend .form-text;
+  margin: 0;
+}
+
+.student-pass-input {
+  @extend .form-control;
+  border-color: var(--student-pass-color);
+  border-width: 2px;
+}
+
+.student-pass-button {
+  @extend .btn;
+  @extend .btn-primary;
+}
+
+.student-pass-button,
+.student-pass-ticket-button {
+  --#{$prefix}btn-bg: var(--student-pass-color);
+  --#{$prefix}btn-border-color: var(--student-pass-color);
+  --#{$prefix}btn-hover-bg: color-mix(in srgb, var(--student-pass-color), #{$black} 15%);
+  --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-hover-bg);
+  --#{$prefix}btn-active-bg: color-mix(in srgb, var(--student-pass-color), #{$black} 20%);
+  --#{$prefix}btn-active-border-color: var(--#{$prefix}btn-active-bg);
+}
+
+// Takes no space until there's something to say, as it's always rendered
+// for screen readers to announce its changes
+.student-pass-status {
+  margin: 0;
+}
+
+// Fills the card, so that the spinner ends up in its vertical middle
+.student-pass.is-preparing .student-pass-status {
+  display: flex;
+  flex-grow: 1;
+  gap: map.get($spacers, 2);
+  align-items: center;
+  justify-content: center;
+}
+
+// Only the script focuses these, to keep the place of keyboard
+// and screen reader users, so the focus ring would be just noise
+.student-pass-status:focus,
+.student-pass-ticket .student-pass-heading:focus {
+  outline: none;
+}
+
+.student-pass-status .spinner-border {
+  --#{$prefix}spinner-animation-speed: 1.5s;
+  flex-shrink: 0;
+}
+
+.student-pass-ticket .student-pass-heading {
+  justify-content: center;
+}
+
+.student-pass-ticket {
+  text-align: center;
+}
+
+.student-pass-ticket-button {
+  @extend .btn;
+  @extend .btn-primary;
+  @extend .btn-lg;
+  margin-bottom: $spacer;
+}
+
+.student-pass-note,
+.student-pass-note a,
+.student-pass-note a:visited {
+  @extend .text-muted;
+}
+
+.student-pass-note {
+  margin: 0;
+}
+
+.student-pass-note + .student-pass-note {
+  margin-top: map.get($spacers, 2);
+}

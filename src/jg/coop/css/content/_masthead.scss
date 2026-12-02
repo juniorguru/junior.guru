@@ -61,6 +61,10 @@ $masthead-eggshell-height: map.get($spacers, 5);
   margin-bottom: 0;
 }
 
+.masthead-body .lead p + p {
+  margin-top: $spacer;
+}
+
 .masthead-body .lead strong {
   font-weight: $lead-font-weight;
 }
@@ -110,7 +114,7 @@ $masthead-eggshell-height: map.get($spacers, 5);
   }
 }
 
-.masthead .video {
+.club-video {
   width: 100%;
   height: auto;
   background-image: url("../images/club-video-thumbnail.webp") !important; /* stylelint-disable-line declaration-no-important */

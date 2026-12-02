@@ -18,6 +18,10 @@
   }
 }
 
+.club-section-columns.single {
+  grid-template-columns: 1fr;
+}
+
 .club-section-column {
   min-width: 0;
 }
@@ -83,4 +87,3 @@
   display: block;
   margin-top: map.get($spacers, 2);
 }
-

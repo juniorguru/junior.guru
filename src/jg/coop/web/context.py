@@ -130,6 +130,8 @@ def on_docs_context(context):
     # club.md
     context["messages_count"] = ClubMessage.count()
     context["events_promo"] = Event.promo_listing()
+
+    # club.md, club/*.jinja
     context["interests"] = InterestRole.interests()
     context["topic_discussions"] = TopicDiscussion.listing()
 

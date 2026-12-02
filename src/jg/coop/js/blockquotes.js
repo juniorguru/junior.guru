@@ -27,6 +27,8 @@ function setupAnimatedBlockquotesRoll(roll) {
   dots.className = "blockquotes-roll-dots";
   roll.appendChild(dots);
 
+  const hasAvatarControls = roll.classList.contains("avatars");
+
   let isManual = false;
   let firstVisibleIndex = 0;
   let autoplayIntervalId = null;
@@ -39,12 +41,8 @@ function setupAnimatedBlockquotesRoll(roll) {
     return parseCssDuration(value, 4000);
   }
 
-  function getColumnsCount() {
-    return breakpoint.matches ? 2 : 1;
-  }
-
   function updateActiveDot() {
-    dots.querySelectorAll(".blockquotes-roll-dot").forEach((dot, index) => {
+    Array.from(dots.children).forEach((dot, index) => {
       const isActive =
         index === getActiveIndex(firstVisibleIndex, testimonials.length);
       dot.classList.toggle("active", isActive);
@@ -86,7 +84,11 @@ function setupAnimatedBlockquotesRoll(roll) {
   function ensureClones() {
     clearClones();
 
-    for (let index = 0; index < getColumnsCount(); index += 1) {
+    const columnsCount = getColumnsCount(
+      breakpoint.matches,
+      roll.classList.contains("single"),
+    );
+    for (let index = 0; index < columnsCount; index += 1) {
       const source = testimonials[index % testimonials.length];
       const clone = source.cloneNode(true);
       clone.classList.add("is-clone");
@@ -160,8 +162,12 @@ function setupAnimatedBlockquotesRoll(roll) {
     for (let index = 0; index < testimonials.length; index += 1) {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.className = "blockquotes-roll-dot";
-      dot.setAttribute("aria-label", `Zobrazit recenzi ${index + 1}`);
+      if (hasAvatarControls) {
+        renderAvatarControl(dot, testimonials[index], index);
+      } else {
+        dot.className = "blockquotes-roll-dot";
+        dot.setAttribute("aria-label", getControlLabel(index, ""));
+      }
       dot.addEventListener("click", () => {
         isManual = true;
         stopAutoplay();
@@ -200,6 +206,27 @@ function setupAnimatedBlockquotesRoll(roll) {
   );
 }
 
+function renderAvatarControl(button, testimonial, index) {
+  const name =
+    testimonial.querySelector(".blockquote-footer")?.textContent.trim() ?? "";
+  button.className = "blockquotes-roll-person";
+  button.setAttribute("aria-label", getControlLabel(index, name));
+
+  const avatar = testimonial.querySelector(".blockquote-avatar");
+  if (avatar) {
+    const image = avatar.cloneNode();
+    image.className = "blockquotes-roll-person-avatar";
+    image.alt = "";
+    image.loading = "eager";
+    button.appendChild(image);
+  }
+
+  const caption = document.createElement("span");
+  caption.className = "blockquotes-roll-person-name";
+  caption.textContent = name;
+  button.appendChild(caption);
+}
+
 /**
  * Parses a CSS duration such as "4s" or "300ms" to milliseconds
  *
@@ -210,6 +237,20 @@ export function parseCssDuration(value, fallbackMs) {
   if (!match) return fallbackMs;
   const number = Number.parseFloat(match[1]);
   return match[2] === "s" ? number * 1000 : number;
+}
+
+/**
+ * Returns accessible label for the control which shows given testimonial
+ */
+export function getControlLabel(index, name) {
+  return name ? `Zobrazit recenzi: ${name}` : `Zobrazit recenzi ${index + 1}`;
+}
+
+/**
+ * Returns how many testimonials the roll shows side by side
+ */
+export function getColumnsCount(isWide, isSingle) {
+  return isWide && !isSingle ? 2 : 1;
 }
 
 /**

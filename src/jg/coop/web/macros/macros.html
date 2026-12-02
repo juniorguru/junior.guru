@@ -956,3 +956,390 @@
   </div>
 </li>
 {% endmacro %}
+
+
+{% macro explainer_cards_club(student_pass=False) %}
+  <div class="explainer-cards">
+    <article class="explainer-card">
+      <div class="explainer-card-icon">
+        {{ ("people-fill" if student_pass else "shuffle")|icon }}
+      </div>
+      <div class="explainer-card-content">
+        {% if student_pass %}
+        <h2 class="explainer-card-title">Studuješ online a chybí ti „spolužáci“?</h2>
+        <p class="explainer-card-text">
+          Začátečníci potřebují víc než jen kurz. Nejvíc je posune, když v tom všem <strong>nejsou sami</strong>.
+          Když jim někdo může pomoci se zapeklitou situací, dát zpětnou vazbu, dodat motivaci.
+          Můžeš se aktivně zapojit, nebo vše jen potichu sledovat.
+        </p>
+        {% else %}
+        <h2 class="explainer-card-title">Nevíš, kde začít?</h2>
+        <p class="explainer-card-text">
+          Reklamy tě lákají na kurzy, ale neznají tvoje touhy, záměry, možnosti,
+          nebo obavy. Potřebuješ vlastně kurz, nebo to jde i po vlastní ose?
+          Které kurzy sednou právě tobě? Pojď si přečíst <strong>nezávislé recenze
+          a probrat tvou konkrétní situaci</strong>.
+        </p>
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="explainer-card">
+      <div class="explainer-card-icon">
+        {{ "person-bounding-box"|icon }}
+      </div>
+      <div class="explainer-card-content">
+        <h2 class="explainer-card-title">Posíláš CVčka do prázdna?</h2>
+        <p class="explainer-card-text">
+          {% if student_pass %}
+          V kurzu se sice naučíš tvořit software, ale k první práci v IT vede ještě kus cesty.
+          {% else %}
+          V kurzu nebo ve škole tě naučí tvořit software, ale s hledáním práce
+          pomůžou jen málo. Na „akreditované certifikáty” není na trhu
+          nikdo zvědavý.
+          {% endif %}
+          Tady najdeš <strong>zpětnou vazbu, návod na CV,
+          inzeráty</strong>. Doladíme, co ti chybí, a uděláš si <strong>profil pro firmy</strong>.
+        </p>
+      </div>
+    </article>
+
+    <article class="explainer-card">
+      <div class="explainer-card-icon">
+        {{ "chat-text-fill"|icon }}
+      </div>
+      <div class="explainer-card-content">
+        <h2 class="explainer-card-title">Poznáš, kdy ti ChatGPT kecá?</h2>
+        <p class="explainer-card-text">
+          AI tě tahá za nos častěji, než si myslíš. A když chceš zpětnou vazbu,
+          hladí hezky po srsti. U nás dostaneš <strong>upřímný feedback
+          a rady od lidí z oboru</strong>, kteří roky programují.
+          <strong>Víme, jak věci fungují v praxi, a co je reálné</strong>
+          na aktuálním CZ & SK trhu práce.
+        </p>
+      </div>
+    </article>
+
+    <article class="explainer-card">
+      <div class="explainer-card-icon">
+        {{ "life-preserver"|icon }}
+      </div>
+      <div class="explainer-card-content">
+        <h2 class="explainer-card-title">Dochází ti síla pokračovat?</h2>
+        <p class="explainer-card-text">
+          Na 50 CVček máš 5 odpovědí a do toho čteš články,
+          že AI nahradí programátory. Nebo vlastně všechny lidi, a možná i křečky!
+          Na junior.guru najdeš <strong>podporu od lidí, kteří vědí, jak se cítíš</strong>.
+          Udržíš si <strong>motivaci a směr</strong>, když to bude nejvíc potřeba.
+        </p>
+      </div>
+    </article>
+  </div>
+{% endmacro %}
+
+
+{% macro club_interests_section() %}
+{% set limit = 6 %}
+<section class="section">
+<h2>Jaká témata zajímají členy klubu</h2>
+{% call lead() %}
+V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřazený seznam toho, co lidi v klubu za poslední půlrok nejvíc řeší.
+{% endcall %}
+{% set top_topic_discussions = topic_discussions[:6] %}
+{% if top_topic_discussions %}
+<ul class="interests blue standout">
+{% for topic_discussion in top_topic_discussions %}
+  <li class="interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
+    <span class="interests-icon-container">
+      {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
+    </span>
+    <strong class="interests-name">{{ topic_discussion.name }}</strong>
+    {% if topic_discussion.is_hot %}
+      <span class="interests-badge">horké téma</span>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% endif %}
+{% call lead() %}
+Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Toto je {{ limit }} věcí, které v klubu zajímají nejvíc lidí:
+{% endcall %}
+{% set other_interests = interests[limit:limit + 6]|map(attribute=0)|map(attribute='interest_name')|list %}
+<ul class="interests blue {{ 'standout' if other_interests|length > 1 else 'standout-top' }}">
+{% for role, members_count in interests[:limit] %}
+  <li class="interests-item">
+    <span class="interests-icon-container">
+      {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
+    </span>
+    <strong class="interests-name">{{ role.interest_name|replace(' a ', ' a ') }}</strong>
+    <span class="interests-note">{{ members_count }} členů</span>
+  </li>
+{% endfor %}
+</ul>
+{% if other_interests|length > 1 %}
+{% call lead() %}
+Další zájmy jsou třeba {{ other_interests[:-1]|join(', ')|replace(' a ', ' a ') }}, nebo {{ other_interests[-1]|replace(' a ', ' a ') }}.
+{% endcall %}
+{% endif %}
+</section>
+{% endmacro %}
+
+
+{% macro club_events_section(limit=8, all_button=True) %}
+<div class="section-background blue-light"><section class="section">
+<h2>Užívej si přednášky pro začátečníky</h2>
+{% call lead() %}
+Jednou za měsíc máme na Discordu **živou online akci**. Bývají večer a trvají 1 až 2h. Můžeš pokládat dotazy přes chat, nebo si to jen pustit do uší při vaření večeře. Téma i pojetí je vždy **vyloženě pro začátečníky**. Žádná záplava odborných „termitů“, které ti nikdo nevysvětlil!
+
+Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{ events_recordings_count }} videí** a všechny jsou členům kdykoliv k dispozici.
+{% endcall %}
+
+<div class="link-cards avatars standout-top">
+  {% for event in events_planned[:1] %}
+    {{ link_card(
+      event.title,
+      pages|docs_url(event.page_url)|url,
+      caption=event.bio_name,
+      thumbnail_url="static/" + event.avatar_path,
+      badge_icon='bell-fill',
+      badge_text='{:%-d.%-m.}'.format(event.start_at),
+    ) }}
+  {% endfor %}
+
+  {% set listing_size = limit - 1 if events_planned|length else limit %}
+  {% for event in events_promo[:listing_size] %}
+    {{ link_card(
+      event.title,
+      pages|docs_url(event.page_url)|url,
+      caption=event.bio_name,
+      thumbnail_url="static/" + event.avatar_path,
+      badge_icon='unlock-fill' if event.public_recording_url else none,
+      badge_text='Veřejný záznam' if event.public_recording_url else none,
+    ) }}
+  {% endfor %}
+</div>
+{% if all_button %}
+<div class="text-center">
+  <a class="btn btn-lg btn-outline-primary" href="{{ pages|docs_url('events.md')|url }}">
+    Všechny akce
+  </a>
+</div>
+{% endif %}
+</section></div>
+{% endmacro %}
+
+
+{% macro club_testimonials(people=False) %}
+<div class="blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
+{{ blockquote_avatar(
+  'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
+  'josef-b.jpg',
+  'Josef B.',
+  'Josef B.'
+) }}
+{{ blockquote_avatar(
+  'Komunite Junior Guru patrí veľké ďakujem ❤️ Za podporu pri projektoch, za cenné rady a aj za povzbudenie v momentoch, keď som ho najviac potrebovala. Niekedy tam človek nenájde len riešenie problému, ale aj svojho budúceho šéfa 😉',
+  'barbora-l.jpg',
+  'Barbora L.',
+  'Barbora L.'
+) }}
+{{ blockquote_avatar(
+  'Jakožto career switcher jsem také bojoval s hledáním práce v IT oboru. Klub měl určitě nemalý podíl na mém úspěšném nalezení práce.',
+  'petr-kasicka.jpg',
+  'Petr Kašička',
+  'Petr Kašička'
+) }}
+{{ blockquote_avatar(
+  'Nebýt klubu, tak čert ví, jak by to se mnou bylo. Člověk si změnu zaměstnání nějak maluje, reklamy ho mastí zleva zprava medovou budoucností a najednou je to jak na horské dráze. Až díky lidem z klubu jsem obdržel pořádný reality-check, který po medu vůbec nechutnal. Poprvé jsem ale v tom širém moři možností a bájných představ získal pocit, že stojím nohama na zemi – a že to i přes to všechno stojí za to.
+',
+  'simon-koreny.jpg',
+  'Šimon Kořený',
+  'Šimon Kořený'
+) }}
+{{ blockquote_avatar(
+  'Klub je boží. Kolikrát mi být součástí pomohlo udržet nervy na uzdě a věřit že to dopadne! 😊',
+  'tomas-n.jpg',
+  'Tomáš N.',
+  'Tomáš N.'
+) }}
+{{ blockquote_avatar(
+  'V podstatě asi není lepší předplatné pro juniory v ČR a to jsem toho už viděl dost 👍',
+  'vojtech-madr.jpg',
+  'Vojta Mádr',
+  'Vojta Mádr'
+) }}
+{% if people %}
+{{ club_section_testimonials() }}
+{% endif %}
+</div>
+{% endmacro %}
+
+
+{% macro club_advice_section() %}
+<section class="section">
+<h2>Nech si radit od profíků</h2>
+{% call lead() %}
+Vycházíme z <a href="{{ pages|docs_url('handbook/index.md')|url }}">postupu</a>, který je založen na reálných zkušenostech a **osvědčil se mnohým začátečníkům**. Snažíme se však radit objektivně a brát ohled i na tvou konkrétní situaci. Než abychom tě utopili v možnostech, **pomůžeme ti s rozhodováním**. Poskytneme ti sice různé pohledy, ale taky **jasný směr**. Profíci, kteří šli do klubu, to udělali ze zájmu o juniory a **s chutí pomáhat**, nejsou to náhodní kolemjdoucí.
+{% endcall %}
+
+<div class="standout"><div class="comparison">
+{% call markdown() %}
+{% set check = 'check-circle-fill'|icon('text-success') %}
+{% set cross = 'x-square-fill'|icon('text-danger') %}
+
+| Veřejné skupiny                      | Klub junior.guru                              | Osobní mentor                  |
+|--------------------------------------|-----------------------------------------------|--------------------------------|
+| {{ cross }} kvantita                 | {{ check }} dostatečná kvalita                | {{ check }} exkluzivní kvalita |
+| {{ check }} zdarma                   | {{ check }} dostupné                          | {{ cross }} drahé              |
+| {{ cross }} ko&shy;lemjdoucí         | {{ check }} komunita                          | {{ check }} osobní vztah       |
+| {{ cross }} radí kdokoliv            | {{ check }} radí anga&shy;žo&shy;vaní profíci | {{ check }} radí odborník      |
+| {{ cross }} správce dobro&shy;volník | {{ check }} správce na plný úvazek            | {{ check }} na plný úvazek     |
+| {{ check }} všudy&shy;přítomné       | {{ check }} dostupné                          | {{ cross }} obtížně dostupné   |
+{% endcall %}
+</div></div>
+
+{% call lead() %}
+Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
+{% endcall %}
+{{ club_testimonials() }}
+</section>
+{% endmacro %}
+
+
+{% macro club_safety_section(student_pass=False) %}
+<div class="section-background blue-light"><section class="section">
+<h2>Ptej se bez obav</h2>
+{% call lead() %}
+Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloupé otázky neexistují,** nemáme potřebu někoho stírat. **Uslintané vtipy nikoho nezajímají,** mezi členy jsou ženy, muži, staří, mladí.
+{% if student_pass %}
+
+Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
+{% endif %}
+{% endcall %}
+<div class="blockquotes-roll standout">
+{{ blockquote_avatar(
+  'Ty diskuze jsou úžasné. Když to lidi zaplatí, tak je to úplně jiné. Extrémně kultivované, srozumitelné, každý příspěvek dává smysl.',
+  'jakub-mrozek.jpg',
+  'Jakub Mrozek',
+  'Jakub Mrozek'
+) }}
+{{ blockquote_avatar(
+  'Je problém najít komunitu, která je o vzájemný pomoci a výměně informací, ne o honění ega. Tady je to krásná výjimka. Jsem ráda, že toho můžu být součástí.',
+  'hanka.jpg',
+  'Hanka',
+  'Hanka'
+) }}
+{{ blockquote_avatar(
+  'Sociálne siete som už úplne vymenila za junior.guru, miesto pálenia času na kravinách sa dostávam k užitočným informáciám, yes! 💪',
+  'trogarka.jpg',
+  'Trogárka',
+  'Trogárka'
+) }}
+{{ blockquote_avatar(
+  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
+  'ampercz.jpg',
+  'Ampercz',
+  'Ampercz'
+) }}
+</div>
+{% call lead() %}
+Šetři čas a energii. Posouvej se vpřed bez zakopávání o nezralé názory, hulváty, sexisty a přebujelá ega. Případné úlety se u nás řídí <a href="{{ pages|docs_url('coc.md')|url }}">pravidly chování</a>.
+{% endcall %}
+<div class="blockquotes-roll standout-top">
+{{ blockquote_toxic(
+  'Asistentky? Nene, my máme asistenty, na tuhle pozici se holka nemůže dostat. Neuměla by otvírat pivo a zahřívat playstation',
+  'Vojtěch P., skupina Programátoři začátečníci na FB',
+  'https://www.facebook.com/groups/144621756262987/posts/840617993330023/?comment_id=841544619904027'
+) }}
+{{ blockquote_toxic(
+  'Možná by jsi měl držet hubu p*** když se tě nikdo na nic neptá č*****',
+  'Darken Joe S., skupina Programátoři na FB',
+  'https://www.facebook.com/groups/193575630828729/posts/1740414872811456'
+) }}
+</div>
+</section></div>
+{% endmacro %}
+
+
+{% macro club_section_testimonials() %}
+{{ blockquote_avatar(
+  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
+  'ampercz.jpg',
+  'Ampercz',
+  'Ampercz'
+) }}
+{{ blockquote_avatar(
+  'Hromada materiálů 👍 Zbloudilá duše se může zeptat na cestu, tipy a triky 👍 Může se pochlubit, postěžovat si, zafňukat 😅 Naprosto super!',
+  'andrea-k.jpg',
+  'Andrea K.',
+  'Andrea K.'
+) }}
+{% endmacro %}
+
+
+{% macro club_video() %}
+  <lite-youtube class="video club-video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
+    <a href="https://www.youtube.com/watch?v=d5Uu1jhaaBg" target="_blank" rel="noopener noreferrer" class="lyt-playbtn" title="Přehrát představení klubu">
+      <span class="lyt-visually-hidden">Přehrát představení klubu</span>
+    </a>
+  </lite-youtube>
+{% endmacro %}
+
+
+{% macro club_section(cta=True, heading="Přidej se do klubu", aside="quotes") %}
+<h2>
+  {{ heading }}
+</h2>
+<div class="club-section">
+<p class="lead">
+  Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáhat.
+  <strong>Živá Discord komunita</strong>, kde se ptáš, sdílíš, nebo si postěžuješ.
+  <strong>Bezpečné místo</strong>, které vítá každého a kde žádná otázka není hloupá.
+  <strong>Pestrá parta</strong>, se kterou získáš kontakty v oboru a posuneš se.
+</p>
+<div class="club-section-columns{% if not aside %} single{% endif %}">
+<div class="club-section-column club-section-column-left">
+<div class="numbers"><ul>
+  {% set club_years = today.year - 2021 %}
+  <li><strong>{{ members_total_count }}</strong> členů klubu</li>
+  <li><strong>{{ charts.members_women_today|round|int }}%</strong> jsou ženy</li>
+  <li><strong>{{ events_recordings_count }}</strong> záznamů přednášek</li>
+</ul></div>
+<div class="topics"><ul>
+  <li>
+    {{ "people"|icon }} Senioři i junioři
+  </li>
+  <li>
+    {{ "heart"|icon }} Důraz na bezpečné prostředí
+  </li>
+  <li>
+    {{ 'play-btn'|icon }} Každý měsíc přednáška
+  </li>
+  <li>
+    {{ 'clock-history'|icon }} Záznamy minulých přednášek
+  </li>
+  <li>
+    {{ 'compass'|icon }} Kariérní konzultace
+  <li>
+    {{ 'arrow-counterclockwise'|icon }} Zpětná vazba na kód nebo CV
+  </li>
+</ul></div>
+</div>
+{% if aside %}
+<div class="club-section-column club-section-column-right">
+{% if aside == "video" %}
+{{ club_video() }}
+{% else %}
+{{ club_section_testimonials() }}
+{% endif %}
+</div>
+{% endif %}
+</div>
+{% if cta %}
+<p class="club-section-cta">
+  <a href="{{ pages|docs_url('club.md')|url }}" class="btn btn-lg btn-primary">Zjistit víc o klubu {{ "arrow-right"|icon }}</a>
+  <small class="text-muted">14 dní zdarma, bez zadávání karty</small>
+</p>
+{% endif %}
+</div>
+{% endmacro %}

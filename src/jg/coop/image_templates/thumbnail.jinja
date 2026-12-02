@@ -4,15 +4,18 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="./thumbnail.css">
   </head>
-  <body class="thumbnail">
+  <body class="thumbnail"
+    {%- if background_color %} style="--thumbnail-background: {{ background_color }}; --thumbnail-color: {{ text_color }}"{% endif %}>
     <main class="thumbnail-main">
       <div class="thumbnail-image-container">
-        <img class="thumbnail-image" src="{{ images_dir }}/{{ image_path }}">
+        <img class="thumbnail-image {{ image_fit }}" src="{{ images_dir }}/{{ image_path }}">
       </div>
       <div class="thumbnail-text">
-        <hgroup class="thumbnail-title">
+        <hgroup class="thumbnail-title{% if lead %} with-lead{% endif %}">
           <h1 class="thumbnail-heading
-            {%- if title|length > 150 %}
+            {%- if lead %}
+              {%- if title|length > 24 %} lead-long{% endif %}
+            {%- elif title|length > 150 %}
               looong
             {%- elif title|length > 100 %}
               long
@@ -21,6 +24,9 @@
             {%- endif %}">
             {{ title }}
           </h1>
+          {% if lead %}
+            <p class="thumbnail-lead">{{ lead }}</p>
+          {% endif %}
           {% if subheading %}
             <h2 class="thumbnail-subheading">
               {{ subheading }}

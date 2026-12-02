@@ -1,5 +1,7 @@
 name: ReactGirls
 url: https://reactgirls.com/
+student_pass: true
+brand_color: "#00b4cd"
 cz_business_id: 9587535
 # ---
 # title: Zkušenosti s ReactGirls

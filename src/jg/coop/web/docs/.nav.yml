@@ -2,6 +2,7 @@ nav:
   - Klub:
       - Klub: club.md
       - Rozcestník pro členy: membership.jinja
+      - "club/*.jinja"
   - Příručka:
       - Cesta juniora: handbook/index.md
       - Proč programovat: handbook/motivation.md

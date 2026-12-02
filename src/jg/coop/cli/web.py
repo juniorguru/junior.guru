@@ -172,6 +172,7 @@ def serve(context, output_path: Path, open: bool):
     server.watch("src/jg/coop/images/", rebuild_static)
     server.watch("src/jg/coop/data/", rebuild_mkdocs, ignore=ignore_data)
     server.watch("src/jg/coop/web/docs/", rebuild_mkdocs)
+    server.watch("src/jg/coop/web/generated_docs/", rebuild_mkdocs)
     server.watch("src/jg/coop/web/macros/", rebuild_mkdocs)
     server.watch("src/jg/coop/web/theme/", rebuild_mkdocs)
     server.watch("src/jg/coop/lib/", rebuild_mkdocs_subprocess)

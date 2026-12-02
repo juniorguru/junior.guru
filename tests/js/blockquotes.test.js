@@ -3,6 +3,8 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   debounce,
   getActiveIndex,
+  getColumnsCount,
+  getControlLabel,
   parseCssDuration,
 } from "../../src/jg/coop/js/blockquotes";
 
@@ -30,6 +32,30 @@ describe("blockquotes.js", () => {
       [4, 1],
     ])("returns active index for %i", (index, expected) => {
       expect(getActiveIndex(index, 3)).toBe(expected);
+    });
+  });
+
+  describe("getColumnsCount()", () => {
+    it.each([
+      [true, false, 2],
+      [false, false, 1],
+      [true, true, 1],
+      [false, true, 1],
+    ])(
+      "returns columns for wide=%s single=%s",
+      (isWide, isSingle, expected) => {
+        expect(getColumnsCount(isWide, isSingle)).toBe(expected);
+      },
+    );
+  });
+
+  describe("getControlLabel()", () => {
+    it("names the person", () => {
+      expect(getControlLabel(0, "Josef B.")).toBe("Zobrazit recenzi: Josef B.");
+    });
+
+    it("numbers the testimonial if there is no name", () => {
+      expect(getControlLabel(2, "")).toBe("Zobrazit recenzi 3");
     });
   });
 

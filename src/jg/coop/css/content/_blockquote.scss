@@ -164,6 +164,72 @@ $blockquote-toxic-color: $danger;
   outline-offset: 2px;
 }
 
+// People as controls above the testimonials instead of dots below them
+.blockquotes-roll.animated.avatars {
+  grid-template-areas:
+    "dots"
+    "stage";
+  max-width: 48rem;
+  padding: 0;
+  margin-right: auto;
+  margin-left: auto;
+  background: none;
+}
+
+.blockquotes-roll.animated.avatars .blockquotes-roll-dots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacer map.get($spacers, 2);
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.blockquotes-roll-person {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacers, 1);
+  align-items: center;
+  align-self: start;
+  justify-self: center;
+  max-width: 100%;
+  padding: map.get($spacers, 1);
+  font-size: $font-size-sm;
+  line-height: $line-height-sm;
+  color: $body-color;
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.blockquotes-roll-person-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  filter: contrast(1.1);
+  border: 3px solid transparent;
+  border-radius: 50%;
+  transition: border-color 160ms ease-in-out;
+}
+
+// Without the media query, the hover border sticks after a tap on touch screens
+@media (hover: hover) {
+  .blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
+    border-color: rgba($primary, .4);
+  }
+}
+
+.blockquotes-roll-person.active .blockquotes-roll-person-avatar {
+  border-color: $primary;
+}
+
+.blockquotes-roll-person:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blockquotes-roll.animated .blockquotes-roll-track.is-animating {
     transition: none;
@@ -181,5 +247,14 @@ $blockquote-toxic-color: $danger;
 
   .blockquotes-roll.animated .blockquotes-roll-track > .blockquote-container {
     flex-basis: calc((100% - #{$spacer}) / 2);
+  }
+
+  // Always one testimonial at a time, e.g. in a narrow column
+  .blockquotes-roll.single {
+    grid-template-columns: 1fr;
+  }
+
+  .blockquotes-roll.single .blockquotes-roll-track > .blockquote-container {
+    flex-basis: 100%;
   }
 }

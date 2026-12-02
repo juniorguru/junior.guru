@@ -1,16 +1,18 @@
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import date, timedelta
 from functools import wraps
 from pathlib import Path
+from typing import Self
 
 import httpx2
 import yaml
-from pydantic import HttpUrl
+from pydantic import Field, HttpUrl, model_validator
 from tenacity import retry_if_exception_type
 
 from jg.coop.cli.sync import main as cli
 from jg.coop.lib import apify, loggers
+from jg.coop.lib.images import IMAGES_DIR
 from jg.coop.lib.retrying import retry
 from jg.coop.lib.yaml import YAMLConfig
 from jg.coop.models.base import db
@@ -18,6 +20,10 @@ from jg.coop.models.course_provider import CourseProvider
 
 
 YAML_DIR_PATH = Path("src/jg/coop/data/course_providers")
+
+LOGOS_DIR = IMAGES_DIR / "logos"
+
+LOGO_SUFFIXES = (".svg", ".png")  # in order of preference
 
 STRING_LENGTH_SEO_LIMIT = 150
 
@@ -35,6 +41,14 @@ class CourseProviderConfig(YAMLConfig):
     cz_business_id: int | None = None
     sk_business_id: int | None = None
     is_gone: bool = False
+    student_pass: bool = False
+    brand_color: str | None = Field(default=None, pattern=r"^#[0-9a-f]{6}$")
+
+    @model_validator(mode="after")
+    def check_student_pass_brand_color(self) -> Self:
+        if self.student_pass and not self.brand_color:
+            raise ValueError("brand_color is required when student_pass is true")
+        return self
 
 
 @cli.sync_command()
@@ -48,12 +62,16 @@ def main():
     for company in apify.fetch_data("honzajavorek/companies"):
         companies[company["country_code"]][company["business_id"]] = company
 
+    logo_filenames = [path.name for path in LOGOS_DIR.iterdir()]
+
     logger.info(f"Reading {YAML_DIR_PATH}/*.yml")
     for yaml_path in YAML_DIR_PATH.glob("*.yml"):
         logger.debug(f"Reading {yaml_path.name}")
         yaml_data = yaml.safe_load(yaml_path.read_text())
         config = CourseProviderConfig(**yaml_data)
         slug = yaml_path.stem
+        logo_path = find_logo_path(slug, logo_filenames)
+        check_student_pass_logo(slug, config.student_pass, logo_path)
 
         logger.debug(f"Pairing {slug!r} with company data")
         cz_company = (
@@ -72,6 +90,7 @@ def main():
         logger.debug(f"Saving course provider {config.name!r}")
         CourseProvider.create(
             slug=slug,
+            logo_path=logo_path,
             edit_url=(
                 "https://github.com/juniorguru/junior.guru/"
                 f"blob/main/src/jg/coop/data/course_providers/{slug}.yml"
@@ -136,6 +155,26 @@ def fetch_course_pageviews(days: int) -> list[dict]:
     logger.debug(f"API URL: {response.url}")
     response.raise_for_status()
     return response.json()["pages"]
+
+
+def find_logo_path(slug: str, logo_filenames: Iterable[str]) -> str | None:
+    """Returns path to the logo relative to the images directory, if there is one"""
+    logo_filenames = set(logo_filenames)
+    for suffix in LOGO_SUFFIXES:
+        if (filename := f"{slug}{suffix}") in logo_filenames:
+            return f"logos/{filename}"
+    return None
+
+
+def check_student_pass_logo(
+    slug: str, student_pass: bool, logo_path: str | None
+) -> None:
+    if student_pass and not logo_path:
+        filenames = " or ".join(f"{slug}{suffix}" for suffix in LOGO_SUFFIXES)
+        raise ValueError(
+            f"Course provider {slug!r} has a student pass, "
+            f"but there is no {filenames} in {LOGOS_DIR}"
+        )
 
 
 def raise_if_too_long(fn: Callable[..., str]) -> Callable[..., str]:

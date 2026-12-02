@@ -5,7 +5,7 @@ description: Průvodce a komunita pro začátečníky v programování, testová
 thumbnail_subheading: junior.guru
 ---
 
-{% from 'macros.html' import blockquote_avatar, github_profile_form, juniors, logo with context %}
+{% from 'macros.html' import club_section, explainer_cards_club, github_profile_form, juniors, logo with context %}
 
 <script type="application/ld+json">{{ graph_json_ld(website_json_ld(), organization_json_ld())|json_ld }}</script>
 
@@ -73,68 +73,7 @@ thumbnail_subheading: junior.guru
 
 
 <section class="section pb-0 pt-3">
-  <div class="explainer-cards">
-    <article class="explainer-card">
-      <div class="explainer-card-icon">
-        {{ "shuffle"|icon }}
-      </div>
-      <div class="explainer-card-content">
-        <h2 class="explainer-card-title">Nevíš, kde začít?</h2>
-        <p class="explainer-card-text">
-          Reklamy tě lákají na kurzy, ale neznají tvoje touhy, záměry, možnosti,
-          nebo obavy. Potřebuješ vlastně kurz, nebo to jde i po vlastní ose?
-          Které kurzy sednou právě tobě? Pojď si přečíst <strong>nezávislé recenze
-          a probrat tvou konkrétní situaci</strong>.
-        </p>
-      </div>
-    </article>
-
-    <article class="explainer-card">
-      <div class="explainer-card-icon">
-        {{ "person-bounding-box"|icon }}
-      </div>
-      <div class="explainer-card-content">
-        <h2 class="explainer-card-title">Posíláš CVčka do prázdna?</h2>
-        <p class="explainer-card-text">
-          V kurzu nebo ve škole tě naučí programovat, ale s hledáním práce
-          pomůžou jen málo. Na „akreditované certifikáty” není na trhu
-          nikdo zvědavý. Tady najdeš <strong>zpětnou vazbu, návod na CV,
-          inzeráty</strong>. Doladíme, co ti chybí, a uděláš si <strong>profil pro firmy</strong>.
-        </p>
-      </div>
-    </article>
-
-    <article class="explainer-card">
-      <div class="explainer-card-icon">
-        {{ "chat-text-fill"|icon }}
-      </div>
-      <div class="explainer-card-content">
-        <h2 class="explainer-card-title">Poznáš, kdy ti ChatGPT kecá?</h2>
-        <p class="explainer-card-text">
-          AI tě tahá za nos častěji, než si myslíš. A když chceš zpětnou vazbu,
-          hladí hezky po srsti. U nás dostaneš <strong>upřímný feedback
-          a rady od lidí z oboru</strong>, kteří roky programují.
-          <strong>Víme, jak věci fungují v praxi, a co je reálné</strong>
-          na aktuálním CZ & SK trhu práce.
-        </p>
-      </div>
-    </article>
-
-    <article class="explainer-card">
-      <div class="explainer-card-icon">
-        {{ "life-preserver"|icon }}
-      </div>
-      <div class="explainer-card-content">
-        <h2 class="explainer-card-title">Dochází ti síla pokračovat?</h2>
-        <p class="explainer-card-text">
-          Na 50 CVček máš 5 odpovědí a do toho čteš články,
-          že AI nahradí programátory. Nebo vlastně všechny lidi, a možná i křečky!
-          Na junior.guru najdeš <strong>podporu od lidí, kteří vědí, jak se cítíš</strong>.
-          Udržíš si <strong>motivaci a směr</strong>, když to bude nejvíc potřeba.
-        </p>
-      </div>
-    </article>
-  </div>
+{{ explainer_cards_club() }}
 </section>
 <section class="section">
   <h2>Nahrazuje AI programátory, testery, dataře?</h2>
@@ -151,64 +90,7 @@ thumbnail_subheading: junior.guru
 
 
 <div class="section-background blue-light"><section class="section">
-<h2>
-  Přidej se do klubu
-</h2>
-<div class="club-section">
-<p class="lead">
-  Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáhat.
-  <strong>Živá Discord komunita</strong>, kde se ptáš, sdílíš, nebo si postěžuješ.
-  <strong>Bezpečné místo</strong>, které vítá každého a kde žádná otázka není hloupá.
-  <strong>Pestrá parta</strong>, se kterou získáš kontakty v oboru a posuneš se.
-</p>
-<div class="club-section-columns">
-<div class="club-section-column club-section-column-left">
-<div class="numbers"><ul>
-  {% set club_years = today.year - 2021 %}
-  <li><strong>{{ members_total_count }}</strong> členů klubu</li>
-  <li><strong>{{ charts.members_women_today|round|int }}%</strong> jsou ženy</li>
-  <li><strong>{{ events_recordings_count }}</strong> záznamů přednášek</li>
-</ul></div>
-<div class="topics"><ul>
-  <li>
-    {{ "people"|icon }} Senioři i junioři
-  </li>
-  <li>
-    {{ "heart"|icon }} Důraz na bezpečné prostředí
-  </li>
-  <li>
-    {{ 'play-btn'|icon }} Každý měsíc přednáška
-  </li>
-  <li>
-    {{ 'clock-history'|icon }} Záznamy minulých přednášek
-  </li>
-  <li>
-    {{ 'compass'|icon }} Kariérní konzultace
-  <li>
-    {{ 'arrow-counterclockwise'|icon }} Zpětná vazba na kód nebo CV
-  </li>
-</ul></div>
-</div>
-<div class="club-section-column club-section-column-right">
-{{ blockquote_avatar(
-  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
-  'ampercz.jpg',
-  'Ampercz',
-  'Ampercz'
-) }}
-{{ blockquote_avatar(
-  'Hromada materiálů 👍 Zbloudilá duše se může zeptat na cestu, tipy a triky 👍 Může se pochlubit, postěžovat si, zafňukat 😅 Naprosto super!',
-  'andrea-k.jpg',
-  'Andrea K.',
-  'Andrea K.'
-) }}
-</div>
-</div>
-<p class="club-section-cta">
-  <a href="{{ pages|docs_url('club.md')|url }}" class="btn btn-lg btn-primary">Zjistit víc o klubu {{ "arrow-right"|icon }}</a>
-  <small class="text-muted">14 dní zdarma, bez zadávání karty</small>
-</p>
-</div>
+{{ club_section() }}
 </section></div>
 
 

@@ -1,7 +1,3 @@
-@use "sass:math";
-
-$interests-shades: 7;
-
 .interests {
   @extend .list-unstyled;
   display: flex;
@@ -20,21 +16,6 @@ $interests-shades: 7;
   border-radius: $border-radius;
 }
 
-@for $i from 1 through $interests-shades {
-  .interests.yellow .interests-item.shade-#{$i} {
-    background-color:
-      mix(
-        $jg-white,
-        $jg-yellow,
-        math.div($i, $interests-shades) * 100%
-      );
-  }
-}
-
-.interests.yellow .interests-item,
-.interests.yellow .interests-icon-container {
-  border-color: $jg-yellow;
-}
 
 .interests.blue .interests-item {
   background-color: $jg-blue-white;
@@ -43,6 +24,16 @@ $interests-shades: 7;
 .interests.blue .interests-item,
 .interests.blue .interests-icon-container {
   border-color: $jg-blue-light;
+}
+
+// Hot topics stand out in yellow
+.interests .interests-item.hot {
+  background-color: $jg-yellow-light;
+}
+
+.interests .interests-item.hot,
+.interests .interests-item.hot .interests-icon-container {
+  border-color: $jg-yellow;
 }
 
 .interests-icon-container {

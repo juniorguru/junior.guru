@@ -1,0 +1,81 @@
+{% from 'macros.html' import club_events_section, club_interests_section, club_safety_section, club_section, club_testimonials, explainer_cards_club, img with context %}
+
+{% macro student_pass_form(id) %}
+<div id="{{ id }}" class="student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
+  <form class="student-pass-form" data-slug="{{ course_provider.slug }}">
+    <div class="student-pass-title">
+      <h4 class="student-pass-heading">{{ 'gift-fill'|icon }} Získej měsíc v klubu zdarma</h4>
+      {{ img('static/' + course_provider.logo_path, 'Logo ' + course_provider.name, class='student-pass-logo', lazy=False) }}
+    </div>
+    <p class="student-pass-price"><del>299 Kč/měs</del></p>
+    <label for="{{ id }}-input" class="student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
+    <div class="student-pass-row">
+      <input id="{{ id }}-input" class="student-pass-input" required maxlength="200" placeholder="Název kurzu nebo odkaz na něj">
+      <input type="submit" value="Ověřit" class="student-pass-button">
+    </div>
+    <p class="student-pass-help">
+      Po odeslání se zobrazí slevový kód.
+    </p>
+  </form>
+  {#- Always rendered, so that screen readers announce when its text changes -#}
+  <p class="student-pass-status" role="status" tabindex="-1">
+    <span class="spinner-border" aria-hidden="true" hidden></span>
+    <span class="student-pass-status-text"></span>
+  </p>
+  <div class="student-pass-ticket" hidden>
+    <h4 class="student-pass-heading" tabindex="-1">{{ 'check-circle-fill'|icon }} Hotovo, měsíc zdarma je tvůj</h4>
+    <p class="student-pass-text">Dva týdny na vyzkoušení a pak ještě měsíc zdarma. Slevový kód <strong>{{ course_provider.student_pass_coupon }}</strong> je v odkazu už vyplněný.</p>
+    <a class="student-pass-ticket-button" href="{{ course_provider.student_pass_checkout_url }}">Přidat se do klubu {{ "arrow-right"|icon }}</a>
+    <p class="student-pass-note"><small>Kartu nezadáváš. Pokud ti klub nesedne, prostě akorát nedoplníš platební údaje a systém tě po šesti týdnech automaticky odebere.</small></p>
+    <p class="student-pass-note"><small>
+      <a href="{{ pages|docs_url('tos.md')|url }}">Obchodní podmínky</a>
+      –
+      <a href="{{ pages|docs_url('coc.md')|url }}">Pravidla chování</a>
+      –
+      <a href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
+    </small></p>
+  </div>
+</div>
+{% endmacro %}
+
+<header class="masthead"><div class="masthead-container">
+<div class="masthead-column">
+<h1>Studuješ {{ course_provider.name|with_s }}? Máš měsíc v klubu zdarma</h1>
+<div class="masthead-body">
+<div class="lead">
+  <p>
+    Děláš kurz od {{ course_provider.name }}, nebo ho máš za sebou?
+    Přidej se do klubu na junior.guru!
+  </p>
+  <p>
+    K obvyklým dvěma týdnům na vyzkoušení máš ještě měsíc navíc,
+    celkem tedy <strong>6 týdnů bez placení</strong>. Kartu nezadáváš.
+  </p>
+</div>
+</div></div>
+<div class="masthead-column masthead-object-container">
+{{ student_pass_form('mesic-zdarma') }}
+</div>
+</div></header>
+
+<section class="section pt-3">
+{{ explainer_cards_club(student_pass=True) }}
+</section>
+
+<section class="section">
+{{ club_section(cta=False, heading="Co je klub?", aside="video") }}
+</section>
+
+{{ club_safety_section(student_pass=True) }}
+
+{{ club_interests_section() }}
+
+{{ club_events_section(limit=4, all_button=False) }}
+
+<section class="section student-pass-section">
+<h2 class="text-center">Co o klubu říkají členové?</h2>
+{{ club_testimonials(people=True) }}
+<div class="student-pass-bottom">
+{{ student_pass_form('mesic-zdarma-dole') }}
+</div>
+</section>

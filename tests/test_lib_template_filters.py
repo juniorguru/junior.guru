@@ -494,3 +494,16 @@ def test_bar_datasets_cycles_colors():
         "#222222",
         "#111111",
     ]
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("ENGETO", "s ENGETO"),
+        ("Skillmea", "se Skillmea"),
+        ("skillmea", "se skillmea"),
+        ("Czechitas", "s Czechitas"),
+    ],
+)
+def test_with_s(name: str, expected: str):
+    assert template_filters.with_s(name) == expected
