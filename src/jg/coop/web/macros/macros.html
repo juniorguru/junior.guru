@@ -991,9 +991,14 @@
       <div class="explainer-card-content">
         <h2 class="explainer-card-title">Posíláš CVčka do prázdna?</h2>
         <p class="explainer-card-text">
+          {% if student_pass %}
+          Kurz tě naučí tvořit software, ale k první práci vede ještě kus cesty.
+          {% else %}
           V kurzu nebo ve škole tě naučí tvořit software, ale s hledáním práce
           pomůžou jen málo. Na „akreditované certifikáty” není na trhu
-          nikdo zvědavý. Tady najdeš <strong>zpětnou vazbu, návod na CV,
+          nikdo zvědavý.
+          {% endif %}
+          Tady najdeš <strong>zpětnou vazbu, návod na CV,
           inzeráty</strong>. Doladíme, co ti chybí, a uděláš si <strong>profil pro firmy</strong>.
         </p>
       </div>
