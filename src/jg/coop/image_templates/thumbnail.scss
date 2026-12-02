@@ -34,6 +34,20 @@ html {
   aspect-ratio: 1 / 1;
 }
 
+// For logos and similar images, which must be shown whole
+.thumbnail-image-container:has(.thumbnail-image.contain) {
+  background: $jg-white;
+}
+
+.thumbnail-image.contain {
+  width: 55%;
+  height: auto;
+  max-height: 35vh;
+  aspect-ratio: auto;
+  margin-right: 10%;
+  object-fit: contain;
+}
+
 .thumbnail-text {
   display: flex;
   flex-direction: column;

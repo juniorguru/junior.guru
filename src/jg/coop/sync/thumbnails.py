@@ -73,6 +73,7 @@ def get_thumbnail_context(page: Page) -> dict:
     return {
         "title": page.meta.get("thumbnail_title", page.meta["title"]),
         "image_path": page.meta.get("thumbnail_image_path", "chick-avatar.png"),
+        "image_fit": page.meta.get("thumbnail_image_fit", "cover"),
         "date": (
             datetime.fromisoformat(page.meta["thumbnail_date"])
             if page.meta.get("thumbnail_date")
