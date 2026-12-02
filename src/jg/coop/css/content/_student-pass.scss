@@ -1,17 +1,15 @@
 @use "sass:map";
 
 // Card in the masthead, made to look like the GitHub profile form on the homepage.
-// Set --student-pass-brand-color to tint it with the course provider's color.
+// The template sets --student-pass-color to the course provider's brand color.
 .student-pass {
-  --student-pass-color: var(--student-pass-brand-color, #{$jg-blue});
-
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 14rem;  // keeps the card from collapsing while verifying
   padding: map.get($spacers, 4);
   background: $jg-white;
-  border: 5px solid var(--student-pass-brand-color, #{$jg-yellow});
+  border: 5px solid var(--student-pass-color);
   border-radius: $border-radius;
 
   @include media-breakpoint-up(lg) {
