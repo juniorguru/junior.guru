@@ -11,7 +11,7 @@
   min-height: 14rem;  // keeps the card from collapsing while verifying
   padding: map.get($spacers, 4);
   background: $jg-white;
-  border: 2px solid var(--student-pass-brand-color, #{$jg-yellow});
+  border: 5px solid var(--student-pass-brand-color, #{$jg-yellow});
   border-radius: $border-radius;
 
   @include media-breakpoint-up(lg) {
