@@ -64,11 +64,6 @@
 {{ club_section(cta=False, heading="Co je klub?", quotes=False) }}
 </section></div>
 
-<section class="section">
-<h2>Lidi klub milují</h2>
-{{ club_testimonials(people=True) }}
-</section>
-
 {{ club_safety_section(student_pass=True) }}
 
 {{ club_interests_section() }}
@@ -76,6 +71,7 @@
 {{ club_events_section(limit=4, all_button=False) }}
 
 <section class="section student-pass-section">
+{{ club_testimonials(people=True) }}
 <div class="student-pass-bottom">
 {{ student_pass_form('mesic-zdarma-dole') }}
 </div>
