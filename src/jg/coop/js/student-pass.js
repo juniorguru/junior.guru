@@ -1,12 +1,12 @@
 const VERIFYING_DURATION_MS = 4000;
 
-function setupStudentPass() {
-  const form = document.querySelector("#student-pass-form");
-  const input = form?.querySelector("#student-pass-input");
+function setupStudentPass(container) {
+  const form = container.querySelector(".student-pass-form");
+  const input = form?.querySelector(".student-pass-input");
   if (!input) return;
 
-  const verifying = document.querySelector("#student-pass-verifying");
-  const ticket = document.querySelector("#student-pass-ticket");
+  const verifying = container.querySelector(".student-pass-verifying");
+  const ticket = container.querySelector(".student-pass-ticket");
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -33,4 +33,6 @@ export function getStudentPassEventName(slug) {
   return slug ? `student_pass_${slug}` : "student_pass";
 }
 
-document.addEventListener("DOMContentLoaded", setupStudentPass);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".student-pass").forEach(setupStudentPass);
+});
