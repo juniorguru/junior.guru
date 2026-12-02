@@ -4,7 +4,7 @@ template: main_club.html
 description: Přidej se na junior.guru Discord! Jsme tvoje online programovací parta, skupina, fórum. Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáhat. Svoje programování nebo hledání práce posuneš o 1 % každý den.
 ---
 
-{% from 'macros.html' import blockquote_avatar, blockquote_toxic, club_interests_section, img, lead, link_card, logos_list, markdown with context %}
+{% from 'macros.html' import blockquote_avatar, club_advice_section, club_events_section, club_interests_section, club_safety_section, img, lead, logos_list, markdown with context %}
 
 
 <!-- pro koho je JG: pro všechny kdo něco dělají s kódem -->
@@ -114,44 +114,7 @@ Jsme **online komunita** na [Discordu](https://discord.com/). Občas pořádáme
 
 {{ club_interests_section() }}
 
-<div class="section-background blue-light"><section class="section">
-<h2>Užívej si přednášky pro začátečníky</h2>
-{% call lead() %}
-Jednou za měsíc máme na Discordu **živou online akci**. Bývají večer a trvají 1 až 2h. Můžeš pokládat dotazy přes chat, nebo si to jen pustit do uší při vaření večeře. Téma i pojetí je vždy **vyloženě pro začátečníky**. Žádná záplava odborných „termitů“, které ti nikdo nevysvětlil!
-
-Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{ events_recordings_count }} videí** a všechny jsou členům kdykoliv k dispozici.
-{% endcall %}
-
-<div class="link-cards avatars standout-top">
-  {% for event in events_planned[:1] %}
-    {{ link_card(
-      event.title,
-      pages|docs_url(event.page_url)|url,
-      caption=event.bio_name,
-      thumbnail_url="static/" + event.avatar_path,
-      badge_icon='bell-fill',
-      badge_text='{:%-d.%-m.}'.format(event.start_at),
-    ) }}
-  {% endfor %}
-
-  {% set listing_size = 7 if events_planned|length else 8 %}
-  {% for event in events_promo[:listing_size] %}
-    {{ link_card(
-      event.title,
-      pages|docs_url(event.page_url)|url,
-      caption=event.bio_name,
-      thumbnail_url="static/" + event.avatar_path,
-      badge_icon='unlock-fill' if event.public_recording_url else none,
-      badge_text='Veřejný záznam' if event.public_recording_url else none,
-    ) }}
-  {% endfor %}
-</div>
-<div class="text-center">
-  <a class="btn btn-lg btn-outline-primary" href="{{ pages|docs_url('events.md')|url }}">
-    Všechny akce
-  </a>
-</div>
-</section></div>
+{{ club_events_section() }}
 
 
 <section class="section">
@@ -173,120 +136,10 @@ Potkáš u nás samozřejmě i **stejné začátečníky, jako jsi ty**. Každý
 </section>
 
 
-<div class="section-background blue-light"><section class="section">
-<h2>Ptej se bez obav</h2>
-{% call lead() %}
-Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloupé otázky neexistují,** nemáme potřebu někoho stírat. **Uslintané vtipy nikoho nezajímají,** mezi členy jsou ženy, muži, staří, mladí.
-{% endcall %}
-<div class="blockquotes-roll standout">
-{{ blockquote_avatar(
-  'Ty diskuze jsou úžasné. Když to lidi zaplatí, tak je to úplně jiné. Extrémně kultivované, srozumitelné, každý příspěvek dává smysl.',
-  'jakub-mrozek.jpg',
-  'Jakub Mrozek',
-  'Jakub Mrozek'
-) }}
-{{ blockquote_avatar(
-  'Je problém najít komunitu, která je o vzájemný pomoci a výměně informací, ne o honění ega. Tady je to krásná výjimka. Jsem ráda, že toho můžu být součástí.',
-  'hanka.jpg',
-  'Hanka',
-  'Hanka'
-) }}
-{{ blockquote_avatar(
-  'Sociálne siete som už úplne vymenila za junior.guru, miesto pálenia času na kravinách sa dostávam k užitočným informáciám, yes! 💪',
-  'trogarka.jpg',
-  'Trogárka',
-  'Trogárka'
-) }}
-{{ blockquote_avatar(
-  'Díky za rady a tipy. Jsem upřímně překvapen, že jsou v klubu tak strašně fajn lidi, co se snaží pomoct. Dlouho jsem nic takového nezažil a proto ještě jednou děkuji všem, co mi radíte. Fakt super.',
-  'ampercz.jpg',
-  'Ampercz',
-  'Ampercz'
-) }}
-</div>
-{% call lead() %}
-Šetři čas a energii. Posouvej se vpřed bez zakopávání o nezralé názory, hulváty, sexisty a přebujelá ega. Případné úlety se u nás řídí [pravidly chování](coc.md).
-{% endcall %}
-<div class="blockquotes-roll standout-top">
-{{ blockquote_toxic(
-  'Asistentky? Nene, my máme asistenty, na tuhle pozici se holka nemůže dostat. Neuměla by otvírat pivo a zahřívat playstation',
-  'Vojtěch P., skupina Programátoři začátečníci na FB',
-  'https://www.facebook.com/groups/144621756262987/posts/840617993330023/?comment_id=841544619904027'
-) }}
-{{ blockquote_toxic(
-  'Možná by jsi měl držet hubu p*** když se tě nikdo na nic neptá č*****',
-  'Darken Joe S., skupina Programátoři na FB',
-  'https://www.facebook.com/groups/193575630828729/posts/1740414872811456'
-) }}
-</div>
-</section></div>
+{{ club_safety_section() }}
 
 
-<section class="section">
-<h2>Nech si radit od profíků</h2>
-{% call lead() %}
-Vycházíme z [postupu](handbook/index.md), který je založen na reálných zkušenostech a **osvědčil se mnohým začátečníkům**. Snažíme se však radit objektivně a brát ohled i na tvou konkrétní situaci. Než abychom tě utopili v možnostech, **pomůžeme ti s rozhodováním**. Poskytneme ti sice různé pohledy, ale taky **jasný směr**. Profíci, kteří šli do klubu, to udělali ze zájmu o juniory a **s chutí pomáhat**, nejsou to náhodní kolemjdoucí.
-{% endcall %}
-
-<div class="standout"><div class="comparison">
-{% call markdown() %}
-{% set check = 'check-circle-fill'|icon('text-success') %}
-{% set cross = 'x-square-fill'|icon('text-danger') %}
-
-| Veřejné skupiny                      | Klub junior.guru                              | Osobní mentor                  |
-|--------------------------------------|-----------------------------------------------|--------------------------------|
-| {{ cross }} kvantita                 | {{ check }} dostatečná kvalita                | {{ check }} exkluzivní kvalita |
-| {{ check }} zdarma                   | {{ check }} dostupné                          | {{ cross }} drahé              |
-| {{ cross }} ko&shy;lemjdoucí         | {{ check }} komunita                          | {{ check }} osobní vztah       |
-| {{ cross }} radí kdokoliv            | {{ check }} radí anga&shy;žo&shy;vaní profíci | {{ check }} radí odborník      |
-| {{ cross }} správce dobro&shy;volník | {{ check }} správce na plný úvazek            | {{ check }} na plný úvazek     |
-| {{ check }} všudy&shy;přítomné       | {{ check }} dostupné                          | {{ cross }} obtížně dostupné   |
-{% endcall %}
-</div></div>
-
-{% call lead() %}
-Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
-{% endcall %}
-<div class="blockquotes-roll standout-top animated">
-{{ blockquote_avatar(
-  'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
-  'josef-b.jpg',
-  'Josef B.',
-  'Josef B.'
-) }}
-{{ blockquote_avatar(
-  'Komunite Junior Guru patrí veľké ďakujem ❤️ Za podporu pri projektoch, za cenné rady a aj za povzbudenie v momentoch, keď som ho najviac potrebovala. Niekedy tam človek nenájde len riešenie problému, ale aj svojho budúceho šéfa 😉',
-  'barbora-l.jpg',
-  'Barbora L.',
-  'Barbora L.'
-) }}
-{{ blockquote_avatar(
-  'Jakožto career switcher jsem také bojoval s hledáním práce v IT oboru. Klub měl určitě nemalý podíl na mém úspěšném nalezení práce.',
-  'petr-kasicka.jpg',
-  'Petr Kašička',
-  'Petr Kašička'
-) }}
-{{ blockquote_avatar(
-  'Nebýt klubu, tak čert ví, jak by to se mnou bylo. Člověk si změnu zaměstnání nějak maluje, reklamy ho mastí zleva zprava medovou budoucností a najednou je to jak na horské dráze. Až díky lidem z klubu jsem obdržel pořádný reality-check, který po medu vůbec nechutnal. Poprvé jsem ale v tom širém moři možností a bájných představ získal pocit, že stojím nohama na zemi – a že to i přes to všechno stojí za to.
-',
-  'simon-koreny.jpg',
-  'Šimon Kořený',
-  'Šimon Kořený'
-) }}
-{{ blockquote_avatar(
-  'Klub je boží. Kolikrát mi být součástí pomohlo udržet nervy na uzdě a věřit že to dopadne! 😊',
-  'tomas-n.jpg',
-  'Tomáš N.',
-  'Tomáš N.'
-) }}
-{{ blockquote_avatar(
-  'V podstatě asi není lepší předplatné pro juniory v ČR a to jsem toho už viděl dost 👍',
-  'vojtech-madr.jpg',
-  'Vojta Mádr',
-  'Vojta Mádr'
-) }}
-</div>
-</section>
+{{ club_advice_section() }}
 
 
 <div id="cenik" class="section-background yellow"><section class="section">
