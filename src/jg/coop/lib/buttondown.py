@@ -162,6 +162,13 @@ class ButtondownAPI:
                             f"(possibly unconfirmed), skipping create"
                         )
                         return None
+                    if subscriber_suppressed(error):
+                        logger.debug(f"Subscriber {email} is suppressed")
+                        logger.warning(
+                            "Subscriber previously unsubscribed, was blocked, "
+                            "or bounced, skipping create"
+                        )
+                        return None
                     raise
             raise
 
@@ -193,3 +200,13 @@ def subscriber_already_exists(error: ButtondownError) -> bool:
         SubscriberErrorCode.SUBSCRIBER_ALREADY_EXISTS.value,
         SubscriberErrorCode.EMAIL_ALREADY_EXISTS.value,
     }
+
+
+def subscriber_suppressed(error: ButtondownError) -> bool:
+    """Buttondown returns 404 on GET-by-email for subscribers with terminal
+    types (unsubscribed, blocked, complained, undeliverable) and then rejects
+    POST, because their type can't be overwritten. They must not be resubscribed."""
+    return (
+        error.http_code == 400
+        and error.code == SubscriberErrorCode.SUBSCRIBER_SUPPRESSED.value
+    )
