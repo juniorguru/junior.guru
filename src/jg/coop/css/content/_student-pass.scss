@@ -121,8 +121,13 @@
   margin-bottom: $spacer;
 }
 
-.student-pass-note {
+.student-pass-note,
+.student-pass-note a,
+.student-pass-note a:visited {
   @extend .text-muted;
+}
+
+.student-pass-note {
   margin: 0;
 }
 
