@@ -24,6 +24,6 @@ def test_build_student_pass_meta():
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc zdarma."
         ),
         "course_provider_slug": "czechitas",
-        "template": "main_sections.html",
+        "template": "main_club.html",
         "noindex": True,
     }

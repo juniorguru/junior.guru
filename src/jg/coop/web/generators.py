@@ -199,7 +199,7 @@ def build_student_pass_meta(name: str, slug: str) -> dict[str, Any]:
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc zdarma."
         ),
         "course_provider_slug": slug,
-        "template": "main_sections.html",
+        "template": "main_club.html",
         "noindex": True,
     }
 
