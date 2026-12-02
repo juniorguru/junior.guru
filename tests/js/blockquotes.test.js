@@ -4,6 +4,7 @@ import {
   debounce,
   getActiveIndex,
   getColumnsCount,
+  getControlLabel,
   parseCssDuration,
 } from "../../src/jg/coop/js/blockquotes";
 
@@ -46,6 +47,16 @@ describe("blockquotes.js", () => {
         expect(getColumnsCount(isWide, isSingle)).toBe(expected);
       },
     );
+  });
+
+  describe("getControlLabel()", () => {
+    it("names the person", () => {
+      expect(getControlLabel(0, "Josef B.")).toBe("Zobrazit recenzi: Josef B.");
+    });
+
+    it("numbers the testimonial if there is no name", () => {
+      expect(getControlLabel(2, "")).toBe("Zobrazit recenzi 3");
+    });
   });
 
   describe("debounce()", () => {

@@ -164,6 +164,57 @@ $blockquote-toxic-color: $danger;
   outline-offset: 2px;
 }
 
+// People as controls above the testimonials instead of dots below them
+.blockquotes-roll.animated.avatars {
+  grid-template-areas:
+    "dots"
+    "stage";
+}
+
+.blockquotes-roll.animated.avatars .blockquotes-roll-dots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacer map.get($spacers, 2);
+}
+
+.blockquotes-roll-person {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacers, 1);
+  align-items: center;
+  padding: 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-sm;
+  color: $body-color;
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.blockquotes-roll-person-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  filter: contrast(1.1);
+  border: 3px solid transparent;
+  border-radius: 50%;
+  transition: border-color 160ms ease-in-out;
+}
+
+.blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
+  border-color: rgba($primary, .4);
+}
+
+.blockquotes-roll-person.active .blockquotes-roll-person-avatar {
+  border-color: $primary;
+}
+
+.blockquotes-roll-person:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blockquotes-roll.animated .blockquotes-roll-track.is-animating {
     transition: none;

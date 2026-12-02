@@ -27,6 +27,8 @@ function setupAnimatedBlockquotesRoll(roll) {
   dots.className = "blockquotes-roll-dots";
   roll.appendChild(dots);
 
+  const hasAvatarControls = roll.classList.contains("avatars");
+
   let isManual = false;
   let firstVisibleIndex = 0;
   let autoplayIntervalId = null;
@@ -40,7 +42,7 @@ function setupAnimatedBlockquotesRoll(roll) {
   }
 
   function updateActiveDot() {
-    dots.querySelectorAll(".blockquotes-roll-dot").forEach((dot, index) => {
+    Array.from(dots.children).forEach((dot, index) => {
       const isActive =
         index === getActiveIndex(firstVisibleIndex, testimonials.length);
       dot.classList.toggle("active", isActive);
@@ -154,14 +156,39 @@ function setupAnimatedBlockquotesRoll(roll) {
     autoplayIntervalId = window.setInterval(stepForward, getStepDurationMs());
   }
 
+  function renderAvatarControl(button, testimonial, index) {
+    const name =
+      testimonial.querySelector(".blockquote-footer")?.textContent.trim() ?? "";
+    button.className = "blockquotes-roll-person";
+    button.setAttribute("aria-label", getControlLabel(index, name));
+
+    const avatar = testimonial.querySelector(".blockquote-avatar");
+    if (avatar) {
+      const image = avatar.cloneNode();
+      image.className = "blockquotes-roll-person-avatar";
+      image.alt = "";
+      image.loading = "eager";
+      button.appendChild(image);
+    }
+
+    const caption = document.createElement("span");
+    caption.className = "blockquotes-roll-person-name";
+    caption.textContent = name;
+    button.appendChild(caption);
+  }
+
   function renderDots() {
     dots.replaceChildren();
 
     for (let index = 0; index < testimonials.length; index += 1) {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.className = "blockquotes-roll-dot";
-      dot.setAttribute("aria-label", `Zobrazit recenzi ${index + 1}`);
+      if (hasAvatarControls) {
+        renderAvatarControl(dot, testimonials[index], index);
+      } else {
+        dot.className = "blockquotes-roll-dot";
+        dot.setAttribute("aria-label", getControlLabel(index, ""));
+      }
       dot.addEventListener("click", () => {
         isManual = true;
         stopAutoplay();
@@ -218,6 +245,13 @@ export function parseCssDuration(value, fallbackMs) {
  * After the last testimonial, the track shows clones of the first ones,
  * so the index can get past the number of testimonials for a moment.
  */
+/**
+ * Returns accessible label for the control which shows given testimonial
+ */
+export function getControlLabel(index, name) {
+  return name ? `Zobrazit recenzi: ${name}` : `Zobrazit recenzi ${index + 1}`;
+}
+
 /**
  * Returns how many testimonials the roll shows side by side
  */
