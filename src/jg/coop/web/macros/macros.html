@@ -1080,7 +1080,7 @@ Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? 
 {% endmacro %}
 
 
-{% macro club_events_section() %}
+{% macro club_events_section(limit=8) %}
 <div class="section-background blue-light"><section class="section">
 <h2>Užívej si přednášky pro začátečníky</h2>
 {% call lead() %}
@@ -1101,7 +1101,7 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
     ) }}
   {% endfor %}
 
-  {% set listing_size = 7 if events_planned|length else 8 %}
+  {% set listing_size = limit - 1 if events_planned|length else limit %}
   {% for event in events_promo[:listing_size] %}
     {{ link_card(
       event.title,
