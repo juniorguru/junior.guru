@@ -72,9 +72,21 @@
   font-weight: $font-weight-bold;
 }
 
+// A thin diagonal line, so that the price stays readable
 .student-pass-price del {
-  text-decoration-color: $danger;
-  text-decoration-thickness: 3px;
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.student-pass-price del::after {
+  position: absolute;
+  top: 50%;
+  right: -.15em;
+  left: -.15em;
+  content: "";
+  border-top: 2px solid $danger;
+  transform: rotate(-12deg);
 }
 
 .student-pass-label {
