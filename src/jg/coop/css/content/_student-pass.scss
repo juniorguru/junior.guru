@@ -57,6 +57,12 @@
 
 .student-pass-row {
   @extend .input-group;
+  margin-bottom: $spacer;
+}
+
+.student-pass-help {
+  @extend .form-text;
+  margin: 0;
 }
 
 .student-pass-input {
