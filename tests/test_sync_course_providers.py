@@ -87,6 +87,14 @@ def test_config_brand_color_optional_without_student_pass():
     assert config.brand_color is None
 
 
+def test_config_brand_color_allowed_without_student_pass():
+    config = CourseProviderConfig(
+        name="X", url="https://example.com", brand_color="#1e7ff5"
+    )
+
+    assert config.brand_color == "#1e7ff5"
+
+
 @pytest.mark.parametrize("brand_color", ["1e7ff5", "#1e7ff", "#1E7FF5", "blue"])
 def test_config_brand_color_invalid(brand_color: str):
     with pytest.raises(ValidationError, match="brand_color"):
