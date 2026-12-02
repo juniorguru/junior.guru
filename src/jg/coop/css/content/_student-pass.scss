@@ -2,6 +2,8 @@
 
 // Card in the masthead, made to look like the GitHub profile form on the homepage
 .student-pass {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-height: 14rem;  // keeps the card from collapsing while verifying
   padding: map.get($spacers, 4);
@@ -68,8 +70,10 @@
   @extend .btn-primary;
 }
 
+// Fills the card, so that the spinner ends up in its vertical middle
 .student-pass-verifying {
   display: flex;
+  flex-grow: 1;
   gap: map.get($spacers, 2);
   align-items: center;
   justify-content: center;
