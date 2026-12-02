@@ -1196,11 +1196,15 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% endmacro %}
 
 
-{% macro club_safety_section() %}
+{% macro club_safety_section(student_pass=False) %}
 <div class="section-background blue-light"><section class="section">
 <h2>Ptej se bez obav</h2>
 {% call lead() %}
 Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloupé otázky neexistují,** nemáme potřebu někoho stírat. **Uslintané vtipy nikoho nezajímají,** mezi členy jsou ženy, muži, staří, mladí.
+{% if student_pass %}
+
+Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
+{% endif %}
 {% endcall %}
 <div class="blockquotes-roll standout">
 {{ blockquote_avatar(
