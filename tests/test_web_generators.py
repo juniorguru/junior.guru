@@ -34,7 +34,7 @@ def test_build_student_pass_meta():
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
         "thumbnail_title": "Studuješ s\u00a0Czechitas?",
-        "thumbnail_lead": "Máš měsíc v\u00a0klubu na\u00a0junior.guru zdarma!",
+        "thumbnail_lead": "Máš v\u00a0klubu na\u00a0junior.guru\nměsíc zdarma!",
         "thumbnail_subheading": None,
         "thumbnail_image_path": "logos/czechitas.svg",
         "thumbnail_image_fit": "contain",
