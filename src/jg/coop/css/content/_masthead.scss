@@ -61,6 +61,10 @@ $masthead-eggshell-height: map.get($spacers, 5);
   margin-bottom: 0;
 }
 
+.masthead-body .lead p + p {
+  margin-top: $spacer;
+}
+
 .masthead-body .lead strong {
   font-weight: $lead-font-weight;
 }
