@@ -7,13 +7,13 @@
 <div class="lead">
   <p>
     Studuješ kurz od {{ course_provider.name }}, nebo ho máš za sebou?
-    Můžeš se zdarma přidat do klubu na junior.guru.
-    K obvyklým dvěma týdnům na vyzkoušení dostaneš ještě měsíc navíc,
-    celkem tedy šest týdnů bez placení. Kartu nezadáváš.
+    Přidej se do klubu na junior.guru!
+    K obvyklým dvěma týdnům na vyzkoušení máš ještě měsíc navíc,
+    celkem tedy <strong>6 týdnů bez placení</strong>. Kartu nezadáváš.
   </p>
 </div>
 <div class="masthead-row">
-<a class="masthead-button" href="#mesic-zdarma">Získat měsíc zdarma</a>
+<a class="masthead-button" href="#mesic-zdarma">Získej měsíc zdarma</a>
 <div class="masthead-members"><span class="members">
     {% for member in members|sample(8) %}
       {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
