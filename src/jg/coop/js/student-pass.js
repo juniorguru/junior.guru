@@ -1,4 +1,4 @@
-const VERIFYING_DURATION_MS = 2000;
+const VERIFYING_DURATION_MS = 4000;
 
 function setupStudentPass() {
   const form = document.querySelector("#student-pass-form");

@@ -47,8 +47,16 @@
 }
 
 .student-pass-verifying {
+  display: flex;
+  gap: map.get($spacers, 2);
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  text-align: center;
+}
+
+.student-pass-verifying .spinner-border {
+  --#{$prefix}spinner-animation-speed: 1.5s;
+  flex-shrink: 0;
 }
 
 .student-pass-ticket .student-pass-heading {
