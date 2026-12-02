@@ -1,5 +1,5 @@
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import date, timedelta
 from functools import wraps
 from pathlib import Path
@@ -22,6 +22,8 @@ from jg.coop.models.course_provider import CourseProvider
 YAML_DIR_PATH = Path("src/jg/coop/data/course_providers")
 
 LOGOS_DIR = IMAGES_DIR / "logos"
+
+LOGO_SUFFIXES = (".svg", ".png")  # in order of preference
 
 STRING_LENGTH_SEO_LIMIT = 150
 
@@ -60,17 +62,16 @@ def main():
     for company in apify.fetch_data("honzajavorek/companies"):
         companies[company["country_code"]][company["business_id"]] = company
 
+    logo_filenames = [path.name for path in LOGOS_DIR.iterdir()]
+
     logger.info(f"Reading {YAML_DIR_PATH}/*.yml")
     for yaml_path in YAML_DIR_PATH.glob("*.yml"):
         logger.debug(f"Reading {yaml_path.name}")
         yaml_data = yaml.safe_load(yaml_path.read_text())
         config = CourseProviderConfig(**yaml_data)
         slug = yaml_path.stem
-        check_student_pass_logo(
-            slug,
-            student_pass=config.student_pass,
-            logo_exists=(LOGOS_DIR / f"{slug}.svg").exists(),
-        )
+        logo_path = find_logo_path(slug, logo_filenames)
+        check_student_pass_logo(slug, config.student_pass, logo_path)
 
         logger.debug(f"Pairing {slug!r} with company data")
         cz_company = (
@@ -89,6 +90,7 @@ def main():
         logger.debug(f"Saving course provider {config.name!r}")
         CourseProvider.create(
             slug=slug,
+            logo_path=logo_path,
             edit_url=(
                 "https://github.com/juniorguru/junior.guru/"
                 f"blob/main/src/jg/coop/data/course_providers/{slug}.yml"
@@ -155,11 +157,23 @@ def fetch_course_pageviews(days: int) -> list[dict]:
     return response.json()["pages"]
 
 
-def check_student_pass_logo(slug: str, student_pass: bool, logo_exists: bool) -> None:
-    if student_pass and not logo_exists:
+def find_logo_path(slug: str, logo_filenames: Iterable[str]) -> str | None:
+    """Returns path to the logo relative to the images directory, if there is one"""
+    logo_filenames = set(logo_filenames)
+    for suffix in LOGO_SUFFIXES:
+        if (filename := f"{slug}{suffix}") in logo_filenames:
+            return f"logos/{filename}"
+    return None
+
+
+def check_student_pass_logo(
+    slug: str, student_pass: bool, logo_path: str | None
+) -> None:
+    if student_pass and not logo_path:
+        filenames = " or ".join(f"{slug}{suffix}" for suffix in LOGO_SUFFIXES)
         raise ValueError(
-            f"Course provider {slug!r} has a student pass, but no logo at "
-            f"{LOGOS_DIR / f'{slug}.svg'}"
+            f"Course provider {slug!r} has a student pass, "
+            f"but there is no {filenames} in {LOGOS_DIR}"
         )
 
 

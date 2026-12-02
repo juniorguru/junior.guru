@@ -295,9 +295,3 @@ def test_student_pass_page_url(test_db: SqliteDatabase):
     cp = create_course_provider(1, slug="czechitas", student_pass=True)
 
     assert cp.student_pass_page_url == "club/czechitas.jinja"
-
-
-def test_logo_path(test_db: SqliteDatabase):
-    cp = create_course_provider(1, slug="czechitas")
-
-    assert cp.logo_path == "logos/czechitas.svg"

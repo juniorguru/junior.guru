@@ -10,6 +10,7 @@ from jg.coop.sync.course_providers import (
     compile_page_description,
     compile_page_lead,
     compile_page_title,
+    find_logo_path,
 )
 
 
@@ -103,14 +104,28 @@ def test_config_brand_color_invalid(brand_color: str):
         )
 
 
+@pytest.mark.parametrize(
+    "logo_filenames, expected",
+    [
+        (["engeto.svg", "czechitas.svg"], "logos/engeto.svg"),
+        (["engeto.png"], "logos/engeto.png"),
+        (["engeto.png", "engeto.svg"], "logos/engeto.svg"),
+        (["czechitas.svg", "engeto.jpg"], None),
+        ([], None),
+    ],
+)
+def test_find_logo_path(logo_filenames: list[str], expected: str | None):
+    assert find_logo_path("engeto", logo_filenames) == expected
+
+
 def test_check_student_pass_logo():
-    check_student_pass_logo("engeto", student_pass=True, logo_exists=True)
+    check_student_pass_logo("engeto", student_pass=True, logo_path="logos/engeto.svg")
 
 
 def test_check_student_pass_logo_without_student_pass():
-    check_student_pass_logo("engeto", student_pass=False, logo_exists=False)
+    check_student_pass_logo("engeto", student_pass=False, logo_path=None)
 
 
 def test_check_student_pass_logo_missing():
     with pytest.raises(ValueError, match="engeto"):
-        check_student_pass_logo("engeto", student_pass=True, logo_exists=False)
+        check_student_pass_logo("engeto", student_pass=True, logo_path=None)

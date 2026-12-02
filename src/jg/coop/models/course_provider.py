@@ -75,6 +75,7 @@ class CourseProvider(BaseModel):
     usp_description = TextField(null=True)  # unique selling proposition
     student_pass = BooleanField(default=False)
     brand_color = CharField(null=True)
+    logo_path = CharField(null=True)
 
     @property
     def topic_mention(self) -> TopicMention:
@@ -87,11 +88,6 @@ class CourseProvider(BaseModel):
     @property
     def page_url(self) -> str:
         return f"courses/{self.slug}.md"
-
-    @property
-    def logo_path(self) -> str:
-        """Path to the logo relative to the images directory"""
-        return f"logos/{self.slug}.svg"
 
     @property
     def student_pass_coupon(self) -> str:
