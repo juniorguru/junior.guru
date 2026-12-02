@@ -126,6 +126,10 @@
   margin: 0;
 }
 
+.student-pass-note + .student-pass-note {
+  margin-top: map.get($spacers, 2);
+}
+
 .student-pass-organizers {
   margin-top: $main-spacer;
 }

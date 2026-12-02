@@ -45,6 +45,13 @@
     <p class="student-pass-text">Dva týdny na vyzkoušení a potom měsíc zdarma. Slevový kód <strong>{{ course_provider.student_pass_coupon }}</strong> je v odkazu už vyplněný.</p>
     <a class="student-pass-ticket-button" href="{{ course_provider.student_pass_checkout_url }}">Přidat se do klubu {{ "arrow-right"|icon }}</a>
     <p class="student-pass-note"><small>Kartu nezadáváš. Pokud ti klub nesedne, prostě akorát nedoplníš platební údaje a systém tě po šesti týdnech automaticky odebere.</small></p>
+    <p class="student-pass-note"><small>
+      <a href="{{ pages|docs_url('tos.md')|url }}">Obchodní podmínky</a>
+      –
+      <a href="{{ pages|docs_url('coc.md')|url }}">Pravidla chování</a>
+      –
+      <a href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
+    </small></p>
   </div>
 </div>
 </div>
