@@ -1,4 +1,4 @@
-{% from 'macros.html' import club_events_section, club_interests_section, club_safety_section, club_section, explainer_cards_club, img with context %}
+{% from 'macros.html' import club_events_section, club_interests_section, club_safety_section, club_section, club_testimonials, explainer_cards_club, img with context %}
 
 {% macro student_pass_form(id) %}
 <div id="{{ id }}" class="student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
@@ -61,8 +61,13 @@
 </section>
 
 <div class="section-background blue-light"><section class="section">
-{{ club_section(cta=False, heading="Co je klub?", testimonials=True) }}
+{{ club_section(cta=False, heading="Co je klub?", quotes=False) }}
 </section></div>
+
+<section class="section">
+<h2>Lidi klub milují</h2>
+{{ club_testimonials(people=True) }}
+</section>
 
 {{ club_safety_section(student_pass=True) }}
 

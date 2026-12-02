@@ -18,6 +18,10 @@
   }
 }
 
+.club-section-columns.single {
+  grid-template-columns: 1fr;
+}
+
 .club-section-column {
   min-width: 0;
 }
@@ -65,8 +69,9 @@
 }
 
 .club-section .blockquotes-roll {
-  padding: 0;
-  background: none;
+  padding: map.get($spacers, 2);
+  background: rgba($jg-white, .4);
+  border: 1px solid rgba($primary, .2);
 }
 
 .club-section .blockquote-content {

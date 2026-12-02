@@ -169,12 +169,21 @@ $blockquote-toxic-color: $danger;
   grid-template-areas:
     "dots"
     "stage";
+  max-width: 48rem;
+  padding: 0;
+  margin-right: auto;
+  margin-left: auto;
+  background: none;
 }
 
 .blockquotes-roll.animated.avatars .blockquotes-roll-dots {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $spacer map.get($spacers, 2);
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 }
 
 .blockquotes-roll-person {
