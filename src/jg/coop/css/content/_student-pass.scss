@@ -23,6 +23,11 @@
   padding-bottom: 2 * $main-spacer;
 }
 
+// Standard section spacing between the longest testimonial and the form
+.student-pass-section .blockquotes-roll {
+  margin-bottom: 2 * $main-spacer;
+}
+
 .student-pass-bottom {
   max-width: 36rem;
   margin: 0 auto;
