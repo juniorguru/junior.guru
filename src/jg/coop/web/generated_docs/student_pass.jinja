@@ -7,13 +7,14 @@
       <h4 class="student-pass-heading">{{ 'gift-fill'|icon }} Získej měsíc v klubu zdarma</h4>
       {{ img('static/' + course_provider.logo_path, 'Logo ' + course_provider.name, class='student-pass-logo', lazy=False) }}
     </div>
+    <p class="student-pass-price"><del>299 Kč/měs</del></p>
     <label for="{{ id }}-input" class="student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
     <div class="student-pass-row">
       <input id="{{ id }}-input" class="student-pass-input" required placeholder="Název kurzu nebo odkaz na něj">
       <input type="submit" value="Ověřit" class="student-pass-button">
     </div>
     <p class="student-pass-help">
-      Po odeslání se ověří, jestli je vše v pořádku, a zobrazí se slevový kód.
+      Po odeslání se zobrazí slevový kód.
     </p>
   </form>
   <p class="student-pass-verifying" role="status" hidden>
@@ -42,7 +43,7 @@
 <div class="masthead-body">
 <div class="lead">
   <p>
-    Studuješ kurz od {{ course_provider.name }}, nebo ho máš za sebou?
+    Děláš kurz od {{ course_provider.name }}, nebo ho máš za sebou?
     Přidej se do klubu na junior.guru!
   </p>
   <p>
@@ -71,6 +72,7 @@
 {{ club_events_section(limit=4, all_button=False) }}
 
 <section class="section student-pass-section">
+<h2>Lidi klub milují</h2>
 {{ club_testimonials(people=True) }}
 <div class="student-pass-bottom">
 {{ student_pass_form('mesic-zdarma-dole') }}

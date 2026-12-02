@@ -65,6 +65,18 @@
   color: var(--student-pass-color);
 }
 
+// The regular price, crossed out
+.student-pass-price {
+  margin-bottom: map.get($spacers, 2);
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+}
+
+.student-pass-price del {
+  text-decoration-color: $danger;
+  text-decoration-thickness: 3px;
+}
+
 .student-pass-label {
   @extend .form-label;
   display: block;
