@@ -17,6 +17,12 @@
   }
 }
 
+// The form again at the end of the page
+.student-pass-bottom {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
 .student-pass-heading {
   display: flex;
   gap: map.get($spacers, 2);
