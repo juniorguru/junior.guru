@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="./thumbnail.css">
   </head>
-  <body class="thumbnail">
+  <body class="thumbnail"
+    {%- if background_color %} style="--thumbnail-background: {{ background_color }}; --thumbnail-color: {{ text_color }}"{% endif %}>
     <main class="thumbnail-main">
       <div class="thumbnail-image-container">
         <img class="thumbnail-image {{ image_fit }}" src="{{ images_dir }}/{{ image_path }}">

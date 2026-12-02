@@ -6,6 +6,7 @@ import click
 
 from jg.coop.cli.sync import main as cli
 from jg.coop.lib import loggers
+from jg.coop.lib.colors import contrast_text_color
 from jg.coop.lib.images import render_image_file
 from jg.coop.lib.template_filters import icon, local_time, weekday
 from jg.coop.models.base import db
@@ -74,6 +75,12 @@ def get_thumbnail_context(page: Page) -> dict:
         "title": page.meta.get("thumbnail_title", page.meta["title"]),
         "image_path": page.meta.get("thumbnail_image_path", "chick-avatar.png"),
         "image_fit": page.meta.get("thumbnail_image_fit", "cover"),
+        "background_color": (
+            background_color := page.meta.get("thumbnail_background_color")
+        ),
+        "text_color": contrast_text_color(background_color)
+        if background_color
+        else None,
         "date": (
             datetime.fromisoformat(page.meta["thumbnail_date"])
             if page.meta.get("thumbnail_date")
