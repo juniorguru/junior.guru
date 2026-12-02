@@ -1042,27 +1042,11 @@
 <section class="section">
 <h2>Jaká témata zajímají členy klubu</h2>
 {% call lead() %}
-Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Podívej se, co o svých zájmech prozradili sami členové.
-{% endcall %}
-<ul class="interests yellow standout">
-{% set max_members_count = interests|map(attribute=1)|max %}
-{% for role, members_count in interests[:12] %}
-  {% set shade_index = 7 - ((members_count / max_members_count) * 6)|round(0, 'floor')|int %}
-  <li class="interests-item shade-{{ shade_index }}">
-    <span class="interests-icon-container">
-      {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
-    </span>
-    <strong class="interests-name">{{ role.interest_name|replace(' a ', ' a ') }}</strong>
-    <span class="interests-note">{{ members_count }} členů</span>
-  </li>
-{% endfor %}
-</ul>
-{% call lead() %}
 V klubu se ale diskutuje o všem, co souvisí co se světem juniorů. Tady máš seřazený seznam toho, co lidi v klubu za poslední půlrok nejvíc řeší.
 {% endcall %}
 {% set top_topic_discussions = topic_discussions[:6] %}
 {% if top_topic_discussions %}
-<ul class="interests blue standout-top">
+<ul class="interests blue standout">
 {% for topic_discussion in top_topic_discussions %}
   <li class="interests-item">
     <span class="interests-icon-container">
@@ -1076,6 +1060,22 @@ V klubu se ale diskutuje o všem, co souvisí co se světem juniorů. Tady máš
 {% endfor %}
 </ul>
 {% endif %}
+{% call lead() %}
+Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Podívej se, co o svých zájmech prozradili sami členové.
+{% endcall %}
+<ul class="interests yellow standout-top">
+{% set max_members_count = interests|map(attribute=1)|max %}
+{% for role, members_count in interests[:12] %}
+  {% set shade_index = 7 - ((members_count / max_members_count) * 6)|round(0, 'floor')|int %}
+  <li class="interests-item shade-{{ shade_index }}">
+    <span class="interests-icon-container">
+      {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
+    </span>
+    <strong class="interests-name">{{ role.interest_name|replace(' a ', ' a ') }}</strong>
+    <span class="interests-note">{{ members_count }} členů</span>
+  </li>
+{% endfor %}
+</ul>
 </section>
 {% endmacro %}
 
