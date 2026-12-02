@@ -156,27 +156,6 @@ function setupAnimatedBlockquotesRoll(roll) {
     autoplayIntervalId = window.setInterval(stepForward, getStepDurationMs());
   }
 
-  function renderAvatarControl(button, testimonial, index) {
-    const name =
-      testimonial.querySelector(".blockquote-footer")?.textContent.trim() ?? "";
-    button.className = "blockquotes-roll-person";
-    button.setAttribute("aria-label", getControlLabel(index, name));
-
-    const avatar = testimonial.querySelector(".blockquote-avatar");
-    if (avatar) {
-      const image = avatar.cloneNode();
-      image.className = "blockquotes-roll-person-avatar";
-      image.alt = "";
-      image.loading = "eager";
-      button.appendChild(image);
-    }
-
-    const caption = document.createElement("span");
-    caption.className = "blockquotes-roll-person-name";
-    caption.textContent = name;
-    button.appendChild(caption);
-  }
-
   function renderDots() {
     dots.replaceChildren();
 
@@ -225,6 +204,27 @@ function setupAnimatedBlockquotesRoll(roll) {
       setTrackPosition(false);
     }, 100),
   );
+}
+
+function renderAvatarControl(button, testimonial, index) {
+  const name =
+    testimonial.querySelector(".blockquote-footer")?.textContent.trim() ?? "";
+  button.className = "blockquotes-roll-person";
+  button.setAttribute("aria-label", getControlLabel(index, name));
+
+  const avatar = testimonial.querySelector(".blockquote-avatar");
+  if (avatar) {
+    const image = avatar.cloneNode();
+    image.className = "blockquotes-roll-person-avatar";
+    image.alt = "";
+    image.loading = "eager";
+    button.appendChild(image);
+  }
+
+  const caption = document.createElement("span");
+  caption.className = "blockquotes-roll-person-name";
+  caption.textContent = name;
+  button.appendChild(caption);
 }
 
 /**

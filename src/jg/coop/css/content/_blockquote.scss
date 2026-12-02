@@ -251,7 +251,7 @@ $blockquote-toxic-color: $danger;
     grid-template-columns: 1fr;
   }
 
-  .blockquotes-roll.animated.single .blockquotes-roll-track > .blockquote-container {
+  .blockquotes-roll.single .blockquotes-roll-track > .blockquote-container {
     flex-basis: 100%;
   }
 }
