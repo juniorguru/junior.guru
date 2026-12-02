@@ -4,7 +4,7 @@ template: main_club.html
 description: Přidej se na junior.guru Discord! Jsme tvoje online programovací parta, skupina, fórum. Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáhat. Svoje programování nebo hledání práce posuneš o 1 % každý den.
 ---
 
-{% from 'macros.html' import blockquote_avatar, blockquote_toxic, img, lead, link_card, logos_list, markdown with context %}
+{% from 'macros.html' import blockquote_avatar, blockquote_toxic, club_interests_section, img, lead, link_card, logos_list, markdown with context %}
 
 
 <!-- pro koho je JG: pro všechny kdo něco dělají s kódem -->
@@ -112,44 +112,7 @@ Jsme **online komunita** na [Discordu](https://discord.com/). Občas pořádáme
 </div>
 </section>
 
-<section class="section">
-<h2>Jaká témata zajímají členy klubu</h2>
-{% call lead() %}
-Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Podívej se, co o svých zájmech prozradili sami členové.
-{% endcall %}
-<ul class="interests yellow standout">
-{% set max_members_count = interests|map(attribute=1)|max %}
-{% for role, members_count in interests[:12] %}
-  {% set shade_index = 7 - ((members_count / max_members_count) * 6)|round(0, 'floor')|int %}
-  <li class="interests-item shade-{{ shade_index }}">
-    <span class="interests-icon-container">
-      {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
-    </span>
-    <strong class="interests-name">{{ role.interest_name|replace(' a ', ' a ') }}</strong>
-    <span class="interests-note">{{ members_count }} členů</span>
-  </li>
-{% endfor %}
-</ul>
-{% call lead() %}
-V klubu se ale diskutuje o všem, co souvisí co se světem juniorů. Tady máš seřazený seznam toho, co lidi v klubu za poslední půlrok nejvíc řeší.
-{% endcall %}
-{% set top_topic_discussions = topic_discussions[:6] %}
-{% if top_topic_discussions %}
-<ul class="interests blue standout-top">
-{% for topic_discussion in top_topic_discussions %}
-  <li class="interests-item">
-    <span class="interests-icon-container">
-      {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
-    </span>
-    <strong class="interests-name">{{ topic_discussion.name }}</strong>
-    {% if topic_discussion.is_hot %}
-      <span class="interests-badge">horké téma</span>
-    {% endif %}
-  </li>
-{% endfor %}
-</ul>
-{% endif %}
-</section>
+{{ club_interests_section() }}
 
 <div class="section-background blue-light"><section class="section">
 <h2>Užívej si přednášky pro začátečníky</h2>

@@ -1,4 +1,4 @@
-{% from 'macros.html' import club_section, explainer_cards_club, img with context %}
+{% from 'macros.html' import club_interests_section, club_section, explainer_cards_club, img with context %}
 
 <header class="masthead"><div class="masthead-container">
 <div class="masthead-column">
@@ -57,6 +57,8 @@
 <div class="section-background blue-light"><section class="section">
 {{ club_section(cta=False, heading="Co je klub?") }}
 </section></div>
+
+{{ club_interests_section() }}
 
 {#
 <section class="section">
