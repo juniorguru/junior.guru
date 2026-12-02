@@ -32,6 +32,7 @@ EMPLOYMENT_TYPES_MAPPING = {
     "dohoda": EmploymentTypes.TEMPORARY,
     "external collaboration": EmploymentTypes.CONTRACT,
     "full time": EmploymentTypes.FULLTIME,
+    "full time job": EmploymentTypes.FULLTIME,
     "fulltime": EmploymentTypes.FULLTIME,
     "internship": EmploymentTypes.INTERNSHIP,
     "jiný typ": None,
