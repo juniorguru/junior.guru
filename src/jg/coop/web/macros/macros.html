@@ -1038,7 +1038,8 @@
 {% endmacro %}
 
 
-{% macro club_interests_section(limit=12) %}
+{% macro club_interests_section() %}
+{% set limit = 6 %}
 <section class="section">
 <h2>Jaká témata zajímají členy klubu</h2>
 {% call lead() %}
