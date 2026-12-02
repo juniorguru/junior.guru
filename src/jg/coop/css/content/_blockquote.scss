@@ -214,8 +214,11 @@ $blockquote-toxic-color: $danger;
   transition: border-color 160ms ease-in-out;
 }
 
-.blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
-  border-color: rgba($primary, .4);
+// Without the media query, the hover border sticks after a tap on touch screens
+@media (hover: hover) {
+  .blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
+    border-color: rgba($primary, .4);
+  }
 }
 
 .blockquotes-roll-person.active .blockquotes-roll-person-avatar {

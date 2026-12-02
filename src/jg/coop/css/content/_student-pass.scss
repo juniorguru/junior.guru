@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 14rem;  // keeps the card from collapsing while verifying
+  min-height: 14rem;  // keeps the card from collapsing while preparing the code
   padding: map.get($spacers, 4);
   background: $jg-white;
   border: 5px solid var(--student-pass-color);
@@ -132,17 +132,29 @@
   --#{$prefix}btn-active-border-color: var(--#{$prefix}btn-active-bg);
 }
 
+// Takes no space until there's something to say, as it's always rendered
+// for screen readers to announce its changes
+.student-pass-status {
+  margin: 0;
+}
+
 // Fills the card, so that the spinner ends up in its vertical middle
-.student-pass-verifying {
+.student-pass.is-preparing .student-pass-status {
   display: flex;
   flex-grow: 1;
   gap: map.get($spacers, 2);
   align-items: center;
   justify-content: center;
-  margin: 0;
 }
 
-.student-pass-verifying .spinner-border {
+// Only the script focuses these, to keep the place of keyboard
+// and screen reader users, so the focus ring would be just noise
+.student-pass-status:focus,
+.student-pass-ticket .student-pass-heading:focus {
+  outline: none;
+}
+
+.student-pass-status .spinner-border {
   --#{$prefix}spinner-animation-speed: 1.5s;
   flex-shrink: 0;
 }

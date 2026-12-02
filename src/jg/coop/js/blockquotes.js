@@ -240,12 +240,6 @@ export function parseCssDuration(value, fallbackMs) {
 }
 
 /**
- * Returns index of the testimonial being shown first
- *
- * After the last testimonial, the track shows clones of the first ones,
- * so the index can get past the number of testimonials for a moment.
- */
-/**
  * Returns accessible label for the control which shows given testimonial
  */
 export function getControlLabel(index, name) {
@@ -259,6 +253,12 @@ export function getColumnsCount(isWide, isSingle) {
   return isWide && !isSingle ? 2 : 1;
 }
 
+/**
+ * Returns index of the testimonial being shown first
+ *
+ * After the last testimonial, the track shows clones of the first ones,
+ * so the index can get past the number of testimonials for a moment.
+ */
 export function getActiveIndex(firstVisibleIndex, count) {
   return firstVisibleIndex % count;
 }

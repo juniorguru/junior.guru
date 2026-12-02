@@ -10,19 +10,20 @@
     <p class="student-pass-price"><del>299 Kč/měs</del></p>
     <label for="{{ id }}-input" class="student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
     <div class="student-pass-row">
-      <input id="{{ id }}-input" class="student-pass-input" required placeholder="Název kurzu nebo odkaz na něj">
+      <input id="{{ id }}-input" class="student-pass-input" required maxlength="200" placeholder="Název kurzu nebo odkaz na něj">
       <input type="submit" value="Ověřit" class="student-pass-button">
     </div>
     <p class="student-pass-help">
       Po odeslání se zobrazí slevový kód.
     </p>
   </form>
-  <p class="student-pass-verifying" role="status" hidden>
-    <span class="spinner-border" aria-hidden="true"></span>
-    Ověřuji…
+  {#- Always rendered, so that screen readers announce when its text changes -#}
+  <p class="student-pass-status" role="status" tabindex="-1">
+    <span class="spinner-border" aria-hidden="true" hidden></span>
+    <span class="student-pass-status-text"></span>
   </p>
-  <div class="student-pass-ticket" tabindex="-1" hidden>
-    <h4 class="student-pass-heading">{{ 'check-circle-fill'|icon }} Hotovo, měsíc zdarma je tvůj</h4>
+  <div class="student-pass-ticket" hidden>
+    <h4 class="student-pass-heading" tabindex="-1">{{ 'check-circle-fill'|icon }} Hotovo, měsíc zdarma je tvůj</h4>
     <p class="student-pass-text">Dva týdny na vyzkoušení a pak ještě měsíc zdarma. Slevový kód <strong>{{ course_provider.student_pass_coupon }}</strong> je v odkazu už vyplněný.</p>
     <a class="student-pass-ticket-button" href="{{ course_provider.student_pass_checkout_url }}">Přidat se do klubu {{ "arrow-right"|icon }}</a>
     <p class="student-pass-note"><small>Kartu nezadáváš. Pokud ti klub nesedne, prostě akorát nedoplníš platební údaje a systém tě po šesti týdnech automaticky odebere.</small></p>
