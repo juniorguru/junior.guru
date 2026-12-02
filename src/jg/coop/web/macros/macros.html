@@ -1272,7 +1272,16 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% endmacro %}
 
 
-{% macro club_section(cta=True, heading="Přidej se do klubu", quotes=True) %}
+{% macro club_video() %}
+  <lite-youtube class="video club-video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
+    <a href="https://www.youtube.com/watch?v=d5Uu1jhaaBg" target="_blank" rel="noopener noreferrer" class="lyt-playbtn" title="Přehrát představení klubu">
+      <span class="lyt-visually-hidden">Přehrát představení klubu</span>
+    </a>
+  </lite-youtube>
+{% endmacro %}
+
+
+{% macro club_section(cta=True, heading="Přidej se do klubu", aside="quotes") %}
 <h2>
   {{ heading }}
 </h2>
@@ -1283,7 +1292,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
   <strong>Bezpečné místo</strong>, které vítá každého a kde žádná otázka není hloupá.
   <strong>Pestrá parta</strong>, se kterou získáš kontakty v oboru a posuneš se.
 </p>
-<div class="club-section-columns{% if not quotes %} single{% endif %}">
+<div class="club-section-columns{% if not aside %} single{% endif %}">
 <div class="club-section-column club-section-column-left">
 <div class="numbers"><ul>
   {% set club_years = today.year - 2021 %}
@@ -1311,9 +1320,13 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
   </li>
 </ul></div>
 </div>
-{% if quotes %}
+{% if aside %}
 <div class="club-section-column club-section-column-right">
+{% if aside == "video" %}
+{{ club_video() }}
+{% else %}
 {{ club_section_testimonials() }}
+{% endif %}
 </div>
 {% endif %}
 </div>

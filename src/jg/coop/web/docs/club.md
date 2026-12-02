@@ -4,7 +4,7 @@ template: main_club.html
 description: Přidej se na junior.guru Discord! Jsme tvoje online programovací parta, skupina, fórum. Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáhat. Svoje programování nebo hledání práce posuneš o 1 % každý den.
 ---
 
-{% from 'macros.html' import blockquote_avatar, club_advice_section, club_events_section, club_interests_section, club_safety_section, img, lead, logos_list, markdown with context %}
+{% from 'macros.html' import blockquote_avatar, club_advice_section, club_events_section, club_interests_section, club_safety_section, club_video, img, lead, logos_list, markdown with context %}
 
 
 <!-- pro koho je JG: pro všechny kdo něco dělají s kódem -->
@@ -40,11 +40,7 @@ Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáha
 
 </div></div>
 <div class="masthead-column masthead-object-container">
-  <lite-youtube class="video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
-    <a href="https://www.youtube.com/watch?v=d5Uu1jhaaBg" target="_blank" rel="noopener noreferrer" class="lyt-playbtn" title="Přehrát představení klubu">
-      <span class="lyt-visually-hidden">Přehrát představení klubu</span>
-    </a>
-  </lite-youtube>
+{{ club_video() }}
 </div>
 </div></header>
 
