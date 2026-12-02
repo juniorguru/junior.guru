@@ -65,9 +65,8 @@
 }
 
 .club-section .blockquotes-roll {
-  padding: map.get($spacers, 2);
-  background: rgba($jg-white, .4);
-  border: 1px solid rgba($primary, .2);
+  padding: 0;
+  background: none;
 }
 
 .club-section .blockquote-content {
@@ -83,4 +82,3 @@
   display: block;
   margin-top: map.get($spacers, 2);
 }
-
