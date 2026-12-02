@@ -11,9 +11,11 @@
         <img class="thumbnail-image {{ image_fit }}" src="{{ images_dir }}/{{ image_path }}">
       </div>
       <div class="thumbnail-text">
-        <hgroup class="thumbnail-title">
+        <hgroup class="thumbnail-title{% if lead %} with-lead{% endif %}">
           <h1 class="thumbnail-heading
-            {%- if title|length > 150 %}
+            {%- if lead %}
+              {%- if title|length > 24 %} lead-long{% endif %}
+            {%- elif title|length > 150 %}
               looong
             {%- elif title|length > 100 %}
               long
@@ -22,6 +24,11 @@
             {%- endif %}">
             {{ title }}
           </h1>
+          {% if lead %}
+            <p class="thumbnail-lead">
+              {{ lead }}
+            </p>
+          {% endif %}
           {% if subheading %}
             <h2 class="thumbnail-subheading">
               {{ subheading }}

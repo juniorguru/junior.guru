@@ -73,6 +73,7 @@ def get_thumbnail_context(page: Page) -> dict:
     }.get(page.mainnav_name, "arrow-right-circle")
     return {
         "title": page.meta.get("thumbnail_title", page.meta["title"]),
+        "lead": page.meta.get("thumbnail_lead"),
         "image_path": page.meta.get("thumbnail_image_path", "chick-avatar.png"),
         "image_fit": page.meta.get("thumbnail_image_fit", "cover"),
         "background_color": (

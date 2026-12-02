@@ -86,6 +86,29 @@ html {
   font-size: 2.3rem;
 }
 
+// Big short title with a smaller sentence under it
+.thumbnail-title.with-lead {
+  gap: 1.5rem;
+}
+
+.thumbnail-title.with-lead .thumbnail-heading {
+  font-size: 4.4rem;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.thumbnail-title.with-lead .thumbnail-heading.lead-long {
+  font-size: 3.5rem;
+}
+
+.thumbnail-lead {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: .9;
+}
+
 .thumbnail-subheading {
   @extend .font-monospace;
   @extend .text-uppercase;
