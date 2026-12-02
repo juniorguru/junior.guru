@@ -14,13 +14,6 @@
     celkem tedy <strong>6 týdnů bez placení</strong>. Kartu nezadáváš.
   </p>
 </div>
-<div class="masthead-row">
-<div class="masthead-members"><span class="members">
-    {% for member in members|sample(8) %}
-      {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
-    {% endfor %}
-</span></div>
-</div>
 </div></div>
 <div class="masthead-column masthead-object-container">
 <div id="mesic-zdarma" class="student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
