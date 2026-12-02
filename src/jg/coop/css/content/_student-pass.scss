@@ -2,9 +2,6 @@
 
 // Card in the masthead, made to look like the GitHub profile form on the homepage
 .student-pass {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   width: 100%;
   min-height: 14rem;  // keeps the card from collapsing while verifying
   padding: map.get($spacers, 4);
