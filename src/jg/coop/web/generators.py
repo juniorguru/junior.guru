@@ -9,6 +9,7 @@ from mkdocs.utils.meta import get_data as parse_document
 from pydantic import BaseModel, ConfigDict
 
 from jg.coop.lib import loggers
+from jg.coop.lib.template_filters import with_s
 from jg.coop.lib.yaml import YAMLConfig
 from jg.coop.models.base import db
 from jg.coop.models.course_provider import CourseProvider
@@ -193,7 +194,7 @@ def generate_student_pass_pages() -> Generator[GeneratedDocument]:
 
 def build_student_pass_meta(name: str, slug: str) -> dict[str, Any]:
     return {
-        "title": f"Studuješ {name}? Máš měsíc v\u00a0klubu zdarma!",
+        "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma!",
         "description": (
             f"Studenti {name} mají v\u00a0klubu junior.guru "
             "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc zdarma."

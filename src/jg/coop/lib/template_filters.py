@@ -276,6 +276,12 @@ def nplurals(
     return suffix_3
 
 
+def with_s(name: str) -> str:
+    """Prepends the Czech preposition s, which becomes se before names starting with s"""
+    preposition = "se" if name[:1].lower() == "s" else "s"
+    return f"{preposition}\u00a0{name}"
+
+
 def hours(seconds: int) -> str:
     minutes = seconds / 60
     if minutes <= 10:

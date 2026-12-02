@@ -43,6 +43,7 @@ TEMPLATE_FILTERS = [
     "subnav",
     "thousands",
     "toc",
+    "with_s",
     "unwrap_webarchive_url",
 ]
 
