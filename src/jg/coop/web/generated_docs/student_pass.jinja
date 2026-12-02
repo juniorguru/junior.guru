@@ -76,21 +76,3 @@
 </div>
 {{ club_testimonials() }}
 </section>
-
-{#
-<section class="section">
-<h2>Můžeš si už hledat práci?</h2>
-
-{{ github_profile_form("student_pass") }}
-
-{{ jobs_inline(jobs, 4, jobs_url=pages|docs_url('jobs.jinja')|url) }}
-
-<p>Všechny nabídky najdeš na <a href="{{ pages|docs_url('jobs.jinja')|url }}">pracovním portálu</a>.</p>
-
-<div class="student-pass-organizers note">
-  <h2>Pro organizátory kurzu</h2>
-  <p>Chcete svým studentům dát měsíc v klubu zdarma? Stačí jim poslat tento odkaz, třeba s následujícím textem:</p>
-  <textarea class="student-pass-organizers-text" readonly rows="4" aria-label="Text pro studenty">Jako studenti {{ course_provider.name }} máte měsíc zdarma v klubu junior.guru, komunitě pro začátečníky v programování. Kromě dvou týdnů na vyzkoušení dostanete ještě měsíc navíc: {{ course_provider.student_pass_absolute_url }}</textarea>
-</div>
-</section>
-#}
