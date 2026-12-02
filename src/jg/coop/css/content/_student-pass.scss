@@ -17,7 +17,12 @@
   }
 }
 
-// The form again at the end of the page
+// The form again at the end of the page, with extra room around it
+.section.student-pass-section {
+  padding-top: 2 * $main-spacer;
+  padding-bottom: 2 * $main-spacer;
+}
+
 .student-pass-bottom {
   max-width: 36rem;
   margin: 0 auto;

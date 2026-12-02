@@ -64,13 +64,13 @@
 {{ club_section(cta=False, heading="Co je klub?", testimonials=True) }}
 </section></div>
 
-{{ club_interests_section() }}
-
-{{ club_events_section(limit=4) }}
-
 {{ club_safety_section(student_pass=True) }}
 
-<section class="section">
+{{ club_interests_section() }}
+
+{{ club_events_section(limit=4, all_button=False) }}
+
+<section class="section student-pass-section">
 <div class="student-pass-bottom">
 {{ student_pass_form('mesic-zdarma-dole') }}
 </div>

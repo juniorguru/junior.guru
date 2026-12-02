@@ -1080,7 +1080,7 @@ Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? 
 {% endmacro %}
 
 
-{% macro club_events_section(limit=8) %}
+{% macro club_events_section(limit=8, all_button=True) %}
 <div class="section-background blue-light"><section class="section">
 <h2>Užívej si přednášky pro začátečníky</h2>
 {% call lead() %}
@@ -1113,11 +1113,13 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
     ) }}
   {% endfor %}
 </div>
+{% if all_button %}
 <div class="text-center">
   <a class="btn btn-lg btn-outline-primary" href="{{ pages|docs_url('events.md')|url }}">
     Všechny akce
   </a>
 </div>
+{% endif %}
 </section></div>
 {% endmacro %}
 
