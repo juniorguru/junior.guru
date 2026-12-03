@@ -367,6 +367,6 @@
 {"month": "2026-12", "name": "subscription_types_sponsor", "count": 4}
 {"month": "2026-12", "name": "subscription_types_trial", "count": 2}
 {"month": "2026-12", "name": "subscription_types_yearly", "count": 24}
-{"month": "2026-12", "name": "subscriptions_quits", "count": 0}
+{"month": "2026-12", "name": "subscriptions_quits", "count": 1}
 {"month": "2026-12", "name": "subscriptions_signups", "count": 0}
-{"month": "2026-12", "name": "subscriptions_trials", "count": 0}
+{"month": "2026-12", "name": "subscriptions_trials", "count": 1}
