@@ -55,11 +55,14 @@ html {
   gap: 4rem;
 }
 
+// Same size as the main image when it's a logo
 .thumbnail-logo {
   display: block;
-  width: 30%;
+  width: 55%;
   height: auto;
+  max-height: 35vh;
   margin-right: 10%;
+  object-fit: contain;
 }
 
 .thumbnail-text {
