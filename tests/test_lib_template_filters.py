@@ -507,3 +507,17 @@ def test_bar_datasets_cycles_colors():
 )
 def test_with_s(name: str, expected: str):
     assert template_filters.with_s(name) == expected
+
+
+@pytest.mark.parametrize(
+    "url, expected",
+    [
+        ("stories/tomas-novak/", ("stories", "tomas-novak")),
+        ("/stories/tomas-novak/", ("stories", "tomas-novak")),
+        ("events/66/", ("events", "66")),
+        ("club/", ("club", None)),
+        ("", ("home", None)),
+    ],
+)
+def test_url_placement(url: str, expected: tuple[str, str | None]):
+    assert template_filters.url_placement(url) == expected

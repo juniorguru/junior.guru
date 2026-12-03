@@ -282,6 +282,18 @@ def with_s(name: str) -> str:
     return f"{preposition} {name}"
 
 
+def url_placement(url: str) -> tuple[str, str | None]:
+    """
+    Splits a page URL into its section and slug, which identify a placement
+
+    Links to the club from the page can use them as UTM source and content.
+    """
+    parts = [part for part in url.split("/") if part]
+    section = parts[0] if parts else "home"
+    slug = parts[-1] if len(parts) > 1 else None
+    return section, slug
+
+
 def hours(seconds: int) -> str:
     minutes = seconds / 60
     if minutes <= 10:

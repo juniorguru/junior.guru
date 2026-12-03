@@ -1,5 +1,5 @@
 {% extends 'main_subnav.html' %}
-{% from 'macros.html' import breadcrumbs with context %}
+{% from 'macros.html' import breadcrumbs, club_url with context %}
 
 
 {% block main %}
@@ -37,7 +37,8 @@
          K tomu pravidelné online akce a mnoho dalšího.
       </p>
       <div class="comments-actions">
-        <a class="comments-button" href="{{ pages|docs_url('club.md')|url }}">
+        {% set utm_source, utm_content = page.url|url_placement %}
+        <a class="comments-button" href="{{ club_url(utm_source, utm_content) }}">
           {{ 'discord'|icon }} Nakoukni do klubu
         </a>
         <div class="members comments-members" aria-hidden="true">

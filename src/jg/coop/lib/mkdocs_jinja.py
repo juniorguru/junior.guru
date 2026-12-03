@@ -45,6 +45,7 @@ TEMPLATE_FILTERS = [
     "toc",
     "with_s",
     "unwrap_webarchive_url",
+    "url_placement",
 ]
 
 TEMPLATE_GLOBALS = {
