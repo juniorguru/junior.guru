@@ -191,15 +191,12 @@ def generate_student_pass_pages() -> Generator[GeneratedDocument]:
                 course_provider.name,
                 course_provider.slug,
                 course_provider.logo_path,
-                course_provider.brand_color,
             ),
             content=(DOCS_DIR / "student_pass.jinja").read_text(),
         )
 
 
-def build_student_pass_meta(
-    name: str, slug: str, logo_path: str, brand_color: str
-) -> dict[str, Any]:
+def build_student_pass_meta(name: str, slug: str, logo_path: str) -> dict[str, Any]:
     return {
         "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma",
         "description": (
@@ -215,7 +212,6 @@ def build_student_pass_meta(
         "thumbnail_image_path": logo_path,
         "thumbnail_image_fit": "contain",
         "thumbnail_logo_path": "logo-bg.svg",
-        "thumbnail_background_color": brand_color,
         "thumbnail_button_link": None,
         "course_provider_slug": slug,
         "template": "main_club.html",
