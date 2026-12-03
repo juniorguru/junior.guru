@@ -49,7 +49,7 @@ html {
   object-fit: contain;
 }
 
-// The junior.guru logo under the main image, e.g. next to a partner's logo
+// The junior.guru logo above the main image, e.g. above a partner's logo
 .thumbnail-image-container:has(.thumbnail-logo) {
   flex-direction: column;
   gap: 4rem;
