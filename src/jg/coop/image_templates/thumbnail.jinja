@@ -9,6 +9,9 @@
     <main class="thumbnail-main">
       <div class="thumbnail-image-container">
         <img class="thumbnail-image {{ image_fit }}" src="{{ images_dir }}/{{ image_path }}">
+        {% if logo_path %}
+          <img class="thumbnail-logo" src="{{ images_dir }}/{{ logo_path }}">
+        {% endif %}
       </div>
       <div class="thumbnail-text">
         <hgroup class="thumbnail-title{% if lead %} with-lead{% endif %}">

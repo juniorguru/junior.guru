@@ -214,6 +214,7 @@ def build_student_pass_meta(
         "thumbnail_subheading": None,
         "thumbnail_image_path": logo_path,
         "thumbnail_image_fit": "contain",
+        "thumbnail_logo_path": "logo-bg.svg",
         "thumbnail_background_color": brand_color,
         "thumbnail_button_link": None,
         "course_provider_slug": slug,

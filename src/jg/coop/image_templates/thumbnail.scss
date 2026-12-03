@@ -49,6 +49,19 @@ html {
   object-fit: contain;
 }
 
+// The junior.guru logo under the main image, e.g. next to a partner's logo
+.thumbnail-image-container:has(.thumbnail-logo) {
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.thumbnail-logo {
+  display: block;
+  width: 30%;
+  height: auto;
+  margin-right: 10%;
+}
+
 .thumbnail-text {
   display: flex;
   flex-direction: column;

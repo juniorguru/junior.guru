@@ -43,6 +43,7 @@ def test_build_student_pass_meta():
         "thumbnail_subheading": None,
         "thumbnail_image_path": "logos/czechitas.svg",
         "thumbnail_image_fit": "contain",
+        "thumbnail_logo_path": "logo-bg.svg",
         "thumbnail_background_color": "#eb008b",
         "thumbnail_button_link": None,
         "course_provider_slug": "czechitas",
