@@ -279,7 +279,7 @@ def nplurals(
 def with_s(name: str) -> str:
     """Prepends the Czech preposition s, which becomes se before names starting with s"""
     preposition = "se" if name[:1].lower() == "s" else "s"
-    return f"{preposition}\u00a0{name}"
+    return f"{preposition} {name}"
 
 
 def hours(seconds: int) -> str:

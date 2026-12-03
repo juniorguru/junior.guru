@@ -91,7 +91,7 @@ def test_region_page_empty_state_suggests_remote(page: Page, jobs_page):
 
     empty = page.locator(".jobs-empty-listing")
     expect(empty).to_be_visible()
-    expect(empty.locator("a")).to_have_text("Na\u00a0dálku")
+    expect(empty.locator("a")).to_have_text("Na dálku")
     expect(empty.locator("a")).to_have_attribute("href", "/jobs/remote/")
     expect(page.locator(".jobs-empty")).to_be_hidden()
 

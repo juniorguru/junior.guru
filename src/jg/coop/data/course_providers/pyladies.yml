@@ -17,7 +17,7 @@ cz_business_id: 22746668
 
 # <p class="button-compartment">
 #   <a href="{{ pages|docs_url('club.md')|url }}" class="button">
-#     Přidej se&nbsp;k&nbsp;nám
+#     Přidej se k nám
 #   </a>
 # </p>
 
@@ -43,7 +43,7 @@ cz_business_id: 22746668
 
 # <p class="button-compartment button-compartment--row">
 #   <a class="button button--spaced" href="learn/">Jak začít programovat?</a>
-#   <!-- <a class="button button--secondary button--spaced" href="jobs/">Sežeň&nbsp;práci</a> -->
+#   <!-- <a class="button button--secondary button--spaced" href="jobs/">Sežeň práci</a> -->
 # </p>
 
 # #}
