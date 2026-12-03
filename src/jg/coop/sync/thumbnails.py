@@ -76,6 +76,7 @@ def get_thumbnail_context(page: Page) -> dict:
         "lead": page.meta.get("thumbnail_lead"),
         "image_path": page.meta.get("thumbnail_image_path", "chick-avatar.png"),
         "image_fit": page.meta.get("thumbnail_image_fit", "cover"),
+        "logo_path": page.meta.get("thumbnail_logo_path"),
         "background_color": (
             background_color := page.meta.get("thumbnail_background_color")
         ),
