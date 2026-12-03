@@ -198,15 +198,15 @@ def generate_student_pass_pages() -> Generator[GeneratedDocument]:
 
 def build_student_pass_meta(name: str, slug: str, logo_path: str) -> dict[str, Any]:
     return {
-        "title": f"Studuješ {with_s(name)}? Máš měsíc v\u00a0klubu zdarma",
+        "title": f"Studuješ {with_s(name)}? Máš měsíc v klubu zdarma",
         "description": (
-            f"Studenti {name} mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
-            "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
+            f"Studenti {name} mají v klubu junior.guru 6 týdnů bez placení: "
+            "kromě dvou týdnů na vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
-        "thumbnail_title": "Měsíc v\u00a0klubu zdarma!",
+        "thumbnail_title": "Měsíc v klubu zdarma!",
         "thumbnail_lead": (
-            f"Studuješ {with_s(name.replace(' ', '\u00a0'))}?\n"
-            "Klub na\u00a0junior.guru máš na\u00a06\u00a0týdnů bez placení"
+            f"Studuješ {with_s(name.replace(' ', ' '))}?\n"
+            "Klub na junior.guru máš na 6 týdnů bez placení"
         ),
         "thumbnail_subheading": None,
         "thumbnail_image_path": logo_path,

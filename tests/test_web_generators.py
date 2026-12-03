@@ -19,22 +19,19 @@ def test_build_listing_meta():
 def test_build_student_pass_meta_keeps_name_on_one_line_in_thumbnail():
     meta = build_student_pass_meta("Aj Ty v IT", "ajtyvit", "logos/ajtyvit.svg")
 
-    assert meta["thumbnail_lead"].startswith(
-        "Studuješ s\u00a0Aj\u00a0Ty\u00a0v\u00a0IT?\n"
-    )
+    assert meta["thumbnail_lead"].startswith("Studuješ s Aj Ty v IT?\n")
 
 
 def test_build_student_pass_meta():
     assert build_student_pass_meta("Czechitas", "czechitas", "logos/czechitas.svg") == {
-        "title": "Studuješ s\u00a0Czechitas? Máš měsíc v\u00a0klubu zdarma",
+        "title": "Studuješ s Czechitas? Máš měsíc v klubu zdarma",
         "description": (
-            "Studenti Czechitas mají v\u00a0klubu junior.guru 6\u00a0týdnů bez placení: "
-            "kromě dvou týdnů na\u00a0vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
+            "Studenti Czechitas mají v klubu junior.guru 6 týdnů bez placení: "
+            "kromě dvou týdnů na vyzkoušení ještě měsíc navíc. Kartu nezadáváš."
         ),
-        "thumbnail_title": "Měsíc v\u00a0klubu zdarma!",
+        "thumbnail_title": "Měsíc v klubu zdarma!",
         "thumbnail_lead": (
-            "Studuješ s\u00a0Czechitas?\n"
-            "Klub na\u00a0junior.guru máš na\u00a06\u00a0týdnů bez placení"
+            "Studuješ s Czechitas?\nKlub na junior.guru máš na 6 týdnů bez placení"
         ),
         "thumbnail_subheading": None,
         "thumbnail_image_path": "logos/czechitas.svg",

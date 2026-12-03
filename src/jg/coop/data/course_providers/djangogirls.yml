@@ -15,6 +15,6 @@ url: https://djangogirls.org/
 
 # <p class="button-compartment">
 #   <a href="{{ pages|docs_url('club.md')|url }}" class="button">
-#     Přidej se&nbsp;k&nbsp;nám
+#     Přidej se k nám
 #   </a>
 # </p>
