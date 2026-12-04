@@ -9,16 +9,15 @@ import click
 import httpx2
 from githubkit import GitHub
 from PIL import Image
-from tenacity import retry_if_exception_type
 
 from jg.coop.cli.sync import default_from_env, main as cli
 from jg.coop.lib import loggers
 from jg.coop.lib.cache import cache
 from jg.coop.lib.cli import async_command
+from jg.coop.lib.downloads import download_bytes
 from jg.coop.lib.github_avatars import download_github_avatar
 from jg.coop.lib.images import create_fallback_image
 from jg.coop.lib.location import locate_fuzzy
-from jg.coop.lib.retrying import retry
 from jg.coop.models.base import db
 from jg.coop.models.candidate import (
     Candidate,
@@ -169,7 +168,7 @@ async def main(
             for project_item in projects_items:
                 if thumbnail_url := project_item.pop("thumbnail_url", None):
                     logger.debug(f"Downloading project image: {thumbnail_url}")
-                    image_bytes = await download_image(client, thumbnail_url)
+                    image_bytes = await asyncio.to_thread(download_image, thumbnail_url)
                     image_path = project_images_path / Path(thumbnail_url).name
                     image_path.write_bytes(image_bytes)
                     thumbnail_path = str(image_path.relative_to(images_dir))
@@ -220,13 +219,9 @@ async def main(
             f.write(db_object.serialize())
 
 
-@cache(expire=timedelta(hours=1), ignore=(0,), tag="candidates-images")
-@retry(retry=retry_if_exception_type((httpx2.RequestError, httpx2.HTTPStatusError)))
-async def download_image(client: httpx2.AsyncClient, url: str) -> bytes:
-    logger.debug(f"Downloading image: {url}")
-    response = await client.get(url)
-    response.raise_for_status()
-    return response.content
+@cache(expire=timedelta(hours=1), tag="candidates-images")
+def download_image(url: str) -> bytes:
+    return download_bytes(url)
 
 
 def fetch_github_checks(
