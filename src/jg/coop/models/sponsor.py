@@ -106,7 +106,7 @@ class GitHubSponsor(BaseModel):
     slug = CharField(primary_key=True)
     name = CharField(null=True)
     url = CharField()
-    avatar_path = CharField()
+    avatar_path = CharField(null=True)
     is_active = BooleanField()
 
     @classmethod

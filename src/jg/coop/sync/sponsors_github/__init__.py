@@ -47,14 +47,12 @@ def main(github_api_key: str):
             sponsor_slug = node["sponsorEntity"]["login"]
             avatar_url = node["sponsorEntity"]["avatarUrl"]
 
-            logger.info(f"Downloading avatar {avatar_url}")
-            response = httpx2.get(avatar_url, follow_redirects=True, timeout=30)
-            response.raise_for_status()
-            image = Image.open(BytesIO(response.content))
-            image.thumbnail((AVATAR_SIZE_PX, AVATAR_SIZE_PX))
-            image_path = AVATARS_PATH / f"{sponsor_slug}.png"
-            image.save(image_path, "PNG")
-            avatar_path = str(image_path.relative_to(IMAGES_PATH))
+            if node["isActive"]:
+                image_path = AVATARS_PATH / f"{sponsor_slug}.png"
+                download_avatar(avatar_url, image_path)
+                avatar_path = str(image_path.relative_to(IMAGES_PATH))
+            else:
+                avatar_path = None
 
             logger.info(f"Saving GitHub sponsor {node['sponsorEntity']['login']}")
             GitHubSponsor.create(
@@ -66,3 +64,12 @@ def main(github_api_key: str):
             )
 
     logger.info(f"Saved {GitHubSponsor.count()} GitHub sponsors")
+
+
+def download_avatar(url: str, path: Path) -> None:
+    logger.info(f"Downloading avatar {url}")
+    response = httpx2.get(url, follow_redirects=True, timeout=30)
+    response.raise_for_status()
+    image = Image.open(BytesIO(response.content))
+    image.thumbnail((AVATAR_SIZE_PX, AVATAR_SIZE_PX))
+    image.save(path, "PNG")
