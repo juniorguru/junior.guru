@@ -14,8 +14,6 @@ from jg.coop.models.sponsor import GitHubSponsor
 
 SPONSORS_GQL = (Path(__file__).parent / "sponsors.gql").read_text()
 
-GITHUB_USERNAME = "juniorguru"
-
 GITHUB_PERSONAL_USERNAME = "honzajavorek"
 
 IMAGES_PATH = Path("src/jg/coop/images")
@@ -43,27 +41,30 @@ def main(github_api_key: str):
 
     with GitHub(github_api_key) as github:
         data = github.graphql(SPONSORS_GQL, {"login": GITHUB_PERSONAL_USERNAME})
-        for node in data["user"]["sponsorshipsAsMaintainer"]["nodes"]:
-            sponsor_slug = node["sponsorEntity"]["login"]
-            avatar_url = node["sponsorEntity"]["avatarUrl"]
 
-            if node["isActive"]:
-                image_path = AVATARS_PATH / f"{sponsor_slug}.png"
-                download_avatar(avatar_url, image_path)
-                avatar_path = str(image_path.relative_to(IMAGES_PATH))
-            else:
-                avatar_path = None
-
-            logger.info(f"Saving GitHub sponsor {node['sponsorEntity']['login']}")
-            GitHubSponsor.create(
-                slug=sponsor_slug,
-                name=node["sponsorEntity"]["name"],
-                url=node["sponsorEntity"]["url"],
-                avatar_path=avatar_path,
-                is_active=node["isActive"],
-            )
+    for sponsor in parse_sponsors(data):
+        avatar_url = sponsor.pop("avatar_url")
+        if sponsor["is_active"]:
+            image_path = AVATARS_PATH / f"{sponsor['slug']}.png"
+            download_avatar(avatar_url, image_path)
+            sponsor["avatar_path"] = str(image_path.relative_to(IMAGES_PATH))
+        logger.info(f"Saving GitHub sponsor {sponsor['slug']}")
+        GitHubSponsor.create(**sponsor)
 
     logger.info(f"Saved {GitHubSponsor.count()} GitHub sponsors")
+
+
+def parse_sponsors(data: dict) -> list[dict]:
+    return [
+        {
+            "slug": node["sponsorEntity"]["login"],
+            "name": node["sponsorEntity"]["name"],
+            "url": node["sponsorEntity"]["url"],
+            "avatar_url": node["sponsorEntity"]["avatarUrl"],
+            "is_active": node["isActive"],
+        }
+        for node in data["user"]["sponsorshipsAsMaintainer"]["nodes"]
+    ]
 
 
 def download_avatar(url: str, path: Path) -> None:
