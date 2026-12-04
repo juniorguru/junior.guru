@@ -1,3 +1,4 @@
+import asyncio
 from collections import defaultdict
 from datetime import date, timedelta
 from io import BytesIO
@@ -14,6 +15,7 @@ from jg.coop.cli.sync import default_from_env, main as cli
 from jg.coop.lib import loggers
 from jg.coop.lib.cache import cache
 from jg.coop.lib.cli import async_command
+from jg.coop.lib.github_avatars import download_github_avatar
 from jg.coop.lib.images import create_fallback_image
 from jg.coop.lib.location import locate_fuzzy
 from jg.coop.lib.retrying import retry
@@ -154,7 +156,9 @@ async def main(
                 )
             else:
                 logger.debug(f"Downloading avatar: {candidate.avatar_url}")
-                image_bytes = await download_image(client, candidate.avatar_url)
+                image_bytes = await asyncio.to_thread(
+                    download_github_avatar, candidate.avatar_url
+                )
                 image = Image.open(BytesIO(image_bytes))
                 image = image.resize((avatar_size_px, avatar_size_px))
                 image.save(avatar_path, **IMAGE_SAVE_OPTIONS)

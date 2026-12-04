@@ -2,12 +2,12 @@ from io import BytesIO
 from pathlib import Path
 
 import click
-import httpx2
 from githubkit import GitHub
 from PIL import Image
 
 from jg.coop.cli.sync import default_from_env, main as cli
 from jg.coop.lib import loggers
+from jg.coop.lib.github_avatars import download_github_avatar
 from jg.coop.models.base import db
 from jg.coop.models.sponsor import GitHubSponsor
 
@@ -68,8 +68,6 @@ def main(github_api_key: str):
 
 def download_avatar(url: str, path: Path) -> None:
     logger.info(f"Downloading avatar {url}")
-    response = httpx2.get(url, follow_redirects=True, timeout=30)
-    response.raise_for_status()
-    image = Image.open(BytesIO(response.content))
+    image = Image.open(BytesIO(download_github_avatar(url)))
     image.thumbnail((AVATAR_SIZE_PX, AVATAR_SIZE_PX))
     image.save(path, "PNG")
