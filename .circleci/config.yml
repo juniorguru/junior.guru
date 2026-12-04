@@ -366,8 +366,25 @@ jobs:
       - install-dependencies
       - run: uv run jg check-sponsors
 
+  probe:
+    executor: python-js
+    steps:
+      - checkout
+      - run:
+          name: Probe GitHub avatars through Apify
+          command: uv run --no-project --with httpx2 python .circleci/probe_avatars.py
+
 workflows:
+  probe:
+    when:
+      equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
+    jobs:
+      - probe
+
   push:
+    when:
+      not:
+        equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
     jobs:
       - install
       - test:
