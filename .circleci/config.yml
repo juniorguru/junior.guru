@@ -382,7 +382,10 @@ jobs:
 
 workflows:
   probe:
-    when: << pipeline.parameters.probe >>
+    when:
+      or:
+        - << pipeline.parameters.probe >>
+        - equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
     jobs:
       - probe
 
