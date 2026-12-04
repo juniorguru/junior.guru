@@ -374,12 +374,14 @@ jobs:
   probe:
     executor: python-js
     resource_class: large
-    parallelism: 8
+    parallelism: 2
     steps:
-      - checkout
+      - attach_workspace:
+          at: "~"
+      - install-dependencies
       - run:
           name: Probe GitHub avatars
-          command: uv run --no-project --with httpx2 python .circleci/probe_avatars.py
+          command: uv run python .circleci/probe_avatars.py
 
 workflows:
   probe:
@@ -388,7 +390,10 @@ workflows:
         - << pipeline.parameters.probe >>
         - equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
     jobs:
-      - probe
+      - install
+      - probe:
+          requires:
+            - install
 
   push:
     when:

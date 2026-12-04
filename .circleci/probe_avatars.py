@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 import httpx2
+from githubkit import GitHub
 
 
 URLS = [
@@ -61,6 +62,15 @@ def main() -> None:
         for url in URLS:
             print(f"{fetch(url)}  {url}")
             time.sleep(0.5)
+
+    print("\n## like the sync: GraphQL first, then avatarUrl from the response")
+    gql = open("src/jg/coop/sync/sponsors_github/sponsors.gql").read()
+    with GitHub(os.environ["GITHUB_API_KEY"]) as github:
+        data = github.graphql(gql, {"login": "honzajavorek"})
+        for node in data["user"]["sponsorshipsAsMaintainer"]["nodes"]:
+            entity = node["sponsorEntity"]
+            url = entity["avatarUrl"]
+            print(f"{fetch_httpx2(url)}  {entity['login']} active={node['isActive']}  {url}")
 
     print("\n## httpx2 default UA, failing URL repeated with 5s delay")
     for _ in range(3):
