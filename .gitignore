@@ -91,8 +91,6 @@ google_service_account.json
 /src/jg/coop/images/avatars-candidates/*.webp
 /src/jg/coop/images/avatars-club/*.png
 /src/jg/coop/images/avatars-club/*.webp
-/src/jg/coop/images/avatars-sponsors/*.png
-/src/jg/coop/images/avatars-sponsors/*.webp
 /src/jg/coop/images/logos-jobs/*.png
 /src/jg/coop/images/logos-jobs/*.webp
 /src/jg/coop/images/posters-events/*.png
