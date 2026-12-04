@@ -15,6 +15,7 @@ USER_IDS = [269203534, 659610, 47515, 52129129, 85315909, 7804468]
 def main() -> None:
     token = os.environ["APIFY_API_KEY"]
     sizes = iter(random.sample(range(100, 460), 100))
+    failures = 0
     for user_id in USER_IDS:
         url = f"https://avatars.githubusercontent.com/u/{user_id}?s={next(sizes)}&v=4"
         direct = httpx2.get(url, timeout=30)
@@ -35,10 +36,14 @@ def main() -> None:
                     f"{len(response.content)}B magic={magic!r} "
                     f"{time.monotonic() - start:.1f}s"
                 )
-                if response.status_code != 200:
+                if response.status_code != 200 or magic[:2] not in (b"\xff\xd8", b"\x89P"):
+                    failures += 1
                     print(f"    body: {response.text[:300]!r}")
             except httpx2.HTTPError as e:
+                failures += 1
                 print(f"  {host}: ERROR {e!r}")
+    if failures:
+        raise SystemExit(f"{failures} failures")
 
 
 if __name__ == "__main__":
