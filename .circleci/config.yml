@@ -1,5 +1,10 @@
 version: 2.1
 
+parameters:
+  probe:
+    type: boolean
+    default: false
+
 executors:
   python-js:
     docker:
@@ -366,8 +371,31 @@ jobs:
       - install-dependencies
       - run: uv run jg check-sponsors
 
+  probe:
+    executor: python-js
+    resource_class: large
+    parallelism: 2
+    steps:
+      - checkout
+      - run:
+          name: Probe GitHub avatars
+          command: uv run --no-project --with httpx2 python .circleci/probe_avatars.py
+
 workflows:
+  probe:
+    when:
+      or:
+        - << pipeline.parameters.probe >>
+        - equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
+    jobs:
+      - probe
+
   push:
+    when:
+      and:
+        - not: << pipeline.parameters.probe >>
+        - not:
+            equal: [claude/exciting-curie-xgygxb, << pipeline.git.branch >>]
     jobs:
       - install
       - test:
