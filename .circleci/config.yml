@@ -373,7 +373,8 @@ jobs:
 
   probe:
     executor: python-js
-    parallelism: 4
+    resource_class: large
+    parallelism: 8
     steps:
       - checkout
       - run:
