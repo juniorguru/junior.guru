@@ -359,7 +359,7 @@
 {"month": "2026-11", "name": "subscriptions_trials", "count": 12}
 {"month": "2026-12", "name": "members", "count": 186}
 {"month": "2026-12", "name": "members_f", "count": 80}
-{"month": "2026-12", "name": "mrr_individuals", "count": 3849}
+{"month": "2026-12", "name": "mrr_individuals", "count": 4048}
 {"month": "2026-12", "name": "subscription_types_finaid", "count": 3}
 {"month": "2026-12", "name": "subscription_types_free", "count": 57}
 {"month": "2026-12", "name": "subscription_types_monthly", "count": 77}
