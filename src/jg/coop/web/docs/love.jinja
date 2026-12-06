@@ -132,7 +132,7 @@ thumbnail_button_icon: heart
   <p class="offer-card-footer">
     <a class="btn btn-success" href="mailto:{{ brand.CONTACT_EMAIL }}">
       {{ 'envelope-fill'|icon }}
-      Napiš na {{ brand.CONTACT_EMAIL }}
+      Napiš na <span>{{ brand.CONTACT_EMAIL }}</span>
     </a>
     {% set sponsors_total_count = sponsors|length + sponsors_past|length %}
     <small>
