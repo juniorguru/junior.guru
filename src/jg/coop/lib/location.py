@@ -117,7 +117,7 @@ REGIONS = sorted(
 REGION_ABBREVIATIONS = {
     "Banská Bystrica": "BB",
     "Bratislava": "BA",
-    "Brno": "BR",
+    "Brno": "BRN",
     "České Budějovice": "CB",
     "Hradec Králové": "HK",
     "Jihlava": "JI",

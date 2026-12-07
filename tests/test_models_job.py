@@ -119,7 +119,7 @@ def location(region: str) -> dict:
     [
         ([], False, "Analytics Engineer"),
         (["Praha"], False, "Analytics Engineer · PHA"),
-        (["Praha", "Brno"], False, "Analytics Engineer · BR, PHA"),
+        (["Praha", "Brno"], False, "Analytics Engineer · BRN, PHA"),
         ([], True, "Analytics Engineer · remote"),
         (["Košice", "Bratislava"], True, "Analytics Engineer · BA, KE, remote"),
     ],
@@ -142,4 +142,4 @@ def test_thread_name_shortens_title_to_fit_locations():
     )
 
     assert len(job.thread_name) <= THREAD_NAME_MAX_LENGTH
-    assert job.thread_name.endswith("… · BR, PHA, remote")
+    assert job.thread_name.endswith("… · BRN, PHA, remote")
