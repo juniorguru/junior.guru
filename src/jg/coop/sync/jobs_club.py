@@ -25,7 +25,6 @@ MAX_FORUM_TAGS = 5
 
 JOB_DESCRIPTION_MAX_LENGTH = 1500
 
-
 IMAGES_DIR = Path("src/jg/coop/images")
 
 
