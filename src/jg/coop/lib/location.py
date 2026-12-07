@@ -126,7 +126,7 @@ REGION_ABBREVIATIONS = {
     "Liberec": "LB",
     "Nitra": "NR",
     "Olomouc": "OL",
-    "Ostrava": "OV",
+    "Ostrava": "OVA",
     "Pardubice": "PU",
     "Plzeň": "PL",
     "Praha": "PHA",
