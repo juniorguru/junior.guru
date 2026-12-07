@@ -112,6 +112,32 @@ REGIONS = sorted(
     key=czech_sort.key,
 )
 
+# Abbreviations are based on the old Czechoslovak license plates,
+# see https://cs.wikipedia.org/wiki/St%C3%A1tn%C3%AD_pozn%C3%A1vac%C3%AD_zna%C4%8Dky_v_%C4%8Ceskoslovensku
+REGION_ABBREVIATIONS = {
+    "Banská Bystrica": "BB",
+    "Bratislava": "BA",
+    "Brno": "BR",
+    "České Budějovice": "CB",
+    "Hradec Králové": "HK",
+    "Jihlava": "JI",
+    "Karlovy Vary": "KV",
+    "Košice": "KE",
+    "Liberec": "LB",
+    "Nitra": "NR",
+    "Olomouc": "OL",
+    "Ostrava": "OV",
+    "Pardubice": "PU",
+    "Plzeň": "PL",
+    "Praha": "PHA",
+    "Prešov": "PO",
+    "Trenčín": "TN",
+    "Trnava": "TT",
+    "Ústí nad Labem": "UL",
+    "Zlín": "ZL",
+    "Žilina": "ZA",
+}
+
 ZIP_CODE_RE = re.compile(r"\b\d{3} ?\d{2}\b")
 
 REGION_RE = re.compile(r"\bkraj\b", re.IGNORECASE)

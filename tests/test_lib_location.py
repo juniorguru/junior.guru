@@ -1,6 +1,8 @@
 import pytest
 
 from jg.coop.lib.location import (
+    REGION_ABBREVIATIONS,
+    REGIONS,
     Location,
     ResponseCountry,
     ResponseRegion,
@@ -415,3 +417,11 @@ def test_split_locations(location_raw, expected):
 )
 def test_get_place_names(locations_raw, expected):
     assert get_place_names(locations_raw) == expected
+
+
+def test_region_abbreviations_cover_all_regions():
+    assert set(REGION_ABBREVIATIONS) == set(REGIONS)
+
+
+def test_region_abbreviations_are_unique():
+    assert len(set(REGION_ABBREVIATIONS.values())) == len(REGION_ABBREVIATIONS)

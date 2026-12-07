@@ -25,7 +25,7 @@ from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 from jg.coop.lib import charts
 from jg.coop.lib.discord_markdown import to_discord_markdown
 from jg.coop.lib.job_urls import url_to_id
-from jg.coop.lib.location import Location, repr_locations
+from jg.coop.lib.location import REGION_ABBREVIATIONS, Location, repr_locations
 from jg.coop.lib.text import get_tag_slug
 from jg.coop.models.base import BaseModel, JSONField
 from jg.coop.models.club import ClubUser
@@ -34,6 +34,8 @@ from jg.coop.models.club import ClubUser
 JOB_EXPIRED_SOON_DAYS = 10
 
 REMOTE_TAG_SLUG = "remote"
+
+THREAD_NAME_MAX_LENGTH = 100
 
 
 class TagType(StrEnum):
@@ -293,6 +295,16 @@ class ListedJob(BaseModel):
     @property
     def title_short(self) -> str:
         return textwrap.shorten(self.title, 90, placeholder="…")
+
+    @property
+    def thread_name(self) -> str:
+        """Discord forum search only looks into thread names, so locations must be there"""
+        locations = sorted(REGION_ABBREVIATIONS[region] for region in self.regions)
+        if self.remote:
+            locations.append("remote")
+        suffix = f" · {', '.join(locations)}" if locations else ""
+        width = THREAD_NAME_MAX_LENGTH - len(suffix)
+        return textwrap.shorten(self.title, width, placeholder="…") + suffix
 
     @property
     def initial(self) -> str | None:
