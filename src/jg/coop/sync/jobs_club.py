@@ -1,4 +1,5 @@
 import asyncio
+import textwrap
 from datetime import date, timedelta
 from enum import StrEnum
 from pathlib import Path
@@ -24,6 +25,35 @@ JOBS_REPEATING_PERIOD_DAYS = 30
 MAX_FORUM_TAGS = 5
 
 JOB_DESCRIPTION_MAX_LENGTH = 1500
+
+THREAD_NAME_MAX_LENGTH = 100
+
+# Discord forum search only looks into thread names, so locations must be there
+# to be searchable. Abbreviations are based on the old Czechoslovak license plates,
+# see https://cs.wikipedia.org/wiki/St%C3%A1tn%C3%AD_pozn%C3%A1vac%C3%AD_zna%C4%8Dky_v_%C4%8Ceskoslovensku
+REGION_ABBREVIATIONS = {
+    "Banská Bystrica": "BB",
+    "Bratislava": "BA",
+    "Brno": "BR",
+    "České Budějovice": "CB",
+    "Hradec Králové": "HK",
+    "Jihlava": "JI",
+    "Karlovy Vary": "KV",
+    "Košice": "KE",
+    "Liberec": "LB",
+    "Nitra": "NR",
+    "Olomouc": "OL",
+    "Ostrava": "OV",
+    "Pardubice": "PU",
+    "Plzeň": "PL",
+    "Praha": "PHA",
+    "Prešov": "PO",
+    "Trenčín": "TN",
+    "Trnava": "TT",
+    "Ústí nad Labem": "UL",
+    "Zlín": "ZL",
+    "Žilina": "ZA",
+}
 
 IMAGES_DIR = Path("src/jg/coop/images")
 
@@ -171,6 +201,21 @@ async def sync_jobs(client: ClubClient, channel_id: int):
             raise ValueError(f"Too many tags: {[tag.name for tag in forum_tags]}")
         job.discord_url = await create_thread(channel, job, forum_tags)
         job.save()
+
+
+def get_thread_name(title: str, regions: list[str], remote: bool) -> str:
+    locations = sorted(
+        REGION_ABBREVIATIONS[region]
+        for region in regions
+        if region in REGION_ABBREVIATIONS
+    )
+    if remote:
+        locations.append("remote")
+    if not locations:
+        return textwrap.shorten(title, THREAD_NAME_MAX_LENGTH, placeholder="…")
+    suffix = f" · {', '.join(locations)}"
+    width = THREAD_NAME_MAX_LENGTH - len(suffix)
+    return textwrap.shorten(title, width, placeholder="…") + suffix
 
 
 def get_forum_tags(
@@ -386,7 +431,7 @@ async def prepare_thread_params(job: ListedJob) -> dict:
         embeds.append(reason_embed)
 
     return {
-        "name": job.title_short,
+        "name": get_thread_name(job.title, job.regions, job.remote),
         "content": content,
         "files": files,
         "embeds": embeds,

@@ -2,11 +2,15 @@ from collections import namedtuple
 
 import pytest
 
+from jg.coop.lib.location import REGIONS
 from jg.coop.sync.jobs_club import (
+    REGION_ABBREVIATIONS,
     TAGS_MAPPING,
+    THREAD_NAME_MAX_LENGTH,
     ForumTagName,
     get_company_web_name,
     get_forum_tags,
+    get_thread_name,
 )
 
 
@@ -220,3 +224,37 @@ def test_get_forum_tags_outputs_max_tags(
         )
         == expected
     )
+
+
+def test_region_abbreviations_cover_all_regions():
+    assert set(REGION_ABBREVIATIONS) == set(REGIONS)
+
+
+def test_region_abbreviations_are_unique():
+    assert len(set(REGION_ABBREVIATIONS.values())) == len(REGION_ABBREVIATIONS)
+
+
+@pytest.mark.parametrize(
+    "regions, remote, expected",
+    [
+        ([], False, "Analytics Engineer"),
+        (["Praha"], False, "Analytics Engineer · PHA"),
+        (["Brno", "Praha"], False, "Analytics Engineer · BR, PHA"),
+        ([], True, "Analytics Engineer · remote"),
+        (["Košice", "Bratislava"], True, "Analytics Engineer · BA, KE, remote"),
+    ],
+)
+def test_get_thread_name(regions: list[str], remote: bool, expected: str):
+    assert get_thread_name("Analytics Engineer", regions, remote) == expected
+
+
+def test_get_thread_name_shortens_title_to_fit_locations():
+    title = " ".join(["Junior"] * 30)
+    name = get_thread_name(title, ["Praha", "Brno"], True)
+
+    assert len(name) <= THREAD_NAME_MAX_LENGTH
+    assert name.endswith("… · BR, PHA, remote")
+
+
+def test_get_thread_name_ignores_unknown_regions():
+    assert get_thread_name("Tester", ["Vídeň"], False) == "Tester"
