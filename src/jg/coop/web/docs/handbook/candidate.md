@@ -1646,4 +1646,32 @@ každopádně, můj závěr z tohoto hledání práce je, že je to opravdu nep�
 ---
 
 
+--- https://discord.com/channels/769966886598737931/789107031939481641/1566971131028840479
+Vidím asi 4 možnosti a každý si může vybrat, kde to na tý škále bude hrát nebo kde se vidí.
+
+1. Idealistický přístup: „takový hry nehraju“, pro ty kdo preferují autenticitu a otevřenost před přizpůsobováním se nesmyslným pravidlům hry. Stojí to příležitosti, ale možná tak líp najde prostředí, ve kterém se bude cítit dobře.
+2. Konformní přístup: „tak to je, budu hrát podle pravidel“, ten přijímá systém tak jak je (nebo jak ho vidí) i když ví, že to není ok a hraje divadlo dle očekávání. Jaký lidi asi v takový firmě především potká a jaký to má důsledky na to, jak to tam funguje?
+3. Pak je něco jako kombinace, praktický idealismus: „znám očekávání, ale budu hrát po svým.“ Například místo pár hodin čtení si o SQL a předstírání znalostí, který reálně nemá (ne prakticky použitelný), tak ukázat, že tuší co to je, že má zájem, jen to nebylo potřeba (např.) a jak rychle se podobný technologie naučil v minulosti.
+4. A když už je tu hra, tak se dá hrát podle pravidel nebo taky pořádně machiavelisticky 😈 aneb: „znám systém a využiju jeho slabin.“ najít mezery v pravidlech, manipulovat, blafovat na maximum atd.
+
+Jak by řekla teta Kateřina ze Saturnina
+- Každému, co jeho jest.
+- Kdo chce kam, pomozme mu tam.
+- Každý svého štěstí strůjcem.
+---
+
+
+--- https://discord.com/channels/769966886598737931/789107031939481641/1566842784860868669
+Já ještě zmíním, že firmy často nastavují plat podle dojmů z pohovorů, takže je to jedinečná šance, jak ho co nejvíce ovlivnit. Často mají nastavená rozpětí, ale přesnou částku pak navrhnou podle dojmů. Takže se podle mě rozhodně vyplatí připravovat. 
+
+Dřív takový přetlak na trhu nebyl, ale v dnešní době podle mě člověk beze přípravy nemá šanci něco si najít. 
+
+Na pohovorech se firmy často ptají na věci, které s prací nijak nesouvisí a je třeba to akceptovat, it is what it is. Holt se člověk to naučí, aby dostal práci, ať se mu to líbí či ne. 
+
+A taky je třeba se připravit na to, že většina pohovorů statisticky dopadne neúspěšně a to je taky v pohodě. Ty firmy jsou za to placené, já bohužel ne, ale beru to jako procvičování mých znalostí a schopností zdarma. A vůbec bych to nebrala osobně a ani nějak vážně, je to prostě jako přijímačky na výšku, člověk se učí, aby se někam dostal a když se dostane, pak ta práce bude mnohem snažší. 
+
+V dnešní době je hlavně důležité pořád procvičovat ty věci průběžně a občas sportovně někam zajít na pohovor jen tak a pořád se udržovat fit, protože člověk nikdy neví, kdy znovu bude hledat práci. Na druhou stranu je supr, že se člověk může naučit i věci, se kterými nemá praktické zkušenosti a všechno si to může osvojit sám.
+---
+
+
 #} -->

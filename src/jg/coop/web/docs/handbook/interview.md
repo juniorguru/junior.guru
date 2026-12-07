@@ -1259,4 +1259,9 @@ Tak treba to tady nekomu jako mne trochu pomuze ujasnit si svuj pristup k AI.
 ---
 
 
+--- https://discord.com/channels/769966886598737931/789107031939481641/1572279517391757385
+mám se sebevědomým projevem také problém nebo obecně s tím dělat nějaký dobrý dojem, proto jsem si pohovory (online) nahrávala a pak je dávala analyzovat ai, aby to zhodnotila a na tohle mi právě upozorňovala, že se shazuju, umenšuju co vím a zveličuju a upozorňuju sama na svoje nedostatky 😄
+---
+
+
 #} -->

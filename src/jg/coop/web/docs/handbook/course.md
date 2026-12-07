@@ -1125,4 +1125,16 @@ free kurzy o AI, pokud někdo prozkoumáte, dejte vědět jaký to je https://bl
 ---
 
 
+--- https://discord.com/channels/769966886598737931/806621830383271937/1577813129474089081
+Ve škole na předmět Počítačové sítě nám bylo doporučeno Cisco Networking Academy https://www.netacad.com/
+přijde mi to hrozně fajn.. v programu Cisco Packet Tracer se dá krásně simulovat zapojení routerů, switchů, koncových uživatelů v síti jak doma, tak třeba ve firmách i ve městech. Některé kurzy jsou zdarma, nekteré pak placené.. ale i ty zdarma určitě stojí za to 👍  průběžně jsou testíky na ověření znalostí a úkoly do toho Packet Traceru. Tak jen takový tip, pokud by tu někoho zajímaly sítě apod. 🙂
+---
+
+
+--- https://discord.com/channels/769966886598737931/788832177135026197/1572249540185165866
+>  Computer science from Carnegie Mellon. Free, online, at your pace. 
+https://www.cs.cmu.edu/learn/
+---
+
+
 #} -->

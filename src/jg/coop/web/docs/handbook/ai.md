@@ -823,4 +823,26 @@ Přeposílám od známého, jen jsem to zatím proletěl. Prý dobrý manuál pr
 ---
 
 
+--- https://discord.com/channels/769966886598737931/1401948283361955940/1569115436140732672
+Na základě téhle diskuze v <#806215364379148348> odpovídám tady, ať je v tom pořádek. 🙂
+
+Za mě ten hlavní rozdíl je, jak moc ti záleží na tom výsledném kódu a jeho udržitelnosti. Je to škála, není to true-false. Pokud su engineer, tak bych měl mít v repertoáru obojí - na prototypy se budu pohybovat na škále spíš blíž vibecodingu, ale čím kritičtější je to projekt, tím důležitější jsou kontroly a kvalita. Ale ani kritické věci (jako kardiostimulátory atd.) neznamenají, že nemůžu vůbec používat AI a vajbit, jen se to nedostává do produkčního kódu, ale může to být hromada výpomoci kolem. Skvěle o tom mluvil Theo v tomhle videu: https://www.youtube.com/watch?v=434cG4g5KLE.
+---
+
+
+--- https://discord.com/channels/769966886598737931/1401948283361955940/1566077760840015903
+Zaujímavá diskusia. Jedna vec ktorú tu ale vnímam pri obhajovaní potreby učiť sa písať kód je, že tým, že my sme sa cez písanie kódu naučili veľa užitočných vecí, ktoré dnes aj popri AI utilizujeme tak učenie sa písanie kódu je dôležité. Myslím si, že primárne sú dôležité skôr práve tie veci, ktoré sme sa cez písanie kódu naučili. Ale písanie kódu nie je exkluzívna metóda ako sa ich naučiť. Dokonca by som si dovolil polemizovať aj samotný fakt, že sme sa to naučili tým, že sme písali kód. Väčšinu vecí sme sa naučili tým, že sme niečo tvorili a premýšľali nad tým čo tvoríme. S AI sa mení ten proces ako tvoríme a kedy nad vecami premýšľame ale nie samotné získavanie skúseností. A na rovinu si povedzme, že táto fáza získavania vedomostí nad rámec napísania kódu bola vždy voliteľná a dnes sa to podľa mňa u veľa "seniorných" programátorov dosť ukazuje pri tom samotnom prechode na využívanie AI pri programovaní.
+
+Na druhej strane vnímam potrebu tvoriť si nejaké metódy ako pracovať s "chybou" alebo inak povedané ako si tvoriť nejakú istotu v to čo tvorím. Dlhú dobu sme si mysleli, že potreba "čítať kód" bude plynúť z toho, že ten kód nikdy nebude dokonalý a vo výsledku jediná cesta ako tu istotu získať bude, že si ten kód prečítame a zasiahneme. Myslím si, že dnes sa tá karta už úplne obrátila. AI píše lepší kód než väčšina programátorov a s novými modelmi rastie tá hranica, na ako komplexnom kóde dokáže AI spoľahlivo pracovať. To že dnes máme pocit, že bude potrebné aby programátor riešil nejakú architektúru je podľa mňa iba stav dočasný, u drtivej väčšiny komerčného SW za chvíľu AI zvládne aj väčšinu týchto úloh oveľa lepšie. To ako dnes získavame istotu v generovaný SW je nejaké naše nastavenie vecí okolo - že máme statické systémy ktoré kód kontrolujú, ďalších agentov ktoré kód kontrolujú atď. To je to čo tu aj <@442003355653636107> popisuje ako nejakú "prácu s AI" a tými vecami okolo. Myslím si, že to bude kľúčová schopnosť pre prácu na komplexnejších projektoch.
+---
+
+
+--- https://discord.com/channels/769966886598737931/1401948283361955940/1566077768817709127
+ㅤ
+Nejaký priestor pre špecialistov určite vždy ostane, myslím si ale, že generalisti ťahajú za dlhší koniec provazu. A to nemyslím iba v zmysle technických znalostí ale schopností všeobecne. Kombinácia schopnosti adaptovať sa, širokých technických skúseností, skúseností získaných postupným učením sa, schopnosť komunikovať, nejaký cit (alebo "taste") pre to, čo niekam patrí alebo nepatrí a ďalšie kvantum schopností bude tvoriť základ pre budúcich programátorov. Rovnako si ale myslím, že profil budúcich programátorov sa začne postupne posúvať pretože ten set vlastností sa proste mení. Neprekvapilo by ma ani, keby ľudia, ktorý nikdy nenapísali riadok kódu nezaťažený problémami starého sveta boli za pár rokov oveľa atraktívnejšími kandidátmi. Na druhej strane, je obrovský rozdiel niečo tvoriť na zelenej lúke bez obmedzenia a niečo úplne iné v prostredí a vo firmách, kde už si nejakú bagáž z minulosti nesieme so sebou. Tam sa stretáva starý a nový svet kde vidím obrovský priestor pre ľudí zo starého svetá ktorý sa dokážu prispôsobiť svetu novému - u týchto ľudí si zároveň myslím, že na tom celom "zarobia" úplne najviac pretože ich je konečné množstvo a nových ľudí, ktorý by najprv 5 rokov písali kód bez AI a potom "objavili" AI asi veľa pribúdať nebude. Ale rozhodne si nemyslím, že ich prácou bude práve písanie kódu.
+
+A čo to znamená pre aktuálnych a budúcich juniorov asi nikto moc nemá šajn, kľúčové podľa mňa ostáva tvoriť, hrať sa s tým, vystavovať sa tým veciam, byť zvedavý a myslím si, že ľudia ktorý možno nevedia na 100%, že je to správna cesta ale niekam sa proste vydajú tak robia viac ako 95% ostatných, ktorý čakajú na mieste až im niekto povie, čo je ta správna cesta. A to si myslím, že bola vždy silná stránka junior.guru.
+---
+
+
 #} -->
