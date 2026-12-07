@@ -386,7 +386,7 @@ async def prepare_thread_params(job: ListedJob) -> dict:
         embeds.append(reason_embed)
 
     return {
-        "name": job.title_short,
+        "name": job.thread_name,
         "content": content,
         "files": files,
         "embeds": embeds,

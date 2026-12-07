@@ -4,7 +4,14 @@ from datetime import date
 import pytest
 
 from jg.coop.models.base import SqliteDatabase
-from jg.coop.models.job import JobTag, ListedJob, Tag, TagType, group_tags_by_type
+from jg.coop.models.job import (
+    THREAD_NAME_MAX_LENGTH,
+    JobTag,
+    ListedJob,
+    Tag,
+    TagType,
+    group_tags_by_type,
+)
 
 from testing_utils import prepare_test_db
 
@@ -101,3 +108,38 @@ def test_group_tags_by_type():
             Tag(slug="java", type=TagType.TECHNOLOGY),
         ],
     }
+
+
+def location(region: str) -> dict:
+    return {"raw": region, "place": region, "region": region, "country_code": "CZ"}
+
+
+@pytest.mark.parametrize(
+    "regions, remote, expected",
+    [
+        ([], False, "Analytics Engineer"),
+        (["Praha"], False, "Analytics Engineer · PHA"),
+        (["Praha", "Brno"], False, "Analytics Engineer · BRN, PHA"),
+        ([], True, "Analytics Engineer · remote"),
+        (["Košice", "Bratislava"], True, "Analytics Engineer · BA, KE, remote"),
+    ],
+)
+def test_thread_name(regions: list[str], remote: bool, expected: str):
+    job = ListedJob(
+        title="Analytics Engineer",
+        locations=[location(region) for region in regions],
+        remote=remote,
+    )
+
+    assert job.thread_name == expected
+
+
+def test_thread_name_shortens_title_to_fit_locations():
+    job = ListedJob(
+        title=" ".join(["Junior"] * 30),
+        locations=[location("Praha"), location("Brno")],
+        remote=True,
+    )
+
+    assert len(job.thread_name) <= THREAD_NAME_MAX_LENGTH
+    assert job.thread_name.endswith("… · BRN, PHA, remote")
