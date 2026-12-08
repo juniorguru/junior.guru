@@ -43,21 +43,18 @@ def run(
     return list(run.dataset().iterate_items())
 
 
+@cache(expire=timedelta(hours=20), tag="apify")
 def fetch_data(
     actor_name: str,
     token: str | None = None,
     raise_if_missing: bool = True,
 ) -> list[dict]:
-    """Returns items of the last successful run of given actor
-
-    The lookup of the last run is never cached, so that a new run is always
-    picked up. Items are cached by dataset ID, because a dataset of a finished
-    run doesn't change.
-    """
     client = create_client(token=token)
 
     logger.debug(f"Getting last successful run of {actor_name}")
-    run_info = client.actor(actor_name).last_run(status="SUCCEEDED").get()
+    actor = client.actor(actor_name)
+    last_run = actor.last_run(status="SUCCEEDED")
+    run_info = last_run.get()
     if run_info is None:
         if raise_if_missing:
             raise RuntimeError(f"No successful runs of {actor_name!r} found")
@@ -71,14 +68,8 @@ def fetch_data(
         f"finished {run_info.finished_at}, "
         f"took {duration_s}s"
     )
-    return fetch_dataset_items(run_info.default_dataset_id, token=token)
-
-
-@cache(expire=timedelta(days=7), tag="apify")
-def fetch_dataset_items(dataset_id: str, token: str | None = None) -> list[dict]:
-    client = create_client(token=token)
-    logger.debug(f"Getting items of dataset {dataset_id}")
-    return list(client.dataset(dataset_id).iterate_items())
+    dataset = last_run.dataset()
+    return list(dataset.iterate_items())
 
 
 @cache(expire=timedelta(seconds=10 * 60), tag="apify")
