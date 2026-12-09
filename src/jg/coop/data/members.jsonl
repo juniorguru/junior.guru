@@ -357,12 +357,12 @@
 {"month": "2026-11", "name": "subscriptions_quits", "count": 9}
 {"month": "2026-11", "name": "subscriptions_signups", "count": 1}
 {"month": "2026-11", "name": "subscriptions_trials", "count": 12}
-{"month": "2026-12", "name": "members", "count": 189}
+{"month": "2026-12", "name": "members", "count": 191}
 {"month": "2026-12", "name": "members_f", "count": 83}
-{"month": "2026-12", "name": "mrr_individuals", "count": 5343}
+{"month": "2026-12", "name": "mrr_individuals", "count": 5642}
 {"month": "2026-12", "name": "subscription_types_finaid", "count": 3}
 {"month": "2026-12", "name": "subscription_types_free", "count": 57}
-{"month": "2026-12", "name": "subscription_types_monthly", "count": 77}
+{"month": "2026-12", "name": "subscription_types_monthly", "count": 79}
 {"month": "2026-12", "name": "subscription_types_partner", "count": 19}
 {"month": "2026-12", "name": "subscription_types_sponsor", "count": 4}
 {"month": "2026-12", "name": "subscription_types_student_pass", "count": 3}
@@ -370,4 +370,4 @@
 {"month": "2026-12", "name": "subscription_types_yearly", "count": 24}
 {"month": "2026-12", "name": "subscriptions_quits", "count": 1}
 {"month": "2026-12", "name": "subscriptions_signups", "count": 1}
-{"month": "2026-12", "name": "subscriptions_trials", "count": 1}
+{"month": "2026-12", "name": "subscriptions_trials", "count": 3}
