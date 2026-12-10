@@ -110,6 +110,7 @@ registry:
       - https://speakerdeck.com/dmajda
     club_speaker_ids:
       - 628865437207363586
+    club_recording_url: https://discord.com/channels/769966886598737931/789046675247333397/1580482023217299557
 
   - id: 65
     title: "Jak fungují jazykové modely a co z toho plyne pro práci s nimi"
