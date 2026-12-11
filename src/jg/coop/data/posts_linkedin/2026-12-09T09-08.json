@@ -1,0 +1,511 @@
+{
+  "type": "text",
+  "resharedPost": {
+    "type": "article",
+    "article": {
+      "type": "EXTERNAL_FULL",
+      "urn": "urn:li:article:8103797204122022687",
+      "url": "https://youtu.be/xkDGJXtOiso",
+      "title": "Na volné noze #63 - Honza Javorek"
+    },
+    "isActivity": false,
+    "urn": "urn:li:activity:7536353846369935360",
+    "url": "https://www.linkedin.com/posts/navolnenoze_na-voln%C3%A9-noze-63-honza-javorek-activity-7536353846369935360-XxtF?utm_source=combined_share_message&utm_medium=member_desktop&rcm=ACoAAC7wjRwBhinm6yAvCVrXuzZ_vVE-eqfBWJ0",
+    "shareUrn": "urn:li:share:7536353845514223616",
+    "text": "Honza Javorek založil vynikající komunitní projekt Junior Guru, který už roky pomáhá juniorním programátorům najít uplatnění v IT. Doba jim však nepřeje, a tak teď zvažuje, co dál a jaká kariérní strategie bude v IT do budoucna ta pravá.\n\nSledovat ho můžete na našem YouTube a podcastu:\n📺 https://lnkd.in/d_cyUhDQ (video, 5:14 hod.)\n🎧 https://lnkd.in/djTridy5 (Spotify)\n🎙️ https://lnkd.in/dFn2Fr-N (SoundCloud)",
+    "attributes": [
+      {
+        "start": 0,
+        "length": 13,
+        "type": "PROFILE_MENTION",
+        "profile": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+        }
+      },
+      {
+        "start": 51,
+        "length": 11,
+        "type": "COMPANY_NAME",
+        "company": {
+          "name": "Junior Guru",
+          "universalName": "juniorguru",
+          "active": true,
+          "showcase": false,
+          "entityUrn": "urn:li:fs_miniCompany:26218444"
+        }
+      }
+    ],
+    "comments": [
+      {
+        "time": 1796807480720,
+        "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536353846369935360?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536353846369935360%2C7536356803610320896%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536356803610320896%2Curn%3Ali%3Aactivity%3A7536353846369935360%29",
+        "text": "Junior IT guru 🤣 To je teda podtitulek!",
+        "entities": [],
+        "fromPostAuthor": false,
+        "urn": "urn:li:comment:(activity:7536353846369935360,7536356803610320896)",
+        "pinned": false,
+        "originalLanguage": "English",
+        "edited": false,
+        "numLikes": 3,
+        "numComments": 1,
+        "reactionTypeCounts": [
+          {
+            "count": 1,
+            "reactionType": "ENTERTAINMENT"
+          },
+          {
+            "count": 1,
+            "reactionType": "LIKE"
+          },
+          {
+            "count": 1,
+            "reactionType": "EMPATHY"
+          }
+        ],
+        "author": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+          "distance": "OUT_OF_NETWORK",
+          "profileUrl": "https://www.linkedin.com/in/honzajavorek"
+        },
+        "authorType": "Person"
+      }
+    ],
+    "reactions": [
+      {
+        "type": "EMPATHY",
+        "profile": {
+          "firstName": "Robert",
+          "lastName": "Vlach",
+          "occupation": "freelancing entrepreneur / author of The Freelance Way / founder of Freelancing.eu and Navolnenoze.cz — one of the largest national freelance communities in Europe",
+          "id": "51503833",
+          "publicId": "robertvlach",
+          "profileId": "ACoAAAMR4tkBZhuK95n9YaYUALRv6-E2D4p5phw"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Anna",
+          "lastName": "Unger",
+          "occupation": "Junior Frontend Developer | JavaScript, React, HTML, CSS",
+          "id": "1855682062",
+          "publicId": "anna-unger-0ba56a439",
+          "profileId": "ACoAAG6bdg4BpdigXFrtcD9ZQ_MfD0JZqnSDT0U"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Karla",
+          "lastName": "Root",
+          "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
+          "id": "420075610",
+          "publicId": "karlaroot",
+          "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Jakub",
+          "lastName": "Vysoky",
+          "occupation": "Founder & CTO at Roomstorm",
+          "id": "15425730",
+          "publicId": "jakubvysoky",
+          "profileId": "ACoAAADrYMIB-G1Ga_9z6wmfEDMsav3918zrFVs"
+        }
+      },
+      {
+        "type": "APPRECIATION",
+        "profile": {
+          "firstName": "Alena Olga",
+          "lastName": "Ptáček",
+          "occupation": "Potenciál a emoce | Posiluji odvahu a nadhled lídrů v byznysu a ve sportu | ICF koučka | Empaticky, trpělivě, s respektem | Nenásilná komunikace & Focusing",
+          "id": "476128382",
+          "publicId": "alenaolgaptacekcz",
+          "profileId": "ACoAABxhJH4BleGGBOkoAwbnLYNfqqpuFmEoAIw"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+        }
+      }
+    ],
+    "numShares": 1,
+    "numLikes": 6,
+    "numComments": 2,
+    "canReact": true,
+    "canPostComments": true,
+    "canShare": true,
+    "commentingDisabled": false,
+    "allowedCommentersScope": "ALL",
+    "rootShare": true,
+    "shareAudience": "PUBLIC",
+    "author": {
+      "name": "Na volné noze",
+      "universalName": "navolnenoze",
+      "active": true,
+      "showcase": false,
+      "entityUrn": "urn:li:fs_miniCompany:460097"
+    },
+    "authorType": "Company",
+    "authorProfileId": "company",
+    "authorFollowersCount": "44,539",
+    "authorName": "Na volné noze",
+    "authorProfileUrl": "https://www.linkedin.com/company/navolnenoze/posts",
+    "authorUrn": "urn:li:company:460097",
+    "postedAtTimestamp": 1796806775658,
+    "postedAtISO": "2026-12-09T08:59:35.658Z"
+  },
+  "isActivity": false,
+  "urn": "urn:li:activity:7536356050283880448",
+  "url": "https://www.linkedin.com/posts/honzajavorek_na-voln%C3%A9-noze-63-honza-javorek-activity-7536356050283880448-56SU",
+  "shareUrn": "urn:li:share:7536356049730265088",
+  "text": "Tak už je to venku!  🎙️",
+  "attributes": [],
+  "comments": [
+    {
+      "time": 1796889613533,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536701293596348416%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536701293596348416%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "5 hodin! 🤩 V dubnu ti dám vědět, jak se mi to líbilo.",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536701293596348416)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 1,
+      "numComments": 1,
+      "reactionTypeCounts": [
+        {
+          "count": 1,
+          "reactionType": "ENTERTAINMENT"
+        }
+      ],
+      "author": {
+        "firstName": "Jan",
+        "lastName": "Pipek",
+        "occupation": "[SW/data] [engineer/scientist], looking for an interesting job with a positive social impact | PyData Prague co-organiser",
+        "id": "166702429",
+        "publicId": "janpipek",
+        "profileId": "ACoAAAnvrV0BOWOb1jKqOcasSN5hFHbgTeS9jXA",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/janpipek"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796827424891,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536440455526440960%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536440455526440960%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "Jsem cca na 2h poslechu a musím napsat: bolí to poslouchat. Protože to dost kopíruje mojí cestu. Je to přes 3 roky, kdy jsem začala tušit, že téma junioři a IT bude celkem problém. Koukám, že to bylo až po tom, co jsme se poznali u Jury v podcastu.\n\n31.12.2026 bude datum konce mých kurzů pro juniory. Fakticky už nejsou v prodeji, takže to bude spíš jen expedice posledních studentů. \n\nDržím palce, ať se ti povede resuscitace. Jsem zvědavá, jestli se ještě dotknete v rozhovoru tématu nových pozic s AI. Firmy tomu rády říkají, že hledají AI nadšence, odměny bývaj naprosto mizerné a kvalifikace je vědět a umět s AI cokoliv, aspoň trochu víc než pohovorující. Takže si myslím, že ani tahle cílovka vlastně nemá a nebude mít moc peněz.\n\nDruhý problém je, že drtivá většina lidí má dojem, že s AI umí. Takže nepotřebují kurz atd.",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536440455526440960)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 2,
+      "numComments": 2,
+      "reactionTypeCounts": [
+        {
+          "count": 1,
+          "reactionType": "LIKE"
+        },
+        {
+          "count": 1,
+          "reactionType": "INTEREST"
+        }
+      ],
+      "author": {
+        "firstName": "Lucie",
+        "lastName": "Tvrdíková",
+        "occupation": "AI & IT lektorka a konzultantka pro firmy i veřejnost | Už 9 let tvořím vlastní kurzy | Bez nereálných slibů a marketingového bullshitu",
+        "id": "66547908",
+        "publicId": "lucietvrdikova",
+        "profileId": "ACoAAAP3cMQB6Z0KS11itMTIOss5Q1J0OCTXkaQ",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/lucietvrdikova"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796827406913,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536440380121227264%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536440380121227264%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "Juhuuu, už jsi jen těch 5 hodin nějak přerozdělit na více dnů.🤩",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536440380121227264)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 1,
+      "numComments": 3,
+      "reactionTypeCounts": [
+        {
+          "count": 1,
+          "reactionType": "EMPATHY"
+        }
+      ],
+      "author": {
+        "firstName": "Veronika",
+        "lastName": "Čamborová",
+        "occupation": "SW developer",
+        "id": "1082522617",
+        "publicId": "veronika-čamborová",
+        "profileId": "ACoAAECF-_kB69byXoaMHs_qzffiv1hqdN_aZ0U",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/veronika-%C4%8Damborov%C3%A1"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796825803359,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536433654332481536%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536433654332481536%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "Ke draní husího peří ideální!",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536433654332481536)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 2,
+      "numComments": 0,
+      "reactionTypeCounts": [
+        {
+          "count": 2,
+          "reactionType": "ENTERTAINMENT"
+        }
+      ],
+      "author": {
+        "firstName": "Šimon",
+        "lastName": "Kořený",
+        "occupation": "Product Owner & Dad | Building great products, raising great humans",
+        "id": "283596586",
+        "publicId": "fusatytata",
+        "profileId": "ACoAABDnVyoBAtj2jNSQ0mKJB84EeAmS3DoPJ5k",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/fusatytata"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796817351585,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536398205018873856%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536398205018873856%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "Wohoo, let's go! Idem si pustiť k práci :-) ",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536398205018873856)",
+      "pinned": false,
+      "originalLanguage": "Slovak",
+      "edited": true,
+      "numLikes": 2,
+      "numComments": 1,
+      "reactionTypeCounts": [
+        {
+          "count": 2,
+          "reactionType": "EMPATHY"
+        }
+      ],
+      "author": {
+        "firstName": "Lukáš",
+        "lastName": "Lacko",
+        "occupation": "Technical Consultant",
+        "id": "217516270",
+        "publicId": "lukaslacko",
+        "profileId": "ACoAAAz3CO4BSpivaXxvNIH5bEgB7picVNSOd3c",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/lukaslacko"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796817254232,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536356050283880448?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536356050283880448%2C7536397796690796545%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536397796690796545%2Curn%3Ali%3Aactivity%3A7536356050283880448%29",
+      "text": "Fíha, to na jeden zátah nedám. 😀",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536356050283880448,7536397796690796545)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 2,
+      "numComments": 2,
+      "reactionTypeCounts": [
+        {
+          "count": 1,
+          "reactionType": "ENTERTAINMENT"
+        },
+        {
+          "count": 1,
+          "reactionType": "EMPATHY"
+        }
+      ],
+      "author": {
+        "firstName": "Josef",
+        "lastName": "Ďuriš",
+        "occupation": "Embedded Systems Engineer | From Advanced System Analysis to Low-Level Development | C/C++ | Linux | HW/SW Integration",
+        "id": "304898445",
+        "publicId": "josef-ďuriš-a3913986",
+        "profileId": "ACoAABIsYY0ByKzpglEMZ3CjzvZoYSp9yKeTxvs",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/josef-%C4%8Furi%C5%A1-a3913986"
+      },
+      "authorType": "Person"
+    }
+  ],
+  "reactions": [
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Tomáš",
+        "lastName": "Cibulec",
+        "occupation": "Python vývojář s přesahem. 🐍",
+        "id": "399499541",
+        "publicId": "ypsilonxpython",
+        "profileId": "ACoAABfP4RUBhhqww_PQuiFQs580Isbr6ZqrqOg"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Barbora",
+        "lastName": "Lendacká",
+        "occupation": "Frontend developer | lifelong hands-on learner 📚",
+        "id": "244185326",
+        "publicId": "barbora-lendacka",
+        "profileId": "ACoAAA6N-O4BkRvPPyIgRFUKOlr5LSE8hcrD3UQ"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Jiri",
+        "lastName": "Gunka",
+        "occupation": "cyp",
+        "id": "106076066",
+        "publicId": "jiri-gunka",
+        "profileId": "ACoAAAZSl6IBReZE2DpEw1yYFc7o_nXXv7ld64Y"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Petr",
+        "lastName": "Vácha",
+        "occupation": "Head of Engineering",
+        "id": "76115329",
+        "publicId": "vachapetr",
+        "profileId": "ACoAAASJbYEBMeOmhTR-EWaXg0q9HUTng5HCt9E"
+      }
+    },
+    {
+      "type": "APPRECIATION",
+      "profile": {
+        "firstName": "Jan",
+        "lastName": "Pipek",
+        "occupation": "[SW/data] [engineer/scientist], looking for an interesting job with a positive social impact | PyData Prague co-organiser",
+        "id": "166702429",
+        "publicId": "janpipek",
+        "profileId": "ACoAAAnvrV0BOWOb1jKqOcasSN5hFHbgTeS9jXA"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Jaroslav",
+        "lastName": "Veselý",
+        "occupation": "Test Engineer at Tesena. Co neumím, to se rád doučím. Fotograf, kuchař, šermíř, zdravotník, pivovarník. Cogito, ergo armatus sum.",
+        "id": "1279583682",
+        "publicId": "jarovesel",
+        "profileId": "ACoAAExE5cIBl3lcy4FDfslnw7_G9LNTX4sAsUI"
+      }
+    },
+    {
+      "type": "EMPATHY",
+      "profile": {
+        "firstName": "Patrik",
+        "lastName": "Brnušák",
+        "occupation": "Video editor, střihač a tvůrce obsahu. Hledáte posilu? Ozvěte se!",
+        "id": "666440295",
+        "publicId": "patrik-brnusak-cz",
+        "profileId": "ACoAACe5EmcBmV4o59Q2L7gzBSjEMuUIDXBuoFU"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Michal",
+        "lastName": "Špaček",
+        "occupation": "Security engineer & hacker, web developer, speaker and consultant",
+        "id": "13617064",
+        "publicId": "spaze",
+        "profileId": "ACoAAADPx6gBVpJP4TUKXzNrRVbr-J6gbJ72J2Q"
+      }
+    },
+    {
+      "type": "APPRECIATION",
+      "profile": {
+        "firstName": "Martina",
+        "lastName": "Vybíhalová",
+        "occupation": "⭐ Social Media Manager ⭐ Copywriter pro web i sociální sítě 🎓 Holky z Marketingu",
+        "id": "484295969",
+        "publicId": "martina-vybíhalová",
+        "profileId": "ACoAABzdxSEBRjdfkv4dSJawHodY5Txn5vEX6hE"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Zdeněk",
+        "lastName": "Nevělík",
+        "occupation": "Specialista komunikace. A nebojím se ani technologií",
+        "id": "24469013",
+        "publicId": "zdeněk-nevělík-3852408",
+        "profileId": "ACoAAAF1XhUBw_8gomofCXq1sO4ECljM_RP8rcg"
+      }
+    }
+  ],
+  "numShares": 1,
+  "numLikes": 32,
+  "numComments": 15,
+  "canReact": true,
+  "canPostComments": true,
+  "canShare": true,
+  "commentingDisabled": false,
+  "allowedCommentersScope": "ALL",
+  "rootShare": false,
+  "shareAudience": "PUBLIC",
+  "author": {
+    "firstName": "Honza",
+    "lastName": "Javorek",
+    "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+    "id": "8517488",
+    "publicId": "honzajavorek",
+    "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+  },
+  "authorProfileId": "honzajavorek",
+  "authorType": "Person",
+  "authorName": "Honza Javorek",
+  "authorProfileUrl": "https://www.linkedin.com/in/honzajavorek?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+  "authorUrn": "urn:li:member:8517488",
+  "postedAtTimestamp": 1796807301112,
+  "postedAtISO": "2026-12-09T09:08:21.112Z",
+  "inputUrl": "https://www.linkedin.com/in/honzajavorek/"
+}

@@ -21,6 +21,17 @@
     {
       "type": "LIKE",
       "profile": {
+        "firstName": "Miroslav",
+        "lastName": "Brabenec",
+        "occupation": "Site Reliability Engineer Lead",
+        "id": "776048606",
+        "publicId": "miroslav-brabenec-252a92197",
+        "profileId": "ACoAAC5Bj94BRbzhYEVm-osfBPPBRc4INC9JcLA"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
         "firstName": "Radek",
         "lastName": "Holý",
         "occupation": "Test Automation Engineer | Python Devotee | Open Source Hippie | Chasing Edge Cases & Fairness",
@@ -116,21 +127,10 @@
         "publicId": "honzajavorek",
         "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
       }
-    },
-    {
-      "type": "LIKE",
-      "profile": {
-        "firstName": "Nizar Akbar",
-        "lastName": "Meilani",
-        "occupation": "Linux System Administrator · cPanel/WHM fleet at scale · Nginx/OpenResty edge automation · CVE mitigation · Python eBPF",
-        "id": "509409970",
-        "publicId": "nizarakbarm",
-        "profileId": "ACoAAB5c-rIBPMnuS4pHUyTMZLYzie1ulcFvBY8"
-      }
     }
   ],
   "numShares": 4,
-  "numLikes": 15,
+  "numLikes": 16,
   "numComments": 0,
   "canReact": true,
   "canPostComments": true,

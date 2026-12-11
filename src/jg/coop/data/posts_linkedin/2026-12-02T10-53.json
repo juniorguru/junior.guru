@@ -1,0 +1,101 @@
+{
+  "type": "article",
+  "article": {
+    "type": "EXTERNAL_FULL",
+    "urn": "urn:li:article:8498033156915298838",
+    "url": "https://open-web-advocacy.org/blog/1000-days-past-the-dma-deadline-why-are-we-still-waiting-for-browser-competition/",
+    "title": "1,000 Days Past the DMA Deadline: Why Are We Still Waiting for Browser Competition? - Open Web Advocacy"
+  },
+  "isActivity": false,
+  "urn": "urn:li:activity:7533845685889024000",
+  "url": "https://www.linkedin.com/posts/honzajavorek_1000-days-past-the-dma-deadline-why-are-activity-7533845685889024000-cJ1o",
+  "shareUrn": "urn:li:share:7533845685151027200",
+  "text": "1000 dnů. Tak dlouho Apple porušuje, co mu dávno EU nařídila. Dneska je poslední den, kdy můžete podepsat otevřený dopis.\n\nChcete, aby Apple umožnil i jiné prohlížeče na iOS, jiná prohlížečová jádra, aby hezky fungovaly PWA, apod.?\n\nProstě aby na iPhonech nebyl uzavřený ekosystém aplikací bez konkurence, ale normální otevřený web?\n\nAspoň teda v Evropě?  😅 \n\nTak podepište. Zabere to asi tři minuty. Můžete to podepsat jako jednotlivec, i jako organizace. Logo Junior Guru tam už je.",
+  "attributes": [
+    {
+      "start": 462,
+      "length": 11,
+      "type": "COMPANY_NAME",
+      "company": {
+        "name": "Junior Guru",
+        "universalName": "juniorguru",
+        "active": true,
+        "showcase": false,
+        "entityUrn": "urn:li:fs_miniCompany:26218444"
+      }
+    }
+  ],
+  "comments": [],
+  "reactions": [
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Petr",
+        "lastName": "Glaser 🤖",
+        "occupation": "AI Engineering Consultant building a platform to make coding agents production-ready with full observability.",
+        "id": "653562608",
+        "publicId": "bleedingdev",
+        "profileId": "ACoAACb0kvABzEvpATXhOiWBbEuq4yfGI43iXrc"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Veronika",
+        "lastName": "Zpěváková",
+        "occupation": "BI/ Data Analyst, AI Engineer, quizmaker and host in DATA Mesh Prague, Enthustiastic IT student",
+        "id": "637440646",
+        "publicId": "py-veronika-zpevakova",
+        "profileId": "ACoAACX-koYBZCeuCb06SzAT8F955fJvI0OEIAc"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Karla",
+        "lastName": "Root",
+        "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
+        "id": "420075610",
+        "publicId": "karlaroot",
+        "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Jakub",
+        "lastName": "Vysoky",
+        "occupation": "Founder & CTO at Roomstorm",
+        "id": "15425730",
+        "publicId": "jakubvysoky",
+        "profileId": "ACoAAADrYMIB-G1Ga_9z6wmfEDMsav3918zrFVs"
+      }
+    }
+  ],
+  "numShares": 0,
+  "numLikes": 4,
+  "numComments": 0,
+  "canReact": true,
+  "canPostComments": true,
+  "canShare": true,
+  "commentingDisabled": false,
+  "allowedCommentersScope": "ALL",
+  "rootShare": true,
+  "shareAudience": "PUBLIC",
+  "author": {
+    "firstName": "Honza",
+    "lastName": "Javorek",
+    "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+    "id": "8517488",
+    "publicId": "honzajavorek",
+    "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+  },
+  "authorProfileId": "honzajavorek",
+  "authorType": "Person",
+  "authorName": "Honza Javorek",
+  "authorProfileUrl": "https://www.linkedin.com/in/honzajavorek?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+  "authorUrn": "urn:li:member:8517488",
+  "postedAtTimestamp": 1796208783600,
+  "postedAtISO": "2026-12-02T10:53:03.600Z",
+  "inputUrl": "https://www.linkedin.com/in/honzajavorek/"
+}

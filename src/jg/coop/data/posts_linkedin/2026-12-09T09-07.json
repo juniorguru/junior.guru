@@ -1,0 +1,184 @@
+{
+  "type": "article",
+  "article": {
+    "type": "EXTERNAL_FULL",
+    "urn": "urn:li:article:8103797204122022687",
+    "url": "https://youtu.be/xkDGJXtOiso",
+    "title": "Na volné noze #63 - Honza Javorek"
+  },
+  "isActivity": true,
+  "activityDescription": "Honza Javorek likes this",
+  "activityOfUser": {
+    "firstName": "Honza",
+    "lastName": "Javorek",
+    "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+    "id": "8517488",
+    "publicId": "honzajavorek",
+    "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+  },
+  "urn": "urn:li:activity:7536355838249037824",
+  "url": "https://www.linkedin.com/posts/navolnenoze_na-voln%C3%A9-noze-63-honza-javorek-activity-7536353846369935360-XxtF",
+  "shareUrn": "urn:li:share:7536353845514223616",
+  "text": "Honza Javorek založil vynikající komunitní projekt Junior Guru, který už roky pomáhá juniorním programátorům najít uplatnění v IT. Doba jim však nepřeje, a tak teď zvažuje, co dál a jaká kariérní strategie bude v IT do budoucna ta pravá.\n\nSledovat ho můžete na našem YouTube a podcastu:\n📺 https://lnkd.in/d_cyUhDQ (video, 5:14 hod.)\n🎧 https://lnkd.in/djTridy5 (Spotify)\n🎙️ https://lnkd.in/dFn2Fr-N (SoundCloud)",
+  "attributes": [
+    {
+      "start": 0,
+      "length": 13,
+      "type": "PROFILE_MENTION",
+      "profile": {
+        "firstName": "Honza",
+        "lastName": "Javorek",
+        "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+        "id": "8517488",
+        "publicId": "honzajavorek",
+        "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+      }
+    },
+    {
+      "start": 51,
+      "length": 11,
+      "type": "COMPANY_NAME",
+      "company": {
+        "name": "Junior Guru",
+        "universalName": "juniorguru",
+        "active": true,
+        "showcase": false,
+        "entityUrn": "urn:li:fs_miniCompany:26218444"
+      }
+    }
+  ],
+  "comments": [
+    {
+      "time": 1796807480720,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7536353846369935360?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7536353846369935360%2C7536356803610320896%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536356803610320896%2Curn%3Ali%3Aactivity%3A7536353846369935360%29",
+      "text": "Junior IT guru 🤣 To je teda podtitulek!",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(activity:7536353846369935360,7536356803610320896)",
+      "pinned": false,
+      "originalLanguage": "English",
+      "edited": false,
+      "numLikes": 3,
+      "numComments": 1,
+      "reactionTypeCounts": [
+        {
+          "count": 1,
+          "reactionType": "ENTERTAINMENT"
+        },
+        {
+          "count": 1,
+          "reactionType": "LIKE"
+        },
+        {
+          "count": 1,
+          "reactionType": "EMPATHY"
+        }
+      ],
+      "author": {
+        "firstName": "Honza",
+        "lastName": "Javorek",
+        "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+        "id": "8517488",
+        "publicId": "honzajavorek",
+        "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/honzajavorek"
+      },
+      "authorType": "Person"
+    }
+  ],
+  "reactions": [
+    {
+      "type": "EMPATHY",
+      "profile": {
+        "firstName": "Robert",
+        "lastName": "Vlach",
+        "occupation": "freelancing entrepreneur / author of The Freelance Way / founder of Freelancing.eu and Navolnenoze.cz — one of the largest national freelance communities in Europe",
+        "id": "51503833",
+        "publicId": "robertvlach",
+        "profileId": "ACoAAAMR4tkBZhuK95n9YaYUALRv6-E2D4p5phw"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Anna",
+        "lastName": "Unger",
+        "occupation": "Junior Frontend Developer | JavaScript, React, HTML, CSS",
+        "id": "1855682062",
+        "publicId": "anna-unger-0ba56a439",
+        "profileId": "ACoAAG6bdg4BpdigXFrtcD9ZQ_MfD0JZqnSDT0U"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Karla",
+        "lastName": "Root",
+        "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
+        "id": "420075610",
+        "publicId": "karlaroot",
+        "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Jakub",
+        "lastName": "Vysoky",
+        "occupation": "Founder & CTO at Roomstorm",
+        "id": "15425730",
+        "publicId": "jakubvysoky",
+        "profileId": "ACoAAADrYMIB-G1Ga_9z6wmfEDMsav3918zrFVs"
+      }
+    },
+    {
+      "type": "APPRECIATION",
+      "profile": {
+        "firstName": "Alena Olga",
+        "lastName": "Ptáček",
+        "occupation": "Potenciál a emoce | Posiluji odvahu a nadhled lídrů v byznysu a ve sportu | ICF koučka | Empaticky, trpělivě, s respektem | Nenásilná komunikace & Focusing",
+        "id": "476128382",
+        "publicId": "alenaolgaptacekcz",
+        "profileId": "ACoAABxhJH4BleGGBOkoAwbnLYNfqqpuFmEoAIw"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Honza",
+        "lastName": "Javorek",
+        "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+        "id": "8517488",
+        "publicId": "honzajavorek",
+        "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+      }
+    }
+  ],
+  "numShares": 1,
+  "numLikes": 6,
+  "numComments": 2,
+  "canReact": true,
+  "canPostComments": true,
+  "canShare": true,
+  "commentingDisabled": false,
+  "allowedCommentersScope": "ALL",
+  "rootShare": true,
+  "shareAudience": "PUBLIC",
+  "author": {
+    "name": "Na volné noze",
+    "universalName": "navolnenoze",
+    "active": true,
+    "showcase": false,
+    "entityUrn": "urn:li:fs_miniCompany:460097"
+  },
+  "authorType": "Company",
+  "authorProfileId": "company",
+  "authorFollowersCount": "44,539",
+  "authorName": "Na volné noze",
+  "authorProfileUrl": "https://www.linkedin.com/company/navolnenoze/posts",
+  "authorUrn": "urn:li:company:460097",
+  "postedAtTimestamp": 1796807250559,
+  "postedAtISO": "2026-12-09T09:07:30.559Z",
+  "inputUrl": "https://www.linkedin.com/in/honzajavorek/"
+}

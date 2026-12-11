@@ -7,15 +7,15 @@
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "low/B4DZ9HgF0pKsBI-/0/1783611024778?e=1796349600&v=beta&t=fvYIyL1w74FkgxDf4M9pkBUjBhsC9yeuACPQNckdN7Q",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "low/B4DZ9HgF0pKsBI-/0/1783611024778?e=1797559200&v=beta&t=sqjvBlX9Wtf-QtBummWD3-zq0xmMlGkD1jwEUKwyTLs",
+            "expiresAt": 1797559200000,
             "height": 640
           },
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "high/B4DZ9HgF0pKsBM-/0/1783611024778?e=1796349600&v=beta&t=f0Ps2kjJEuS48FgTKlq7tths5An_7uAjfi1uWvlys20",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "high/B4DZ9HgF0pKsBM-/0/1783611024778?e=1797559200&v=beta&t=_qFlk-5Hilp4CCdgn0Kj8nWeSOWD77FIzIXXw4taPZE",
+            "expiresAt": 1797559200000,
             "height": 1280
           }
         ]
@@ -25,8 +25,8 @@
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/video-gif-5sec-360/B4DZ9HgF0pKsCU-/0/1783611024778?e=1796349600&v=beta&t=-VWBEHd-wYe5IbwKSbjE7_s2hPrin22ta5ij3a8m98c",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/video-gif-5sec-360/B4DZ9HgF0pKsCU-/0/1783611024778?e=1797559200&v=beta&t=QN-6OIJ5AV2LWnLFKQlA6YsgyKFcAjnfEW8XzdTuniU",
+            "expiresAt": 1797559200000,
             "height": 640
           }
         ],
@@ -36,8 +36,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/mp4-720p-30fp-crf28/B4DZ9HgF0pKsB8-/0/1783611030199?e=1796349600&v=beta&t=rF6h_8DQCLg4wLqucxRQlSr_1v_4mdi4adPYc6GJrnw",
-              "expiresAt": 1796349600000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/mp4-720p-30fp-crf28/B4DZ9HgF0pKsB8-/0/1783611030199?e=1797559200&v=beta&t=7shuMYPCgeu_ONY0Z1FBB7gujgVd4MzIUafZG9Qq1Vw",
+              "expiresAt": 1797559200000
             }
           ],
           "size": 0,
@@ -49,8 +49,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/mp4-640p-30fp-crf28/B4DZ9HgF0pKsBk-/0/1783611030199?e=1796349600&v=beta&t=ZuUQrwJXg8mODgjPwCzClYVuvunfn3tpH2X_C1vY4Us",
-              "expiresAt": 1796349600000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/mp4-640p-30fp-crf28/B4DZ9HgF0pKsBk-/0/1783611030199?e=1797559200&v=beta&t=OlHdNHHW_yRneOperZgVFYpU-tDf_tMYCmkr1G_k6hk",
+              "expiresAt": 1797559200000
             }
           ],
           "size": 0,
@@ -70,8 +70,8 @@
           "mediaType": "application/vnd.apple.mpegURL",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQEAFy9wJGCckA/CeJxzMnGJsvRIdzMo8C52KdbVcULmh6LxI9H4yWj8bF0AkJoW9Q?e=1796349600&v=beta&t=6axd0dAUtg75KpE-j9qtZi7rayFEsYLWtAkRLjKWJ_U",
-              "expiresAt": 1796349600000
+              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQEAFy9wJGCckA/CeJxzMnGJsvRIdzMo8C52KdbVcULmh6LxI9H4yWj8bF0AkJoW9Q?e=1797559200&v=beta&t=moWZ016DOT0AF0REkMuzmEsMXlT8SbLEV0XsGtHmv7Q",
+              "expiresAt": 1797559200000
             }
           ]
         },
@@ -81,8 +81,8 @@
           "mediaType": "application/dash+xml",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQEAFy9wJGCckA/CeJxzMnGJsvRIdzMo8C52KdbVcULmh6LxI9H4yWj8bF0AkJoW9Q?e=1796349600&v=beta&t=VYBOzw1TP-XOlOBc1kZlGNM6kY94IsWiVhQ-3KHXe-c",
-              "expiresAt": 1796349600000
+              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQEAFy9wJGCckA/CeJxzMnGJsvRIdzMo8C52KdbVcULmh6LxI9H4yWj8bF0AkJoW9Q?e=1797559200&v=beta&t=7OtYL2vh5kbIiHOCy2pHH7B-WERO8QVs4M-bc7d45qI",
+              "expiresAt": 1797559200000
             }
           ]
         }
@@ -93,8 +93,8 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/thumbnail-with-play-button-overlay-high/B4DZ9HgF0pKsC0-/0/1783611030199?e=1796349600&v=beta&t=oCfDHUVjiGzB1LAv4yqev2XvMGFXNpSDgXio34TlyCo",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEAFy9wJGCckA/thumbnail-with-play-button-overlay-high/B4DZ9HgF0pKsC0-/0/1783611030199?e=1797559200&v=beta&t=Wrlkv6X_ChN2AIkxHgjCm1N6ZSd8JtVvYDYh9mKIUVQ",
+            "expiresAt": 1797559200000,
             "height": 1280
           }
         ],
@@ -107,15 +107,15 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "high/B4DZ9HgF0pKsBQ-/0/1783611024778?e=1796349600&v=beta&t=f4UuUnPFOAnt_9CRJf6bDtCuWr_JNl18gXZlRh9MeIM",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "high/B4DZ9HgF0pKsBQ-/0/1783611024778?e=1797559200&v=beta&t=WFkaX9LqZvbGxLwI-KwXuioYYwsEs3g8Mdgo-2UANHk",
+            "expiresAt": 1797559200000,
             "height": 1280
           },
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEAFy9wJGCckA",
-            "fileIdentifyingUrlPathSegment": "low/B4DZ9HgF0pKsBU-/0/1783611024778?e=1796349600&v=beta&t=lFrcVPZxPB3LixXtEPe4juHJBYQy6jhpNe07cwUpg3M",
-            "expiresAt": 1796349600000,
+            "fileIdentifyingUrlPathSegment": "low/B4DZ9HgF0pKsBU-/0/1783611024778?e=1797559200&v=beta&t=Q5N4WV9U1yvBCVMTIu8AuBGud7VExm6hcFBBiuBdyZc",
+            "expiresAt": 1797559200000,
             "height": 640
           }
         ],
@@ -165,7 +165,7 @@
       "author": {
         "firstName": "Karla",
         "lastName": "Root",
-        "occupation": "#opentowork Data Analyst | Process Nerd | Power Automate | Power BI | Stay calm. Ask AI first, then panic...",
+        "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
         "id": "420075610",
         "publicId": "karlaroot",
         "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog",
@@ -219,7 +219,7 @@
       "profile": {
         "firstName": "Karla",
         "lastName": "Root",
-        "occupation": "#opentowork Data Analyst | Process Nerd | Power Automate | Power BI | Stay calm. Ask AI first, then panic...",
+        "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
         "id": "420075610",
         "publicId": "karlaroot",
         "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"
@@ -274,7 +274,7 @@
       "profile": {
         "firstName": "Viktor",
         "lastName": "Danko",
-        "occupation": "Software Engineer",
+        "occupation": "Full Stack Engineer ve společnosti Ari by LIVEMAP AG",
         "id": "603260959",
         "publicId": "viktordanko",
         "profileId": "ACoAACP1CB8B5mSaZE5ldJZ-pAOCocDywUFeQKg"

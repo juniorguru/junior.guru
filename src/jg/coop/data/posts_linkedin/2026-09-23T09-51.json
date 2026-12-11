@@ -5,7 +5,7 @@
     "images": [],
     "isActivity": false,
     "urn": "urn:li:activity:7508441327446085632",
-    "url": "https://www.linkedin.com/posts/honzajavorek_sna%C5%BE%C3%AD%C5%A1-se-dostat-do-it-a-m%C3%A1%C5%A1-fomo-z-ai-poj%C4%8F-activity-7508441327446085632-6mQG?utm_source=combined_share_message&utm_medium=member_desktop&rcm=ACoAAFxF8lQBKluC6QvuwG6MQv8Mnbjrd6HtkwY",
+    "url": "https://www.linkedin.com/posts/honzajavorek_sna%C5%BE%C3%AD%C5%A1-se-dostat-do-it-a-m%C3%A1%C5%A1-fomo-z-ai-poj%C4%8F-activity-7508441327446085632-6mQG?utm_source=combined_share_message&utm_medium=member_desktop&rcm=ACoAADLP7QIBoUD2LABDoO834anR5ly0hA1ZzIc",
     "shareUrn": "urn:li:share:7508441325785092096",
     "text": "Snažíš se dostat do IT a máš FOMO z AI? Pojď si doplnit nějaký pěkný základ, na kterém pak můžeš stavět.\n\nPřipoj se ve čtvrtek 24.9. na naši přednášku od Martin Rapavý. Martin je AI Specialist v Raiffeisenbank Česká republika. Tam vede pětičlenný tým vyvíjející AI Portál, který využívá více než 2.500 zaměstnanců každý měsíc.\n\nMartin je dlouholetým členem klubu na junior.guru a byl i v panelovce o AI, kterou jsme před časem dělali v Mews (záznamy celé akce máme na YouTube, díky moc, Karolina Kramkova!).\n\nVe skutečnosti ale Martin nebyl jen v panelovce, on byl šedou eminencí celé té akce, protože mi vnuknul nápad na téma a úhel, jakým ho nasvítit: prakticky a bez hypu.\n\nMartin se v práci zaměřuje na praktické využití AI a na to, aby ji technické i netechnické týmy dokázaly zapojit do každodenní práce. Něco podobného můžeš čekat i na čtvrteční přednášce. Získáš tam hlubší porozumění nejen co se týče toho, CO máš při práci s AI dělat, ale i PROČ tyto rady fungují.\n\nNebudeme si představovat samotné funkcionality jednotlivých nástrojů, ale mrkneme se na to, jak fungují na pozadí, proč jsou navrženy právě takto, a jakou roli v tom hrají samotné jazykové modely.\n\nJestli chceš dorazit živě a pokládat Martinovi vlastní otázky, mrkni na junior.guru/events a připoj se k nám na Discord!\n\n🐣\n\nJsem Honza a skrze junior.guru pomáhám juniorním programátorům, testerům nebo datařům najít cestu do IT – protože když je na to člověk sám, je to past vedle pasti.",
     "attributes": [
@@ -49,36 +49,6 @@
       }
     ],
     "comments": [
-      {
-        "time": 1790167941501,
-        "link": "https://www.linkedin.com/feed/update/urn:li:activity:7508441327446085632?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7508441327446085632%2C7508508557705809921%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287508508557705809921%2Curn%3Ali%3Aactivity%3A7508441327446085632%29",
-        "text": "Je přednáška přístupná i nečlenům?",
-        "entities": [],
-        "fromPostAuthor": false,
-        "urn": "urn:li:comment:(activity:7508441327446085632,7508508557705809921)",
-        "pinned": false,
-        "originalLanguage": "Czech",
-        "edited": false,
-        "numLikes": 1,
-        "numComments": 4,
-        "reactionTypeCounts": [
-          {
-            "count": 1,
-            "reactionType": "LIKE"
-          }
-        ],
-        "author": {
-          "firstName": "Marie",
-          "lastName": "Říhová",
-          "occupation": "\"S poctivým a laskavým srdcem, vytrvalou kreativitou a optimistickou zvídavostí věřím, doufám a miluji, a tak poznávám svět.\"",
-          "id": "1523280724",
-          "publicId": "mř-manager-domacnosti-zahradnik-tester",
-          "profileId": "ACoAAFrLa1QBbI8pTdlbDpoozMATl8Q5wl1nQik",
-          "distance": "OUT_OF_NETWORK",
-          "profileUrl": "https://www.linkedin.com/in/m%C5%99-manager-domacnosti-zahradnik-tester"
-        },
-        "authorType": "Person"
-      },
       {
         "time": 1790162568638,
         "link": "https://www.linkedin.com/feed/update/urn:li:activity:7508441327446085632?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7508441327446085632%2C7508486022285148160%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287508486022285148160%2Curn%3Ali%3Aactivity%3A7508441327446085632%29",
@@ -153,6 +123,36 @@
           "profileId": "ACoAABxSudQBHuhA8cJ5OL9XXk9jIvrhocisM3w",
           "distance": "OUT_OF_NETWORK",
           "profileUrl": "https://www.linkedin.com/in/martin-rapavy"
+        },
+        "authorType": "Person"
+      },
+      {
+        "time": 1790167941501,
+        "link": "https://www.linkedin.com/feed/update/urn:li:activity:7508441327446085632?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7508441327446085632%2C7508508557705809921%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287508508557705809921%2Curn%3Ali%3Aactivity%3A7508441327446085632%29",
+        "text": "Je přednáška přístupná i nečlenům?",
+        "entities": [],
+        "fromPostAuthor": false,
+        "urn": "urn:li:comment:(activity:7508441327446085632,7508508557705809921)",
+        "pinned": false,
+        "originalLanguage": "Czech",
+        "edited": false,
+        "numLikes": 1,
+        "numComments": 4,
+        "reactionTypeCounts": [
+          {
+            "count": 1,
+            "reactionType": "LIKE"
+          }
+        ],
+        "author": {
+          "firstName": "Marie",
+          "lastName": "Říhová",
+          "occupation": "\"S poctivým a laskavým srdcem, vytrvalou kreativitou a optimistickou zvídavostí věřím, doufám a miluji, a tak poznávám svět.\"",
+          "id": "1523280724",
+          "publicId": "mř-manager-domacnosti-zahradnik-tester",
+          "profileId": "ACoAAFrLa1QBbI8pTdlbDpoozMATl8Q5wl1nQik",
+          "distance": "OUT_OF_NETWORK",
+          "profileUrl": "https://www.linkedin.com/in/m%C5%99-manager-domacnosti-zahradnik-tester"
         },
         "authorType": "Person"
       }
@@ -381,7 +381,7 @@
       "profile": {
         "firstName": "Karla",
         "lastName": "Root",
-        "occupation": "#opentowork Data Analyst | Process Nerd | Power Automate | Power BI | Stay calm. Ask AI first, then panic...",
+        "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
         "id": "420075610",
         "publicId": "karlaroot",
         "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"

@@ -1,0 +1,152 @@
+{
+  "type": "document",
+  "document": {
+    "coverPages": [],
+    "title": "David Majda: Od zdrojáku ke strojáku",
+    "totalPageCount": 10
+  },
+  "isActivity": false,
+  "urn": "urn:li:activity:7534206987207589888",
+  "url": "https://www.linkedin.com/posts/honzajavorek_david-majda-od-zdroj%C3%A1ku-ke-stroj%C3%A1ku-activity-7534206987207589888-WJar",
+  "shareUrn": "urn:li:ugcPost:7534206986079379457",
+  "text": "Někdo s AIkem surfuje po povrchu, no my jdeme v prosincové přednášce pěkně do hloubky.\n\nKompilátory bere většina z nás jako černou skříňku, ale protože mám v klubu na junior.guru zvědavé lidi, vyloženě si přáli, aby někdo přišel vysvětlit, jak to celé vlastně funguje.\n\nPozvali jsme David Majda, který dělá software přes 20 let, napsal open source parser PEG.js a dneska ve VZLU AEROSPACE programuje software pro satelity českého vesmírného programu 🛰️\n\nNa přednášce „Od zdrojáku ke strojáku“ projdeme celou cestu od napsání programu po jeho spuštění:\n\n👉 Jak se ze zdrojáku stane syntaktický strom a z něj strojový kód nebo bytecode?\n👉 Co vlastně dělá parser a co linker?\n👉 Čím se v tomhle liší různé programovací jazyky?\n\nTěšte se na živé ukázky a že to bude celé pro začátečníky, ne pro hardcore nerdy.\n\nKdyž pochopíte, jak fungují nástroje, které používáte každý den, můžete si třeba napsat i vlastní pravidla pro linter.\n\nZaregistrujte se zdarma, připojte se na náš Discord a můžete se Davida ptát na co chcete přímo v chatu. Akce bude příští úterý 8. 12. v 18:00 a potrvá zhruba hodinu a půl.\n\n🐣\n\nJsem Honza a skrze junior.guru pomáhám juniorním programátorům, testerům nebo datařům najít cestu do IT – protože když je na to člověk sám, je to past vedle pasti.",
+  "attributes": [
+    {
+      "start": 283,
+      "length": 11,
+      "type": "PROFILE_MENTION",
+      "profile": {
+        "firstName": "David",
+        "lastName": "Majda",
+        "occupation": "Software engineer and engineering leader",
+        "id": "10304668",
+        "publicId": "dmajda",
+        "profileId": "ACoAAACdPJwBtbI38yAOyCUFGV2CXvEcU5yZxdM"
+      }
+    },
+    {
+      "start": 374,
+      "length": 14,
+      "type": "COMPANY_NAME",
+      "company": {
+        "name": "VZLU AEROSPACE",
+        "universalName": "vzlu-aerospace",
+        "active": true,
+        "showcase": false,
+        "entityUrn": "urn:li:fs_miniCompany:952377"
+      }
+    }
+  ],
+  "comments": [
+    {
+      "time": 1796850634805,
+      "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534206986079379457?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7534206986079379457%2C7536537804957294593%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287536537804957294593%2Curn%3Ali%3AugcPost%3A7534206986079379457%29",
+      "text": "Dekuju moc. Je to super, ze jsme mohli rict, co by nas zajimalo. Jeste jsme pak vecer s muzem vedli podnetnou diskuzi 😀 (je embedded programator)",
+      "entities": [],
+      "fromPostAuthor": false,
+      "urn": "urn:li:comment:(ugcPost:7534206986079379457,7536537804957294593)",
+      "pinned": false,
+      "originalLanguage": "Czech",
+      "edited": false,
+      "numLikes": 0,
+      "numComments": 0,
+      "reactionTypeCounts": [],
+      "author": {
+        "firstName": "Jana",
+        "lastName": "Zmijková",
+        "occupation": "Software Developer",
+        "id": "450096743",
+        "publicId": "zmijkova",
+        "profileId": "ACoAABrT7mcBs7ie4r1nA4McNBK2tV0qfujA2v4",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/zmijkova"
+      },
+      "authorType": "Person"
+    },
+    {
+      "time": 1796294939750,
+      "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534206986079379457?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7534206986079379457%2C7534207050969473025%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287534207050969473025%2Curn%3Ali%3AugcPost%3A7534206986079379457%29",
+      "text": "Tady tady: https://junior.guru/events/66/",
+      "entities": [],
+      "fromPostAuthor": true,
+      "urn": "urn:li:comment:(ugcPost:7534206986079379457,7534207050969473025)",
+      "pinned": false,
+      "edited": false,
+      "numLikes": 0,
+      "numComments": 0,
+      "reactionTypeCounts": [],
+      "author": {
+        "firstName": "Honza",
+        "lastName": "Javorek",
+        "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+        "id": "8517488",
+        "publicId": "honzajavorek",
+        "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+        "distance": "OUT_OF_NETWORK",
+        "profileUrl": "https://www.linkedin.com/in/honzajavorek"
+      },
+      "authorType": "Person"
+    }
+  ],
+  "reactions": [
+    {
+      "type": "EMPATHY",
+      "profile": {
+        "firstName": "Jana",
+        "lastName": "Zmijková",
+        "occupation": "Software Developer",
+        "id": "450096743",
+        "publicId": "zmijkova",
+        "profileId": "ACoAABrT7mcBs7ie4r1nA4McNBK2tV0qfujA2v4"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Patrik",
+        "lastName": "Brnušák",
+        "occupation": "Video editor, střihač a tvůrce obsahu. Hledáte posilu? Ozvěte se!",
+        "id": "666440295",
+        "publicId": "patrik-brnusak-cz",
+        "profileId": "ACoAACe5EmcBmV4o59Q2L7gzBSjEMuUIDXBuoFU"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Jakub",
+        "lastName": "Vysoky",
+        "occupation": "Founder & CTO at Roomstorm",
+        "id": "15425730",
+        "publicId": "jakubvysoky",
+        "profileId": "ACoAAADrYMIB-G1Ga_9z6wmfEDMsav3918zrFVs"
+      }
+    }
+  ],
+  "numShares": 0,
+  "numLikes": 3,
+  "numComments": 2,
+  "canReact": true,
+  "canPostComments": true,
+  "canShare": true,
+  "commentingDisabled": false,
+  "allowedCommentersScope": "ALL",
+  "rootShare": true,
+  "shareAudience": "PUBLIC",
+  "author": {
+    "firstName": "Honza",
+    "lastName": "Javorek",
+    "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+    "id": "8517488",
+    "publicId": "honzajavorek",
+    "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+  },
+  "authorProfileId": "honzajavorek",
+  "authorType": "Person",
+  "authorName": "Honza Javorek",
+  "authorProfileUrl": "https://www.linkedin.com/in/honzajavorek?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+  "authorUrn": "urn:li:member:8517488",
+  "postedAtTimestamp": 1796294924547,
+  "postedAtISO": "2026-12-03T10:48:44.547Z",
+  "inputUrl": "https://www.linkedin.com/in/honzajavorek/"
+}
