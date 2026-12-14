@@ -3,7 +3,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from jg.coop.models.subscription import count_by_month_and_source, count_by_source
+from jg.coop.models.subscription import (
+    count_by_audience,
+    count_by_month_and_source,
+    count_by_source,
+)
 
 
 def campaign(utm_source: str, account_total_spend: int) -> SimpleNamespace:
@@ -89,3 +93,35 @@ def test_count_by_month_and_source_orders_by_first_signup():
 
 def test_count_by_month_and_source_empty():
     assert count_by_month_and_source([], MONTHS) == {}
+
+
+def audience_answer(type: str, account_total_spend: int) -> SimpleNamespace:
+    return SimpleNamespace(audience_type=type, is_payer=account_total_spend > 0)
+
+
+def test_count_by_audience():
+    answers = [
+        audience_answer("ai_builder", 0),
+        audience_answer("job_seeker", 299),
+        audience_answer("ai_builder", 299),
+        audience_answer("ai_builder", 0),
+    ]
+
+    assert count_by_audience(answers) == {
+        "ai_builder": {"trials": 3, "payers": 1},
+        "job_seeker": {"trials": 1, "payers": 1},
+    }
+
+
+def test_count_by_audience_sorts_by_trials():
+    answers = [
+        audience_answer("a", 0),
+        audience_answer("b", 0),
+        audience_answer("b", 0),
+    ]
+
+    assert list(count_by_audience(answers)) == ["b", "a"]
+
+
+def test_count_by_audience_empty():
+    assert count_by_audience([]) == {}

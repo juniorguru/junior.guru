@@ -129,3 +129,6 @@ backup.tgz.gpg
 
 # symlink to Obsidian notes
 .obsidian-notes
+
+# Agent design notes and plans
+docs/superpowers/

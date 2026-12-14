@@ -22,8 +22,8 @@ from jg.coop.models.subscription import (
     SubscriptionCancellation,
     SubscriptionCountry,
     SubscriptionInternalReferrer,
-    SubscriptionMarketingSurvey,
     SubscriptionReferrer,
+    SubscriptionSignupSurvey,
 )
 from jg.coop.models.transaction import Transaction
 from jg.coop.models.web_usage import WebUsage
@@ -292,16 +292,16 @@ def members_women_today(today: date) -> ChartDict:
 @chart
 def total_marketing_breakdown(today: date) -> FloatBreakdownChartDict:
     return {
-        "data": SubscriptionMarketingSurvey.total_breakdown_ptc(),
-        "count": SubscriptionMarketingSurvey.count(),
+        "data": SubscriptionSignupSurvey.marketing_breakdown_ptc(),
+        "count": SubscriptionSignupSurvey.marketing_count(),
     }
 
 
 @chart
 def total_spend_marketing_breakdown(today: date) -> FloatBreakdownChartDict:
     return {
-        "data": SubscriptionMarketingSurvey.total_spend_breakdown_ptc(),
-        "count": SubscriptionMarketingSurvey.count(),
+        "data": SubscriptionSignupSurvey.marketing_spend_breakdown_ptc(),
+        "count": SubscriptionSignupSurvey.marketing_count(),
     }
 
 
@@ -324,6 +324,16 @@ def total_spend_referrer_breakdown(today: date) -> FloatBreakdownChartDict:
 @chart
 def campaign_breakdown(today: date) -> ChartDict:
     breakdown = SubscriptionCampaign.source_breakdown(today - timedelta(days=30 * 6))
+    return {
+        "data": charts.transpose_breakdown(breakdown, ["trials", "payers"]),
+        "labels": list(breakdown.keys()),
+        "count": sum(values["trials"] for values in breakdown.values()),
+    }
+
+
+@chart
+def audience_breakdown(today: date) -> ChartDict:
+    breakdown = SubscriptionSignupSurvey.audience_breakdown()
     return {
         "data": charts.transpose_breakdown(breakdown, ["trials", "payers"]),
         "labels": list(breakdown.keys()),

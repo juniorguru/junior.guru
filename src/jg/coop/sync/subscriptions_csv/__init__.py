@@ -22,16 +22,30 @@ from jg.coop.lib.mutations import mutating_discord
 from jg.coop.lib.utm_params import pick_utm_params
 from jg.coop.models.base import db
 from jg.coop.models.subscription import (
+    SubscriptionAudience,
     SubscriptionCampaign,
     SubscriptionCancellation,
     SubscriptionCancellationReason,
     SubscriptionInternalReferrer,
-    SubscriptionMarketingSurvey,
     SubscriptionReferrer,
+    SubscriptionSignupSurvey,
 )
 
 
 MEMBERS_GQL_PATH = Path(__file__).parent / "members.gql"
+
+MARKETING_SURVEY_COLUMN = "Jak ses dozvěděl(a) o junior.guru?"
+
+AUDIENCE_SURVEY_COLUMN = "Co tě přivádí do klubu?"
+
+# Memberful keeps the text a member picked. If you reword an option in Memberful,
+# keep the old text here too, or the earlier answers drop out of the counts.
+AUDIENCE_SURVEY_OPTIONS = {
+    "Učím se tvořit software a hledám první práci v IT": SubscriptionAudience.JOB_SEEKER,
+    "Tvořím software s AI, ale chci tomu rozumět víc do hloubky": SubscriptionAudience.AI_BUILDER,
+    "Software tvořím už dlouho a přicházím radit ostatním": SubscriptionAudience.MENTOR,
+    "Něco jiného": SubscriptionAudience.OTHER,
+}
 
 
 logger = loggers.from_path(__file__)
@@ -53,7 +67,7 @@ def main(error_channel_id: int):
         SubscriptionCampaign,
         SubscriptionReferrer,
         SubscriptionInternalReferrer,
-        SubscriptionMarketingSurvey,
+        SubscriptionSignupSurvey,
         SubscriptionCancellation,
     ]
     db.drop_tables(tables)
@@ -103,22 +117,12 @@ def main(error_channel_id: int):
                 continue
             seen_account_ids.add(account_id)
 
-            marketing_survey_answer = (
-                csv_row["Jak ses dozvěděl(a) o junior.guru?"] or None
-            )
-            if marketing_survey_answer:
-                marketing_survey_answer_type = classify_marketing_survey_answer(
-                    marketing_survey_answer
-                )
-                SubscriptionMarketingSurvey.create(
-                    account_id=account_id,
-                    account_name=csv_row["Full Name"],
-                    account_email=csv_row["Email"],
-                    account_total_spend=total_spend[account_id],
-                    created_on=date.fromisoformat(csv_row["Created at"]),
-                    value=marketing_survey_answer,
-                    type=marketing_survey_answer_type,
-                )
+            if survey := parse_signup_survey(csv_row, total_spend[account_id]):
+                if survey["audience_value"] and not survey["audience_type"]:
+                    logger.warning(
+                        f"Unknown audience survey answer: {survey['audience_value']!r}"
+                    )
+                SubscriptionSignupSurvey.create(**survey)
 
         logger.info("Fetching cancellations data from Memberful CSV")
         csv_rows = itertools.chain(
@@ -241,6 +245,60 @@ def classify_referrer(url: str) -> str:
     if domain in ("google", "facebook", "linkedin", "youtube"):
         return domain
     return "other"
+
+
+def parse_signup_survey(row: Row, account_total_spend: int) -> dict | None:
+    """Returns fields of SubscriptionSignupSurvey if the member answered any of the questions"""
+    marketing_value = row.get(MARKETING_SURVEY_COLUMN) or None
+    audience_value = get_audience_survey_answer(row)
+    if not marketing_value and not audience_value:
+        return None
+    return {
+        "account_id": int(row["Memberful ID"]),
+        "account_name": row["Full Name"],
+        "account_email": row["Email"],
+        "account_total_spend": account_total_spend,
+        "created_on": date.fromisoformat(row["Created at"]),
+        "discord_user_id": get_discord_user_id(row),
+        "marketing_value": marketing_value,
+        "marketing_type": (
+            classify_marketing_survey_answer(marketing_value)
+            if marketing_value
+            else None
+        ),
+        "audience_value": audience_value,
+        "audience_type": (
+            parse_audience_survey_answer(audience_value) if audience_value else None
+        ),
+    }
+
+
+def get_discord_user_id(row: Row) -> int | None:
+    if discord_user_id := (row.get("Discord User ID") or "").strip():
+        return int(discord_user_id)
+    return None
+
+
+def get_audience_survey_answer(row: Row) -> str | None:
+    """Picks the audience survey answer, tolerating whitespace differences in the column name"""
+    column = normalize_whitespace(AUDIENCE_SURVEY_COLUMN)
+    for key, value in row.items():
+        if normalize_whitespace(key) == column:
+            return value or None
+    return None
+
+
+def parse_audience_survey_answer(text: str) -> SubscriptionAudience | None:
+    """Maps an option of the Memberful audience dropdown to its value"""
+    options = {
+        normalize_whitespace(option): audience
+        for option, audience in AUDIENCE_SURVEY_OPTIONS.items()
+    }
+    return options.get(normalize_whitespace(text))
+
+
+def normalize_whitespace(text: str) -> str:
+    return " ".join(text.split())
 
 
 def classify_marketing_survey_answer(text: str) -> str:
