@@ -1697,8 +1697,8 @@ wheels = [
 
 [[package]]
 name = "py-cord"
-version = "2.8.2.dev142+gb3da009ac"
-source = { git = "https://github.com/Pycord-Development/pycord.git#b3da009acb5bd588c8311576a9044eb8dabd96f2" }
+version = "2.8.2.dev144+ge5cc8b820"
+source = { git = "https://github.com/Pycord-Development/pycord.git#e5cc8b820106cdde772e8ded4af82bd54cffee89" }
 dependencies = [
     { name = "aiohttp" },
     { name = "typing-extensions" },
