@@ -332,6 +332,16 @@ def campaign_breakdown(today: date) -> ChartDict:
 
 
 @chart
+def audience_breakdown(today: date) -> ChartDict:
+    breakdown = SubscriptionSignupSurvey.audience_breakdown()
+    return {
+        "data": charts.transpose_breakdown(breakdown, ["trials", "payers"]),
+        "labels": list(breakdown.keys()),
+        "count": sum(values["trials"] for values in breakdown.values()),
+    }
+
+
+@chart
 def campaign_trend(today: date) -> IntBreakdownChartDict:
     months = charts.months(CAMPAIGNS_BEGIN_ON, today)
     data = SubscriptionCampaign.monthly_source_breakdown(months)

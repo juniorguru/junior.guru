@@ -231,6 +231,49 @@ Procenta nejsou podíl ze všech příchozích, ale z **{{ charts.total_marketin
         'scales': {'y': {'beginAtZero': true}},
     }|tojson|forceescape }}"></canvas></div></div>
 
+## Kdo do klubu přichází
+
+Od prosince 2026 se klub po registraci ptá i na to, co člověka do klubu přivádí.
+Graf ukazuje, kolik lidí s jednotlivými odpověďmi přišlo na zkušební období a kolik z nich už za členství zaplatilo.
+{% if charts.audience_breakdown_count -%}
+Celkem jde o **{{ charts.audience_breakdown_count }}** lidí.
+
+<div class="chart-scroll"><div class="chart-container"><canvas
+    class="chart" width="400" height="300"
+    data-chart-type="bar"
+    data-chart="{{ {
+        'labels': {
+            'job_seeker': 'učí se a hledají první práci v IT',
+            'ai_builder': 'tvoří s AI a chtějí tomu víc rozumět',
+            'mentor': 'tvoří dlouho a radí ostatním',
+            'other': 'něco jiného',
+        }|mapping(charts.audience_breakdown_labels),
+        'datasets': [
+            {
+                'axis': 'y',
+                'label': 'zkušební období',
+                'data': charts.audience_breakdown.trials,
+                'backgroundColor': '#1755d1',
+            },
+            {
+                'axis': 'y',
+                'label': 'platící',
+                'data': charts.audience_breakdown.payers,
+                'backgroundColor': '#638cdd',
+            },
+        ],
+    }|tojson|forceescape }}"
+    data-chart-options="{{ {
+        'indexAxis': 'y',
+        'interaction': {'mode': 'index'},
+        'scales': {'x': {'beginAtZero': true, 'ticks': {'precision': 0}}},
+    }|tojson|forceescape }}"></canvas></div></div>
+{% else %}
+  {% call note() -%}
+    {{ 'bar-chart'|icon }} Zatím na otázku nikdo neodpověděl.
+  {%- endcall %}
+{% endif %}
+
 ## Výkonnost kanálů podle předchozí stránky
 
 Když se někdo registruje do klubu, systém si uloží [referrer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referer), tzn. z jaké webové stránky přišel.
