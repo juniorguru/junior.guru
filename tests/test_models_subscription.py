@@ -96,7 +96,7 @@ def test_count_by_month_and_source_empty():
 
 
 def audience_answer(type: str, account_total_spend: int) -> SimpleNamespace:
-    return SimpleNamespace(type=type, is_payer=account_total_spend > 0)
+    return SimpleNamespace(audience_type=type, is_payer=account_total_spend > 0)
 
 
 def test_count_by_audience():

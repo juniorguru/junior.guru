@@ -18,6 +18,7 @@ from jg.coop.sync.subscriptions_csv import (
     parse_audience_survey_answer,
     parse_campaign,
     parse_referrer,
+    parse_signup_survey,
 )
 
 
@@ -333,3 +334,64 @@ def test_get_audience_survey_answer(row, expected):
 )
 def test_get_discord_user_id(row, expected):
     assert get_discord_user_id(row) == expected
+
+
+def signup_survey_row(**columns: str) -> Row:
+    return {
+        "Memberful ID": "123",
+        "Full Name": "Jana Nováková",
+        "Email": "jana@example.com",
+        "Created at": "2026-12-14",
+        "Discord User ID": "42",
+        "Jak ses dozvěděl(a) o junior.guru?": "",
+    } | columns
+
+
+def test_parse_signup_survey_both_answers():
+    row = signup_survey_row(
+        **{
+            "Jak ses dozvěděl(a) o junior.guru?": "Z podcastu",
+            "Co tě přivádí do klubu?": "Něco jiného",
+        }
+    )
+
+    assert parse_signup_survey(row, 299) == {
+        "account_id": 123,
+        "account_name": "Jana Nováková",
+        "account_email": "jana@example.com",
+        "account_total_spend": 299,
+        "created_on": date(2026, 12, 14),
+        "discord_user_id": 42,
+        "marketing_value": "Z podcastu",
+        "marketing_type": "podcasts",
+        "audience_value": "Něco jiného",
+        "audience_type": SubscriptionAudience.OTHER,
+    }
+
+
+def test_parse_signup_survey_only_audience():
+    row = signup_survey_row(**{"Co tě přivádí do klubu?": "Něco jiného"})
+    survey = parse_signup_survey(row, 0)
+
+    assert (survey["marketing_value"], survey["marketing_type"]) == (None, None)
+
+
+def test_parse_signup_survey_only_marketing():
+    row = signup_survey_row(**{"Jak ses dozvěděl(a) o junior.guru?": "Z podcastu"})
+    survey = parse_signup_survey(row, 0)
+
+    assert (survey["audience_value"], survey["audience_type"]) == (None, None)
+
+
+def test_parse_signup_survey_unknown_audience_keeps_text():
+    row = signup_survey_row(**{"Co tě přivádí do klubu?": "Hledám práci"})
+    survey = parse_signup_survey(row, 0)
+
+    assert (survey["audience_value"], survey["audience_type"]) == (
+        "Hledám práci",
+        None,
+    )
+
+
+def test_parse_signup_survey_no_answers():
+    assert parse_signup_survey(signup_survey_row(), 0) is None

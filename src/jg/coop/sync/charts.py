@@ -22,8 +22,8 @@ from jg.coop.models.subscription import (
     SubscriptionCancellation,
     SubscriptionCountry,
     SubscriptionInternalReferrer,
-    SubscriptionMarketingSurvey,
     SubscriptionReferrer,
+    SubscriptionSignupSurvey,
 )
 from jg.coop.models.transaction import Transaction
 from jg.coop.models.web_usage import WebUsage
@@ -292,16 +292,16 @@ def members_women_today(today: date) -> ChartDict:
 @chart
 def total_marketing_breakdown(today: date) -> FloatBreakdownChartDict:
     return {
-        "data": SubscriptionMarketingSurvey.total_breakdown_ptc(),
-        "count": SubscriptionMarketingSurvey.count(),
+        "data": SubscriptionSignupSurvey.marketing_breakdown_ptc(),
+        "count": SubscriptionSignupSurvey.marketing_count(),
     }
 
 
 @chart
 def total_spend_marketing_breakdown(today: date) -> FloatBreakdownChartDict:
     return {
-        "data": SubscriptionMarketingSurvey.total_spend_breakdown_ptc(),
-        "count": SubscriptionMarketingSurvey.count(),
+        "data": SubscriptionSignupSurvey.marketing_spend_breakdown_ptc(),
+        "count": SubscriptionSignupSurvey.marketing_count(),
     }
 
 

@@ -23,17 +23,18 @@ from jg.coop.lib.utm_params import pick_utm_params
 from jg.coop.models.base import db
 from jg.coop.models.subscription import (
     SubscriptionAudience,
-    SubscriptionAudienceSurvey,
     SubscriptionCampaign,
     SubscriptionCancellation,
     SubscriptionCancellationReason,
     SubscriptionInternalReferrer,
-    SubscriptionMarketingSurvey,
     SubscriptionReferrer,
+    SubscriptionSignupSurvey,
 )
 
 
 MEMBERS_GQL_PATH = Path(__file__).parent / "members.gql"
+
+MARKETING_SURVEY_COLUMN = "Jak ses dozvěděl(a) o junior.guru?"
 
 AUDIENCE_SURVEY_COLUMN = "Co tě přivádí do klubu?"
 
@@ -66,8 +67,7 @@ def main(error_channel_id: int):
         SubscriptionCampaign,
         SubscriptionReferrer,
         SubscriptionInternalReferrer,
-        SubscriptionMarketingSurvey,
-        SubscriptionAudienceSurvey,
+        SubscriptionSignupSurvey,
         SubscriptionCancellation,
     ]
     db.drop_tables(tables)
@@ -117,40 +117,12 @@ def main(error_channel_id: int):
                 continue
             seen_account_ids.add(account_id)
 
-            marketing_survey_answer = (
-                csv_row["Jak ses dozvěděl(a) o junior.guru?"] or None
-            )
-            if marketing_survey_answer:
-                marketing_survey_answer_type = classify_marketing_survey_answer(
-                    marketing_survey_answer
-                )
-                SubscriptionMarketingSurvey.create(
-                    account_id=account_id,
-                    account_name=csv_row["Full Name"],
-                    account_email=csv_row["Email"],
-                    account_total_spend=total_spend[account_id],
-                    created_on=date.fromisoformat(csv_row["Created at"]),
-                    discord_user_id=get_discord_user_id(csv_row),
-                    value=marketing_survey_answer,
-                    type=marketing_survey_answer_type,
-                )
-
-            if audience_survey_answer := get_audience_survey_answer(csv_row):
-                if audience := parse_audience_survey_answer(audience_survey_answer):
-                    SubscriptionAudienceSurvey.create(
-                        account_id=account_id,
-                        account_name=csv_row["Full Name"],
-                        account_email=csv_row["Email"],
-                        account_total_spend=total_spend[account_id],
-                        created_on=date.fromisoformat(csv_row["Created at"]),
-                        discord_user_id=get_discord_user_id(csv_row),
-                        value=audience_survey_answer,
-                        type=audience,
-                    )
-                else:
+            if survey := parse_signup_survey(csv_row, total_spend[account_id]):
+                if survey["audience_value"] and not survey["audience_type"]:
                     logger.warning(
-                        f"Unknown audience survey answer: {audience_survey_answer!r}"
+                        f"Unknown audience survey answer: {survey['audience_value']!r}"
                     )
+                SubscriptionSignupSurvey.create(**survey)
 
         logger.info("Fetching cancellations data from Memberful CSV")
         csv_rows = itertools.chain(
@@ -273,6 +245,32 @@ def classify_referrer(url: str) -> str:
     if domain in ("google", "facebook", "linkedin", "youtube"):
         return domain
     return "other"
+
+
+def parse_signup_survey(row: Row, account_total_spend: int) -> dict | None:
+    """Returns fields of SubscriptionSignupSurvey if the member answered any of the questions"""
+    marketing_value = row.get(MARKETING_SURVEY_COLUMN) or None
+    audience_value = get_audience_survey_answer(row)
+    if not marketing_value and not audience_value:
+        return None
+    return {
+        "account_id": int(row["Memberful ID"]),
+        "account_name": row["Full Name"],
+        "account_email": row["Email"],
+        "account_total_spend": account_total_spend,
+        "created_on": date.fromisoformat(row["Created at"]),
+        "discord_user_id": get_discord_user_id(row),
+        "marketing_value": marketing_value,
+        "marketing_type": (
+            classify_marketing_survey_answer(marketing_value)
+            if marketing_value
+            else None
+        ),
+        "audience_value": audience_value,
+        "audience_type": (
+            parse_audience_survey_answer(audience_value) if audience_value else None
+        ),
+    }
 
 
 def get_discord_user_id(row: Row) -> int | None:

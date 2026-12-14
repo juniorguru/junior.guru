@@ -219,12 +219,12 @@ def count_by_source(
 
 
 def count_by_audience(
-    answers: Iterable["SubscriptionAudienceSurvey"],
+    answers: Iterable["SubscriptionSignupSurvey"],
 ) -> dict[str, dict[str, int]]:
     """Counts signups (trials) and members who paid anything, per audience"""
     breakdown = {}
     for answer in answers:
-        counts = breakdown.setdefault(answer.type, {"trials": 0, "payers": 0})
+        counts = breakdown.setdefault(answer.audience_type, {"trials": 0, "payers": 0})
         counts["trials"] += 1
         counts["payers"] += int(answer.is_payer)
     return dict(sorted(breakdown.items(), key=lambda item: -item[1]["trials"]))
@@ -296,80 +296,68 @@ class SubscriptionInternalReferrer(BaseModel):
         return get_breakdown_ptc(counter)
 
 
-class SubscriptionMarketingSurvey(BaseModel):
+class SubscriptionSignupSurvey(BaseModel):
+    """Answers to the questions Memberful asks after a club signup, one row per account"""
+
     account_id = IntegerField(unique=True)
     account_name = CharField()
     account_email = CharField()
     account_total_spend = IntegerField()
     created_on = DateField()
     discord_user_id = IntegerField(null=True)
-    value = CharField()
-    type = CharField(
-        index=True, constraints=[check_enum("type", SubscriptionMarketingSurveyAnswer)]
+    marketing_value = CharField(null=True)
+    marketing_type = CharField(
+        null=True,
+        index=True,
+        constraints=[check_enum("marketing_type", SubscriptionMarketingSurveyAnswer)],
+    )
+    audience_value = CharField(null=True)
+    audience_type = CharField(
+        null=True,
+        index=True,
+        constraints=[check_enum("audience_type", SubscriptionAudience)],
     )
 
     @property
     def user(self) -> ClubUser | None:
         return find_club_user(self.discord_user_id, self.account_id)
 
-    @classmethod
-    def report_listing(cls, exclude_account_ids=None) -> Iterable[Self]:
-        exclude_account_ids = exclude_account_ids or []
-        return (
-            cls.select()
-            .where(cls.account_id.not_in(exclude_account_ids))
-            .order_by(cls.created_on)
-        )
-
-    @classmethod
-    def count(cls) -> int:
-        return cls.select().count()
-
-    @classmethod
-    def total_breakdown_ptc(cls) -> dict[str, float]:
-        query = cls.select()
-        counter = Counter([answer.type for answer in query])
-        return get_breakdown_ptc(counter, SubscriptionMarketingSurveyAnswer)
-
-    @classmethod
-    def total_spend_breakdown_ptc(cls) -> dict[str, float]:
-        query = cls.select(cls.type, cls.account_total_spend)
-        counter = Counter()
-        for type, account_total_spend in query.tuples():
-            counter[type] += account_total_spend
-        return get_breakdown_ptc(counter, SubscriptionMarketingSurveyAnswer)
-
-
-class SubscriptionAudienceSurvey(BaseModel):
-    account_id = IntegerField(unique=True)
-    account_name = CharField()
-    account_email = CharField()
-    account_total_spend = IntegerField()
-    created_on = DateField()
-    discord_user_id = IntegerField(null=True)
-    value = CharField()
-    type = CharField(index=True, constraints=[check_enum("type", SubscriptionAudience)])
-
-    @property
-    def user(self) -> ClubUser | None:
-        return find_club_user(self.discord_user_id, self.account_id)
-
-    @classmethod
-    def report_listing(cls, exclude_account_ids=None) -> Iterable[Self]:
-        exclude_account_ids = exclude_account_ids or []
-        return (
-            cls.select()
-            .where(cls.account_id.not_in(exclude_account_ids))
-            .order_by(cls.created_on)
-        )
-
     @property
     def is_payer(self) -> bool:
         return self.account_total_spend > 0
 
     @classmethod
-    def breakdown(cls) -> dict[str, dict[str, int]]:
-        return count_by_audience(cls.select())
+    def report_listing(cls, exclude_account_ids=None) -> Iterable[Self]:
+        exclude_account_ids = exclude_account_ids or []
+        return (
+            cls.select()
+            .where(cls.account_id.not_in(exclude_account_ids))
+            .order_by(cls.created_on)
+        )
+
+    @classmethod
+    def marketing_listing(cls) -> Iterable[Self]:
+        return cls.select().where(cls.marketing_type.is_null(False))
+
+    @classmethod
+    def marketing_count(cls) -> int:
+        return cls.marketing_listing().count()
+
+    @classmethod
+    def marketing_breakdown_ptc(cls) -> dict[str, float]:
+        counter = Counter([answer.marketing_type for answer in cls.marketing_listing()])
+        return get_breakdown_ptc(counter, SubscriptionMarketingSurveyAnswer)
+
+    @classmethod
+    def marketing_spend_breakdown_ptc(cls) -> dict[str, float]:
+        counter = Counter()
+        for answer in cls.marketing_listing():
+            counter[answer.marketing_type] += answer.account_total_spend
+        return get_breakdown_ptc(counter, SubscriptionMarketingSurveyAnswer)
+
+    @classmethod
+    def audience_breakdown(cls) -> dict[str, dict[str, int]]:
+        return count_by_audience(cls.select().where(cls.audience_type.is_null(False)))
 
 
 def find_club_user(discord_user_id: int | None, account_id: int) -> ClubUser | None:
