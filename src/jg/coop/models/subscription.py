@@ -54,6 +54,14 @@ class SubscriptionMarketingSurveyAnswer(StrEnum):
 
 
 @unique
+class SubscriptionAudience(StrEnum):
+    JOB_SEEKER = "job_seeker"
+    AI_BUILDER = "ai_builder"
+    MENTOR = "mentor"
+    OTHER = "other"
+
+
+@unique
 class SubscriptionReferrerType(StrEnum):
     HONZAJAVOREK = "honzajavorek"
     YOUTUBE = "youtube"
@@ -210,6 +218,18 @@ def count_by_source(
     return dict(sorted(breakdown.items(), key=lambda item: -item[1]["trials"]))
 
 
+def count_by_audience(
+    answers: Iterable["SubscriptionAudienceSurvey"],
+) -> dict[str, dict[str, int]]:
+    """Counts signups (trials) and members who paid anything, per audience"""
+    breakdown = {}
+    for answer in answers:
+        counts = breakdown.setdefault(answer.type, {"trials": 0, "payers": 0})
+        counts["trials"] += 1
+        counts["payers"] += int(answer.is_payer)
+    return dict(sorted(breakdown.items(), key=lambda item: -item[1]["trials"]))
+
+
 def count_by_month_and_source(
     campaigns: Iterable[SubscriptionCampaign], months: list[date]
 ) -> dict[str, list[int]]:
@@ -282,14 +302,15 @@ class SubscriptionMarketingSurvey(BaseModel):
     account_email = CharField()
     account_total_spend = IntegerField()
     created_on = DateField()
+    discord_user_id = IntegerField(null=True)
     value = CharField()
     type = CharField(
         index=True, constraints=[check_enum("type", SubscriptionMarketingSurveyAnswer)]
     )
 
     @property
-    def user(self) -> ClubUser:
-        return ClubUser.select().where(ClubUser.account_id == self.account_id).first()
+    def user(self) -> ClubUser | None:
+        return find_club_user(self.discord_user_id, self.account_id)
 
     @classmethod
     def report_listing(cls, exclude_account_ids=None) -> Iterable[Self]:
@@ -317,6 +338,47 @@ class SubscriptionMarketingSurvey(BaseModel):
         for type, account_total_spend in query.tuples():
             counter[type] += account_total_spend
         return get_breakdown_ptc(counter, SubscriptionMarketingSurveyAnswer)
+
+
+class SubscriptionAudienceSurvey(BaseModel):
+    account_id = IntegerField(unique=True)
+    account_name = CharField()
+    account_email = CharField()
+    account_total_spend = IntegerField()
+    created_on = DateField()
+    discord_user_id = IntegerField(null=True)
+    value = CharField()
+    type = CharField(index=True, constraints=[check_enum("type", SubscriptionAudience)])
+
+    @property
+    def user(self) -> ClubUser | None:
+        return find_club_user(self.discord_user_id, self.account_id)
+
+    @classmethod
+    def report_listing(cls, exclude_account_ids=None) -> Iterable[Self]:
+        exclude_account_ids = exclude_account_ids or []
+        return (
+            cls.select()
+            .where(cls.account_id.not_in(exclude_account_ids))
+            .order_by(cls.created_on)
+        )
+
+    @property
+    def is_payer(self) -> bool:
+        return self.account_total_spend > 0
+
+    @classmethod
+    def breakdown(cls) -> dict[str, dict[str, int]]:
+        return count_by_audience(cls.select())
+
+
+def find_club_user(discord_user_id: int | None, account_id: int) -> ClubUser | None:
+    """Finds the Discord user by the ID Memberful knows, or by the account linked in the members sync"""
+    if discord_user_id and (
+        user := ClubUser.get_or_none(ClubUser.id == discord_user_id)
+    ):
+        return user
+    return ClubUser.get_or_none(ClubUser.account_id == account_id)
 
 
 class SubscriptionCountry(BaseModel):
