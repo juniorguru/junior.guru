@@ -5,6 +5,13 @@
 # Started from agents-config's templates/pre-commit-python; it's this repo's own to change.
 set -uo pipefail
 
+# The virtual environment comes from the working tree's pyproject.toml and uv.lock, so those
+# must match what's committed. Checked while GIT_INDEX_FILE still names the index being
+# committed (`git commit -a` uses a temporary one). HOOK_VENV may point elsewhere.
+if ! git diff --quiet -- pyproject.toml uv.lock; then
+  echo "pre-commit: pyproject.toml or uv.lock differ from what's staged; stage or revert them." >&2
+  exit 1
+fi
 # Export the index before unsetting GIT_INDEX_FILE: `git commit -a` or `git commit <path>`
 # commit a temporary index that only this variable names.
 staged="$(cd "$(mktemp -d)" && pwd -P)"  # resolved: on macOS /var is a symlink to /private/var
@@ -19,12 +26,6 @@ fi
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
   GIT_COMMON_DIR GIT_PREFIX
 
-# The virtual environment comes from the working tree's pyproject.toml and uv.lock, so those
-# must match what's staged. Tests may point it elsewhere.
-if ! git diff --quiet -- pyproject.toml uv.lock; then
-  echo "pre-commit: pyproject.toml or uv.lock differ from what's staged; stage or revert them." >&2
-  exit 1
-fi
 venv="${HOOK_VENV:-$(uv run --quiet python -c 'import sys; print(sys.prefix)')}" || {
   echo "pre-commit: can't set up the virtual environment (uv run)." >&2
   exit 1
