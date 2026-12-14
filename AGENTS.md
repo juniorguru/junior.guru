@@ -1,6 +1,6 @@
 # Guidance for AI agents
 
-**Workflow:** github
+**Honza's Workflow:** github
 
 - In any Python change, follow the `code` skill (`.claude/skills/code/SKILL.md`) on keeping data transformation in pure, unit-tested functions, separate from I/O (database, HTTP, files, Discord).
 - Never hardcode the project's own URLs, names, or other brand values (site, podcast, social profiles, contact). Use the constants and helpers in `src/jg/coop/lib/brand.py`, and add a new constant there when one is missing.
