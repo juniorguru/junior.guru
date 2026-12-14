@@ -126,3 +126,6 @@ backup.tgz.gpg
 # Logs, profiling
 *.log
 *.prof
+
+# symlink to Obsidian notes
+.obsidian-notes

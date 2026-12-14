@@ -17,3 +17,4 @@
 - The SQLite database is `src/jg/coop/data/data.db` (see `DB_FILE` in `src/jg/coop/models/base.py`). Query it strictly read-only: `sqlite3 "file:src/jg/coop/data/data.db?immutable=1" "..."`. Never point `sqlite3` at a path you haven't checked, as it silently creates an empty database there, and an empty result then looks like missing data.
 - When a docstring is a single sentence, don't end it with a period.
 - When committing, stage explicit paths and check `git status` first. Never use `git add -A` or `git add .`, which sweep in stray files created by accident.
+- For general analysis of the project, also look into the `.obsidian-notes` folder. If it's missing, you're probably running in a cloud environment without access to Honza's local files, so before a big project-wide analysis, warn that it would be better done locally where the notes are available.
