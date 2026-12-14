@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# A new worktree (git worktree add checks out from the null commit) has no node_modules;
-# the tests build assets with esbuild, so install them.
-[[ "$1" =~ ^0+$ && -f package.json && ! -d node_modules ]] || exit 0
-npm ci --no-audit --no-fund --silent
