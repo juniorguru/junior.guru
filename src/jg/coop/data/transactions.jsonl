@@ -1458,3 +1458,5 @@
 {"_id": "27996569639", "amount": -2000, "category": "production", "happened_on": "2026-12-10"}
 {"_id": "28001993674", "amount": 2538, "category": "memberships", "happened_on": "2026-12-14"}
 {"_id": "28002237975", "amount": -685, "category": "tax", "happened_on": "2026-12-14"}
+{"_id": "28004241760", "amount": -5303, "category": "tax", "happened_on": "2026-12-15"}
+{"_id": "28004241761", "amount": -3306, "category": "tax", "happened_on": "2026-12-15"}

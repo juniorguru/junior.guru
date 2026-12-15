@@ -89,6 +89,17 @@
   ],
   "reactions": [
     {
+      "type": "LIKE",
+      "profile": {
+        "firstName": "Terezie",
+        "lastName": "Viktorinová",
+        "occupation": "Tester ve společnosti IPEX, a.s.",
+        "id": "398084770",
+        "publicId": "terezie-vahalova",
+        "profileId": "ACoAABe6SqIBmfyPJQT4r6ZXP152uF0iYh3yeHg"
+      }
+    },
+    {
       "type": "EMPATHY",
       "profile": {
         "firstName": "Robert",
@@ -104,7 +115,7 @@
       "profile": {
         "firstName": "Anna",
         "lastName": "Unger",
-        "occupation": "Junior Frontend Developer | JavaScript, React, HTML, CSS",
+        "occupation": "Aspiring Frontend Developer | JavaScript & React | ReactGirls Mentee",
         "id": "1855682062",
         "publicId": "anna-unger-0ba56a439",
         "profileId": "ACoAAG6bdg4BpdigXFrtcD9ZQ_MfD0JZqnSDT0U"
@@ -137,7 +148,7 @@
       "profile": {
         "firstName": "Alena Olga",
         "lastName": "Ptáček",
-        "occupation": "Potenciál a emoce | Posiluji odvahu a nadhled lídrů v byznysu a ve sportu | ICF koučka | Empaticky, trpělivě, s respektem | Nenásilná komunikace & Focusing",
+        "occupation": "Potenciál a emoce | Podporuji rozvoj a růst lídrů v byznysu a ve sportu | ICF koučka | Empaticky, trpělivě, s respektem | Nenásilná komunikace & Focusing",
         "id": "476128382",
         "publicId": "alenaolgaptacekcz",
         "profileId": "ACoAABxhJH4BleGGBOkoAwbnLYNfqqpuFmEoAIw"
@@ -155,8 +166,8 @@
       }
     }
   ],
-  "numShares": 1,
-  "numLikes": 6,
+  "numShares": 2,
+  "numLikes": 7,
   "numComments": 2,
   "canReact": true,
   "canPostComments": true,
@@ -174,7 +185,7 @@
   },
   "authorType": "Company",
   "authorProfileId": "company",
-  "authorFollowersCount": "44,539",
+  "authorFollowersCount": "44,544",
   "authorName": "Na volné noze",
   "authorProfileUrl": "https://www.linkedin.com/company/navolnenoze/posts",
   "authorUrn": "urn:li:company:460097",
