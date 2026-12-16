@@ -611,7 +611,7 @@ wheels = [
 
 [[package]]
 name = "githubkit"
-version = "0.17.1"
+version = "0.18.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -621,9 +621,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/52/00/c6bdf4f48a71255232a742a1b473cba9c129a5a21b0ad3e88621aa15edbd/githubkit-0.17.1.tar.gz", hash = "sha256:ea15afe3992d54478dca2906701d34a5f5caa4e5b0d5aebb8224da609ee75a9e", size = 40501, upload-time = "2026-11-06T06:09:16.972Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/51/59f090e4f2b104089da807ae627b16b91608f5d81357827f506282055033/githubkit-0.18.0.tar.gz", hash = "sha256:e31b7935843b37e0158c58e54e415f9864eaccd62f75f10db3ceb5ffc0531b8e", size = 40341, upload-time = "2026-12-13T03:43:39.616Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/ef/29208aa0a927eb5c6918ac46f2b364e40cbd3559abe12446d8744f286817/githubkit-0.17.1-py3-none-any.whl", hash = "sha256:d341a048e8c15cd594cbedc9f8e9a62e14bd2c33c248006de2a911ce47009bf9", size = 43922, upload-time = "2026-11-06T06:09:15.86Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/02/1558d46c758c63d832bf10f7b1fb9688b6925e31280dd1fd38866b454f59/githubkit-0.18.0-py3-none-any.whl", hash = "sha256:12431428caf79ecacebe102a153183fd76ff3929c3e059c771e303d7d064a31e", size = 43842, upload-time = "2026-12-13T03:43:38.434Z" },
 ]
 
 [package.optional-dependencies]
@@ -811,15 +811,15 @@ wheels = [
 
 [[package]]
 name = "hishel"
-version = "1.4.0"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "msgpack" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/ff/efba29288e1d304359491fa3aab83174c3ef24a63819e6acad6873d8c0a9/hishel-1.4.0.tar.gz", hash = "sha256:e406b052c658ce28629fc31423b9914b637d47d7c923f5fe9e288ec47e4823d1", size = 813499, upload-time = "2026-09-16T15:38:54.085Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9e/a6/00261a4ced2fb73c66de99fc99e8394ffa75207ebd40d23a904078d4f3d9/hishel-2.1.0.tar.gz", hash = "sha256:78fac1794f96e7bb3b352b15e11183bbd9391097f0ecbf3522c74b96b62f0501", size = 905062, upload-time = "2026-12-05T15:04:55.255Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/c5/2cf7b80da9833de6ae5099111b64cf541830ccb4ef26605ae86f23ed5604/hishel-1.4.0-py3-none-any.whl", hash = "sha256:38cb62d7d38fb437dc086f789c26d0cab41310d12497ec3f56dcead4b08571f0", size = 80795, upload-time = "2026-09-16T15:38:52.545Z" },
+    { url = "https://files.pythonhosted.org/packages/19/f6/2d6d2cb39a45b65d4fc5d4915bff6d56529cec859e8747d469ec5410b5a1/hishel-2.1.0-py3-none-any.whl", hash = "sha256:4cd9d1666779aa31a4be7194e28db3e723778a9aab2be42cb9b7c4f5ef7fbe7b", size = 82506, upload-time = "2026-12-05T15:04:53.714Z" },
 ]
 
 [package.optional-dependencies]
@@ -1077,7 +1077,7 @@ requires-dist = [
     { name = "feedparser", specifier = ">=6.0.12" },
     { name = "fiobank", specifier = ">=4.0.0" },
     { name = "fonttools", specifier = ">=4.60.1" },
-    { name = "githubkit", specifier = ">=0.13.3,<0.18" },
+    { name = "githubkit", specifier = ">=0.13.3,<0.19" },
     { name = "google-api-python-client", specifier = ">=2.184.0" },
     { name = "google-auth", specifier = ">=2.41.1" },
     { name = "gql", extras = ["httpx2"], specifier = ">=4.4.0b0" },
