@@ -19,7 +19,7 @@ template: main_handbook.html
 Na pohovoru ti budou pokládat otázky a také se očekává, že [nějaké otázky budeš mít ty](#tvoje-otazky). Začněme těmi, které můžeš dostat:
 
 *   **Behaviorální otázky.** „Kdo tě nejvíce ovlivnil ve tvé kariéře?“ Pro další příklady se zeptej AI na typické _behavioral interview questions_.
-*   **Technické otázky.** „Představ si, že nic nevím o [Reactu](https://react.dev/). Vysvětli mi, co to je.“ Nebo: „Co je [float](https://developer.mozilla.org/en-US/docs/Web/CSS/float) v CSS?“
+*   **Technické otázky.** „Představ si, že nic nevím o [Reactu](https://react.dev/). Vysvětli mi, co to je.“ Nebo: „Co je [float](https://developer.mozilla.org/en-US/docs/Web/CSS/float) v CSS?“ Typické otázky z frontendových pohovorů i s vysvětlením odpovědí najdeš například na [FrontendAtlas](https://frontendatlas.com/interview-questions/essential) (anglicky, část obsahu je placená).
 *   **[Úlohy u tabule](#ulohy-na-algoritmizaci)**, programování na místě, hádanky. Viz např. [HackerRank](https://www.hackerrank.com/).
 *   **Úkoly na doma.** Úkol zpracováváš mimo pohovor a máš na něj kolik času potřebuješ.
 *   **Párové programování.** Spolu s někým z firmy řešíte zadaný problém.
