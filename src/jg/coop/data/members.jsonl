@@ -359,7 +359,7 @@
 {"month": "2026-11", "name": "subscriptions_trials", "count": 12}
 {"month": "2026-12", "name": "members", "count": 199}
 {"month": "2026-12", "name": "members_f", "count": 89}
-{"month": "2026-12", "name": "mrr_individuals", "count": 10404}
+{"month": "2026-12", "name": "mrr_individuals", "count": 10802}
 {"month": "2026-12", "name": "subscription_types_finaid", "count": 3}
 {"month": "2026-12", "name": "subscription_types_free", "count": 57}
 {"month": "2026-12", "name": "subscription_types_monthly", "count": 80}
@@ -370,4 +370,4 @@
 {"month": "2026-12", "name": "subscription_types_yearly", "count": 24}
 {"month": "2026-12", "name": "subscriptions_quits", "count": 1}
 {"month": "2026-12", "name": "subscriptions_signups", "count": 1}
-{"month": "2026-12", "name": "subscriptions_trials", "count": 6}
+{"month": "2026-12", "name": "subscriptions_trials", "count": 7}
