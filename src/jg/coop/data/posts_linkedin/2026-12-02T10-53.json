@@ -30,6 +30,17 @@
     {
       "type": "LIKE",
       "profile": {
+        "firstName": "Matej",
+        "lastName": "Hegedüš",
+        "occupation": "Spacemanager @ Billa Slovensko",
+        "id": "1122498754",
+        "publicId": "matej-hegedus",
+        "profileId": "ACoAAELn-MIBKW5DBFhFP8iarfyu4bK2OZTPwC4"
+      }
+    },
+    {
+      "type": "LIKE",
+      "profile": {
         "firstName": "Petr",
         "lastName": "Glaser 🤖",
         "occupation": "AI Engineering Consultant building a platform to make coding agents production-ready with full observability.",
@@ -73,7 +84,7 @@
     }
   ],
   "numShares": 0,
-  "numLikes": 4,
+  "numLikes": 5,
   "numComments": 0,
   "canReact": true,
   "canPostComments": true,
