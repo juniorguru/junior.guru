@@ -11,6 +11,11 @@ overrides = [
     { name = "jg-hen", git = "https://github.com/juniorguru/hen.git?rev=f96e30e6afdd17b9ed6bd9eb9a1ed1143f54b746" },
 ]
 
+[[manifest.dependency-metadata]]
+name = "pod2gen"
+version = "1.0.3"
+requires-dist = ["lxml", "dateutils", "tinytag", "requests", "pycountry", "validators"]
+
 [[package]]
 name = "aiodns"
 version = "4.0.4"
@@ -1101,7 +1106,7 @@ requires-dist = [
     { name = "peewee", specifier = ">=3.18.2" },
     { name = "pillow", specifier = ">=11.3.0" },
     { name = "playwright", specifier = ">=1.55.0" },
-    { name = "pod2gen", specifier = ">=1.0.3" },
+    { name = "pod2gen", url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl" },
     { name = "py-cord", extras = ["speed"], git = "https://github.com/Pycord-Development/pycord.git" },
     { name = "pydantic", specifier = ">=2.11.10" },
     { name = "python-slugify", specifier = ">=8.0.4" },
@@ -1605,7 +1610,7 @@ wheels = [
 [[package]]
 name = "pod2gen"
 version = "1.0.3"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl" }
 dependencies = [
     { name = "dateutils" },
     { name = "lxml" },
@@ -1614,9 +1619,18 @@ dependencies = [
     { name = "tinytag" },
     { name = "validators" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/83/18/372522f6ace14ab76742a8a70942498d9b92f5b15fa8d342e2de57801e28/pod2gen-1.0.3.tar.gz", hash = "sha256:8813eb9b23132b8b6c639e511f7e3fdb2c90328657e9ff9805cfaafb7e907aa6", size = 65006, upload-time = "2021-12-19T20:14:47.369Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl", hash = "sha256:30bb5250e739b76e6a85438ef46a643ba9d564684aff0678a06e5355c3284778", size = 69471, upload-time = "2021-12-19T20:14:45.878Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl", hash = "sha256:30bb5250e739b76e6a85438ef46a643ba9d564684aff0678a06e5355c3284778" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dateutils" },
+    { name = "lxml" },
+    { name = "pycountry" },
+    { name = "requests" },
+    { name = "tinytag" },
+    { name = "validators" },
 ]
 
 [[package]]
