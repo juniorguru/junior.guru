@@ -86,7 +86,7 @@ override-dependencies = [
   "jg.hen@git+https://github.com/juniorguru/hen.git@f96e30e6afdd17b9ed6bd9eb9a1ed1143f54b746",
 ]
 
-# pod2gen declares an invalid Requires-Python which uv 0.14 can't resolve, see #2097
+# pod2gen declares an invalid Requires-Python which uv 0.14 can't resolve, see https://github.com/juniorguru/junior.guru/issues/2097
 [[tool.uv.dependency-metadata]]
 name = "pod2gen"
 version = "1.0.3"
