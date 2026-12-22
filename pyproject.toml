@@ -90,7 +90,14 @@ override-dependencies = [
 [[tool.uv.dependency-metadata]]
 name = "pod2gen"
 version = "1.0.3"
-requires-dist = ["lxml", "dateutils", "tinytag", "requests", "pycountry", "validators"]
+requires-dist = [
+  "lxml",
+  "dateutils",
+  "tinytag",
+  "requests",
+  "pycountry",
+  "validators",
+]
 
 [tool.pytest.ini_options]
 python_files = "test_*.py"
