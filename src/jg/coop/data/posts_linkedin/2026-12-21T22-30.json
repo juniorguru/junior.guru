@@ -1,0 +1,274 @@
+{
+  "type": "text",
+  "resharedPost": {
+    "type": "image",
+    "images": [],
+    "isActivity": false,
+    "urn": "urn:li:activity:7540771184661991424",
+    "url": "https://www.linkedin.com/posts/py-veronika-zpevakova_po-n%C4%9Bkolika-letech-od-covidu-kdy-jsem-jako-activity-7540771184661991424-nHh8?utm_source=combined_share_message&utm_medium=member_desktop&rcm=ACoAAHFdrqIBnLUDRCIEedxdORLdiGtHG1M8LY8",
+    "shareUrn": "urn:li:share:7540764761102114816",
+    "text": "Po několika letech od covidu, kdy jsem jako barmanka vyhořela a začala se potýkat se sociální úzkostí, jsem našla nový směr. Díky Digitální akademii Data od Czechitas jsem se naučila komplexně pracovat s daty a následně se stala členkou klubu Junior Guru. Právě v klubovém Discordu jsem konečně našla svůj safe space. Začala jsem se aktivně zapojovat, překonávat vlastní bariéry a posouvat se nejen po psychické stránce, ale především po té technické.\n\nSpolečně s Jana Zmijková pravidelně vymýšlíme kódovací výzvy pro členy klubu. Workshopy, webináře i každodenní diskuze jsou plné užitečných informací o tom, co náš obor nabízí, co se učit, co tvořit a jak se v IT uplatnit.\n\nLetos jsem se také v několika výběrových řízeních dostala až do finálových kol. Na svou pracovní nabídku v oblasti Data & AI sice stále čekám, ale i díky těmto zkušenostem vidím, jak velký kus cesty jsem už ušla. A rozhodně na ní nehodlám zastavit.\n\nHonza Javorek vložil do budování komunity Junior Guru kus své duše. Málokdy v životě potkáte tak skromného, laskavého a zároveň cílevědomého člověka, jako je on.\nSvůj poslední letošní příspěvek bych proto chtěla věnovat Honzovi, Janě a všem ostatním členům klubu.\n\nMoc si vás vážím a jsem opravdu vděčná, že jste mě vzali do party.\nDěkuji vám za podporu při hledání práce, za produktivní diskuze, když v projektech něco nefunguje, za lidskost, empatii, nadhled, humor a především za vaši důvěru. ❤️\nVšem juniorům v IT upřímně doporučuji stát se součástí naší komunity.\n\nJiří Pešík díky za fotku :)\n\nA vám všem přeji krásné a klidné svátky a ať se vám splní to, co si přejete. 🎄",
+    "attributes": [
+      {
+        "start": 157,
+        "length": 9,
+        "type": "COMPANY_NAME",
+        "company": {
+          "name": "Czechitas",
+          "universalName": "czechitas",
+          "active": true,
+          "showcase": false,
+          "entityUrn": "urn:li:fs_miniCompany:5319681"
+        }
+      },
+      {
+        "start": 243,
+        "length": 11,
+        "type": "COMPANY_NAME",
+        "company": {
+          "name": "Junior Guru",
+          "universalName": "juniorguru",
+          "active": true,
+          "showcase": false,
+          "entityUrn": "urn:li:fs_miniCompany:26218444"
+        }
+      },
+      {
+        "start": 464,
+        "length": 13,
+        "type": "PROFILE_MENTION",
+        "profile": {
+          "firstName": "Jana",
+          "lastName": "Zmijková",
+          "occupation": "Software Developer",
+          "id": "450096743",
+          "publicId": "zmijkova",
+          "profileId": "ACoAABrT7mcBs7ie4r1nA4McNBK2tV0qfujA2v4"
+        }
+      },
+      {
+        "start": 927,
+        "length": 13,
+        "type": "PROFILE_MENTION",
+        "profile": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+        }
+      },
+      {
+        "start": 1497,
+        "length": 10,
+        "type": "PROFILE_MENTION",
+        "profile": {
+          "firstName": "Jiří",
+          "lastName": "Pešík",
+          "occupation": "Front office engineer @Powertica | Python | Lektor @Czechitas",
+          "id": "200663642",
+          "publicId": "jiripesik",
+          "profileId": "ACoAAAv14loBOgqNPz5X9IP-_WVU9GaKVu6xMSA"
+        }
+      }
+    ],
+    "comments": [
+      {
+        "time": 1797892235933,
+        "link": "https://www.linkedin.com/feed/update/urn:li:activity:7540771184661991424?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7540771184661991424%2C7540906596739252224%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287540906596739252224%2Curn%3Ali%3Aactivity%3A7540771184661991424%29",
+        "text": "🥹",
+        "entities": [],
+        "fromPostAuthor": false,
+        "urn": "urn:li:comment:(activity:7540771184661991424,7540906596739252224)",
+        "pinned": false,
+        "edited": false,
+        "numLikes": 0,
+        "numComments": 0,
+        "reactionTypeCounts": [],
+        "author": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+          "distance": "OUT_OF_NETWORK",
+          "profileUrl": "https://www.linkedin.com/in/honzajavorek"
+        },
+        "authorType": "Person"
+      }
+    ],
+    "reactions": [
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Iva",
+          "lastName": "Cordery",
+          "occupation": "Czech Audio description writer and QC, postproduction - producer - manager",
+          "id": "158117603",
+          "publicId": "cordery",
+          "profileId": "ACoAAAlsruMB2cKIYyVp3rmG-46AGxMee9Kagos"
+        }
+      },
+      {
+        "type": "APPRECIATION",
+        "profile": {
+          "firstName": "Petr",
+          "lastName": "Illek",
+          "occupation": "Frontend developer at Annertech. Ambasador Česko.Digital. CSGOV Founder. Drupal Developer.",
+          "id": "130527892",
+          "publicId": "petrillek",
+          "profileId": "ACoAAAfHspQBHywWAVFe_b9cRC0iYcgrUq_iWbE"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Veronika",
+          "lastName": "Čížková",
+          "occupation": "Business Analyst |Data| Absolventka Czechitas Digitální akademie",
+          "id": "571960039",
+          "publicId": "veronika-matějková",
+          "profileId": "ACoAACIXaucBQpdvqH1zaOwJwPrE6HvQXhCJoeI"
+        }
+      },
+      {
+        "type": "APPRECIATION",
+        "profile": {
+          "firstName": "Karla",
+          "lastName": "Root",
+          "occupation": "Business Analyst | Process Analyst | Data Analyst | Power Platform | Power BI | Power Automate | Open to Work | Stay calm. Ask AI first, then panic...",
+          "id": "420075610",
+          "publicId": "karlaroot",
+          "profileId": "ACoAABkJ2FoBTyti7b2tWEdLiODfYKDO6El_iog"
+        }
+      },
+      {
+        "type": "EMPATHY",
+        "profile": {
+          "firstName": "Honza",
+          "lastName": "Javorek",
+          "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+          "id": "8517488",
+          "publicId": "honzajavorek",
+          "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Lucie",
+          "lastName": "Balazova",
+          "occupation": "Agile Coach with Product & Change Focus | Exploring Cyber Security Governance & Risk | AI Enthusiast",
+          "id": "282930972",
+          "publicId": "lucie-balazova-2509057a",
+          "profileId": "ACoAABDdLxwBkKPa01nwqN6WM7wpGpQlASQ89cY"
+        }
+      },
+      {
+        "type": "APPRECIATION",
+        "profile": {
+          "firstName": "Tatiana",
+          "lastName": "Zakrevskaya",
+          "occupation": "Data Engineer | Data Analyst | Python lover",
+          "id": "1045181466",
+          "publicId": "tatiana-zakrevskaya",
+          "profileId": "ACoAAD5MNBoB2x6HtJWEzwAU5t769wPXTo7X6Zk"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Marketa",
+          "lastName": "Fajtova",
+          "occupation": "Data scientist (Python) | Deep learning & Geospatial data | Turning complex data into clear stories",
+          "id": "1302551522",
+          "publicId": "marketa-fajtova",
+          "profileId": "ACoAAE2jW-IBEio7EY_xgdb7R1f9Vmx969iVOsE"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Jiri",
+          "lastName": "Starostik",
+          "occupation": "Business Consultant at DataBrothers | Definitive reporting solutions in Power BI | Microsoft Fabric | Data Storytelling | Power Conference, Data Point Prague, AI Horizons organizer",
+          "id": "159147990",
+          "publicId": "jiri-starostik",
+          "profileId": "ACoAAAl8Z9YBpJFwhyJoyqjz_5ElDCSZHlL_5-c"
+        }
+      },
+      {
+        "type": "LIKE",
+        "profile": {
+          "firstName": "Šimon",
+          "lastName": "Podhajský",
+          "occupation": "AI engineer specializing in LLM evaluations | Evals.cz & Evals London",
+          "id": "141048940",
+          "publicId": "simonpodhajsky",
+          "profileId": "ACoAAAhoPGwB_kogfL_Yxl704HnL5RCo2fKQZO4"
+        }
+      }
+    ],
+    "numShares": 1,
+    "numLikes": 18,
+    "numComments": 1,
+    "canReact": true,
+    "canPostComments": true,
+    "canShare": true,
+    "commentingDisabled": false,
+    "allowedCommentersScope": "ALL",
+    "rootShare": true,
+    "shareAudience": "PUBLIC",
+    "author": {
+      "firstName": "Veronika",
+      "lastName": "Zpěváková",
+      "occupation": "BI/ Data Analyst, AI Engineer, quizmaker and host in DATA Mesh Prague, Enthustiastic IT student",
+      "id": "637440646",
+      "publicId": "py-veronika-zpevakova",
+      "profileId": "ACoAACX-koYBZCeuCb06SzAT8F955fJvI0OEIAc"
+    },
+    "authorProfileId": "py-veronika-zpevakova",
+    "authorType": "Person",
+    "authorName": "Veronika Zpěváková",
+    "authorProfileUrl": "https://www.linkedin.com/in/py-veronika-zpevakova?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAACX-koYBZCeuCb06SzAT8F955fJvI0OEIAc",
+    "authorUrn": "urn:li:member:637440646",
+    "postedAtTimestamp": 1797859951177,
+    "postedAtISO": "2026-12-21T13:32:31.177Z"
+  },
+  "isActivity": false,
+  "urn": "urn:li:activity:7540906501444366336",
+  "url": "https://www.linkedin.com/posts/honzajavorek_po-n%C4%9Bkolika-letech-od-covidu-kdy-jsem-jako-activity-7540906501444366336-odaY",
+  "shareUrn": "urn:li:share:7540906500962316288",
+  "text": "Díky!  🙇‍♂️ Tohle je krásný  🥹",
+  "attributes": [],
+  "comments": [],
+  "reactions": [],
+  "numShares": 0,
+  "numLikes": 0,
+  "numComments": 0,
+  "canReact": true,
+  "canPostComments": true,
+  "canShare": true,
+  "commentingDisabled": false,
+  "allowedCommentersScope": "ALL",
+  "rootShare": false,
+  "shareAudience": "PUBLIC",
+  "author": {
+    "firstName": "Honza",
+    "lastName": "Javorek",
+    "occupation": "Tvořím junior.guru, které pomáhá juniorním programátorům",
+    "id": "8517488",
+    "publicId": "honzajavorek",
+    "profileId": "ACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA"
+  },
+  "authorProfileId": "honzajavorek",
+  "authorType": "Person",
+  "authorName": "Honza Javorek",
+  "authorProfileUrl": "https://www.linkedin.com/in/honzajavorek?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAACB93ABHHj4UI2winetGMZHboHlZIZojJA",
+  "authorUrn": "urn:li:member:8517488",
+  "postedAtTimestamp": 1797892213212,
+  "postedAtISO": "2026-12-21T22:30:13.212Z",
+  "inputUrl": "https://www.linkedin.com/in/honzajavorek/"
+}

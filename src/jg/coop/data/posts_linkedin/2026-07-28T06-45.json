@@ -7,15 +7,15 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "high/B4DZ.TpynyIIBQ-/0/1784888636029?e=1798164000&v=beta&t=7G5QzBt9i5ouubMbHqg2VRXskWQlZPOgENlOaPKLQp4",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "high/B4DZ.TpynyIIBQ-/0/1784888636029?e=1798509600&v=beta&t=0Q-IPYko3YcaqKWRrHfWcntB_cYfrWchqDobtcy8onk",
+            "expiresAt": 1798509600000,
             "height": 1280
           },
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "low/B4DZ.TpynyIIBM-/0/1784888636029?e=1798164000&v=beta&t=4X8TXRnFOhR7V6xeR7mFjvstwi3BphWiFgMDmLHP24s",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "low/B4DZ.TpynyIIBM-/0/1784888636029?e=1798509600&v=beta&t=CW2wGAWgs_RkQpIDAwNvP5dUL4pFiuRM6Yg1Wctnm6A",
+            "expiresAt": 1798509600000,
             "height": 640
           }
         ]
@@ -25,8 +25,8 @@
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/video-gif-5sec-360/B4DZ.TpynyIICY-/0/1784888636029?e=1798164000&v=beta&t=I9Scmvw0VU8DSUCR44Zm-vbTyyYRim4jmnNX7moIAfo",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/video-gif-5sec-360/B4DZ.TpynyIICY-/0/1784888636029?e=1798509600&v=beta&t=EiK4iCS72zkUWgfahf-YiDc7DjGe0nwmUMspn40yL4o",
+            "expiresAt": 1798509600000,
             "height": 640
           }
         ],
@@ -36,8 +36,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/mp4-720p-30fp-crf28/B4DZ.TpynyIICA-/0/1784888640537?e=1798164000&v=beta&t=3BZZvcosKR72W4cbvJrJVeRe5tLe9xlyUopZAt8sPiY",
-              "expiresAt": 1798164000000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/mp4-720p-30fp-crf28/B4DZ.TpynyIICA-/0/1784888640537?e=1798509600&v=beta&t=aNSDFhdg9plWv_psOos0C_bZQ_LYMPVxs1qyCKdxRQQ",
+              "expiresAt": 1798509600000
             }
           ],
           "size": 0,
@@ -49,8 +49,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/mp4-640p-30fp-crf28/B4DZ.TpynyIIBo-/0/1784888640049?e=1798164000&v=beta&t=n2ixGAK1OWCxYSx5AElWaz5gxXLm9kc8Wg3GvR3oqHw",
-              "expiresAt": 1798164000000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/mp4-640p-30fp-crf28/B4DZ.TpynyIIBo-/0/1784888640049?e=1798509600&v=beta&t=c6M0hS_W_CGIcBqg8bqUuIQJZa6G3ZfVKfvYqPyQxYM",
+              "expiresAt": 1798509600000
             }
           ],
           "size": 0,
@@ -70,8 +70,8 @@
           "mediaType": "application/vnd.apple.mpegURL",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQEjWyChVsNLsg/CeJxzMnGJ0gspqMyr9PR0KdfVcULmR6Lxk9H46Wj8fF0A2qQYxw?e=1798164000&v=beta&t=dX-6YjNs4k7X9P18C2duOw9M1RtlzEGXqMa2oCiWegs",
-              "expiresAt": 1798164000000
+              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQEjWyChVsNLsg/CeJxzMnGJ0gspqMyr9PR0KdfVcULmR6Lxk9H46Wj8fF0A2qQYxw?e=1798509600&v=beta&t=sqsAx5lHEDGR-dMxDLDsXE-cDbbMHrnb8iIO9GEYUe8",
+              "expiresAt": 1798509600000
             }
           ]
         },
@@ -81,8 +81,8 @@
           "mediaType": "application/dash+xml",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQEjWyChVsNLsg/CeJxzMnGJ0gspqMyr9PR0KdfVcULmR6Lxk9H46Wj8fF0A2qQYxw?e=1798164000&v=beta&t=5GYwEc59RiQjUngtpW5Xa2MPv8pv8sZ4ZZ7e8AMhMNE",
-              "expiresAt": 1798164000000
+              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQEjWyChVsNLsg/CeJxzMnGJ0gspqMyr9PR0KdfVcULmR6Lxk9H46Wj8fF0A2qQYxw?e=1798509600&v=beta&t=UUwzyQByby5aME65V6PYhL5Y4zXGAHYtGu1ezoM1Tto",
+              "expiresAt": 1798509600000
             }
           ]
         }
@@ -93,8 +93,8 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/thumbnail-with-play-button-overlay-high/B4DZ.TpynyIIC4-/0/1784888640049?e=1798164000&v=beta&t=cCYo_XEj-rn_z9-TJXNdfei0jI-TJmSthkw7QT-N0tI",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQEjWyChVsNLsg/thumbnail-with-play-button-overlay-high/B4DZ.TpynyIIC4-/0/1784888640049?e=1798509600&v=beta&t=c2gO8V1cWsSCCOQ2afzYkrpaqYsUaPh12QAwT8wunm8",
+            "expiresAt": 1798509600000,
             "height": 1280
           }
         ],
@@ -107,15 +107,15 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "high/B4DZ.TpynyIIBU-/0/1784888636029?e=1798164000&v=beta&t=tJHWlKyoqI6sHbCK_-xrWM5NDSKFJLGdEy8wDvkwbfY",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "high/B4DZ.TpynyIIBU-/0/1784888636029?e=1798509600&v=beta&t=lfnZFRDLedhLP5GG30aK986aQ8_Ib7oCBrIndqU20b0",
+            "expiresAt": 1798509600000,
             "height": 1280
           },
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQEjWyChVsNLsg",
-            "fileIdentifyingUrlPathSegment": "low/B4DZ.TpynyIIBY-/0/1784888636029?e=1798164000&v=beta&t=teDsNWW3Ylrf1wkPjVZzHxFuMSjYlU_B4fOvs58ihMk",
-            "expiresAt": 1798164000000,
+            "fileIdentifyingUrlPathSegment": "low/B4DZ.TpynyIIBY-/0/1784888636029?e=1798509600&v=beta&t=De8RQxhsfL83AKwqKgR03eYIepOgn2iXyABu7IqBFQo",
+            "expiresAt": 1798509600000,
             "height": 640
           }
         ],
