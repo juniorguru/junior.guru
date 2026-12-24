@@ -1,0 +1,19 @@
+.discord-dialog {
+  max-width: 90%;
+  padding: 0;
+  text-align: center;
+  border: none;
+  border-radius: var(--radius-md);
+
+  @media (width >= 576px) {
+    max-width: 30rem;
+  }
+}
+
+.discord-dialog-content {
+  padding: var(--space-md);
+}
+
+.discord-dialog::backdrop {
+  backdrop-filter: blur(0.1rem) grayscale(100%) brightness(60%);
+}

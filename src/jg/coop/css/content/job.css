@@ -1,0 +1,20 @@
+.job-subtitle {
+  font-size: var(--font-size-lg);
+  font-family: var(--font-mono);
+  word-spacing: -0.5ch;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xl);
+  color: var(--color-gray);
+  text-align: center;
+}
+
+.job-apply {
+  background: var(--color-blue-light);
+}
+
+.job-apply-container {
+  max-width: var(--document-width);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  text-align: center;
+}

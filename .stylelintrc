@@ -1,6 +1,7 @@
 {
-  "extends": "stylelint-config-twbs-bootstrap",
+  "extends": "stylelint-config-standard",
   "rules": {
-    "scss/at-function-named-arguments": null
+    "import-notation": "string",
+    "no-descending-specificity": null
   }
 }

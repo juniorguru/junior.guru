@@ -1,0 +1,87 @@
+.chart-scroll {
+  width: 100%;
+  overflow-x: scroll;
+}
+
+.chart-container,
+.chart-figure {
+  position: relative;
+  width: 100%;
+  min-width: 40rem;
+  min-height: 20rem;
+}
+
+.chart-figure {
+  min-width: 20rem;
+  max-width: 30rem;
+  min-height: 10rem;
+  padding: var(--space-md);
+  margin: 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table.table-mood {
+  font-size: var(--font-size-h2);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table-mood th {
+  font-size: var(--font-size-h3);
+  font-weight: 400;
+}
+
+.table-mood tr * {
+  width: 50%;
+}
+
+.table-mood tr > :nth-child(2) {
+  background-color: var(--color-yellow-light);
+  border-color: #cccbb5;
+}
+
+.table.table-mood tr > *,
+.table.table-goals tr > * {
+  border-bottom-width: 0;
+}
+
+.table-goals tr:nth-child(1) {
+  font-size: var(--font-size-sm);
+
+  @media (width >= 768px) {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.table-goals tr:nth-child(2) {
+  font-size: var(--font-size-h2);
+}
+
+.table-goals .progress {
+  height: var(--space-lg);
+}
+
+.table-goals td,
+.table-goals th {
+  width: 33.33%;
+  font-weight: 400;
+  text-align: center;
+}
+
+.goal {
+  filter: grayscale(100%);
+}
+
+.goal-reached {
+  filter: grayscale(0%);
+}
+
+.problem-soon,
+.problem-very-soon {
+  color: var(--color-red);
+}
+
+.problem-very-soon {
+  font-weight: 700;
+}

@@ -1,0 +1,9 @@
+.standout,
+.standout-top {
+  margin-top: var(--space-xl);
+}
+
+.standout,
+.standout-bottom {
+  margin-bottom: var(--space-xl);
+}

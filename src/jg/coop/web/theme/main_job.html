@@ -3,7 +3,7 @@
 
 
 {% block main %}
-  <div class="main main-simple">
+  <div class="main container-lg main-simple">
     <main class="content document">
       {{ breadcrumbs(
         parent_title='Pracovní inzeráty',
@@ -17,9 +17,9 @@
   <hr class="visually-hidden">
 
   <div class="job-apply">
-    <div class="job-apply-container">
+    <div class="container-lg job-apply-container">
       {% if page.meta.job_apply_url %}
-        <a id="apply" class="c2a-button pulse" href="{{ page.meta.job_apply_url }}">
+        <a id="apply" class="btn btn-primary btn-lg c2a-button pulse" href="{{ page.meta.job_apply_url }}">
           Mám zájem!
         </a>
       {% else %}

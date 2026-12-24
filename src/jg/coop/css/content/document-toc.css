@@ -1,0 +1,36 @@
+.document-toc {
+  position: relative;
+  padding: var(--space-lg);
+  padding-top: 1.8rem;
+  margin-bottom: var(--space-xl);
+  border: 2px solid var(--color-blue);
+  border-radius: var(--radius-md);
+}
+
+.document-toc::before {
+  position: absolute;
+  top: -1rem;
+  left: var(--space-md);
+  display: block;
+  padding: 0 var(--space-sm);
+  font-size: var(--font-size-lg);
+  color: var(--color-blue);
+  content: "Obsah";
+  background: var(--color-white);
+}
+
+.document-toc ul {
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+  columns: auto 30ch;
+}
+
+.document-toc li {
+  margin-bottom: var(--space-sm);
+}
+
+.document-toc a {
+  color: var(--color-gray);
+  text-decoration-style: dotted;
+}

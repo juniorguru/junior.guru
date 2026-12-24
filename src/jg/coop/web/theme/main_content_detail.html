@@ -3,7 +3,7 @@
 
 
 {% block main %}
-  <div class="main main-simple">
+  <div class="main container-lg main-simple">
     <main class="content document">
       {{ breadcrumbs(
         parent_title=page.meta.breadcrumb_parent,
@@ -29,7 +29,7 @@
   <hr class="visually-hidden">
 
   <div class="comments">
-    <div class="comments-container">
+    <div class="container-lg comments-container">
       <h2>{{ page.meta.comments_heading }}</h2>
       <p>
          Na junior.guru Discordu si pomáhá <strong>{{ members_total_count }} lidí</strong>, které zajímá svět IT juniorů.
@@ -38,7 +38,7 @@
       </p>
       <div class="comments-actions">
         {% set utm_source, utm_content = page.url|url_placement %}
-        <a class="comments-button" href="{{ club_url(utm_source, utm_content) }}">
+        <a class="btn btn-lg btn-primary comments-button" href="{{ club_url(utm_source, utm_content) }}">
           {{ 'discord'|icon }} Nakoukni do klubu
         </a>
         <div class="members comments-members" aria-hidden="true">

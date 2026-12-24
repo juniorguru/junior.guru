@@ -1,0 +1,69 @@
+.pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (width >= 768px) {
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+    margin-bottom: var(--space-md);
+  }
+}
+
+.pricing-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 20rem;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  text-align: center;
+  white-space: nowrap;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+
+  @media (width >= 768px) {
+    max-width: 30%;
+    margin-bottom: 0;
+  }
+}
+
+.pricing-heading,
+.pricing-subheading,
+.pricing-benefits {
+  margin: 0;
+}
+
+.pricing-subheading {
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+}
+
+.pricing-benefits {
+  padding-left: 0;
+  list-style: none;
+  width: 90%;
+  margin: var(--space-md) auto var(--space-lg);
+  font-size: var(--font-size-sm);
+  text-align: left;
+
+  @media (width >= 992px) {
+    font-size: var(--font-size-md);
+  }
+}
+
+.pricing-benefits .bi {
+  margin-right: var(--space-xs);
+  color: var(--color-green);
+}
+
+.pricing-benefits-item.price {
+  font-size: var(--font-size-lg);
+}
+
+.pricing-note,
+.pricing-note a {
+  color: var(--color-text-secondary);
+  white-space: normal;
+}

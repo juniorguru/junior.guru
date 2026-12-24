@@ -10,7 +10,7 @@ thumbnail_subheading: junior.guru
 <script type="application/ld+json">{{ graph_json_ld(website_json_ld(), organization_json_ld())|json_ld }}</script>
 
 
-<header class="masthead"><div class="masthead-container">
+<header class="masthead"><div class="container-lg masthead-container">
 
 <div class="masthead-column">
 <h1>
@@ -54,7 +54,7 @@ thumbnail_subheading: junior.guru
 
 </div>
 
-<ul class="logos homepage">
+<ul class="logos container-lg muted homepage">
   <li class="logos-item small">
     Zmínili junior.guru:
   </li>
@@ -72,10 +72,10 @@ thumbnail_subheading: junior.guru
 </header>
 
 
-<section class="section pb-0 pt-3">
+<section class="container-lg section pb-0 pt-3">
 {{ explainer_cards_club() }}
 </section>
-<section class="section">
+<section class="container-lg section">
   <h2>Nahrazuje AI programátory, testery, dataře?</h2>
   <p class="lead">
     Shánění první práce v IT je teď náročnější než v minulých dekádách. Ochlazení trhu je však dočasné a nesouvisí s AI tak moc, jak by se mohlo zdát z článků v médiích a statusů samozvaných chytráků na sociálních sítích.
@@ -89,12 +89,12 @@ thumbnail_subheading: junior.guru
 </section>
 
 
-<div class="section-background blue-light"><section class="section">
+<div class="section-background blue-light"><section class="container-lg section">
 {{ club_section() }}
 </section></div>
 
 
-<section class="section pb-0">
+<section class="container-lg section pb-0">
 <h2>Šest nástrojů, jeden cíl: Kvalitní kandidát</h2>
 <p class="lead">
   Sada vymazlených nástrojů, které ti pomůžou překonat největší překážky na cestě k první práci. Kromě klubu všechno zdarma.
@@ -108,7 +108,7 @@ thumbnail_subheading: junior.guru
       <h3 class="explainer-card-title">Příručka</h3>
       <p class="explainer-card-text">
         Dlouhé roky sbírané rady, které ti pomůžou se základní orientací a se sháněním práce v oboru. Vycházejí z přímých zkušeností juniorů.
-        <a href="{{ pages|docs_url('handbook/index.md')|url }}">Čti {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('handbook/index.md')|url }}">Čti {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
@@ -122,7 +122,7 @@ thumbnail_subheading: junior.guru
         Komunita pro juniory a všechny, kdo jim chtějí pomáhat.
         Bezpečné místo, které vítá každého a kde žádná otázka není hloupá.
         Každý měsíc přednáška.
-        <a href="{{ pages|docs_url('club.md')|url }}">Nakoukni {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('club.md')|url }}">Nakoukni {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
@@ -134,7 +134,7 @@ thumbnail_subheading: junior.guru
       <h3 class="explainer-card-title">Kontrola GitHubu</h3>
       <p class="explainer-card-text">
         Můžeš si už hledat práci? Pošli svůj GitHub na automatický roast. Zjisti, co je potřeba doladit, aby tě firmy začaly brát vážně.
-        <a href="{{ pages|docs_url('handbook/github-profile.md')|url }}">Vyzkoušej {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('handbook/github-profile.md')|url }}">Vyzkoušej {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
@@ -146,7 +146,7 @@ thumbnail_subheading: junior.guru
       <h3 class="explainer-card-title">Profily kandidátů</h3>
       <p class="explainer-card-text">
         Založ si profil, ať se zviditelníš a ať tě mohou firmy napřímo oslovovat s nabídkami. Denně jede kontrola, jestli splňuješ minimální laťku.
-        <a href="{{ pages|docs_url('candidates.jinja')|url }}">Procházej {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('candidates.jinja')|url }}">Procházej {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
@@ -158,7 +158,7 @@ thumbnail_subheading: junior.guru
       <h3 class="explainer-card-title">Pracovní inzeráty</h3>
       <p class="explainer-card-text">
         Už žádné „požadujeme 4 roky zkušeností“. Každý den se stahují inzeráty z různých zdrojů a pomocí AI vybírají jen ty vhodné pro začátečníky.
-        <a href="{{ pages|docs_url('jobs.jinja')|url }}">Vyhlížej {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('jobs.jinja')|url }}">Vyhlížej {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
@@ -170,12 +170,12 @@ thumbnail_subheading: junior.guru
       <h3 class="explainer-card-title">Katalog poskytovatelů kurzů</h3>
       <p class="explainer-card-text">
         Nevybírej si kurzy podle reklam, které snesou jakákoliv tvrzení, ale podle serióznosti provozovatelů a podle recenzí lidí, kteří je absolvovali.
-        <a href="{{ pages|docs_url('courses.md')|url }}">Ověřuj {{ "arrow-right"|icon }}</a>
+        <a class="stretched-link" href="{{ pages|docs_url('courses.md')|url }}">Ověřuj {{ "arrow-right"|icon }}</a>
       </p>
     </div>
   </article>
 </div>
 </section>
-<section class="section">
+<section class="container-lg section">
   {{ juniors("Právě hledají práci", "Už práci našli") }}
 </section>

@@ -1,0 +1,38 @@
+/* Positioned by js/tooltip.js */
+.tooltip {
+  --arrow-height: 0.4rem;
+
+  position: absolute;
+  inset: auto;
+  width: max-content;
+  max-width: 200px;
+  padding: var(--space-xs) var(--space-sm);
+  margin: 0;
+  overflow: visible;
+  font-size: var(--font-size-xs);
+  color: var(--color-white);
+  text-align: center;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  background: var(--color-black);
+  border: 0;
+  border-radius: var(--radius-md);
+  opacity: 0.9;
+}
+
+.tooltip::before {
+  position: absolute;
+  bottom: 100%;
+  left: calc(var(--arrow-left) - var(--arrow-height));
+  content: "";
+  border: solid transparent;
+  border-width: 0 var(--arrow-height) var(--arrow-height);
+  border-bottom-color: var(--color-black);
+}
+
+.tooltip.above::before {
+  top: 100%;
+  bottom: auto;
+  border-width: var(--arrow-height) var(--arrow-height) 0;
+  border-top-color: var(--color-black);
+}

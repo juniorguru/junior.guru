@@ -1,0 +1,129 @@
+.masthead {
+  position: relative;
+  padding: var(--space-xl) 0 6rem;
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+  background: var(--color-yellow);
+  border-top: 1px solid var(--color-yellow-dark);
+
+  @media (width >= 992px) {
+    background-image:
+      linear-gradient(
+        rgb(var(--color-yellow-rgb) / 90%),
+        rgb(var(--color-yellow-rgb) / 90%)
+      ),
+      linear-gradient(
+        to right,
+        var(--color-yellow) 0%,
+        rgb(var(--color-yellow-rgb) / 0%) 35%
+      ),
+      linear-gradient(
+        to top,
+        var(--color-yellow) 0%,
+        rgb(var(--color-yellow-rgb) / 0%) 35%
+      ),
+      url("../../images/shapes.svg");
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat-y;
+    background-position: right top;
+    background-size: 50%, 50%, 50%, 50%;
+  }
+}
+
+.masthead::after {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: var(--space-xl);
+  content: "";
+  background-image: url("../../images/eggshell-i.svg");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto var(--space-xl);
+}
+
+.masthead-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+
+  @media (width >= 992px) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    align-items: stretch;
+  }
+}
+
+.masthead-column {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.masthead-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.masthead-body .lead p,
+.masthead-body .masthead-members {
+  margin-bottom: 0;
+}
+
+.masthead-body .lead p + p {
+  margin-top: var(--space-md);
+}
+
+.masthead-body .lead strong {
+  font-weight: 400;
+}
+
+.masthead-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.masthead-button {
+  flex-shrink: 0;
+}
+
+.masthead-members {
+  display: block;
+  overflow: hidden;
+}
+
+.masthead-members .members {
+  flex-wrap: nowrap;
+  margin-bottom: 0;
+}
+
+.masthead .numbers ul {
+  margin-top: var(--space-lg);
+}
+
+.masthead .numbers li {
+  width: 25%;
+}
+
+.masthead-object-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.masthead-object-container > :first-child {
+  @media (width >= 992px) {
+    margin-left: var(--space-xl);
+    transform: rotate(2deg);
+  }
+}
+
+.club-video {
+  width: 100%;
+  height: auto;
+  background-image: url("../../images/club-video-thumbnail.webp") !important;
+  border-radius: var(--radius-md);
+}

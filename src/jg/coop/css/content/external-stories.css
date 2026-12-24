@@ -1,0 +1,43 @@
+/*
+  This is a remnant of the old stories design.
+  It should be revamped.
+  The {{ external_stories_list() }} macro relies on it.
+*/
+
+.external-stories-item {
+  position: relative;
+  display: flex;
+  max-width: 60ch;
+  margin: 0 auto var(--space-md);
+  border-radius: var(--radius-sm);
+}
+
+.external-stories-image {
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  filter: contrast(1.1);
+  border-radius: 100%;
+}
+
+.external-stories-body {
+  padding: 0 0 0 var(--space-md);
+}
+
+.external-stories-title {
+  font-size: var(--font-size-lg);
+}
+
+.external-stories-title a:visited {
+  color: var(--color-link);
+}
+
+.external-stories-title a:visited:hover {
+  color: var(--color-link-hover);
+}
+
+.external-stories-details {
+  color: var(--color-text-secondary);
+  margin: 0;
+}

@@ -1,5 +1,4 @@
 import * as esbuild from "esbuild";
-import { sassPlugin } from "esbuild-sass-plugin";
 
 const outdir = process.argv[2];
 if (!outdir) {
@@ -8,11 +7,11 @@ if (!outdir) {
 }
 
 await esbuild.build({
-  entryPoints: ["src/jg/coop/js/index.js", "src/jg/coop/css/index.scss"],
+  entryPoints: ["src/jg/coop/js/index.js", "src/jg/coop/css/index.css"],
   bundle: true,
   minify: true,
   sourcemap: true,
-  target: "es2020",
+  target: ["es2020", "chrome89", "firefox115", "safari15"],
   loader: {
     ".svg": "copy",
     ".jpg": "copy",
@@ -22,13 +21,5 @@ await esbuild.build({
     ".woff2": "copy",
   },
   assetNames: "assets/[name]",
-  plugins: [
-    sassPlugin({
-      // async transform(source) {
-      //     const { css } = await postcss([autoprefixer]).process(source);
-      //     return css;
-      // },
-    }),
-  ],
   outdir,
 });

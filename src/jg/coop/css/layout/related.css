@@ -1,0 +1,24 @@
+.related {
+  padding-top: var(--space-xl);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-lg);
+  border-top: 1px dotted var(--color-gray-light);
+}
+
+.related-pages {
+  padding-left: 0;
+  list-style: none;
+  gap: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.related-pages-title {
+  font-weight: 600;
+
+  &::after {
+    font-weight: 600;
+    content: ":";
+  }
+}

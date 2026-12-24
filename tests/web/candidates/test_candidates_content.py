@@ -199,9 +199,41 @@ def test_hovering_badge_shows_tooltip(page: Page, candidates_page):
 
     page.locator(".candidates-badge").hover(timeout=2_000)
 
-    tooltip = page.locator(".tooltip.candidates-badge-tooltip")
+    tooltip = page.locator(".tooltip")
     expect(tooltip).to_be_visible()
     expect(tooltip).to_have_text("Počet připnutých projektů na GitHubu")
+
+
+def test_tooltip_does_not_depend_on_its_previous_position(page: Page, candidates_page):
+    candidate = create_candidate(name="Ada Lovelace")
+    create_candidate_project(candidate)
+    candidates_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto("/candidates/")
+    badge = page.locator(".candidates-badge")
+    tooltip = page.locator(".tooltip")
+    badge.hover()
+    box = tooltip.bounding_box()
+    page.mouse.move(0, 0)
+
+    tooltip.evaluate("(element) => element.style.left = '1200px'")
+    badge.hover()
+
+    assert tooltip.bounding_box() == box
+
+
+def test_resizing_the_page_hides_tooltip(page: Page, candidates_page):
+    candidate = create_candidate(name="Ada Lovelace")
+    create_candidate_project(candidate)
+    candidates_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto("/candidates/")
+    page.locator(".candidates-badge").focus()
+    expect(page.locator(".tooltip")).to_be_visible()
+
+    page.set_viewport_size({"width": 375, "height": 800})
+
+    expect(page.locator(".tooltip")).to_be_hidden()
 
 
 @pytest.mark.parametrize(
@@ -362,9 +394,9 @@ def test_project_with_demo(page: Page, candidates_page):
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Ukázka", "Zdrojový kód"])
     expect(links.first).to_have_attribute("href", "https://example.com/game")
-    expect(links.first).to_have_class(re.compile(r"\bprimary\b"))
+    expect(links.first).to_have_class(re.compile(r"\bbtn-dark\b"))
     expect(links.last).to_have_attribute("href", "https://github.com/ada/game")
-    expect(links.last).not_to_have_class(re.compile(r"\bprimary\b"))
+    expect(links.last).not_to_have_class(re.compile(r"\bbtn-dark\b"))
 
 
 def test_project_without_demo(page: Page, candidates_page):
@@ -377,4 +409,4 @@ def test_project_without_demo(page: Page, candidates_page):
     item.locator(".candidates-title-link").click()
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Zdrojový kód"])
-    expect(links).to_have_class(re.compile(r"\bprimary\b"))
+    expect(links).to_have_class(re.compile(r"\bbtn-dark\b"))

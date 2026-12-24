@@ -1,0 +1,108 @@
+@keyframes heartbeat {
+  0%,
+  30%,
+  100% {
+    scale: 0.9;
+  }
+
+  15% {
+    scale: 1;
+  }
+}
+
+.love-btn {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-pink);
+  --btn-hover-bg: #ba528a;
+  --btn-hover-border-color: #af4e82;
+  --btn-active-bg: #af4e82;
+  --btn-active-border-color: #a44979;
+  --btn-focus-color: rgb(224 121 176 / 50%);
+}
+
+.heartbeat {
+  animation: heartbeat 5s ease-in-out infinite;
+}
+
+.love-donate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  margin-bottom: var(--space-md);
+  background-color: var(--color-blue-light);
+  border-radius: var(--radius-md);
+}
+
+.love-donate-qr {
+  flex: 0 0 auto;
+  width: 200px;
+  padding: var(--space-sm);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+}
+
+.love-donate-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.love-donate-heading {
+  font-size: var(--font-size-h4);
+  margin-top: 0;
+}
+
+.love-donate-details {
+  flex: 1 1 15rem;
+  max-width: 25rem;
+}
+
+.love-donate-account {
+  margin-bottom: 0;
+}
+
+.love-donate-account dt {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.love-donate-account dd {
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  user-select: all;
+}
+
+.love-progress-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.love-progress {
+  width: 100%;
+  max-width: 30rem;
+  height: 1.8rem;
+  margin: var(--space-md) 0;
+  background-color: #f8dfec;
+}
+
+.love-progress-bar {
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-pink);
+}
+
+.love-progress-text {
+  max-width: 30rem;
+  margin-bottom: var(--space-sm);
+}
+
+.love-progress-thanks {
+  font-size: var(--font-size-h4);
+  font-weight: 700;
+  color: var(--color-pink);
+}

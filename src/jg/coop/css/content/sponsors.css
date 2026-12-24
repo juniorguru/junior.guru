@@ -1,0 +1,44 @@
+.sponsors-logos,
+.sponsors-avatars {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.sponsors-logos {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.sponsors-logos-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sponsors-avatars {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.sponsors-avatars-item {
+  display: flex;
+  justify-content: center;
+}
+
+.sponsors-avatars-item img {
+  width: 100%;
+  height: auto;
+  background: var(--color-white);
+  border-radius: 100%;
+}
+
+.sponsors-note {
+  font-size: 0.875em;
+  margin: var(--space-md) 0;
+  color: var(--color-text-secondary);
+}

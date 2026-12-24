@@ -63,7 +63,7 @@
   </a>
   #}
   <header id="header" class="mainnav">
-    <nav class="mainnav-container">
+    <nav class="container-xxl mainnav-container">
       {% set main_nav_items = nav|mainnav|list %}
 
       <a class="mainnav-brand" href="{{ pages|docs_url('index.jinja')|url }}">
@@ -71,23 +71,23 @@
       </a>
 
       <div class="mainnav-buttons">
-        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="mainnav-btn account">
+        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="btn btn-sm mainnav-btn account">
           {{ 'gear-fill'|icon }} Účet
         </a>
         {% set club_nav_item = main_nav_items|selectattr("url", "equalto", "club/")|first %}
         {% if not club_nav_item.is_active %}
-          <a class="mainnav-btn club" href="{{ club_nav_item.url|url }}">
+          <a class="btn btn-sm btn-dark mainnav-btn club" href="{{ club_nav_item.url|url }}">
             {{ 'plus-circle-fill'|icon }} Zkus klub
           </a>
         {% endif %}
       </div>
 
       {% if nav %}
-      <ul class="mainnav-items">
+      <ul class="nav mainnav-items">
         {% for nav_item in main_nav_items %}
         {% if nav_item != club_nav_item %}
         <li class="mainnav-item">
-          <a {% if nav_item.is_active %}class="mainnav-link active" aria-current="page" {% else %}class="mainnav-link" {% endif
+          <a {% if nav_item.is_active %}class="nav-link mainnav-link active" aria-current="page" {% else %}class="nav-link mainnav-link" {% endif
             %} href="{{ nav_item.url|url }}">
             {{ nav_item.title }}
           </a>
@@ -104,7 +104,7 @@
   <hr class="visually-hidden">
 
   {% block main %}
-  <div class="main main-simple">
+  <div class="main container-lg main-simple">
     <main class="content document">
       {% block content %}{{ page.content }}{% endblock %}
     </main>
@@ -114,14 +114,14 @@
   <hr class="visually-hidden">
 
   <div class="footer-yellow-bg">
-    <footer class="footer-section promo footer-columns">
+    <footer class="container-xxl footer-section promo footer-columns">
       <div class="footer-column">
         <h3 class="footer-subheading">{{ 'person-circle'|icon }} Příběhy juniorů</h3>
         {% for story in (promo_stories|list)[:2] %}
         <div class="footer-featured">
           {{ img('static/' + story.meta.interviewee_avatar_path, story.meta.interviewee, 100, 100, class='footer-featured-image') }}
           <div class="footer-featured-body">
-            <a class="footer-featured-link" href="{{ pages|docs_url(story.src_uri)|url }}">{{ story.title }}</a>
+            <a class="stretched-link footer-featured-link" href="{{ pages|docs_url(story.src_uri)|url }}">{{ story.title }}</a>
           </div>
         </div>
         {% endfor %}
@@ -132,7 +132,7 @@
         <div class="footer-featured">
           {{ img('static/' + event.avatar_path, '', 100, 100, class='footer-featured-image') }}
           <div class="footer-featured-body">
-            <a class="footer-featured-link" href="{{ pages|docs_url(event.page_url)|url }}">{{ event.title }}</a>
+            <a class="stretched-link footer-featured-link" href="{{ pages|docs_url(event.page_url)|url }}">{{ event.title }}</a>
           </div>
         </div>
         {% endfor %}
@@ -144,11 +144,11 @@
             <label class="newsletter-label" for="newsletter-email">
               Zadej e-mail a přidej se k <strong>{{ newsletter_subscribers_count }} lidem</strong>, kteří sledují newsletter z junior.guru:
             </label>
-            <div class="newsletter-controls">
-              <input class="newsletter-email-control" type="email" id="newsletter-email" name="email">
-              <input class="newsletter-submit-control" type="submit" value="Odebírat">
+            <div class="input-group newsletter-controls">
+              <input class="form-control newsletter-email-control" type="email" id="newsletter-email" name="email">
+              <input class="btn btn-primary newsletter-submit-control" type="submit" value="Odebírat">
             </div>
-            <p class="newsletter-note">
+            <p class="form-text newsletter-note">
               {{ 'info-circle'|icon }} Tvůj e-mail se použije jen a pouze na zasílání novinek, které si můžeš kdykoliv zase odhlásit.
               <a href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
             </p>
@@ -160,7 +160,7 @@
 
   <div class="footer-dark-bg">
     {% if page.url not in ['love/', 'club/'] %}
-    <footer class="footer-section footer-columns footer-hr">
+    <footer class="container-xxl footer-section footer-columns footer-hr">
       <div class="footer-column wide">
         <p>
           Na junior.guru je kromě klubu všechno <strong>zdarma</strong>.
@@ -191,9 +191,9 @@
           <h3 class="footer-heading">{{ 'heart-pulse-fill'|icon }} Čistý zisk</h3>
           {% set profit_goal_pct = (profit_ttm / 80000) * 100 %}
           {% set profit_goal_pct_clamped = [profit_goal_pct, 100]|min %}
-          <div class="footer-progress" role="progressbar" aria-label="Aktuální čistý zisk projektu"
+          <div class="progress footer-progress" role="progressbar" aria-label="Aktuální čistý zisk projektu"
             aria-valuenow="{{ profit_goal_pct|round(1) }}" aria-valuemin="0" aria-valuemax="100">
-            <div class="footer-progress-bar" style="width: {{ profit_goal_pct_clamped|round(1) }}%;">
+            <div class="progress-bar breathe footer-progress-bar" style="width: {{ profit_goal_pct_clamped|round(1) }}%;">
               {{ profit_goal_pct|round|int }} %
             </div>
           </div>
@@ -216,7 +216,7 @@
         </div>
         <div class="footer-subcolumn-narrow footer-love">
           {{ img('static/heart-i.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat") }}
-          <a href="{{ pages|docs_url("love.jinja")|url }}" class="love-btn btn-lg">
+          <a href="{{ pages|docs_url("love.jinja")|url }}" class="btn btn-lg stretched-link love-btn">
             <!-- {{ 'heart-fill'|icon }} -->
             Pošli LOVE
           </a>
@@ -225,7 +225,7 @@
     </footer>
     {% endif %}
 
-    <footer class="footer-section footer-columns">
+    <footer class="container-xxl footer-section footer-columns">
       <div class="footer-column">
         {{ img('static/logo-i.svg', 'Logo junior.guru', 90, 40, class='footer-logo') }}
 

@@ -1,0 +1,54 @@
+.illustration {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  margin: var(--space-md) 0;
+}
+
+.illustration::before,
+.illustration::after {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  content: "";
+  background: var(--color-white);
+  border: clamp(0.12rem, 0.24vw, 0.18rem) solid var(--color-dark);
+}
+
+.illustration::before {
+  right: 20%;
+  bottom: 45%;
+  width: clamp(1rem, 2.2vw, 1.6rem);
+  height: clamp(0.75rem, 1.7vw, 1.2rem);
+  border-radius: 61% 39% 54% 46% / 39% 63% 37% 61%;
+  transform: rotate(-18deg);
+}
+
+.illustration::after {
+  right: 18.5%;
+  bottom: 40%;
+  width: clamp(0.6rem, 1.4vw, 1rem);
+  height: clamp(0.45rem, 1vw, 0.75rem);
+  border-radius: 42% 58% 36% 64% / 66% 34% 62% 38%;
+  transform: rotate(24deg);
+}
+
+.illustration-main {
+  display: block;
+  width: 75%;
+  height: auto;
+  background: var(--color-white);
+  border: clamp(0.12rem, 0.24vw, 0.18rem) solid var(--color-dark);
+  border-radius: 42% 58% 36% 64% / 56% 34% 62% 38%;
+  transform: rotate(1.8deg);
+}
+
+.illustration-chick {
+  z-index: 1;
+  display: block;
+  flex: 0 0 auto;
+  width: 25%;
+  height: auto;
+  margin-left: auto;
+}

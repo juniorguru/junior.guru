@@ -1,0 +1,21 @@
+.newsletter-issue {
+  max-width: 70ch;
+  padding: var(--space-md);
+  margin: 0 auto;
+  background: var(--color-blue-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-md);
+
+  @media (width >= 768px) {
+    padding: var(--space-xl);
+  }
+}
+
+.newsletter-issue-date {
+  font-family: var(--font-mono);
+  word-spacing: -0.5ch;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xl);
+  color: var(--color-gray);
+  text-align: center;
+}

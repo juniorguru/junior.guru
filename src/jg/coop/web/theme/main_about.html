@@ -13,7 +13,7 @@
   <div class="pagination-control">
   {% set previous_page = page|sibling_page(-1) %}
   {% if previous_page %}
-    <a href="{{ previous_page.url|url }}" class="pagination-button" title="Předchozí téma">
+    <a href="{{ previous_page.url|url }}" class="btn btn-dark pagination-button" title="Předchozí téma">
       {{ 'arrow-left'|icon }}
       {{ previous_page.title }}
     </a>
@@ -22,7 +22,7 @@
   <div class="pagination-control">
   {% set next_page = page|sibling_page(+1) %}
   {% if next_page %}
-    <a href="{{ next_page.url|url }}" class="pagination-button" title="Další téma">
+    <a href="{{ next_page.url|url }}" class="btn btn-dark pagination-button" title="Další téma">
       {{ next_page.title }}
       {{ 'arrow-right'|icon }}
     </a>

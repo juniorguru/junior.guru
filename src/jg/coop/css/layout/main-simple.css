@@ -1,0 +1,5 @@
+.main-simple {
+  max-width: var(--document-width);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}

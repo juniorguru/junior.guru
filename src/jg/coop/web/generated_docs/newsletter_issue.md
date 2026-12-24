@@ -22,7 +22,7 @@ Pokud chceš, aby ti takové e-maily chodily za čerstva, [přihlaš se k odebí
 
 <div class="pagination">
   <div class="pagination-control">
-    <a href="{{ (page|parent_page).url|url }}" class="pagination-button">
+    <a href="{{ (page|parent_page).url|url }}" class="btn btn-dark pagination-button">
       {{ 'arrow-left'|icon }}
       Všechna vydání
     </a>

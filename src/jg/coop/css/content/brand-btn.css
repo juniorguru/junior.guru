@@ -1,0 +1,123 @@
+.brand-btn {
+  margin-bottom: var(--space-xs);
+
+  &.circle {
+    align-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1.5rem;
+    text-align: center;
+    border-radius: 100%;
+  }
+}
+
+.brand-btn.spotify {
+  --btn-color: var(--color-white);
+  --btn-bg: #1db954;
+  --btn-hover-bg: #199d47;
+  --btn-hover-border-color: #179443;
+  --btn-active-bg: #179443;
+  --btn-active-border-color: #168b3f;
+  --btn-focus-color: rgb(63 196 110 / 50%);
+}
+
+.brand-btn.google {
+  --btn-color: var(--color-white);
+  --btn-bg: #4285f4;
+  --btn-hover-bg: #3871cf;
+  --btn-hover-border-color: #356ac3;
+  --btn-active-bg: #356ac3;
+  --btn-active-border-color: #3264b7;
+  --btn-focus-color: rgb(94 151 246 / 50%);
+}
+
+.brand-btn.microsoft {
+  --btn-color: var(--color-white);
+  --btn-bg: #0083bf;
+  --btn-hover-bg: #006fa2;
+  --btn-hover-border-color: #006999;
+  --btn-active-bg: #006999;
+  --btn-active-border-color: #00628f;
+  --btn-focus-color: rgb(38 150 201 / 50%);
+}
+
+.brand-btn.apple-podcasts {
+  --btn-color: var(--color-white);
+  --btn-bg: #872ec4;
+  --btn-hover-bg: #7327a7;
+  --btn-hover-border-color: #6c259d;
+  --btn-active-bg: #6c259d;
+  --btn-active-border-color: #652293;
+  --btn-focus-color: rgb(153 77 205 / 50%);
+}
+
+.brand-btn.apple {
+  --btn-color: var(--color-white);
+  --btn-bg: #000;
+  --btn-hover-bg: #000;
+  --btn-hover-border-color: #000;
+  --btn-active-bg: #000;
+  --btn-active-border-color: #000;
+  --btn-focus-color: rgb(38 38 38 / 50%);
+}
+
+.brand-btn.youtube {
+  --btn-color: var(--color-white);
+  --btn-bg: #f00;
+  --btn-hover-bg: #d90000;
+  --btn-hover-border-color: #c00;
+  --btn-active-bg: #c00;
+  --btn-active-border-color: #bf0000;
+  --btn-focus-color: rgb(255 38 38 / 50%);
+}
+
+.brand-btn.rss {
+  --btn-color: var(--color-white);
+  --btn-bg: #f26522;
+  --btn-hover-bg: #ce561d;
+  --btn-hover-border-color: #c2511b;
+  --btn-active-bg: #c2511b;
+  --btn-active-border-color: #b54c1a;
+  --btn-focus-color: rgb(244 124 67 / 50%);
+}
+
+.brand-btn.discord {
+  --btn-color: var(--color-white);
+  --btn-bg: #5865f2;
+  --btn-hover-bg: #4b56ce;
+  --btn-hover-border-color: #4651c2;
+  --btn-active-bg: #4651c2;
+  --btn-active-border-color: #424cb5;
+  --btn-focus-color: rgb(113 124 244 / 50%);
+}
+
+.brand-btn.buttondown {
+  --btn-color: var(--color-white);
+  --btn-bg: #046afe;
+  --btn-hover-bg: #035ad8;
+  --btn-hover-border-color: #0355cb;
+  --btn-active-bg: #0355cb;
+  --btn-active-border-color: #034fbe;
+  --btn-focus-color: rgb(42 128 254 / 50%);
+}
+
+.brand-btn.email {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-dark);
+  --btn-hover-bg: #2c2c2c;
+  --btn-hover-border-color: #2a2a2a;
+  --btn-active-bg: #2a2a2a;
+  --btn-active-border-color: #272727;
+  --btn-focus-color: rgb(82 82 82 / 50%);
+}
+
+.brand-btn.calendar {
+  --btn-color: var(--color-white);
+  --btn-bg: #4285f4;
+  --btn-hover-bg: #3871cf;
+  --btn-hover-border-color: #356ac3;
+  --btn-active-bg: #356ac3;
+  --btn-active-border-color: #3264b7;
+  --btn-focus-color: rgb(94 151 246 / 50%);
+}

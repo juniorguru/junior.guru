@@ -17,7 +17,7 @@
 {% endcall %}
 
 {% set screenshot_image_url = course_provider.url|screenshot_url %}
-<div class="standout details {{ course_provider.group }}"
+<div class="standout card details {{ course_provider.group }}"
   data-screenshot-source-url="{{ course_provider.url }}"
   data-screenshot-image-url="{{ screenshot_image_url }}">
   {% if course_provider.group == "highlighted" %}
@@ -100,7 +100,7 @@
       {% endif %}
     </div>
     {% if course_provider.cz_business_id or course_provider.sk_business_id %}
-      <p class="details-note">
+      <p class="small details-note">
         {{ 'info-circle'|icon }}
         Imper pro junior.guru zdarma poskytl údaje ze své <a href="https://www.merk.cz/?utm_source=junior.guru&utm_medium=web&utm_campaign=catalog" rel="noopener" target="_blank">databáze firem Merk</a>. Děkujeme!
       </p>
@@ -199,7 +199,7 @@ Neznamená to, že junior.guru tvrdí, že jsou dobré, ověřené, nebo je dopo
 
 <div class="pagination">
   <div class="pagination-control">
-    <a href="{{ (page|parent_page).url|url }}" class="pagination-button">
+    <a href="{{ (page|parent_page).url|url }}" class="btn btn-dark pagination-button">
       {{ 'arrow-left'|icon }}
       Všechny kurzy
     </a>

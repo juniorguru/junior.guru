@@ -1,0 +1,21 @@
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--color-dark-rgb) / 20%);
+  }
+
+  70% {
+    box-shadow: 0 0 0 var(--space-lg) rgb(var(--color-dark-rgb) / 0%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--color-dark-rgb) / 0%);
+  }
+}
+
+.pulse {
+  animation: pulse 3s infinite;
+}
+
+.pulse-hover:hover {
+  animation: pulse 3s infinite;
+}

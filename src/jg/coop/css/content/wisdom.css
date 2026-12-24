@@ -1,0 +1,11 @@
+.wisdom-list {
+  @media (width >= 768px) {
+    columns: 2;
+    margin-bottom: var(--space-xl);
+  }
+}
+
+.wisdom-item {
+  margin-bottom: var(--space-xl);
+  break-inside: avoid;
+}

@@ -6,7 +6,6 @@ import pytest
 
 EXCEPTIONS = ["icon.svg"]
 
-SCSS_VARIABLE_RE = re.compile(r"(\$[^:]+):\s+([^;]+);")
 CSS_VARIABLE_RE = re.compile(r"(\-\-[^:]+):\s+([^;]+);")
 SVG_FILL_RE = re.compile(r"fill='(\#[^']+)'" + r'|fill="(\#[^"]+)"|fill:\s*(\#[^;]+);')
 PACKAGE_DIR = Path("src/jg/coop")
@@ -28,11 +27,11 @@ def find_fill(svg_text):
 
 @pytest.fixture
 def source_of_truth():
-    path = PACKAGE_DIR / "css/_defaults.scss"
+    path = PACKAGE_DIR / "css/base/variables.css"
     return {
         match.group(1): match.group(2)
-        for match in parse(path.read_text(), SCSS_VARIABLE_RE)
-        if match.group(1).startswith("$jg-")
+        for match in parse(path.read_text(), CSS_VARIABLE_RE)
+        if match.group(1).startswith("--color-")
     }
 
 
@@ -40,10 +39,17 @@ def test_source_of_truth_variables_exist(source_of_truth):
     assert source_of_truth
 
 
+@pytest.mark.parametrize("name", ["yellow", "blue", "dark"])
+def test_rgb_variables(name, source_of_truth):
+    rgb = " ".join(map(str, bytes.fromhex(source_of_truth[f"--color-{name}"][1:])))
+
+    assert source_of_truth[f"--color-{name}-rgb"] == rgb
+
+
 VARS_IMAGE_TEMPLATES = [
     (match.group(1), match.group(2))
     for match in parse(
-        (PACKAGE_DIR / "image_templates" / "variables.scss").read_text(),
+        (PACKAGE_DIR / "image_templates" / "variables.css").read_text(),
         CSS_VARIABLE_RE,
     )
     if match.group(1).startswith("--color-")
@@ -56,7 +62,7 @@ def test_image_templates_variables_exist():
 
 @pytest.mark.parametrize("name, value", VARS_IMAGE_TEMPLATES)
 def test_image_templates(name, value, source_of_truth):
-    assert source_of_truth[name.replace("--color-", "$jg-")] == value
+    assert source_of_truth[name] == value
 
 
 SVG_IMAGES_WEB = list((PACKAGE_DIR / "images").glob("*.svg")) + list(
@@ -77,7 +83,7 @@ def test_svg_images_exist():
     ],
 )
 def test_white_svg_images(path, source_of_truth):
-    color = source_of_truth["$jg-white"]
+    color = source_of_truth["--color-white"]
 
     assert find_fill(path.read_text()) == color
 
@@ -91,7 +97,7 @@ def test_white_svg_images(path, source_of_truth):
     ],
 )
 def test_blue_svg_images(path, source_of_truth):
-    color = source_of_truth["$jg-blue"]
+    color = source_of_truth["--color-blue"]
 
     assert find_fill(path.read_text()) == color
 
@@ -106,7 +112,7 @@ def test_blue_svg_images(path, source_of_truth):
     ],
 )
 def test_dark_svg_images(path, source_of_truth):
-    color = source_of_truth["$jg-dark"]
+    color = source_of_truth["--color-dark"]
 
     assert find_fill(path.read_text()) == color
 
@@ -114,4 +120,4 @@ def test_dark_svg_images(path, source_of_truth):
 def test_annotations(source_of_truth):
     js_text = (PACKAGE_DIR / "js/annotations.js").read_text()
 
-    assert source_of_truth["$jg-blue"] in js_text
+    assert source_of_truth["--color-blue"] in js_text
