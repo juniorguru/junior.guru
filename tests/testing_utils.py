@@ -7,9 +7,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from jinja2 import Environment, FileSystemLoader
+from mkdocs.utils.templates import url_filter
 from peewee import SqliteDatabase
 
 from jg.coop import models as models_package
+from jg.coop.lib import template_filters
+from jg.coop.lib.mkdocs_jinja import TEMPLATE_GLOBALS, get_filters
 from jg.coop.models.base import BaseModel, db as production_db
 
 
@@ -68,6 +72,18 @@ def prepare_test_db(
     finally:
         for model, original_db in original_dbs.items():
             model._meta.set_database(original_db)
+
+
+def create_template_env() -> Environment:
+    """
+    Creates a Jinja environment with the real macros, template filters, and globals
+    """
+    env = Environment(loader=FileSystemLoader("src/jg/coop/web/macros"))
+    env.filters.update(get_filters())
+    env.filters["url"] = url_filter
+    env.filters["md"] = template_filters.md
+    env.globals.update(TEMPLATE_GLOBALS)
+    return env
 
 
 def startswith_skip(path):

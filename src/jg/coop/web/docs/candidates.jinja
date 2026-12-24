@@ -283,9 +283,7 @@ template: main.html
         {{ 'search'|icon }}
         Tvým filtrům neodpovídají žádní kandidáti.
         {{- ' ' -}}
-        {%- if not is_remote_listing -%}
-          Pokud hledáš podle místa, zkus přidat <span class="badge candidates-tag active">#kdekoliv</span>.
-        {%- endif -%}
+        Pokud hledáš podle místa, zkus přidat <span class="badge candidates-tag active">#{{ candidates_anywhere_tag_slug }}</span>.
       {%- endcall %}
     </li>
   </ul>

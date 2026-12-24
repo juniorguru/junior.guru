@@ -18,7 +18,7 @@ from jg.coop.lib.donations import (
 )
 from jg.coop.models.base import db
 from jg.coop.models.blog import BlogArticle
-from jg.coop.models.candidate import Candidate
+from jg.coop.models.candidate import ANYWHERE_TAG_SLUG, Candidate
 from jg.coop.models.chart import Chart
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
 from jg.coop.models.course_provider import CourseProvider
@@ -259,6 +259,7 @@ def get_candidates_context() -> dict:
         "candidates": Candidate.listing(),
         "candidates_tags": Candidate.tags_by_type(),
         "candidates_region_tags": Candidate.region_tags(),
+        "candidates_anywhere_tag_slug": ANYWHERE_TAG_SLUG,
     }
 
 
