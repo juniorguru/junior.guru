@@ -8,16 +8,19 @@
 
   @media (width >= 992px) {
     background-image:
-      linear-gradient(rgb(255 250 114 / 90%), rgb(255 250 114 / 90%)),
+      linear-gradient(
+        rgb(var(--color-yellow-rgb) / 90%),
+        rgb(var(--color-yellow-rgb) / 90%)
+      ),
       linear-gradient(
         to right,
         var(--color-yellow) 0%,
-        rgb(255 250 114 / 0%) 35%
+        rgb(var(--color-yellow-rgb) / 0%) 35%
       ),
       linear-gradient(
         to top,
         var(--color-yellow) 0%,
-        rgb(255 250 114 / 0%) 35%
+        rgb(var(--color-yellow-rgb) / 0%) 35%
       ),
       url("../../images/shapes.svg");
     background-repeat: no-repeat, no-repeat, no-repeat, repeat-y;
@@ -121,6 +124,6 @@
 .club-video {
   width: 100%;
   height: auto;
-  background-image: url("../../images/club-video-thumbnail.webp") !important; /* stylelint-disable-line declaration-no-important */
+  background-image: url("../../images/club-video-thumbnail.webp") !important;
   border-radius: var(--radius-md);
 }

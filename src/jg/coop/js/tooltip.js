@@ -75,6 +75,7 @@ export function setupTooltips(elements) {
     });
   });
 
+  window.addEventListener("resize", hide);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       hide();

@@ -19,6 +19,12 @@
   --color-pink: #db61a2;
   --color-red: #dc3545;
   --color-green: #198754;
+
+  /* The same colors for making them transparent: rgb(var(--color-blue-rgb) / 20%) */
+  --color-yellow-rgb: 255 250 114;
+  --color-blue-rgb: 23 85 209;
+  --color-dark-rgb: 52 52 52;
+  --color-blue-light-border: #ebf1fd;
   --color-border: #dee2e6;
   --color-link: var(--color-blue);
   --color-link-hover: var(--color-blue-dark);
@@ -49,7 +55,7 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
-  --focus-ring: 0 0 0 0.25rem rgb(23 85 209 / 25%);
+  --focus-ring: 0 0 0 0.25rem rgb(var(--color-blue-rgb) / 25%);
   --toc-width: 25%;
   --document-width: 50rem;
 }

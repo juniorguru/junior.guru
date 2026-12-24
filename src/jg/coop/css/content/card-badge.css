@@ -6,7 +6,7 @@
   font-weight: 400;
   color: var(--color-white);
   background: var(--color-dark);
-  box-shadow: rgb(52 52 52 / 24%) 0 var(--space-xs) var(--space-xs);
+  box-shadow: rgb(var(--color-dark-rgb) / 24%) 0 var(--space-xs) var(--space-xs);
 }
 
 .card-badge.lg,

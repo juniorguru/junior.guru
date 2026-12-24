@@ -4,6 +4,7 @@
 
   position: absolute;
   inset: auto;
+  width: max-content;
   max-width: 200px;
   padding: var(--space-xs) var(--space-sm);
   margin: 0;

@@ -37,14 +37,17 @@
   }
 }
 
-.btn:hover,
-.btn:focus-visible {
+.btn:hover {
   color: var(--btn-hover-color, var(--btn-color));
   background-color: var(--btn-hover-bg);
   border-color: var(--btn-hover-border-color, var(--btn-hover-bg));
 }
 
+/* Separate, because Safari < 15.4 drops rules with :focus-visible */
 .btn:focus-visible {
+  color: var(--btn-hover-color, var(--btn-color));
+  background-color: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border-color, var(--btn-hover-bg));
   outline: 0;
   box-shadow: 0 0 0 0.25rem var(--btn-focus-color);
 }
@@ -103,7 +106,7 @@
   --btn-hover-color: var(--color-white);
   --btn-hover-bg: var(--color-blue);
   --btn-active-bg: var(--color-blue);
-  --btn-focus-color: rgb(23 85 209 / 50%);
+  --btn-focus-color: rgb(var(--color-blue-rgb) / 50%);
 }
 
 .btn-outline-dark {
@@ -112,7 +115,7 @@
   --btn-hover-color: var(--color-white);
   --btn-hover-bg: var(--color-dark);
   --btn-active-bg: var(--color-dark);
-  --btn-focus-color: rgb(52 52 52 / 50%);
+  --btn-focus-color: rgb(var(--color-dark-rgb) / 50%);
 }
 
 /*

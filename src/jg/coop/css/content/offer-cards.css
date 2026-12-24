@@ -43,7 +43,7 @@
 .offer-card-header {
   font-size: var(--font-size-lg);
   background: var(--color-blue-light);
-  border-color: #ebf1fd;
+  border-color: var(--color-blue-light-border);
 }
 
 .offer-card.soldout {
@@ -59,7 +59,7 @@
   margin-bottom: 0;
   text-align: right;
   background-color: var(--color-blue-light);
-  border-color: #ebf1fd;
+  border-color: var(--color-blue-light-border);
 }
 
 .offer-card-price {

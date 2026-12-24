@@ -204,6 +204,38 @@ def test_hovering_badge_shows_tooltip(page: Page, candidates_page):
     expect(tooltip).to_have_text("Počet připnutých projektů na GitHubu")
 
 
+def test_tooltip_does_not_depend_on_its_previous_position(page: Page, candidates_page):
+    candidate = create_candidate(name="Ada Lovelace")
+    create_candidate_project(candidate)
+    candidates_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto("/candidates/")
+    badge = page.locator(".candidates-badge")
+    tooltip = page.locator(".tooltip")
+    badge.hover()
+    box = tooltip.bounding_box()
+    page.mouse.move(0, 0)
+
+    tooltip.evaluate("(element) => element.style.left = '1200px'")
+    badge.hover()
+
+    assert tooltip.bounding_box() == box
+
+
+def test_resizing_the_page_hides_tooltip(page: Page, candidates_page):
+    candidate = create_candidate(name="Ada Lovelace")
+    create_candidate_project(candidate)
+    candidates_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto("/candidates/")
+    page.locator(".candidates-badge").focus()
+    expect(page.locator(".tooltip")).to_be_visible()
+
+    page.set_viewport_size({"width": 375, "height": 800})
+
+    expect(page.locator(".tooltip")).to_be_hidden()
+
+
 @pytest.mark.parametrize(
     "secondary_school, university, text",
     [

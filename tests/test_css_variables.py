@@ -39,6 +39,13 @@ def test_source_of_truth_variables_exist(source_of_truth):
     assert source_of_truth
 
 
+@pytest.mark.parametrize("name", ["yellow", "blue", "dark"])
+def test_rgb_variables(name, source_of_truth):
+    rgb = " ".join(map(str, bytes.fromhex(source_of_truth[f"--color-{name}"][1:])))
+
+    assert source_of_truth[f"--color-{name}-rgb"] == rgb
+
+
 VARS_IMAGE_TEMPLATES = [
     (match.group(1), match.group(2))
     for match in parse(

@@ -225,7 +225,7 @@
 /* Without the media query, the hover border sticks after a tap on touch screens */
 @media (hover: hover) {
   .blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
-    border-color: rgb(23 85 209 / 40%);
+    border-color: rgb(var(--color-blue-rgb) / 40%);
   }
 }
 

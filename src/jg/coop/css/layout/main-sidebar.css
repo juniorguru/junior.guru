@@ -120,7 +120,7 @@
   background-image: linear-gradient(
     to right,
     var(--color-dark),
-    rgb(52 52 52 / 0%)
+    rgb(var(--color-dark-rgb) / 0%)
   );
   border-color: transparent;
   border-radius: 0;
