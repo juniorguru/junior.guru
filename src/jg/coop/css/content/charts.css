@@ -21,7 +21,7 @@
   border-radius: var(--radius-md);
 }
 
-.table-mood {
+.table.table-mood {
   font-size: var(--font-size-h2);
   vertical-align: middle;
   text-align: center;
@@ -41,8 +41,8 @@
   border-color: #cccbb5;
 }
 
-.table-mood tr > *,
-.table-goals tr > * {
+.table.table-mood tr > *,
+.table.table-goals tr > * {
   border-bottom-width: 0;
 }
 
