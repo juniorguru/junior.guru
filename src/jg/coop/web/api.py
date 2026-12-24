@@ -4,26 +4,15 @@ from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import ics
-from pod2gen import Category, Episode, Funding, Media, Person, Podcast
 
-from jg.coop.lib.brand import (
-    BOT_USER_AGENT,
-    CONTACT_EMAIL,
-    FOUNDER_NAME,
-    PODCAST_FEED_URL,
-    PODCAST_IMAGE_URL,
-    PODCAST_NAME,
-    PODCAST_URL,
-    site_url,
-    static_url,
-)
-from jg.coop.lib.md import md
+from jg.coop.lib.brand import CONTACT_EMAIL
 from jg.coop.models.base import db
 from jg.coop.models.course_provider import CourseProvider
 from jg.coop.models.event import Event
 from jg.coop.models.job import ListedJob
 from jg.coop.models.podcast import PodcastEpisode
 from jg.coop.models.role import InterestRole
+from jg.coop.web.podcast_feed import build_podcast_feed
 
 
 @db.connection_context()
@@ -124,72 +113,12 @@ def build_czechitas_csv(api_dir, config):
 
 @db.connection_context()
 def build_podcast_xml(api_dir, config):
-    # TODO Category('Business'), Category('Education')
-    # https://gitlab.com/caproni-podcast-publishing/pod2gen/-/issues/26
-
-    person_hj = Person(FOUNDER_NAME, CONTACT_EMAIL)
-    podcast = Podcast(
-        name=PODCAST_NAME,
-        description="Jsme tu pro všechny juniory v IT! Jak začít s programováním? Jak najít práci v IT? Přinášíme odpovědi, inspiraci, motivaci.",
-        language="cs",
-        category=Category("Technology"),
-        website=PODCAST_URL,
-        feed_url=PODCAST_FEED_URL,
-        authors=[Person("Pája Froňková"), person_hj],
-        owner=person_hj,
-        web_master=person_hj,
-        copyright=f"© {PodcastEpisode.copyright_year()} Pavlína Froňková, Jan Javorek",
-        generator=BOT_USER_AGENT,
-        image=PODCAST_IMAGE_URL,
-        fundings=[
-            Funding("Přidej se do klubu junior.guru", site_url("club/")),
-            Funding("Přispěj junior.guru", site_url("love/")),
-        ],
-        explicit=False,
+    xml = build_podcast_feed(
+        list(PodcastEpisode.api_listing()),
+        copyright_year=PodcastEpisode.copyright_year(),
+        built_at=datetime.now(UTC),
     )
-
-    club_ad = (
-        "\n\n"
-        "<hr>\n"
-        "Jsou věci, se kterými ti kurz programování nepomůže. "
-        "A proto je tady junior.guru. "
-        "Průvodce na cestě do IT, který s tebou bude od začátku až do konce."
-        "\n\n"
-        "- **[Klub](https://junior.guru/club/):** "
-        "Komunita na Discordu pro začátečníky a všechny, kdo jim chtějí pomáhat"
-        "\n"
-        "- **[Příručka](https://junior.guru/handbook/):** "
-        "Rady, které ti pomůžou se základní orientací a se sháněním práce v oboru"
-        "\n"
-        "- **[Kurzy](https://junior.guru/courses/):** "
-        "Katalog kurzů, ať si můžeš vybrat podle parametrů a recenzí, ne podle reklamy"
-        "\n"
-        "- **[Práce](https://junior.guru/jobs/):** "
-        "Pracovní inzeráty vyloženě pro juniory, ať to nemusíš složitě hledat a třídit jinde"
-        "\n"
-        "- **[Inspirace](https://junior.guru/news/):** "
-        "Podcasty, přednášky, články a další zdroje, které tě posunou a namotivují"
-    )
-    for number, db_episode in enumerate(PodcastEpisode.api_listing(), start=1):
-        episode = Episode(
-            id=db_episode.global_id,
-            episode_number=number,
-            episode_name=f"#{db_episode.number}",
-            title=db_episode.format_title(number=True),
-            image=static_url(db_episode.image_path),
-            publication_date=db_episode.publish_at_prg,
-            link=db_episode.url,
-            summary=md(db_episode.description + club_ad),
-            media=Media(
-                db_episode.media_url,
-                size=db_episode.media_size,
-                type=db_episode.media_type,
-                duration=timedelta(seconds=db_episode.media_duration_s),
-            ),
-        )
-        podcast.add_episode(episode)
-
-    podcast.rss_file(str(api_dir / "podcast.xml"))
+    (api_dir / "podcast.xml").write_bytes(xml)
 
 
 def naive_utc_to_prg(dt: datetime) -> datetime:
