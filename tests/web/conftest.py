@@ -15,9 +15,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from jinja2 import Environment, FileSystemLoader
 from mkdocs.utils.meta import get_data as parse_document
-from mkdocs.utils.templates import url_filter
 from peewee import SqliteDatabase
 from playwright.sync_api import (
     Browser,
@@ -29,20 +27,16 @@ from playwright.sync_api import (
 )
 from web.helpers import create_listing_pages
 
-from jg.coop.lib import template_filters
-from jg.coop.lib.mkdocs_jinja import TEMPLATE_GLOBALS, get_filters
 from jg.coop.models.jobs_listing import JobsListingPage
 from jg.coop.web.context import get_candidates_context, get_jobs_context
 from jg.coop.web.generators import build_listing_meta
 
-from testing_utils import prepare_test_db
+from testing_utils import create_template_env, prepare_test_db
 
 
 WEB_DIR = Path("src/jg/coop/web")
 
 DOCS_DIR = WEB_DIR / "docs"
-
-MACROS_DIR = WEB_DIR / "macros"
 
 BASE_URL = "https://junior.guru"
 
@@ -83,12 +77,8 @@ def render_string(
     """
     Renders given Jinja source, e.g. a snippet calling a macro, as a page
     """
-    env = Environment(loader=FileSystemLoader(MACROS_DIR))
-    env.filters.update(get_filters())
-    env.filters["url"] = url_filter
-    env.filters["md"] = template_filters.md
+    env = create_template_env()
     env.filters["docs_url"] = lambda files, src_path: docs_url_stub(src_path)
-    env.globals.update(TEMPLATE_GLOBALS)
 
     page = SimpleNamespace(url=url.lstrip("/"), meta=page_meta or {})
     html = env.from_string(source).render(page=page, pages=[], base_url="/", **context)
