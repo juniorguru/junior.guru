@@ -403,7 +403,7 @@ class ListedJob(BaseModel):
         return cls.select().where(cls.submitted_job.is_null(False))
 
     @classmethod
-    def get_by_submitted_id(cls, submitted_job_id) -> Iterable[Self]:
+    def get_by_submitted_id(cls, submitted_job_id) -> Self:
         return cls.select().where(cls.submitted_job == submitted_job_id).get()
 
     @classmethod
