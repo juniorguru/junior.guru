@@ -2,23 +2,15 @@ import re
 from types import SimpleNamespace
 
 import pytest
-from jinja2 import Environment, FileSystemLoader
-from mkdocs.utils.templates import url_filter
 
-from jg.coop.lib import template_filters
-from jg.coop.lib.mkdocs_jinja import TEMPLATE_GLOBALS, get_filters
+from testing_utils import create_template_env
 
 
 def render_jobs_inline(call: str) -> str:
     """
     Renders given macro call as if it was on the /handbook/candidate/ page
     """
-    env = Environment(loader=FileSystemLoader("src/jg/coop/web/macros"))
-    env.filters.update(get_filters())
-    env.filters["url"] = url_filter
-    env.filters["md"] = template_filters.md
-    env.globals.update(TEMPLATE_GLOBALS)
-    template = env.from_string(
+    template = create_template_env().from_string(
         "{% from 'macros.html' import jobs_inline with context %}{{ " + call + " }}"
     )
     job = SimpleNamespace(
