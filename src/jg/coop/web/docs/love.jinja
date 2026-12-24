@@ -15,9 +15,9 @@ thumbnail_button_icon: heart
 <div class="love-progress-box standout">
   {{ img('static/heart.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat") }}
   {% if donations_coverage_ptc is not none %}
-  <div class="love-progress" role="progressbar" aria-label="Kolik nákladů pokryly dobrovolné příspěvky"
+  <div class="progress love-progress" role="progressbar" aria-label="Kolik nákladů pokryly dobrovolné příspěvky"
     aria-valuenow="{{ donations_coverage_ptc }}" aria-valuemin="0" aria-valuemax="100">
-    <div class="love-progress-bar" style="width: {{ [donations_coverage_ptc, 100]|min }}%;">
+    <div class="progress-bar breathe love-progress-bar" style="width: {{ [donations_coverage_ptc, 100]|min }}%;">
       {{ donations_coverage_ptc }} %
     </div>
   </div>
@@ -65,15 +65,15 @@ thumbnail_button_icon: heart
 </div>
 
 <div class="offer-cards">
-<div class="offer-card">
-  <h3 class="offer-card-header">GitHub Sponsors</h3>
+<div class="card offer-card">
+  <h3 class="card-header offer-card-header">GitHub Sponsors</h3>
   <div class="card-body">
     <ul class="card-text">
       <li>Pravidelný příspěvek kartou</li>
       <li>Pokud zaškrtneš, že podporuješ veřejně, objeví se tvůj avatar na <a href="{{ pages|docs_url('index.jinja')|url }}">úvodní stránce</a></li>
     </ul>
   </div>
-  <p class="offer-card-footer">
+  <p class="card-footer offer-card-footer">
     <strong class="offer-card-price">od {{ github_sponsors_czk }} Kč/měs</strong>
     <a class="btn btn-dark" href="https://github.com/sponsors/honzajavorek/" target="_blank" rel="noopener">
       {{ 'github'|icon }}
@@ -91,8 +91,8 @@ thumbnail_button_icon: heart
   </p>
 </div>
 
-<div class="offer-card">
-  <h3 class="offer-card-header">Členství v klubu</h3>
+<div class="card offer-card">
+  <h3 class="card-header offer-card-header">Členství v klubu</h3>
   <div class="card-body">
     <ul class="card-text">
       <li>Podporuješ provoz junior.guru a navíc jsi v super komunitě</li>
@@ -100,7 +100,7 @@ thumbnail_button_icon: heart
       <li>2 týdny zdarma, potom platba kartou</li>
     </ul>
   </div>
-  <p class="offer-card-footer">
+  <p class="card-footer offer-card-footer">
     <strong class="offer-card-price">299 Kč/měs</strong>
     <a class="btn btn-primary" href="https://juniorguru.memberful.com/checkout?plan=143775" target="_blank" rel="noopener">
       {{ 'person-circle'|icon }}
@@ -119,8 +119,8 @@ thumbnail_button_icon: heart
 {{ logos_list(sponsors, class="standout logos-large") }}
 
 <div class="offer-cards">
-<div class="offer-card wide">
-  <h3 class="offer-card-header">Firemní sponzorství</h3>
+<div class="card offer-card wide">
+  <h3 class="card-header offer-card-header">Firemní sponzorství</h3>
   <div class="card-body">
     <p class="card-text">Najali jste juniora přes junior.guru a jste spokojení? Podpořte junior.guru!</p>
     <ul class="card-text">
@@ -129,7 +129,7 @@ thumbnail_button_icon: heart
       <li>Na fakturu, neplátce DPH</li>
     </ul>
   </div>
-  <p class="offer-card-footer">
+  <p class="card-footer offer-card-footer">
     <a class="btn btn-success" href="mailto:{{ brand.CONTACT_EMAIL }}">
       {{ 'envelope-fill'|icon }}
       Napiš na <span>{{ brand.CONTACT_EMAIL }}</span>

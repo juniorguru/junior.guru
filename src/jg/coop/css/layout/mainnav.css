@@ -1,0 +1,97 @@
+.mainnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: var(--space-sm) 0;
+  background-color: var(--color-yellow);
+}
+
+.mainnav-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mainnav-brand {
+  margin-right: var(--space-md);
+  font-size: var(--font-size-lg);
+  color: var(--color-black);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.mainnav-items {
+  justify-content: center;
+  position: relative;
+  top: 0.5rem;
+  flex-wrap: nowrap;
+  width: 100vw;
+  margin-right: -0.75rem;
+  margin-left: -0.75rem;
+  border-top: 1px solid var(--color-yellow-dark);
+  font-size: var(--font-size-sm);
+
+  @media (width >= 768px) {
+    position: static;
+    top: 0;
+    width: auto;
+    margin-right: auto;
+    margin-left: 0;
+    border-top: none;
+    font-size: var(--font-size-md);
+  }
+}
+
+.mainnav-link {
+  padding: 0.5rem 0.75rem;
+
+  @media (width >= 576px) {
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mainnav-link:hover,
+.mainnav-link:focus,
+.mainnav-link:active,
+.mainnav-link.active {
+  text-decoration: underline;
+}
+
+.mainnav-link.active {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mainnav-buttons {
+  display: flex;
+  gap: var(--space-md);
+
+  @media (width >= 768px) {
+    order: 6;
+  }
+}
+
+.mainnav-btn.account {
+  --btn-color: var(--color-dark);
+  --btn-border-color: var(--color-yellow-dark);
+  --btn-hover-color: var(--color-black);
+  --btn-hover-bg: var(--color-yellow-dark);
+  --btn-active-bg: var(--color-yellow-dark);
+  --btn-focus-color: rgb(229 223 103 / 50%);
+}
+
+.mainnav-btn.club {
+  --btn-color: var(--color-yellow);
+  --btn-hover-bg: #52523d;
+  --btn-hover-border-color: #48483a;
+  --btn-active-bg: #5d5c40;
+  --btn-active-border-color: #48483a;
+}
+
+.mainnav-buttons .bi {
+  margin-right: var(--space-xs);
+}

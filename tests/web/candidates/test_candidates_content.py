@@ -199,7 +199,7 @@ def test_hovering_badge_shows_tooltip(page: Page, candidates_page):
 
     page.locator(".candidates-badge").hover(timeout=2_000)
 
-    tooltip = page.locator(".tooltip.candidates-badge-tooltip")
+    tooltip = page.locator(".tooltip")
     expect(tooltip).to_be_visible()
     expect(tooltip).to_have_text("Počet připnutých projektů na GitHubu")
 
@@ -362,9 +362,9 @@ def test_project_with_demo(page: Page, candidates_page):
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Ukázka", "Zdrojový kód"])
     expect(links.first).to_have_attribute("href", "https://example.com/game")
-    expect(links.first).to_have_class(re.compile(r"\bprimary\b"))
+    expect(links.first).to_have_class(re.compile(r"\bbtn-dark\b"))
     expect(links.last).to_have_attribute("href", "https://github.com/ada/game")
-    expect(links.last).not_to_have_class(re.compile(r"\bprimary\b"))
+    expect(links.last).not_to_have_class(re.compile(r"\bbtn-dark\b"))
 
 
 def test_project_without_demo(page: Page, candidates_page):
@@ -377,4 +377,4 @@ def test_project_without_demo(page: Page, candidates_page):
     item.locator(".candidates-title-link").click()
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Zdrojový kód"])
-    expect(links).to_have_class(re.compile(r"\bprimary\b"))
+    expect(links).to_have_class(re.compile(r"\bbtn-dark\b"))

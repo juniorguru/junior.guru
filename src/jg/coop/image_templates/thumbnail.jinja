@@ -45,7 +45,7 @@
         <footer class="thumbnail-footer">
           <div class="thumbnail-button-container">
             {% if button_link %}
-              <button class="thumbnail-button">
+              <button class="btn btn-lg btn-primary thumbnail-button">
                 {% if button_heading %}
                   <span class="thumbnail-button-heading">
                     {{ "arrow-right-circle-fill"|icon }} {{ button_heading }}
@@ -62,7 +62,7 @@
             {% if platforms %}
               <div class="thumbnail-platforms">
                 {% for platform in platforms %}
-                  <button class="brand-btn circle {{ platform }}">
+                  <button class="btn brand-btn circle {{ platform }}">
                     {{ platform|icon }}
                   </button>
                 {% endfor %}

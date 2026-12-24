@@ -57,7 +57,7 @@ def main(context, code: bool):
     context.invoke(format_jinja)
     context.invoke(fix_js)
     context.invoke(format_web)
-    context.invoke(fix_scss)
+    context.invoke(fix_css)
     if code:
         return
     context.invoke(optimize_avatars)
@@ -95,15 +95,15 @@ def fix_js():
 
 
 @main.command()
-def fix_scss():
+def fix_css():
     try:
-        logger.info("Fixing SCSS code")
+        logger.info("Fixing CSS code")
         subprocess.run(
             [
                 "npx",
                 "stylelint",
-                "src/jg/coop/css/**/*.*css",
-                "src/jg/coop/image_templates/*.*css",
+                "src/jg/coop/css/**/*.css",
+                "src/jg/coop/image_templates/*.css",
                 "--fix",
             ],
             check=True,

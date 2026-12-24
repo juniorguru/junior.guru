@@ -1,0 +1,21 @@
+.see-also {
+  border-top: 0.2rem solid var(--color-dark);
+}
+
+.see-also ul {
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 0;
+}
+
+.see-also li {
+  display: inline;
+}
+
+.see-also li::after {
+  content: ", ";
+}
+
+.see-also li:last-child::after {
+  display: none;
+}

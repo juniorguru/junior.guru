@@ -168,7 +168,7 @@ def serve(context, output_path: Path, open: bool):
     # Without it, browsers cache CSS heuristically and miss rebuilds
     server.setHeader("Cache-Control", "no-store")
     server.watch("src/jg/coop/**/*.js", rebuild_static)
-    server.watch("src/jg/coop/**/*.scss", rebuild_static)
+    server.watch("src/jg/coop/**/*.css", rebuild_static)
     server.watch("src/jg/coop/images/", rebuild_static)
     server.watch("src/jg/coop/data/", rebuild_mkdocs, ignore=ignore_data)
     server.watch("src/jg/coop/web/docs/", rebuild_mkdocs)

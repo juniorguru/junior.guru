@@ -78,7 +78,7 @@ Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své 
 Částky nelze přímočaře srovnávat se mzdou. Jako podnikatel potřebuje velkou rezervu, aby se nemusel strachovat s každou změnou rodinných nákladů, jestli může pokračovat. Také si musí sám zařídit dovolenou, nemocenskou, spořit na důchod, apod.
 
 <p class="text-center standout-top">
-  <a href="{{ pages|docs_url("love.jinja")|url }}" class="love-btn btn-lg pulse">{{ 'heart-fill'|icon }} Pošli LOVE</a>
+  <a href="{{ pages|docs_url("love.jinja")|url }}" class="btn btn-lg love-btn pulse">{{ 'heart-fill'|icon }} Pošli LOVE</a>
 </p>
 
 ## Čistý zisk

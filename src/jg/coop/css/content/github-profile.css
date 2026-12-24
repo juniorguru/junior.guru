@@ -1,0 +1,177 @@
+.github-profile {
+  position: relative;
+  padding: var(--space-md);
+  margin-bottom: var(--space-xl);
+  background: var(--color-yellow-light);
+  isolation: isolate;
+  border: 1px solid var(--color-yellow);
+  border-radius: var(--radius-md);
+}
+
+.github-profile-title {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.github-profile-title .bi {
+  font-size: var(--font-size-h4);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  flex-grow: 0;
+  flex-shrink: 0;
+  color: var(--color-blue);
+}
+
+.github-profile-label {
+  display: block;
+  font-size: var(--font-size-sm);
+}
+
+.github-profile-row {
+  margin-bottom: var(--space-md);
+}
+
+.github-profile-input {
+  border-color: var(--color-blue);
+  border-width: 2px;
+}
+
+.github-profile-help {
+  margin: 0;
+}
+
+.github-profile.homepage {
+  --chick-size: 23%;
+
+  padding: var(--space-lg);
+  margin: 0;
+  background: var(--color-white);
+
+  @media (width >= 992px) {
+    animation: pulse 3s infinite;
+  }
+}
+
+.github-profile.homepage .github-profile-title {
+  align-items: flex-start;
+}
+
+.github-profile.homepage .github-profile-title h4,
+.github-profile.homepage .github-profile-title .bi {
+  min-width: 0;
+  margin: 0;
+}
+
+.github-profile.homepage .github-profile-chick {
+  position: static;
+  z-index: auto;
+  align-self: flex-start;
+  width: auto;
+  max-width: var(--chick-size);
+  height: auto;
+  max-height: 3lh;
+  max-height: 4.2em;
+  margin-left: auto;
+  transform: rotate(-1deg);
+}
+
+.github-profile-chick {
+  display: block;
+}
+
+/* Box in the jobs listing, made to look like the club box (.jobs-club) */
+.github-profile.jobs {
+  margin: 0;
+  text-align: center;
+  background: none;
+  border: 0;
+}
+
+.github-profile.jobs .github-profile-title {
+  font-size: var(--font-size-lg);
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
+.github-profile.jobs .github-profile-title h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.github-profile-text {
+  margin-bottom: var(--space-md);
+}
+
+/* Mimics the avatar roll of the club teaser, see .members */
+.github-profile-illustration {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  margin-bottom: var(--space-md);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.github-profile-illustration-chick {
+  width: auto;
+  height: 100%;
+}
+
+.github-profile-illustration-tilde {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #adb5bd;
+}
+
+.github-profile-illustration .bi {
+  display: block;
+  color: var(--color-dark);
+}
+
+.github-profile.jobs .github-profile-row {
+  max-width: 32rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.github-profile.jobs .github-profile-button {
+  @media (width >= 576px) {
+    --btn-padding-y: 0.5rem;
+    --btn-padding-x: 1rem;
+    --btn-font-size: var(--font-size-lg);
+    --btn-radius: var(--radius-lg);
+  }
+}
+
+.github-profile.jobs .github-profile-input {
+  @media (width >= 576px) {
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Side layout: md only (reserve right column for chick across whole form) */
+@media (768px <= width < 992px) {
+  .github-profile.homepage {
+    --chick-size: 20%;
+
+    padding-right: calc(var(--chick-size) + var(--space-md));
+  }
+
+  .github-profile.homepage .github-profile-chick {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-md);
+    z-index: 1;
+    width: var(--chick-size);
+    max-height: calc(var(--chick-size) * 2);
+    transform: rotate(0deg);
+  }
+}

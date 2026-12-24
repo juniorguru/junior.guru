@@ -1,7 +1,6 @@
 import { readdir } from "node:fs/promises";
 
 import * as esbuild from "esbuild";
-import { sassPlugin } from "esbuild-sass-plugin";
 
 const outdir = process.argv[2];
 if (!outdir) {
@@ -11,13 +10,13 @@ if (!outdir) {
 
 const result = await esbuild.build({
   entryPoints: (await readdir("src/jg/coop/image_templates"))
-    .filter((file) => file.endsWith(".scss"))
+    .filter((file) => file.endsWith(".css"))
     .map((file) => `src/jg/coop/image_templates/${file}`),
   bundle: true,
   minify: true,
   sourcemap: true,
   metafile: true,
-  target: "es2020",
+  target: ["es2020", "chrome89", "firefox115", "safari15"],
   loader: {
     ".svg": "copy",
     ".jpg": "copy",
@@ -27,19 +26,6 @@ const result = await esbuild.build({
     ".woff2": "copy",
   },
   assetNames: "assets/[name]",
-  plugins: [
-    sassPlugin({
-      precompile(source, pathname) {
-        if (pathname.endsWith("@fontsource/inter/index.css")) {
-          return source.replaceAll(
-            "./files/",
-            "../../../../node_modules/@fontsource/inter/files/",
-          );
-        }
-        return source;
-      },
-    }),
-  ],
   outdir,
 });
 

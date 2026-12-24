@@ -1,0 +1,29 @@
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: var(--space-md);
+  list-style: none;
+}
+
+.breadcrumb,
+.breadcrumb a,
+.breadcrumb a:visited,
+.breadcrumb-item,
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--color-gray);
+}
+
+.breadcrumb-item {
+  font-size: 0.875em;
+}
+
+.breadcrumb-item + .breadcrumb-item {
+  padding-left: var(--space-sm);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  float: left;
+  padding-right: var(--space-sm);
+  content: "›";
+}

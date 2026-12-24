@@ -1,0 +1,71 @@
+.explainer-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (width >= 768px) {
+  .explainer-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.explainer-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-md);
+  background-color: var(--color-blue-light);
+  border-radius: var(--radius-md);
+}
+
+.explainer-card.link {
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.explainer-card.link a {
+  text-decoration: none;
+}
+
+.explainer-card.link a:hover {
+  text-decoration: underline;
+}
+
+.explainer-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-blue-light);
+  border-radius: 50%;
+}
+
+.explainer-card-icon .bi {
+  display: block;
+  width: 1em;
+  height: 1em;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-blue);
+}
+
+.explainer-card-icon .bi::before {
+  vertical-align: 0;
+}
+
+.explainer-card-content {
+  min-width: 0;
+}
+
+.explainer-card-title {
+  font-size: var(--font-size-h4);
+  margin: 0 0 0.5rem;
+}
+
+.explainer-card-text {
+  margin: 0;
+}

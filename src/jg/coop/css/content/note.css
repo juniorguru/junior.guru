@@ -1,0 +1,18 @@
+.note {
+  position: relative;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  color: inherit;
+  border-radius: var(--radius-md);
+  background: var(--color-blue-white);
+  border: 1px dotted var(--color-blue);
+}
+
+.note i {
+  margin-right: var(--space-sm);
+  color: var(--color-blue);
+}
+
+.note *:last-child {
+  margin-bottom: 0;
+}

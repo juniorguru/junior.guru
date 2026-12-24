@@ -1,0 +1,40 @@
+.table {
+  width: 100%;
+  margin-bottom: var(--space-md);
+  vertical-align: top;
+  border-color: var(--color-border);
+}
+
+.table > * > tr > * {
+  padding: var(--space-sm);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border-bottom-width: 1px;
+}
+
+.table > tbody {
+  vertical-align: inherit;
+}
+
+.table > thead {
+  vertical-align: bottom;
+}
+
+/* Lets a wide table scroll instead of the whole page */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.table-image,
+.table-logo {
+  text-align: center;
+}
+
+.table-image img {
+  border-radius: var(--radius-md);
+}
+
+.table-logo img {
+  width: 80%;
+  height: auto;
+}

@@ -1,0 +1,14 @@
+.pagination {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-md);
+  margin-top: var(--space-xl);
+  border-top: 2px solid var(--color-dark);
+}
+
+.pagination-button {
+  margin: 0;
+}

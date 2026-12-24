@@ -172,9 +172,9 @@ def test_contact_buttons(
     actions = item.locator(".candidates-action-button")
     expect(actions).to_have_text(buttons)
     assert [a.get_attribute("href") for a in actions.all()] == hrefs
-    expect(actions.last).to_have_class(re.compile(r"\bcontact\b"))
+    expect(actions.last).to_have_class(re.compile(r"\bbtn-primary\b"))
     for action in actions.all()[:-1]:
-        expect(action).to_have_class(re.compile(r"\bprofile\b"))
+        expect(action).to_have_class(re.compile(r"\bbtn-dark\b"))
 
 
 def test_email_is_shown_only_when_open(page: Page, candidates_page):
@@ -259,7 +259,7 @@ def test_open_candidate_badges_show_tooltips(page: Page, candidates_page):
     item.locator(".candidates-title-link").click()
     item.locator(".candidates-badge", has_text="IT VŠ").hover()
 
-    tooltip = page.locator(".tooltip.candidates-badge-tooltip")
+    tooltip = page.locator(".tooltip")
     expect(tooltip).to_be_visible()
     expect(tooltip).to_have_text("Má vystudovanou IT VŠ")
 

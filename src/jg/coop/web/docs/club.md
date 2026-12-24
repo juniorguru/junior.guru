@@ -10,7 +10,7 @@ description: Přidej se na junior.guru Discord! Jsme tvoje online programovací 
 <!-- pro koho je JG: pro všechny kdo něco dělají s kódem -->
 
 
-<header class="masthead"><div class="masthead-container">
+<header class="masthead"><div class="container-lg masthead-container">
 <div class="masthead-column">
 <h1>Tvoje programovací parta</h1>
 <div class="masthead-body">
@@ -30,7 +30,7 @@ Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáha
 </div>
 
 <div class="masthead-row">
-<a class="masthead-button" href="#cenik">Přidej se</a>
+<a class="btn btn-lg btn-primary masthead-button" href="#cenik">Přidej se</a>
 <div class="masthead-members"><span class="members">
     {% for member in members|sample(8) %}
       {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
@@ -44,7 +44,7 @@ Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáha
 </div>
 </div></header>
 
-<section class="section">
+<section class="container-lg section">
 <h2>Získej parťáky, mentory, kamarády</h2>
 {% call lead() %}
 Začátečníci potřebují víc než [příručku](handbook/index.md). Nejvíc je posune, **když v tom všem nejsou sami**. Když jim někdo může pomoci se zapeklitou situací, dát zpětnou vazbu, dodat motivaci.
@@ -113,7 +113,7 @@ Jsme **online komunita** na [Discordu](https://discord.com/). Občas pořádáme
 {{ club_events_section() }}
 
 
-<section class="section">
+<section class="container-lg section">
 <h2>Propoj se s lidmi z oboru</h2>
 {% call lead() %}
 O klub se stará **Honza Javorek, autor junior.guru**. Okolo se však „poflakuje“ i řada dalších **profíků s chutí pomáhat**. Partnerství klubu s **firmami a programátorskými komunitami** ti rozšíří možnosti zapojit se i jinde, propojit se s potenciálními zaměstnavateli a dovědět se o zajímavých akcích, případně na ně získat slevu.
@@ -138,7 +138,7 @@ Potkáš u nás samozřejmě i **stejné začátečníky, jako jsi ty**. Každý
 {{ club_advice_section() }}
 
 
-<div id="cenik" class="section-background yellow"><section class="section">
+<div id="cenik" class="section-background yellow"><section class="container-lg section">
 
 <h2>Přidej se k nám</h2>
 {% call lead() %}
@@ -155,7 +155,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} Po 2 týdnech se rozhodneš</li>
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} I potom to jde kdykoliv zrušit</li>
     </ul>
-    <a class="pricing-button" href="https://juniorguru.memberful.com/checkout?plan=143775">Bezplatně vyzkoušet</a>
+    <a class="btn btn-primary btn-lg stretched-link pricing-button" href="https://juniorguru.memberful.com/checkout?plan=143775">Bezplatně vyzkoušet</a>
   </div>
 </div>
 
@@ -171,7 +171,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
 </section></div>
 
 
-<section class="section">
+<section class="container-lg section">
 <h2>Otázky?</h2>
 {% call lead() %}
 Vrtá ti hlavou, jak přesně to celé funguje? Máš nějaké problémy s registrací nebo s Discordem? Zajímají tě veškeré detaily ohledně placení? Vypršela ti platnost karty? Prolétni si **otázky a odpovědi**.

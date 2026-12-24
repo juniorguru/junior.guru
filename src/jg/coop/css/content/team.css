@@ -1,0 +1,37 @@
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.team-member {
+  display: flex;
+}
+
+.team-member-photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 100%;
+}
+
+.team-member-body {
+  padding-left: var(--space-md);
+}
+
+.team-member-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.team-member-body h2,
+.team-member-body h3 {
+  margin-top: 0;
+}
+
+.team-member-link {
+  align-content: center;
+  margin-left: var(--space-sm);
+  font-size: var(--font-size-md);
+
+  /* color: #0077b5; */
+  text-align: center;
+}

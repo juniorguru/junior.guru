@@ -62,7 +62,7 @@ template: main.html
       {% for tag in candidates_region_tags %}
         <button
           type="button"
-          class="candidates-tag"
+          class="badge candidates-tag"
           aria-pressed="false"
           hidden
           data-candidates-tag="{{ tag.slug }}"
@@ -78,7 +78,7 @@ template: main.html
     {% for tag in candidates_tags.skill %}
       <button
         type="button"
-        class="candidates-tag"
+        class="badge candidates-tag"
         aria-pressed="false"
         hidden
         data-candidates-tag="{{ tag.slug }}"
@@ -94,7 +94,7 @@ template: main.html
     {% for tag in candidates_tags.language %}
       <button
         type="button"
-        class="candidates-tag"
+        class="badge candidates-tag"
         aria-pressed="false"
         hidden
         data-candidates-tag="{{ tag.slug }}"
@@ -117,7 +117,7 @@ template: main.html
         </div>
         <div class="candidates-body">
           <h3 class="candidates-title">
-            <a class="candidates-title-link"
+            <a class="stretched-link candidates-title-link"
                 data-openable-action="open"
                 data-openable-visible="closed"
                 href="{{ candidate.github_url }}" rel="nofollow noopener" target="_blank"
@@ -135,12 +135,9 @@ template: main.html
             {% for badge in candidate.badges %}
               {% set badge_tag = "button" if badge.help_text else "span" %}
               <{{ badge_tag }}
-                class="candidates-badge {{ badge.color|lower }}"
+                class="badge candidates-badge {{ badge.color|lower }}"
                 {% if badge.help_text %}
                   title="{{ badge.help_text }}"
-                  data-bs-toggle="tooltip"
-                  data-bs-custom-class="candidates-badge-tooltip"
-                  data-bs-placement="bottom"
                 {% endif -%}
               >
                 {{- badge.icon|icon }} {{ badge.label -}}
@@ -150,7 +147,7 @@ template: main.html
           <p class="candidates-tags">
             {% for tag in candidate.tags %}
               <span
-                class="candidates-tag"
+                class="badge candidates-tag"
                 data-candidates-tag="{{ tag.slug }}"
                 data-candidates-tag-type="{{ tag.type|lower }}"
               >
@@ -160,15 +157,15 @@ template: main.html
           </p>
           <div class="candidates-projects" data-openable-visible="open" hidden>
             {% for project in candidate.projects[:2] %}
-              <div class="candidates-project">
+              <div class="card candidates-project">
                 {% if project.thumbnail_path %}
-                  {{ img('static/' + project.thumbnail_path, project.name_repo, 400, 250, class="candidates-project-image") }}
+                  {{ img('static/' + project.thumbnail_path, project.name_repo, 400, 250, class="card-img-top candidates-project-image") }}
                 {% endif %}
-                <div class="candidates-project-body">
-                  <h4 class="candidates-project-heading">
+                <div class="card-body candidates-project-body">
+                  <h4 class="card-title candidates-project-heading">
                     {{ project.title_pretty }}
                   </h4>
-                  <p class="candidates-project-text">
+                  <p class="card-text candidates-project-text">
                     {% if project.description %}
                       {{ project.description }}<br>
                     {% endif %}
@@ -180,14 +177,14 @@ template: main.html
                         href="{{ project.demo_url }}"
                         rel="nofollow noopener"
                         target="_blank"
-                        class="candidates-project-link primary"
+                        class="btn btn-sm btn-dark candidates-project-link"
                       >Ukázka</a>
                     {% endif %}
                     <a
                       href="{{ project.source_url }}"
                       rel="nofollow noopener"
                       target="_blank"
-                      class="candidates-project-link{% if not project.demo_url %} primary{% endif %}"
+                      class="btn btn-sm {% if project.demo_url %}btn-outline-dark{% else %}btn-dark{% endif %} candidates-project-link"
                     >Zdrojový kód</a>
                   </div>
                 </div>
@@ -197,7 +194,7 @@ template: main.html
           {% if candidate.experience_text %}
           <div class="candidates-details" data-openable-visible="open" hidden>
             <h4 class="candidates-details-heading">Praxe</h4>
-            <ul class="candidates-details-items">
+            <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 {{ candidate.experience_text }}
               </li>
@@ -207,7 +204,7 @@ template: main.html
           {% if candidate.school_text %}
           <div class="candidates-details" data-openable-visible="open" hidden>
             <h4 class="candidates-details-heading">Škola</h4>
-            <ul class="candidates-details-items">
+            <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 {{ candidate.school_text }}
               </li>
@@ -217,7 +214,7 @@ template: main.html
           {% if candidate.domains %}
           <div class="candidates-details" data-openable-visible="open" hidden>
             <h4 class="candidates-details-heading">Čemu také rozumí</h4>
-            <ul class="candidates-details-items">
+            <ul class="icon-links candidates-details-items">
               {% for domain in candidate.domains %}
               <li class="candidate-details-item">
                 {{ domain }}
@@ -229,7 +226,7 @@ template: main.html
           {% if not candidate.is_ready %}
           <div class="candidates-details" data-openable-visible="open" hidden>
             <h4 class="candidates-details-heading">Co chybí doladit</h4>
-            <ul class="candidates-details-items">
+            <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 <a href="{{ candidate.report_url }}" rel="nofollow noopener" target="_blank">{{ candidate.report_url|github_url }}</a>
               </li>
@@ -245,7 +242,7 @@ template: main.html
               href="{{ candidate.github_url }}"
               rel="nofollow noopener"
               target="_blank"
-              class="candidates-action-button {% if candidate.linkedin_url or candidate.email %}profile{% else %}contact{% endif %}"
+              class="btn btn-sm {% if candidate.linkedin_url or candidate.email %}btn-dark{% else %}btn-primary{% endif %} candidates-action-button"
             >
               {{ "github"|icon }} GitHub
             </a>
@@ -256,7 +253,7 @@ template: main.html
               href="{{ candidate.linkedin_url }}"
               rel="nofollow noopener"
               target="_blank"
-              class="candidates-action-button {% if candidate.email %}profile{% else %}contact{% endif %}"
+              class="btn btn-sm {% if candidate.email %}btn-dark{% else %}btn-primary{% endif %} candidates-action-button"
             >
               {{ "linkedin"|icon }} LinkedIn
             </a>
@@ -266,7 +263,7 @@ template: main.html
           <li class="candidates-action-contact">
             <a
               href="mailto:{{ candidate.email }}"
-              class="candidates-action-button contact"
+              class="btn btn-sm btn-primary candidates-action-button"
             >
               {{ "envelope-fill"|icon }} E-mail
             </a>
@@ -287,7 +284,7 @@ template: main.html
         Tvým filtrům neodpovídají žádní kandidáti.
         {{- ' ' -}}
         {%- if not is_remote_listing -%}
-          Pokud hledáš podle místa, zkus přidat <span class="candidates-tag active">#kdekoliv</span>.
+          Pokud hledáš podle místa, zkus přidat <span class="badge candidates-tag active">#kdekoliv</span>.
         {%- endif -%}
       {%- endcall %}
     </li>

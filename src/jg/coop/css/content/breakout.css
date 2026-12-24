@@ -1,0 +1,24 @@
+/*
+  A block which sticks out of the document column on wide screens,
+  matching the width of homepage sections. On narrow screens, where the
+  column is already as wide as the viewport, it behaves as a normal block.
+*/
+.breakout {
+  /* Width of .container-lg without its padding */
+  --breakout-margin: calc((100% - (var(--breakout-width) - 1.5rem)) / 2);
+
+  @media (width >= 992px) {
+    --breakout-width: 960px;
+
+    margin-right: var(--breakout-margin);
+    margin-left: var(--breakout-margin);
+  }
+
+  @media (width >= 1200px) {
+    --breakout-width: 1140px;
+  }
+
+  @media (width >= 1400px) {
+    --breakout-width: 1320px;
+  }
+}

@@ -1,0 +1,21 @@
+.announcement {
+  font-size: 0.875em;
+  display: block;
+  padding: var(--space-xs);
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-link);
+}
+
+.announcement,
+.announcement:hover,
+.announcement:focus,
+.announcement:active {
+  color: var(--color-white);
+}
+
+.announcement:hover,
+.announcement:focus,
+.announcement:active {
+  background: var(--color-link-hover);
+}

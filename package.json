@@ -3,7 +3,6 @@
   "type": "module",
   "dependencies": {
     "@fontsource/inter": "5.3.2",
-    "@popperjs/core": "2.11.8",
     "bootstrap-icons": "1.13.2",
     "chart.js": "4.6.3",
     "chartjs-plugin-annotation": "3.1.0",
@@ -13,16 +12,12 @@
   },
   "devDependencies": {
     "@343dev/optimizt": "13.0.0",
-    "bootstrap": "5.3.9",
     "esbuild": "0.28.2",
-    "esbuild-sass-plugin": "3.7.0",
     "jsdom": "31.3.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "sass": "2.2.0",
-    "stylelint": "16.26.1",
-    "stylelint-config-twbs-bootstrap": "16.1.0",
-    "stylelint-order": "9.0.0",
+    "stylelint": "18.3.0",
+    "stylelint-config-standard": "41.1.0",
     "vitest": "5.1.2"
   },
   "engines": {

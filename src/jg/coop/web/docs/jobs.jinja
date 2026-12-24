@@ -44,7 +44,7 @@ template: main_jobs.html
     Chceš upozornění na nové inzeráty? Členové klubu je mají
   </p>
   <a
-    class="jobs-subscribe-button"
+    class="btn btn-dark stretched-link jobs-subscribe-button"
     href="{{ club_jobs_channel_url }}"
     {{ discord_dialog_utm("jobs-subscribe") }}
     rel="nofollow noopener"
@@ -82,7 +82,7 @@ template: main_jobs.html
         Tvým filtrům neodpovídají žádné inzeráty.
         {{- ' ' -}}
         {%- if jobs_remote_tag_slug in filters.location.selectable_slugs -%}
-          Pokud hledáš podle místa, zkus přidat <span class="jobs-tag active">#{{ jobs_remote_tag_slug }}</span>.
+          Pokud hledáš podle místa, zkus přidat <span class="badge jobs-tag active">#{{ jobs_remote_tag_slug }}</span>.
         {%- endif -%}
       {%- endcall %}
     </li>

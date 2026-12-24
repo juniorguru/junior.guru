@@ -1,0 +1,54 @@
+.card {
+  --card-inner-radius: calc(var(--radius-md) - 1px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-dark);
+  overflow-wrap: break-word;
+  background-color: var(--color-white);
+  border: 1px solid rgb(0 0 0 / 17.5%);
+  border-radius: var(--radius-md);
+}
+
+.card-img-top {
+  width: 100%;
+  border-top-left-radius: var(--card-inner-radius);
+  border-top-right-radius: var(--card-inner-radius);
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: var(--space-md);
+}
+
+.card-title {
+  margin-bottom: var(--space-sm);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+.card-header,
+.card-footer {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.card-header {
+  margin-bottom: 0;
+  border-bottom: 1px solid;
+
+  &:first-child {
+    border-radius: var(--card-inner-radius) var(--card-inner-radius) 0 0;
+  }
+}
+
+.card-footer {
+  border-top: 1px solid;
+
+  &:last-child {
+    border-radius: 0 0 var(--card-inner-radius) var(--card-inner-radius);
+  }
+}

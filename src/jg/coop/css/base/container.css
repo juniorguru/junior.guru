@@ -1,0 +1,54 @@
+/*
+  Centers content. Up to the breakpoint in its name, a container is as wide
+  as the viewport.
+*/
+
+.container,
+.container-md,
+.container-lg,
+.container-xxl,
+.container-fluid {
+  width: 100%;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (width >= 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (width >= 768px) {
+  .container,
+  .container-md {
+    max-width: 720px;
+  }
+}
+
+@media (width >= 992px) {
+  .container,
+  .container-md,
+  .container-lg {
+    max-width: 960px;
+  }
+}
+
+@media (width >= 1200px) {
+  .container,
+  .container-md,
+  .container-lg {
+    max-width: 1140px;
+  }
+}
+
+@media (width >= 1400px) {
+  .container,
+  .container-md,
+  .container-lg,
+  .container-xxl {
+    max-width: 1320px;
+  }
+}

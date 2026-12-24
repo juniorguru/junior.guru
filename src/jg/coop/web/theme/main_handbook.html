@@ -4,11 +4,11 @@
 
 {% block extra_header %}
 <div class="logobar">
-  <div class="logobar-container">
+  <div class="container-md logobar-container">
     <h3 class="logobar-heading"><span hidden>Sponzoři</span></h3>
-    <ul class="logobar-list">
+    <ul class="logos logobar-list">
       {% for sponsor in sponsors_handbook %}
-        {{ logo(sponsor.name, sponsor.logo_path, sponsor.url, class_prefix='logobar') }}
+        {{ logo(sponsor.name, sponsor.logo_path, sponsor.url) }}
       {% endfor %}
     </ul>
   </div>
@@ -36,7 +36,7 @@
 {% block main %}
   {{ super() }}
   <div class="comments sidebar">
-    <div class="comments-container">
+    <div class="container-lg comments-container">
       <div class="comments-content">
         <h2>Máš otázky? Chceš probrat svou situaci?</h2>
         <p>
@@ -77,7 +77,7 @@
         </div>
         --> #}
         <div class="comments-actions">
-          <a class="comments-button" href="{{ pages|docs_url('club.md')|url }}">
+          <a class="btn btn-lg btn-primary comments-button" href="{{ pages|docs_url('club.md')|url }}">
             {{ 'discord'|icon }} Nakoukni do klubu
           </a>
           <div class="members comments-members" aria-hidden="true">

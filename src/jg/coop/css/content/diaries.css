@@ -1,0 +1,30 @@
+.diaries {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+
+  @media (width >= 992px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.diaries-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-md);
+  align-items: center;
+  padding: 0.5rem var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  background: var(--color-blue-white);
+  border: 1px solid var(--color-blue-light);
+  border-radius: var(--radius-md);
+}
+
+.diaries-item .bi {
+  font-size: 2rem;
+  line-height: 1;
+}

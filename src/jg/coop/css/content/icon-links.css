@@ -1,0 +1,22 @@
+.icon-links {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.icon-link {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 0.3rem;
+  align-items: center;
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+.icon-link span:last-child {
+  text-decoration: underline;
+}

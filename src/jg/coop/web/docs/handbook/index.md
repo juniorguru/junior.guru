@@ -38,14 +38,14 @@ U každé fáze je v popisku naznačeno, s jakými problémy ti junior.guru mů�
 <div class="stage-cards">
 {% for stage_group in stages|slice(3) %}
   {% for stage in stage_group %}
-  <div class="stage-card">
+  <div class="card stage-card">
     <div class="stage-card-row">
       <div class="stage-card-media">
         <div class="stage-card-icon">{{ stage.icon|icon }}</div>
       </div>
-      <div class="stage-card-body">
-        <h4 class="stage-card-title">{{ stage.title }}</h4>
-        <p class="stage-card-description">
+      <div class="card-body stage-card-body">
+        <h4 class="card-title stage-card-title">{{ stage.title }}</h4>
+        <p class="card-text stage-card-description">
           {{ stage.description }}
         </p>
         <p class="stage-card-pages">
@@ -54,7 +54,7 @@ U každé fáze je v popisku naznačeno, s jakými problémy ti junior.guru mů�
           {%- endfor %}
         </p>
         {% if stage.list_todo_pages|length %}
-        <p class="stage-card-todo-pages">
+        <p class="card-text small stage-card-todo-pages">
           Plánované kapitoly:
           {% for p in stage.list_todo_pages -%}
             {{ p.title }}

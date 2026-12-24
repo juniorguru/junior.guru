@@ -1,13 +1,9 @@
-import { Tooltip } from "bootstrap";
-
 import { setupTagFilter } from "./tag-filter";
+import { setupTooltips } from "./tooltip";
 
 function setupCandidates() {
   setupTagFilter("candidates");
-
-  document
-    .querySelectorAll(".candidates-badge[title]")
-    .forEach((badge) => new Tooltip(badge));
+  setupTooltips(document.querySelectorAll(".candidates-badge[title]"));
 }
 
 document.addEventListener("DOMContentLoaded", setupCandidates);

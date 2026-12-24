@@ -1,6 +1,6 @@
 ---
 name: code
-description: Implement or modify Python, JavaScript, SCSS, templates, CLI, HTTP, logging, or tests. Use for code changes that require architecture, style, testing, and verification conventions.
+description: Implement or modify Python, JavaScript, CSS, templates, CLI, HTTP, logging, or tests. Use for code changes that require architecture, style, testing, and verification conventions.
 ---
 
 # Code in junior.guru
@@ -19,7 +19,9 @@ description: Implement or modify Python, JavaScript, SCSS, templates, CLI, HTTP,
 - Do not use `if TYPE_CHECKING:` blocks. Prefer direct imports and annotations.
 - Do not place imports inside functions or methods. Keep them at module level.
 - When a comment at the start of a function documents the whole function, write it as a docstring, not a leading `#` comment block. Keep `#` comments for individual steps inside the function.
-- In SCSS, prefer `$spacer` over equivalent `map.get($spacers, 3)`.
+- CSS is plain, no preprocessor or framework. Use the variables from `src/jg/coop/css/base/variables.css` for colors, spacing, font sizes, and radii.
+- Shared components (`btn`, `card`, `badge`, `container-*`, `form-*`, `nav`…) live in `src/jg/coop/css/base/`. Put their classes in the template next to the element's own class: `class="btn btn-primary comments-button"`.
+- CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`.
 
 ## Pure core, I/O shell
 
@@ -52,7 +54,7 @@ Example: don't write `save_referrer(member)`, which builds a row from API data a
 - Before finishing, check every function you added or changed: if it both transforms data and does I/O (`.create()`, `.save()`, HTTP calls, file writes, etc.), split it.
 - After any code changes, run `uv run jg tidy --code` before finishing.
 - Run `uv run jg test` only after substantial Python or JavaScript changes.
-- After major SCSS or JavaScript changes, consider `uv run jg web build-static` to catch asset build failures.
+- After major CSS or JavaScript changes, consider `uv run jg web build-static` to catch asset build failures.
 - After template, `context.py`, or related rendering changes, consider `uv run jg web build` to verify site generation.
 
 ## Sync safety

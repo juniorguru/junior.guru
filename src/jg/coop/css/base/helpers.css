@@ -1,0 +1,80 @@
+/*
+  Classes used directly in Markdown and templates. If a component needs
+  something from here, it's better to write the declarations to its own file.
+*/
+
+.lead {
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+}
+
+.small {
+  font-size: 0.875em;
+}
+
+.h4 {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-h4);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-success {
+  color: var(--color-green) !important;
+}
+
+.text-danger {
+  color: var(--color-red) !important;
+}
+
+.text-muted {
+  color: var(--color-text-secondary) !important;
+}
+
+.align-middle {
+  vertical-align: middle !important;
+}
+
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+
+.mb-3 {
+  margin-bottom: var(--space-md) !important;
+}
+
+.pt-3 {
+  padding-top: var(--space-md) !important;
+}
+
+.pb-0 {
+  padding-bottom: 0 !important;
+}
+
+/* Makes the closest positioned parent of a link clickable as a whole */
+.stretched-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+/* Leaves the content to screen readers */
+.visually-hidden,
+.section .headerlink,
+.github-profile.jobs .github-profile-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

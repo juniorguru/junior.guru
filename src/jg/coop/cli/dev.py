@@ -128,14 +128,14 @@ def test(verbose: bool):
     except subprocess.CalledProcessError:
         raise click.Abort()
 
-    logger.info("Linting SCSS")
+    logger.info("Linting CSS")
     try:
         run(
             [
                 "npx",
                 "stylelint",
-                "src/jg/coop/css/**/*.*css",
-                "src/jg/coop/image_templates/*.*css",
+                "src/jg/coop/css/**/*.css",
+                "src/jg/coop/image_templates/*.css",
             ]
         )
     except subprocess.CalledProcessError:
