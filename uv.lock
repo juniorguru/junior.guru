@@ -11,11 +11,6 @@ overrides = [
     { name = "jg-hen", git = "https://github.com/juniorguru/hen.git?rev=f96e30e6afdd17b9ed6bd9eb9a1ed1143f54b746" },
 ]
 
-[[manifest.dependency-metadata]]
-name = "pod2gen"
-version = "1.0.3"
-requires-dist = ["lxml", "dateutils", "tinytag", "requests", "pycountry", "validators"]
-
 [[package]]
 name = "aiodns"
 version = "4.0.4"
@@ -431,19 +426,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/42/54/17244d0a363626071f39a5e7d726226b9bc021e24d348fc4f30c75daa48f/czech-sort-1.1.0.tar.gz", hash = "sha256:fc8b5217bf065b99df4a006e7fc5326d1e584480945242b39721c941724f0ebe", size = 7983, upload-time = "2023-07-11T17:35:22.599Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/41/80/ab38870957c5a6c93f296ea51b5800542ae01441b67e46e5ac6ee76e5128/czech_sort-1.1.0-py3-none-any.whl", hash = "sha256:9c838dc8b39dd76ca95b0a01ad9f4b177bead96fa04bb52a06f558efd8a07a3c", size = 8347, upload-time = "2023-07-11T17:35:20.323Z" },
-]
-
-[[package]]
-name = "dateutils"
-version = "0.6.12"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "python-dateutil" },
-    { name = "pytz" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/70/2e/a2d1337ac0ebb32b3b4ad921d9621f8b2f6bb20de0da47ec5d3734f08ce2/dateutils-0.6.12.tar.gz", hash = "sha256:03dd90bcb21541bd4eb4b013637e4f1b5f944881c46cc6e4b67a6059e370e3f1", size = 4954, upload-time = "2020-10-23T07:09:34.998Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1e/23/cbac954194e5132448cfec0148be1318baac99e68ed597b3d7ff4ae5c182/dateutils-0.6.12-py2.py3-none-any.whl", hash = "sha256:f33b6ab430fa4166e7e9cb8b21ee9f6c9843c48df1a964466f52c79b2a8d53b3", size = 5718, upload-time = "2020-10-23T07:09:32.582Z" },
 ]
 
 [[package]]
@@ -1047,7 +1029,6 @@ dependencies = [
     { name = "peewee" },
     { name = "pillow" },
     { name = "playwright" },
-    { name = "pod2gen" },
     { name = "py-cord", extra = ["speed"] },
     { name = "pydantic" },
     { name = "python-slugify" },
@@ -1106,7 +1087,6 @@ requires-dist = [
     { name = "peewee", specifier = ">=3.18.2" },
     { name = "pillow", specifier = ">=11.3.0" },
     { name = "playwright", specifier = ">=1.55.0" },
-    { name = "pod2gen", url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl" },
     { name = "py-cord", extras = ["speed"], git = "https://github.com/Pycord-Development/pycord.git" },
     { name = "pydantic", specifier = ">=2.11.10" },
     { name = "python-slugify", specifier = ">=8.0.4" },
@@ -1608,32 +1588,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pod2gen"
-version = "1.0.3"
-source = { url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl" }
-dependencies = [
-    { name = "dateutils" },
-    { name = "lxml" },
-    { name = "pycountry" },
-    { name = "requests" },
-    { name = "tinytag" },
-    { name = "validators" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl", hash = "sha256:30bb5250e739b76e6a85438ef46a643ba9d564684aff0678a06e5355c3284778" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "dateutils" },
-    { name = "lxml" },
-    { name = "pycountry" },
-    { name = "requests" },
-    { name = "tinytag" },
-    { name = "validators" },
-]
-
-[[package]]
 name = "propcache"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1935,15 +1889,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pytz"
-version = "2026.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284", size = 318520, upload-time = "2026-10-29T09:05:47.011Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/25/564f3fc5b70c1398d706c51f2b1470d0ea0b1b2f96fee67877b6f5bdf3b6/pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3", size = 506321, upload-time = "2026-10-29T09:05:45.14Z" },
-]
-
-[[package]]
 name = "pyyaml"
 version = "6.0.5"
 source = { registry = "https://pypi.org/simple" }
@@ -2209,15 +2154,6 @@ wheels = [
 ]
 
 [[package]]
-name = "tinytag"
-version = "2.3.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/72/4e/5af8ebc76e9d51e7f52718e1e804e9a79c85ef491aeb9ff0f2c72490d383/tinytag-2.3.3.tar.gz", hash = "sha256:3a0c13f821f7740d1347093c2b815d9430dc0ee61d233aa030fd6a18e08b5315", size = 40840, upload-time = "2026-12-12T23:23:53.157Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/66/a94f5910d7cf998d23d25ce5a6e148d639014e5a52ae86df886582421235/tinytag-2.3.3-py3-none-any.whl", hash = "sha256:dc3aeb77bdbf75b2719f89e5ff7a6758a452e54d152a8bf1017e35f470f00d56", size = 33511, upload-time = "2026-12-12T23:23:52.045Z" },
-]
-
-[[package]]
 name = "tornado"
 version = "6.6.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2294,15 +2230,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz", hash = "sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95", size = 538743, upload-time = "2026-12-15T06:58:42.355Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl", hash = "sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435", size = 137362, upload-time = "2026-12-15T06:58:41.065Z" },
-]
-
-[[package]]
-name = "validators"
-version = "0.36.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7b/3f/4fe7905f73ba0e768baa102a09ba9458f2f0bb4a676102e1fd7a3cb55c2b/validators-0.36.0.tar.gz", hash = "sha256:92ad9ed00bbed320b784cec0ea90b213cf08904cf605b3d0852cfa4108e32a2c", size = 79234, upload-time = "2026-10-11T11:01:31.682Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl", hash = "sha256:c52ad00435e385b95fa4d6dd3081cb20c0660e7fd07b214523c8584dd2edba34", size = 46040, upload-time = "2026-10-11T11:01:30.269Z" },
 ]
 
 [[package]]

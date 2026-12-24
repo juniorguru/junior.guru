@@ -43,7 +43,6 @@ dependencies = [
   "peewee>=3.18.2",
   "pillow>=11.3.0",
   "playwright>=1.55.0",
-  "pod2gen@https://files.pythonhosted.org/packages/fe/42/b568d5ee169d20fed3bfbf070509ac0fce7e3a714f22370a9781b473696b/pod2gen-1.0.3-py2.py3-none-any.whl",
   "py-cord[speed]@git+https://github.com/Pycord-Development/pycord.git",
   "python-slugify>=8.0.4",
   "pyyaml>=6.0.3",
@@ -84,19 +83,6 @@ prerelease = "allow"
 override-dependencies = [
   "jg.eggtray@git+https://github.com/juniorguru/eggtray.git@c9692738b55c9df9ccc768545bf3150d46cba559",
   "jg.hen@git+https://github.com/juniorguru/hen.git@f96e30e6afdd17b9ed6bd9eb9a1ed1143f54b746",
-]
-
-# pod2gen declares an invalid Requires-Python which uv 0.14 can't resolve, see https://github.com/juniorguru/junior.guru/issues/2097
-[[tool.uv.dependency-metadata]]
-name = "pod2gen"
-version = "1.0.3"
-requires-dist = [
-  "lxml",
-  "dateutils",
-  "tinytag",
-  "requests",
-  "pycountry",
-  "validators",
 ]
 
 [tool.pytest.ini_options]
