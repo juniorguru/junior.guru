@@ -64,9 +64,8 @@
   content: "";
 }
 
-/* Leaves the content to screen readers */
+/* Leaves the content to screen readers. The .headerlink is generated from Markdown */
 .visually-hidden,
-/* .headerlink is generated from Markdown */
 .section .headerlink {
   position: absolute !important;
   width: 1px !important;
