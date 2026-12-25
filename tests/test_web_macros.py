@@ -155,6 +155,13 @@ def test_catalog_title_link(call: str, href: str, rel: str | None, target: str |
     assert [attributes.get(name) for name in names] == [href, rel, target, "closed"]
 
 
+def test_catalog_title_close_button_has_a_name():
+    html = render_macro("catalog_title", "catalog_title('Tester', 'jobs/123/')")
+    button = re.search(r"<button\b.*?</button>", html, re.DOTALL).group(0)
+
+    assert parse_attributes(button, "i")["aria-label"] == "Zavřít"
+
+
 def test_catalog_details_shows_the_body_under_the_heading_once_open():
     template = create_template_env().from_string(
         "{% from 'macros.html' import catalog_details %}"
