@@ -19,16 +19,15 @@ def render_jobs_inline(call: str) -> str:
     """
     Renders given macro call as if it was on the /handbook/candidate/ page
     """
-    template = create_template_env().from_string(
-        "{% from 'macros.html' import jobs_inline with context %}{{ " + call + " }}"
-    )
     job = SimpleNamespace(
         title="Junior Tester",
         company_name="Mergado",
         company_logo_path=None,
         is_submitted=False,
     )
-    return template.render(
+    return render_macro(
+        "jobs_inline",
+        call,
         jobs=[job, job],
         page=SimpleNamespace(url="handbook/candidate/"),
         pages=[SimpleNamespace(src_path="jobs.jinja", url="jobs/")],
