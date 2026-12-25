@@ -69,6 +69,23 @@ def test_github_profile_form_is_a_box_unless_on_jobs(placement: str, expected: s
 
 
 @pytest.mark.parametrize(
+    "placement, is_hidden",
+    [
+        ("homepage", False),
+        ("handbook", False),
+        ("jobs", True),
+    ],
+)
+def test_github_profile_form_hides_the_label_only_on_jobs(
+    placement: str, is_hidden: bool
+):
+    html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
+    classes = re.search(r'<label [^>]*class="([^"]*)"', html).group(1).split()
+
+    assert ("visually-hidden" in classes) is is_hidden
+
+
+@pytest.mark.parametrize(
     "call, expected",
     [
         ("club_testimonials()", "box blockquotes-roll animated standout-top"),
