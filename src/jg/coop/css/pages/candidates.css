@@ -35,17 +35,6 @@ button.candidates-badge {
   cursor: help;
 }
 
-.candidates-projects {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
-  border-radius: var(--radius-md);
-
-  @media (width >= 576px) {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .candidates-project {
   border-color: var(--color-dark);
   border-style: solid;

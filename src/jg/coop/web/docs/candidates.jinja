@@ -89,7 +89,7 @@ template: main.html
               {{ item_tag(tag) }}
             {% endfor %}
           </p>
-          <div class="candidates-projects" data-openable-visible="open" hidden>
+          <div class="card-grid candidates-projects" data-openable-visible="open" hidden>
             {% for project in candidate.projects[:2] %}
               <div class="card candidates-project">
                 {% if project.thumbnail_path %}
