@@ -6,7 +6,7 @@ thumbnail_button_icon: file-person
 template: main.html
 ---
 
-{% from 'macros.html' import catalog_filters_form, catalog_title, item_tag, lead, note, img with context %}
+{% from 'macros.html' import catalog_filters_form, catalog_title, catalog_item_tag, lead, note, img with context %}
 
 <h1>Juniorní programátoři a testeři</h1>
 
@@ -80,7 +80,7 @@ template: main.html
           </p>
           <p class="catalog-tags">
             {% for tag in candidate.tags %}
-              {{ item_tag(tag) }}
+              {{ catalog_item_tag(tag) }}
             {% endfor %}
           </p>
           <div class="card-grid candidates-projects" data-openable-visible="open" hidden>

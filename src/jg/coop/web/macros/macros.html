@@ -593,7 +593,7 @@
 </ul>
 {% endmacro %}
 
-{% macro filter_tag(tag) %}
+{% macro catalog_filter_tag(tag) %}
 <button
   type="button"
   class="badge catalog-tag{% if tag.is_fixed %} active disabled{% endif %}"
@@ -611,7 +611,7 @@
 </button>
 {% endmacro %}
 
-{% macro item_tag(tag) %}
+{% macro catalog_item_tag(tag) %}
 <span
   class="badge catalog-tag"
   data-tag="{{ tag.slug }}"
@@ -642,7 +642,7 @@
     <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
     <dd class="catalog-tags">
       {% for tag in filter.tags %}
-        {{ filter_tag(tag) }}
+        {{ catalog_filter_tag(tag) }}
       {% endfor %}
       {% if filter.browse_all_text %}
         <a href="{{ pages|docs_url(filter.browse_all_doc_path)|url }}" class="catalog-tag-link">
@@ -680,7 +680,7 @@
       </p>
       <p class="catalog-tags">
         {% for tag in job.tags %}
-          {{ item_tag(tag) }}
+          {{ catalog_item_tag(tag) }}
         {% endfor %}
       </p>
       <div class="catalog-details" data-openable-visible="open" hidden>
