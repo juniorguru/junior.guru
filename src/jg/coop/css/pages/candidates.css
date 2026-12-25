@@ -82,10 +82,6 @@ button.candidates-badge {
   margin-top: auto;
 }
 
-.candidates .catalog-details:first-of-type {
-  margin-top: var(--space-md);
-}
-
 .candidates .catalog-details-heading {
   font-weight: 700;
 }
