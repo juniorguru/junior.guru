@@ -165,7 +165,14 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
         base_url="../..",
     )
 
-    assert re.findall(r'<a href="([^"]*)" class="catalog-tag-link">', html) == ["../"]
+    links = re.findall(
+        r'<a href="([^"]*)" class="catalog-tag-link">(?:(?!</a>).)*?'
+        r'<span class="catalog-tag-link-label">\s*(.*?)\s*</span>',
+        html,
+        re.DOTALL,
+    )
+
+    assert links == [("../", "Všechny barvy")]
 
 
 @pytest.mark.parametrize(
