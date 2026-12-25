@@ -11,7 +11,7 @@
   font-size: var(--font-size-sm);
 }
 
-.catalog-box {
+.catalog-item.catalog-box {
   padding: var(--space-lg) var(--space-md);
   text-align: center;
   background-color: var(--color-white);

@@ -77,7 +77,7 @@
   display: block;
 }
 
-/* Inside a box in the jobs listing, see .catalog-box */
+/* Inside a box in the jobs listing, see .catalog-item.catalog-box */
 .github-profile.jobs {
   margin: 0;
 }
