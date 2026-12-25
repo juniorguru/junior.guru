@@ -31,7 +31,7 @@ FILTERS = [
 
 BROWSE_ALL_TEXTS = {
     TagType.LOCATION: "Procházej všechna místa",
-    TagType.EMPLOYMENT: "Procházej i plné úvazky",
+    TagType.EMPLOYMENT: "Procházej i plné úvazky",
     TagType.TECHNOLOGY: "Procházej všechny technologie",
 }
 
