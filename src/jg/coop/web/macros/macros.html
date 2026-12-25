@@ -605,7 +605,7 @@
     hidden
   {% endif %}
   data-tag="{{ tag.slug }}"
-  data-tag-type="{{ tag.type|lower }}"
+  data-tag-type="{{ tag.type }}"
 >
   {{- tag.name -}}
 </button>
@@ -615,7 +615,7 @@
 <span
   class="badge catalog-tag"
   data-tag="{{ tag.slug }}"
-  data-tag-type="{{ tag.type|lower }}"
+  data-tag-type="{{ tag.type }}"
 >
   {{- tag.name -}}
 </span>
