@@ -636,6 +636,13 @@
 </h3>
 {% endmacro %}
 
+{% macro catalog_details(heading) %}
+<div class="catalog-details" data-openable-visible="open" hidden>
+  <h4 class="catalog-details-heading">{{ heading }}</h4>
+  {{ caller() }}
+</div>
+{% endmacro %}
+
 {% macro catalog_filters_form(filters) %}
 <dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
@@ -683,8 +690,7 @@
           {{ catalog_item_tag(tag) }}
         {% endfor %}
       </p>
-      <div class="catalog-details" data-openable-visible="open" hidden>
-        <h4 class="catalog-details-heading">Vyhledat firmu</h4>
+      {% call catalog_details('Vyhledat firmu') %}
         <ul class="icon-links jobs-company-links">
           <li>
             <a
@@ -744,7 +750,7 @@
             </li>
           {% endif %}
         </ul>
-      </div>
+      {% endcall %}
     </div>
   </div>
   <div class="catalog-actions" data-openable-visible="open" hidden>

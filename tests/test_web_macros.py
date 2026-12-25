@@ -148,6 +148,23 @@ def test_catalog_title_link(call: str, expected: str):
     )
 
 
+def test_catalog_details_shows_the_body_under_the_heading_once_open():
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import catalog_details %}"
+        "{% call catalog_details('Škola') %}<ul></ul>{% endcall %}"
+    )
+    html = template.render()
+
+    assert parse_attributes(html, "div") == {
+        "class": "catalog-details",
+        "data-openable-visible": "open",
+        "hidden": "",
+    } and re.search(
+        r'<h4 class="catalog-details-heading">Škola</h4>\s*<ul></ul>\s*</div>',
+        html,
+    )
+
+
 def test_catalog_filters_form_links_to_the_filter_browse_all_page():
     browsable = Filter(
         type=KindType.COLOR,
@@ -190,3 +207,11 @@ def test_catalog_filter_tag_is_pressed_for_good_if_fixed(is_fixed: bool, expecte
     html = render_macro("catalog_filter_tag", "catalog_filter_tag(tag)", tag=tag)
 
     assert expected in " ".join(html.split())
+
+
+def parse_attributes(html: str, tag: str) -> dict[str, str]:
+    """
+    Attributes of the first such tag in the HTML, boolean ones with empty value
+    """
+    attributes = re.search(rf"<{tag}\b([^>]*)>", html).group(1)
+    return dict(re.findall(r'([\w-]+)(?:="([^"]*)")?', attributes))

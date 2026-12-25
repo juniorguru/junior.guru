@@ -6,7 +6,7 @@ thumbnail_button_icon: file-person
 template: main.html
 ---
 
-{% from 'macros.html' import catalog_filters_form, catalog_title, catalog_item_tag, lead, note, img with context %}
+{% from 'macros.html' import catalog_details, catalog_filters_form, catalog_title, catalog_item_tag, lead, note, img with context %}
 
 <h1>Juniorní programátoři a testeři</h1>
 
@@ -120,28 +120,25 @@ template: main.html
             {% endfor %}
           </div>
           {% if candidate.experience_text %}
-          <div class="catalog-details" data-openable-visible="open" hidden>
-            <h4 class="catalog-details-heading">Praxe</h4>
+          {% call catalog_details('Praxe') %}
             <ul class="icon-links">
               <li class="catalog-details-item">
                 {{ candidate.experience_text }}
               </li>
             </ul>
-          </div>
+          {% endcall %}
           {% endif %}
           {% if candidate.school_text %}
-          <div class="catalog-details" data-openable-visible="open" hidden>
-            <h4 class="catalog-details-heading">Škola</h4>
+          {% call catalog_details('Škola') %}
             <ul class="icon-links">
               <li class="catalog-details-item">
                 {{ candidate.school_text }}
               </li>
             </ul>
-          </div>
+          {% endcall %}
           {% endif %}
           {% if candidate.domains %}
-          <div class="catalog-details" data-openable-visible="open" hidden>
-            <h4 class="catalog-details-heading">Čemu také rozumí</h4>
+          {% call catalog_details('Čemu také rozumí') %}
             <ul class="icon-links">
               {% for domain in candidate.domains %}
               <li class="catalog-details-item">
@@ -149,17 +146,16 @@ template: main.html
               </li>
               {% endfor %}
             </ul>
-          </div>
+          {% endcall %}
           {% endif %}
           {% if not candidate.is_ready %}
-          <div class="catalog-details" data-openable-visible="open" hidden>
-            <h4 class="catalog-details-heading">Co chybí doladit</h4>
+          {% call catalog_details('Co chybí doladit') %}
             <ul class="icon-links">
               <li class="catalog-details-item">
                 <a href="{{ candidate.report_url }}" rel="nofollow noopener" target="_blank">{{ candidate.report_url|github_url }}</a>
               </li>
             </ul>
-          </div>
+          {% endcall %}
           {% endif %}
         </div>
       </div>
