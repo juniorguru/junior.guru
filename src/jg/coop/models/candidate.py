@@ -24,6 +24,7 @@ from jg.coop.lib.text import get_tag_slug, remove_emoji
 from jg.coop.models.base import BaseModel, JSONField, check_enum
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
 from jg.coop.models.filter import Filter, FilterTag
+from jg.coop.models.tag import Tag as BaseTag, group_tags_by_type
 
 
 ANYWHERE_TAG_SLUG = "kdekoliv"
@@ -50,15 +51,8 @@ class CandidateStatsName(StrEnum):
     CHECKS = "checks"
 
 
-class Tag(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    slug: str
+class Tag(BaseTag):
     type: TagType
-
-    @property
-    def name(self) -> str:
-        return f"#{self.slug}"
 
 
 class Badge(PydanticBaseModel):
@@ -354,18 +348,10 @@ class Candidate(BaseModel):
 
     @classmethod
     def tags_by_type(cls) -> dict[str, list[Tag]]:
-        tags = sorted(
-            set(
-                itertools.chain.from_iterable(
-                    candidate.tags for candidate in cls.listing()
-                )
-            ),
-            key=attrgetter("type", "slug"),
+        tags = set(
+            itertools.chain.from_iterable(candidate.tags for candidate in cls.listing())
         )
-        return {
-            str(type).lower(): list(tags)
-            for type, tags in itertools.groupby(tags, key=attrgetter("type"))
-        }
+        return group_tags_by_type(sorted(tags, key=attrgetter("slug")))
 
 
 class CandidateProject(BaseModel):

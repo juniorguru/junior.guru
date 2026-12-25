@@ -6,17 +6,11 @@ from enum import StrEnum
 
 from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
+from jg.coop.models.tag import Tag
 
-class FilterTag(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
 
-    slug: str
-    type: StrEnum
+class FilterTag(Tag):
     is_fixed: bool = False
-
-    @property
-    def name(self) -> str:
-        return f"#{self.slug}"
 
 
 class Filter(PydanticBaseModel):
