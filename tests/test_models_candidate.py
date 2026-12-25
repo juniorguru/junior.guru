@@ -1,6 +1,11 @@
 import pytest
 
-from jg.coop.models.candidate import Candidate
+from jg.coop.models.candidate import (
+    Candidate,
+    Tag,
+    TagType,
+    get_candidates_filters,
+)
 from jg.coop.models.club import ClubUser
 
 from testing_utils import prepare_test_db
@@ -66,3 +71,27 @@ def test_school_text_raises_key_error_for_unknown_prefix(
 
     with pytest.raises(KeyError):
         _ = candidate.school_text
+
+
+def test_get_candidates_filters():
+    filters = get_candidates_filters(
+        {"skill": [Tag(slug="python", type=TagType.SKILL)]},
+        [Tag(slug="brno", type=TagType.LOCATION)],
+    )
+
+    assert [
+        (filter.heading, filter.icon, filter.selectable_slugs)
+        for filter in filters.values()
+    ] == [
+        ("Místo", "geo-alt", ["brno"]),
+        ("Zaměření", "tools", ["python"]),
+        ("Jazyky", "chat-dots", []),
+    ]
+
+
+def test_get_candidates_filters_tags_are_not_fixed():
+    filters = get_candidates_filters({}, [Tag(slug="brno", type=TagType.LOCATION)])
+
+    assert [(tag.name, tag.is_fixed) for tag in filters["location"].tags] == [
+        ("#brno", False)
+    ]

@@ -4,7 +4,7 @@ description: Procházej nabídky práce, stáže a brigády zaměřené výhrad
 template: main_jobs.html
 ---
 
-{% from 'macros.html' import discord_dialog_utm, job_card, jobs_club_box, jobs_filters_form, jobs_form_box, jobs_posting_note, lead, manual_job_card, note with context %}
+{% from 'macros.html' import catalog_filters_form, discord_dialog_utm, job_card, jobs_club_box, jobs_form_box, jobs_posting_note, lead, manual_job_card, note with context %}
 
 {% if jobs_listing %}
   {% set jobs = jobs_by_listing[jobs_listing.slug] %}
@@ -37,7 +37,7 @@ template: main_jobs.html
 
 {{ jobs_posting_note() }}
 
-{{ jobs_filters_form(filters) }}
+{{ catalog_filters_form(filters) }}
 
 <div class="jobs-subscribe">
   <p class="jobs-subscribe-text">

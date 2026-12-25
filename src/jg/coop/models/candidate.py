@@ -27,6 +27,12 @@ from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
 
 ANYWHERE_TAG_SLUG = "kdekoliv"
 
+FILTERS = [
+    ("location", "Místo", "geo-alt"),
+    ("skill", "Zaměření", "tools"),
+    ("language", "Jazyky", "chat-dots"),
+]
+
 
 class TagType(StrEnum):
     LOCATION = auto()
@@ -60,6 +66,23 @@ class Badge(PydanticBaseModel):
     label: str
     help_text: str
     promo: bool = False
+
+
+class CandidatesFilterTag(Tag):
+    is_fixed: bool = False
+
+
+class CandidatesFilter(PydanticBaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    heading: str
+    icon: str
+    tags: list[CandidatesFilterTag]
+    browse_all_text: str | None = None
+
+    @property
+    def selectable_slugs(self) -> list[str]:
+        return [tag.slug for tag in self.tags if not tag.is_fixed]
 
 
 class Candidate(BaseModel):
@@ -457,6 +480,28 @@ class CandidateStats(BaseModel):
         breakdown = cls.listed_breakdown(month)
         total_count = breakdown.pop("listed_total")
         return {name: calc_ptc(count, total_count) for name, count in breakdown.items()}
+
+
+def get_candidates_filters(
+    tags_by_type: dict[str, list[Tag]], region_tags: list[Tag]
+) -> dict[str, CandidatesFilter]:
+    """
+    Decides which tags to offer in each candidates filter, keyed by tag type
+
+    Regions are always offered in full, other tags only if any candidate has them.
+    """
+    tags_by_type = tags_by_type | {"location": region_tags}
+    return {
+        type: CandidatesFilter(
+            heading=heading,
+            icon=icon,
+            tags=[
+                CandidatesFilterTag(slug=tag.slug, type=tag.type)
+                for tag in tags_by_type.get(type, [])
+            ],
+        )
+        for type, heading, icon in FILTERS
+    }
 
 
 def calc_ptc(count: int | None, total_count: int | None) -> float | None:

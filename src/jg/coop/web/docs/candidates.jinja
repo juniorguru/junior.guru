@@ -6,7 +6,7 @@ thumbnail_button_icon: file-person
 template: main.html
 ---
 
-{% from 'macros.html' import catalog_title, filter_tag, item_tag, lead, note, img with context %}
+{% from 'macros.html' import catalog_filters_form, catalog_title, item_tag, lead, note, img with context %}
 
 <h1>Juniorní programátoři a testeři</h1>
 
@@ -56,29 +56,12 @@ template: main.html
 {%- endcall %}
 #}
 
-<dl class="catalog-filters standout noscript">
-  <dt class="catalog-filters-heading">{{ "geo-alt"|icon }} Místo:</dt>
-  <dd class="catalog-tags">
-      {% for tag in candidates_region_tags %}
-        {{ filter_tag(tag) }}
-      {% endfor %}
-      <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
-  </dd>
-  <dt class="catalog-filters-heading">{{ "tools"|icon }} Zaměření:</dt>
-  <dd class="catalog-tags">
-    {% for tag in candidates_tags.skill %}
-      {{ filter_tag(tag) }}
-    {% endfor %}
-    <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
-  </dd>
-  <dt class="catalog-filters-heading">{{ "chat-dots"|icon }} Jazyky:</dt>
-  <dd class="catalog-tags">
-    {% for tag in candidates_tags.language %}
-      {{ filter_tag(tag) }}
-    {% endfor %}
-    <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
-  </dd>
-</dl>
+{# Unlike in jobs, the message is shown even in a filter without tags #}
+{{ catalog_filters_form(
+  candidates_filters,
+  noscript_text="Stala se chyba a filtrování nefunguje",
+  noscript_always=true,
+) }}
 
 <div class="candidates">
   <ul class="catalog-list">
