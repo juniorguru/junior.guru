@@ -7,8 +7,8 @@
 .offer-card {
   margin: 0 0 var(--space-lg);
   overflow: hidden;
-  background: var(--color-blue-white);
-  border: 1px solid var(--color-blue-light);
+  --card-bg: var(--color-blue-white);
+  --card-border-color: var(--color-blue-light);
 }
 
 .offer-cards .offer-card {

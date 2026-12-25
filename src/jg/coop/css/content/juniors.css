@@ -43,15 +43,6 @@
   grid-template-columns: 4rem minmax(0, 1fr);
   column-gap: var(--space-md);
   align-items: start;
-  padding: var(--space-md);
-  background-color: var(--color-blue-light);
-  border: 1px solid var(--color-blue-light);
-  border-radius: var(--radius-md);
-}
-
-.juniors-column.yellow .juniors-item {
-  background-color: var(--color-yellow-light);
-  border-color: var(--color-yellow);
 }
 
 .juniors-avatar {

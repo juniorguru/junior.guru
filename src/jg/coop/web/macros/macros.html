@@ -312,7 +312,7 @@
 
 {% macro github_profile_form(placement) %}
 <form id="github-profile-form" action="https://github.com/juniorguru/eggtray/issues/new" target="_blank" data-placement="{{ placement }}">
-  <fieldset class="github-profile {{ placement }}">
+  <fieldset class="box box-bordered box-yellow github-profile {{ placement }}">
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
@@ -868,7 +868,7 @@
       </a>
     </p>
   </div>
-  <div class="juniors-column yellow">
+  <div class="juniors-column">
     <h2>{{ stories_heading }}</h2>
     {% set listing_size = 4 %}
     {% for story_page in stories_pages[:listing_size] %}
@@ -890,7 +890,7 @@
 
 
 {% macro juniors_candidate(candidate) %}
-<div class="juniors-item">
+<div class="box box-bordered juniors-item">
   {{ img('static/' + candidate.avatar_path, '', 100, 100, class='juniors-avatar') }}
   <div class="juniors-content">
     <h3 class="juniors-name">
@@ -919,7 +919,7 @@
 
 
 {% macro juniors_story(story_page) %}
-<div class="juniors-item">
+<div class="box box-bordered box-yellow juniors-item">
   {{ img('static/' + story_page.meta.interviewee_avatar_path, '', 100, 100, class='juniors-avatar') }}
   <div class="juniors-content">
     <h3 class="juniors-name">
@@ -961,7 +961,7 @@
 
 {% macro explainer_cards_club(student_pass=False) %}
   <div class="explainer-cards">
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ ("people-fill" if student_pass else "shuffle")|icon }}
       </div>
@@ -985,7 +985,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "person-bounding-box"|icon }}
       </div>
@@ -1005,7 +1005,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "chat-text-fill"|icon }}
       </div>
@@ -1021,7 +1021,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "life-preserver"|icon }}
       </div>
@@ -1131,7 +1131,7 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
 
 
 {% macro club_testimonials(people=False) %}
-<div class="blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
+<div class="box blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
 {{ blockquote_avatar(
   'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
   'josef-b.jpg',
@@ -1217,7 +1217,7 @@ Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloup
 Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
 {% endif %}
 {% endcall %}
-<div class="blockquotes-roll standout">
+<div class="box blockquotes-roll standout">
 {{ blockquote_avatar(
   'Ty diskuze jsou úžasné. Když to lidi zaplatí, tak je to úplně jiné. Extrémně kultivované, srozumitelné, každý příspěvek dává smysl.',
   'jakub-mrozek.jpg',
@@ -1246,7 +1246,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% call lead() %}
 Šetři čas a energii. Posouvej se vpřed bez zakopávání o nezralé názory, hulváty, sexisty a přebujelá ega. Případné úlety se u nás řídí <a href="{{ pages|docs_url('coc.md')|url }}">pravidly chování</a>.
 {% endcall %}
-<div class="blockquotes-roll standout-top">
+<div class="box blockquotes-roll standout-top">
 {{ blockquote_toxic(
   'Asistentky? Nene, my máme asistenty, na tuhle pozici se holka nemůže dostat. Neuměla by otvírat pivo a zahřívat playstation',
   'Vojtěch P., skupina Programátoři začátečníci na FB',

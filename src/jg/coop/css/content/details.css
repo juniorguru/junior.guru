@@ -1,11 +1,11 @@
 .details {
-  background: var(--color-blue-light);
-  border-color: var(--color-white);
+  --card-bg: var(--color-blue-light);
+  --card-border-color: var(--color-white);
 }
 
 .highlighted.details {
-  background-color: var(--color-yellow-light);
-  border: 1px solid var(--color-yellow);
+  --card-bg: var(--color-yellow-light);
+  --card-border-color: var(--color-yellow);
 }
 
 .details-header {

@@ -1,11 +1,7 @@
 .github-profile {
   position: relative;
-  padding: var(--space-md);
   margin-bottom: var(--space-xl);
-  background: var(--color-yellow-light);
   isolation: isolate;
-  border: 1px solid var(--color-yellow);
-  border-radius: var(--radius-md);
 }
 
 .github-profile-title {

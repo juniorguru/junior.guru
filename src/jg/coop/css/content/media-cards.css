@@ -5,8 +5,8 @@
   max-width: 60ch;
   margin: 0 auto var(--space-md);
   overflow: hidden;
-  background: var(--color-blue-light);
-  border: 1px solid var(--color-blue-light);
+  --card-bg: var(--color-blue-light);
+  --card-border-color: var(--color-blue-light);
 }
 
 .media-card-featured {

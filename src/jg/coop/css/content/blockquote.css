@@ -92,9 +92,6 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-blue-light);
-  border-radius: var(--radius-md);
 }
 
 .blockquotes-roll .blockquote-container {

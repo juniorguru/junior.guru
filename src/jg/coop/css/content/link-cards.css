@@ -29,8 +29,8 @@
 .link-card {
   width: 100%;
   overflow: hidden;
-  background: var(--color-blue-light);
-  border: 1px solid var(--color-blue-light);
+  --card-bg: var(--color-blue-light);
+  --card-border-color: var(--color-blue-light);
 }
 
 .avatars .link-card {
@@ -38,8 +38,8 @@
 }
 
 .link-card.highlighted {
-  background: var(--color-yellow-light);
-  border: 1px solid var(--color-yellow);
+  --card-bg: var(--color-yellow-light);
+  --card-border-color: var(--color-yellow);
 }
 
 .link-card-image {

@@ -15,9 +15,6 @@
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-md);
   align-items: start;
-  padding: var(--space-md);
-  background-color: var(--color-blue-light);
-  border-radius: var(--radius-md);
 }
 
 .explainer-card.link {

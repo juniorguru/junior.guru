@@ -5,6 +5,7 @@
 @import "./base/variables.css";
 @import "./base/reset.css";
 @import "./base/badge.css";
+@import "./base/box.css";
 @import "./base/button.css";
 @import "./base/card.css";
 @import "./base/container.css";
