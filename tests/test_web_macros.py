@@ -82,3 +82,25 @@ def test_club_testimonials_are_a_box_unless_with_people(call: str, expected: str
     html = render_macro("club_testimonials", call)
 
     assert re.search(r'<div class="([^"]*)"', html).group(1) == expected
+
+
+@pytest.mark.parametrize(
+    "call, expected",
+    [
+        (
+            "catalog_title('Tester', 'https://example.com/')",
+            'href="https://example.com/" rel="nofollow noopener" target="_blank"',
+        ),
+        (
+            "catalog_title('Tester', '../jobs/123/', is_external=false)",
+            'href="../jobs/123/"',
+        ),
+    ],
+)
+def test_catalog_title_link(call: str, expected: str):
+    html = render_macro("catalog_title", call)
+    attributes = re.search(r"<a ([^>]*)>", html).group(1)
+
+    assert " ".join(attributes.split()).endswith(
+        f'data-openable-visible="closed" {expected}'
+    )

@@ -6,7 +6,7 @@ thumbnail_button_icon: file-person
 template: main.html
 ---
 
-{% from 'macros.html' import filter_tag, item_tag, lead, note, img with context %}
+{% from 'macros.html' import catalog_title, filter_tag, item_tag, lead, note, img with context %}
 
 <h1>Juniorní programátoři a testeři</h1>
 
@@ -89,18 +89,7 @@ template: main.html
           {{ img('static/' + candidate.avatar_path, candidate.name + ' (avatar)', 100, 100, class="catalog-image") }}
         </div>
         <div class="catalog-body">
-          <h3 class="catalog-title">
-            <a class="stretched-link catalog-title-link"
-                data-openable-action="open"
-                data-openable-visible="closed"
-                href="{{ candidate.github_url }}" rel="nofollow noopener" target="_blank"
-            >
-              {{ candidate.name }}
-            </a>
-            <span class="catalog-title-text" data-openable-visible="open" hidden>{{ candidate.name }}</span>
-            <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-            <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
-          </h3>
+          {{ catalog_title(candidate.name, candidate.github_url) }}
           <p class="catalog-info">
             <span class="catalog-info-item">{{ "geo-alt"|icon }} {{ candidate.location_text|default("všudezdejší", true) }}</span>
           </p>

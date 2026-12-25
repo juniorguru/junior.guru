@@ -621,6 +621,21 @@
 </span>
 {% endmacro %}
 
+{% macro catalog_title(title, url, is_external=true) %}
+<h3 class="catalog-title">
+  <a class="stretched-link catalog-title-link"
+    data-openable-action="open"
+    data-openable-visible="closed"
+    href="{{ url }}"{% if is_external %} rel="nofollow noopener" target="_blank"{% endif %}
+  >
+    {{ title }}
+  </a>
+  <span class="catalog-title-text" data-openable-visible="open" hidden>{{ title }}</span>
+  <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
+  <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
+</h3>
+{% endmacro %}
+
 {% macro jobs_filters_form(filters) %}
 <dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
@@ -652,22 +667,11 @@
       {{ img('static/' + job.company_logo_path, 'Logo ' + job.company_name, 100, 100, class="catalog-image") }}
     </div>
     <div class="catalog-body">
-      <h3 class="catalog-title">
-        <a class="stretched-link catalog-title-link"
-          data-openable-action="open"
-          data-openable-visible="closed"
-          {% if job.is_submitted %}
-            href="{{ job.url|relative_url }}"
-          {% else %}
-            href="{{ job.url }}" rel="nofollow noopener" target="_blank"
-          {% endif %}
-        >
-          {{ job.title }}
-        </a>
-        <span class="catalog-title-text" data-openable-visible="open" hidden>{{ job.title }}</span>
-        <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-        <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
-      </h3>
+      {% if job.is_submitted %}
+        {{ catalog_title(job.title, job.url|relative_url, is_external=false) }}
+      {% else %}
+        {{ catalog_title(job.title, job.url) }}
+      {% endif %}
       <p class="catalog-info">
         <strong class="catalog-info-item">{{ job.company_name }}</strong>
         {% if job.location_text %}
@@ -795,18 +799,7 @@
       {{ img('static/logos-jobs/unknown.webp', 'Bez loga', 100, 100, class="catalog-image") }}
     </div>
     <div class="catalog-body">
-      <h3 class="catalog-title">
-        <a class="stretched-link catalog-title-link"
-          data-openable-action="open"
-          data-openable-visible="closed"
-          href="{{ job.url }}" rel="nofollow noopener" target="_blank"
-        >
-          {{ job.title }}
-        </a>
-        <span class="catalog-title-text" data-openable-visible="open" hidden>{{ job.title }}</span>
-        <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-        <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
-      </h3>
+      {{ catalog_title(job.title, job.url) }}
       <p class="catalog-info">
         <span class="catalog-info-item">
           Děkujeme <strong>{{ job.author.initials }}</strong> za sdílení!
