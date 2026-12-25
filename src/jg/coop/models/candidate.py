@@ -461,7 +461,7 @@ def get_candidates_filters(
 
     Regions are always offered in full, other tags only if any candidate has them.
     """
-    tags_by_type = tags_by_type | {"location": region_tags}
+    tags_by_type = tags_by_type | {TagType.LOCATION: region_tags}
     return {
         str(type): Filter(
             type=type,
