@@ -80,7 +80,11 @@ def test_github_profile_form_is_a_box_unless_on_jobs(
     html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
     classes = parse_classes(html, "fieldset")
 
-    assert classes & {"box", "box-bordered", "box-yellow"} == box_classes
+    assert {"github-profile", placement} <= classes and classes & {
+        "box",
+        "box-bordered",
+        "box-yellow",
+    } == box_classes
 
 
 @pytest.mark.parametrize(
@@ -146,11 +150,9 @@ def test_catalog_title_link(call: str, href: str, rel: str | None, target: str |
     html = render_macro("catalog_title", call)
     attributes = parse_attributes(html, "a")
 
-    assert [attributes.get(name) for name in ("href", "rel", "target")] == [
-        href,
-        rel,
-        target,
-    ]
+    names = ("href", "rel", "target", "data-openable-visible")
+
+    assert [attributes.get(name) for name in names] == [href, rel, target, "closed"]
 
 
 def test_catalog_details_shows_the_body_under_the_heading_once_open():
@@ -166,6 +168,7 @@ def test_catalog_details_shows_the_body_under_the_heading_once_open():
         "catalog-details" in parse_classes(html, "div")
         and attributes["data-openable-visible"] == "open"
         and "hidden" in attributes
+        and "catalog-details-heading" in parse_classes(html, "h4")
         and re.search(r"Škola\s*</h4>\s*<ul></ul>\s*</div>", html)
     )
 
@@ -216,8 +219,11 @@ def test_catalog_filter_tag_is_pressed_for_good_if_fixed(
     html = render_macro("catalog_filter_tag", "catalog_filter_tag(tag)", tag=tag)
     attributes = parse_attributes(html, "button")
 
+    classes = parse_classes(html, "button")
+
     assert (
-        parse_classes(html, "button") & {"active", "disabled"} == state_classes
+        {"badge", "catalog-tag"} <= classes
+        and classes & {"active", "disabled"} == state_classes
         and ("disabled" in attributes) is disabled
         and ("hidden" in attributes) is hidden
         and attributes["aria-pressed"] == pressed
