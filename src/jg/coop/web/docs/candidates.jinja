@@ -56,12 +56,7 @@ template: main.html
 {%- endcall %}
 #}
 
-{# Unlike in jobs, the message is shown even in a filter without tags #}
-{{ catalog_filters_form(
-  candidates_filters,
-  noscript_text="Stala se chyba a filtrování nefunguje",
-  noscript_always=true,
-) }}
+{{ catalog_filters_form(candidates_filters) }}
 
 <div class="candidates">
   <ul class="catalog-list">

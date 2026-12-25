@@ -636,11 +636,7 @@
 </h3>
 {% endmacro %}
 
-{% macro catalog_filters_form(
-  filters,
-  noscript_text="Stala se chyba a filtrování nefunguje",
-  noscript_always=false
-) %}
+{% macro catalog_filters_form(filters) %}
 <dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
     <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
@@ -656,8 +652,8 @@
           </span>
         </a>
       {% endif %}
-      {% if noscript_always or filter.selectable_slugs %}
-        <span class="catalog-noscript">{{ noscript_text }}</span>
+      {% if filter.selectable_slugs %}
+        <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
       {% endif %}
     </dd>
   {% endfor %}

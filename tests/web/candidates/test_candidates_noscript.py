@@ -22,13 +22,15 @@ def test_without_js_all_candidates_are_listed(page: Page, candidates_page):
 
 
 def test_without_js_filters_show_error(page: Page, candidates_page):
-    create_candidate(name="Ada Lovelace", skills=["Python"])
+    create_candidate(name="Ada Lovelace", skills=["Python"], languages=["English"])
     candidates_page()
     page.goto("/candidates/")
 
     expect(page.locator(".catalog-filters")).to_have_class(re.compile(r"\bnoscript\b"))
     expect(page.locator(".catalog-noscript")).to_have_count(3)
     expect(page.locator(".catalog-noscript").first).to_be_visible()
+    # to_have_text() would treat the non-breaking space as a regular one
+    assert "a\xa0filtrování" in page.locator(".catalog-noscript").first.text_content()
     expect(page.locator(".catalog-filters [data-tag='python']")).to_be_hidden()
 
 
