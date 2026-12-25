@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from jg.coop.models.filter import Filter
+from jg.coop.models.filter import Filter, FilterTag
 
 from testing_utils import create_template_env
 
@@ -151,3 +151,22 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
     )
 
     assert re.findall(r'<a href="([^"]*)" class="catalog-tag-link">', html) == ["../"]
+
+
+@pytest.mark.parametrize(
+    "is_fixed, expected",
+    [
+        (
+            True,
+            'class="badge catalog-tag active disabled" disabled aria-pressed="true"',
+        ),
+        (False, 'class="badge catalog-tag" aria-pressed="false" hidden'),
+    ],
+)
+def test_filter_tag_is_pressed_for_good_if_fixed(is_fixed: bool, expected: str):
+    tag = FilterTag(slug="red", type=KindType.COLOR, is_fixed=is_fixed)
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import filter_tag %}{{ filter_tag(tag) }}"
+    )
+
+    assert expected in " ".join(template.render(tag=tag).split())

@@ -593,11 +593,11 @@
 </ul>
 {% endmacro %}
 
-{% macro filter_tag(tag, fixed=false) %}
+{% macro filter_tag(tag) %}
 <button
   type="button"
-  class="badge catalog-tag{% if fixed %} active disabled{% endif %}"
-  {% if fixed %}
+  class="badge catalog-tag{% if tag.is_fixed %} active disabled{% endif %}"
+  {% if tag.is_fixed %}
     disabled
     aria-pressed="true"
   {% else %}
@@ -642,7 +642,7 @@
     <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
     <dd class="catalog-tags">
       {% for tag in filter.tags %}
-        {{ filter_tag(tag, fixed=tag.is_fixed) }}
+        {{ filter_tag(tag) }}
       {% endfor %}
       {% if filter.browse_all_text %}
         <a href="{{ pages|docs_url(filter.browse_all_doc_path)|url }}" class="catalog-tag-link">
