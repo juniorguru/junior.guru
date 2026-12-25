@@ -37,33 +37,16 @@
   margin-bottom: 0;
 }
 
+/* Padding, as a margin would collapse with the margin of the following heading */
 .media-cards {
-  display: flex;
-  flex-wrap: wrap;
+  padding-bottom: var(--space-md);
 }
 
 .media-cards .media-card {
-  margin: 0 0 var(--space-md);
+  margin: 0;
 
   @media (width >= 576px) {
-    width: calc((100% - var(--space-md)) / 2);
-    min-width: calc((100% - var(--space-md)) / 2);
-    max-width: calc((100% - var(--space-md)) / 2);
-    margin-right: var(--space-md);
-  }
-}
-
-.media-cards .media-card.media-card-featured {
-  @media (width >= 576px) {
-    width: 100%;
-    min-width: 0;
     max-width: none;
-  }
-}
-
-.media-cards .media-card:nth-child(2n) {
-  @media (width >= 576px) {
-    margin-right: 0;
   }
 }
 

@@ -1,43 +1,7 @@
-.offer-cards {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: -1rem;
-}
-
 .offer-card {
-  margin: 0 0 var(--space-lg);
   overflow: hidden;
   --card-bg: var(--color-blue-white);
   --card-border-color: var(--color-blue-light);
-}
-
-.offer-cards .offer-card {
-  flex-grow: 0;
-  flex-shrink: 0;
-  width: 100%;
-  margin: 0 0 var(--space-md);
-
-  @media (width >= 576px) {
-    width: calc((100% - var(--space-md)) / 2);
-    min-width: calc((100% - var(--space-md)) / 2);
-    max-width: calc((100% - var(--space-md)) / 2);
-    margin-right: var(--space-md);
-  }
-}
-
-.offer-card:nth-child(2n) {
-  @media (width >= 576px) {
-    margin-right: 0;
-  }
-}
-
-.offer-cards .offer-card.wide {
-  @media (width >= 576px) {
-    width: 100%;
-    min-width: 100%;
-    max-width: 100%;
-    margin-right: 0;
-  }
 }
 
 .offer-card-header {
