@@ -6,7 +6,7 @@ thumbnail_button_icon: file-person
 template: main.html
 ---
 
-{% from 'macros.html' import lead, note, img with context %}
+{% from 'macros.html' import filter_tag, item_tag, lead, note, img with context %}
 
 <h1>Juniorní programátoři a testeři</h1>
 
@@ -60,48 +60,21 @@ template: main.html
   <dt class="catalog-filters-heading">{{ "geo-alt"|icon }} Místo:</dt>
   <dd class="catalog-tags">
       {% for tag in candidates_region_tags %}
-        <button
-          type="button"
-          class="badge catalog-tag"
-          aria-pressed="false"
-          hidden
-          data-tag="{{ tag.slug }}"
-          data-tag-type="{{ tag.type|lower }}"
-        >
-          {{- tag.name -}}
-        </button>
+        {{ filter_tag(tag) }}
       {% endfor %}
       <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
   <dt class="catalog-filters-heading">{{ "tools"|icon }} Zaměření:</dt>
   <dd class="catalog-tags">
     {% for tag in candidates_tags.skill %}
-      <button
-        type="button"
-        class="badge catalog-tag"
-        aria-pressed="false"
-        hidden
-        data-tag="{{ tag.slug }}"
-        data-tag-type="{{ tag.type|lower }}"
-      >
-        {{- tag.name -}}
-      </button>
+      {{ filter_tag(tag) }}
     {% endfor %}
     <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
   <dt class="catalog-filters-heading">{{ "chat-dots"|icon }} Jazyky:</dt>
   <dd class="catalog-tags">
     {% for tag in candidates_tags.language %}
-      <button
-        type="button"
-        class="badge catalog-tag"
-        aria-pressed="false"
-        hidden
-        data-tag="{{ tag.slug }}"
-        data-tag-type="{{ tag.type|lower }}"
-      >
-        {{- tag.name -}}
-      </button>
+      {{ filter_tag(tag) }}
     {% endfor %}
     <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
@@ -146,13 +119,7 @@ template: main.html
           </p>
           <p class="catalog-tags">
             {% for tag in candidate.tags %}
-              <span
-                class="badge catalog-tag"
-                data-tag="{{ tag.slug }}"
-                data-tag-type="{{ tag.type|lower }}"
-              >
-                {{- tag.name -}}
-              </span>
+              {{ item_tag(tag) }}
             {% endfor %}
           </p>
           <div class="candidates-projects" data-openable-visible="open" hidden>
@@ -194,7 +161,7 @@ template: main.html
           {% if candidate.experience_text %}
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Praxe</h4>
-            <ul class="icon-links candidates-details-items">
+            <ul class="icon-links">
               <li class="candidate-details-item">
                 {{ candidate.experience_text }}
               </li>
@@ -204,7 +171,7 @@ template: main.html
           {% if candidate.school_text %}
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Škola</h4>
-            <ul class="icon-links candidates-details-items">
+            <ul class="icon-links">
               <li class="candidate-details-item">
                 {{ candidate.school_text }}
               </li>
@@ -214,7 +181,7 @@ template: main.html
           {% if candidate.domains %}
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Čemu také rozumí</h4>
-            <ul class="icon-links candidates-details-items">
+            <ul class="icon-links">
               {% for domain in candidate.domains %}
               <li class="candidate-details-item">
                 {{ domain }}
@@ -226,7 +193,7 @@ template: main.html
           {% if not candidate.is_ready %}
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Co chybí doladit</h4>
-            <ul class="icon-links candidates-details-items">
+            <ul class="icon-links">
               <li class="candidate-details-item">
                 <a href="{{ candidate.report_url }}" rel="nofollow noopener" target="_blank">{{ candidate.report_url|github_url }}</a>
               </li>

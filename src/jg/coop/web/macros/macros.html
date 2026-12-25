@@ -593,35 +593,41 @@
 </ul>
 {% endmacro %}
 
+{% macro filter_tag(tag, fixed=false) %}
+<button
+  type="button"
+  class="badge catalog-tag{% if fixed %} active disabled{% endif %}"
+  {% if fixed %}
+    disabled
+    aria-pressed="true"
+  {% else %}
+    aria-pressed="false"
+    hidden
+  {% endif %}
+  data-tag="{{ tag.slug }}"
+  data-tag-type="{{ tag.type|lower }}"
+>
+  {{- tag.name -}}
+</button>
+{% endmacro %}
+
+{% macro item_tag(tag) %}
+<span
+  class="badge catalog-tag"
+  data-tag="{{ tag.slug }}"
+  data-tag-type="{{ tag.type|lower }}"
+>
+  {{- tag.name -}}
+</span>
+{% endmacro %}
+
 {% macro jobs_filters_form(filters) %}
 <dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
     <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
     <dd class="catalog-tags">
       {% for tag in filter.tags %}
-        {% if tag.is_fixed %}
-          <button
-            type="button"
-            class="badge catalog-tag active disabled"
-            disabled
-            aria-pressed="true"
-            data-tag="{{ tag.slug }}"
-            data-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </button>
-        {% else %}
-          <button
-            type="button"
-            class="badge catalog-tag"
-            aria-pressed="false"
-            hidden
-            data-tag="{{ tag.slug }}"
-            data-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </button>
-        {% endif %}
+        {{ filter_tag(tag, fixed=tag.is_fixed) }}
       {% endfor %}
       {% if filter.browse_all_text %}
         <a href="{{ pages|docs_url('jobs.jinja')|url }}" class="jobs-tag-link">
@@ -670,13 +676,7 @@
       </p>
       <p class="catalog-tags">
         {% for tag in job.tags %}
-          <span
-            class="badge catalog-tag"
-            data-tag="{{ tag.slug }}"
-            data-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </span>
+          {{ item_tag(tag) }}
         {% endfor %}
       </p>
       <div class="catalog-details" data-openable-visible="open" hidden>
