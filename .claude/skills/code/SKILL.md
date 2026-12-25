@@ -26,7 +26,7 @@ CSS is plain, no preprocessor or framework. It lives in `src/jg/coop/css/`.
 
 ### Where a rule goes
 
-Files are split to folders, `index.css` imports them in this order:
+Files are split into folders, which `index.css` imports in this order:
 
 - `base/`: variables, reset, and classes shared by everything.
 - `components/`: parts of content which appear on multiple pages.
