@@ -38,6 +38,7 @@
 @import "./components/charts.css";
 @import "./components/club-section.css";
 @import "./components/club-teaser.css";
+@import "./components/comparison.css";
 @import "./components/discord-dialog.css";
 @import "./components/document.css";
 @import "./components/document-toc.css";
@@ -74,7 +75,6 @@
   PAGES
 */
 @import "./pages/candidates.css";
-@import "./pages/comparison.css";
 @import "./pages/details.css";
 @import "./pages/diaries.css";
 @import "./pages/job.css";

@@ -29,7 +29,7 @@ CSS is plain, no preprocessor or framework. It lives in `src/jg/coop/css/`.
 Files are split into folders, which `index.css` imports in this order:
 
 - `base/`: variables, reset, and classes shared by everything.
-- `components/`: parts of content which appear on multiple pages.
+- `components/`: reusable blocks of content, even if only one page uses them now.
 - `pages/`: styles of particular pages.
 - `layout/`: the frame around the content, such as navigation or footer.
 - `standout.css`: comes last, as it overrides margins of components.
