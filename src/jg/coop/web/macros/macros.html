@@ -645,9 +645,9 @@
         {{ filter_tag(tag, fixed=tag.is_fixed) }}
       {% endfor %}
       {% if filter.browse_all_text %}
-        <a href="{{ pages|docs_url('jobs.jinja')|url }}" class="jobs-tag-link">
+        <a href="{{ pages|docs_url(filter.browse_all_doc_path)|url }}" class="catalog-tag-link">
           {{ 'sliders'|icon }}
-          <span class="jobs-tag-link-label">
+          <span class="catalog-tag-link-label">
             {{ filter.browse_all_text }}
           </span>
         </a>

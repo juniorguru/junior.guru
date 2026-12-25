@@ -1,10 +1,17 @@
 import re
 from datetime import date
+from enum import StrEnum, auto
 from types import SimpleNamespace
 
 import pytest
 
+from jg.coop.models.filter import Filter
+
 from testing_utils import create_template_env
+
+
+class KindType(StrEnum):
+    COLOR = auto()
 
 
 def render_jobs_inline(call: str) -> str:
@@ -121,3 +128,26 @@ def test_catalog_title_link(call: str, expected: str):
     assert " ".join(attributes.split()).endswith(
         f'data-openable-visible="closed" {expected}'
     )
+
+
+def test_catalog_filters_form_links_to_the_filter_browse_all_page():
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import catalog_filters_form with context %}"
+        "{{ catalog_filters_form(filters) }}"
+    )
+    browsable = Filter(
+        type=KindType.COLOR,
+        heading="Barva",
+        icon="palette",
+        tags=[],
+        browse_all_text="Všechny barvy",
+        browse_all_doc_path="colors.jinja",
+    )
+    html = template.render(
+        filters={"color": browsable},
+        page=SimpleNamespace(url="colors/red/"),
+        pages=[SimpleNamespace(src_path="colors.jinja", url="colors/")],
+        base_url="../..",
+    )
+
+    assert re.findall(r'<a href="([^"]*)" class="catalog-tag-link">', html) == ["../"]

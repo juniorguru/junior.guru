@@ -280,3 +280,10 @@ def test_get_jobs_slots_highlighted_first():
         *["job:h1", "job:h2", "manual_job:m1"],
         *["job:r1", "job:r2", "form", "club"],
     ]
+
+
+def test_get_jobs_filters_browse_all_link_target():
+    listing = create_listing(slug="python", type=TagType.TECHNOLOGY)
+    filters = get_jobs_filters(TAGS_BY_TYPE, LOCATION_TAGS, listing)
+
+    assert filters["technology"].browse_all_doc_path == "jobs.jinja"

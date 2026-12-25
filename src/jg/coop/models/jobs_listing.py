@@ -169,6 +169,7 @@ def get_jobs_filters(
             icon=icon,
             tags=filter_tags,
             browse_all_text=browse_all_text if is_listing_type else None,
+            browse_all_doc_path="jobs.jinja" if is_listing_type else None,
         )
     return filters
 

@@ -21,6 +21,7 @@ class Filter(PydanticBaseModel):
     icon: str
     tags: list[FilterTag]
     browse_all_text: str | None = None
+    browse_all_doc_path: str | None = None
 
     @property
     def selectable_slugs(self) -> list[str]:

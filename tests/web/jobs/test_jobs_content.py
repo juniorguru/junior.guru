@@ -61,11 +61,11 @@ def test_link_to_all_regions_only_on_region_page(page: Page, jobs_page):
     create_job(title="Brno Developer", regions=["Brno"])
     jobs_page("/jobs/brno/")
     page.goto("/jobs/brno/")
-    expect(page.locator(".catalog-filters .jobs-tag-link")).to_be_visible()
+    expect(page.locator(".catalog-filters .catalog-tag-link")).to_be_visible()
 
     jobs_page()
     page.goto("/jobs/")
-    expect(page.locator(".catalog-filters .jobs-tag-link")).to_have_count(0)
+    expect(page.locator(".catalog-filters .catalog-tag-link")).to_have_count(0)
 
 
 def test_location_is_shown_only_if_known(page: Page, jobs_page):
