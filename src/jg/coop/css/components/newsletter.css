@@ -1,7 +1,5 @@
 .newsletter {
-  padding: var(--space-md);
-  background-color: var(--color-yellow);
-  border-radius: var(--radius-md);
+  --box-bg: var(--color-yellow);
 }
 
 .newsletter-container *:last-child {
