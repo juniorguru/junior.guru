@@ -55,7 +55,6 @@
   COLORING
 */
 
-.logos.grayscale .logos-image,
 .logos.muted .logos-image {
   /* comments here: https://stackoverflow.com/a/52936970/325365 */
   filter: saturate(0) brightness(0.7) contrast(3);
@@ -63,9 +62,6 @@
   opacity: 0.7;
 }
 
-.logos.grayscale a:hover .logos-image,
-.logos.grayscale a:focus .logos-image,
-.logos.grayscale a:active .logos-image,
 .logos.muted a:hover .logos-image,
 .logos.muted a:focus .logos-image,
 .logos.muted a:active .logos-image {
