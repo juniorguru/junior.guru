@@ -9,6 +9,7 @@ Temporary, for consolidating CSS. Usage:
     uv run python scripts/compare_site.py screenshots before/ after/ --browser firefox
 """
 
+import hashlib
 import io
 import json
 import mimetypes
@@ -17,10 +18,11 @@ import re
 from collections import Counter
 from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from functools import partial
 from itertools import product
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import click
 import peewee
@@ -38,13 +40,48 @@ STATES = {
     "active": [":active"],
     "visited": [":visited"],
     "disabled": [":disabled"],
+    "target": [":target"],
 }
 
-CHECK_WIDTHS = [375, 768, 1280]
+# classes which JS adds and removes
+JS_CLASSES = [
+    "open",
+    "active",
+    "matching",
+    "noscript",
+    "is-preparing",
+    "is-animating",
+    "above",
+]
+
+CHECK_WIDTHS = [375, 600, 768, 992, 1280, 1400]
+
+
+@dataclass(frozen=True)
+class Measurement:
+    label: str
+    width: int = 1280
+    forced: tuple[str, ...] = ()  # pseudo-classes and classes forced on all elements
+    hidden_shown: bool = False
+    motion: bool = False
+
+
+def forced_pseudos(*states: str) -> tuple[str, ...]:
+    return tuple(pseudo[1:] for state in states for pseudo in STATES[state])
+
 
 CHECK_MEASUREMENTS = [
-    *((width, None, hidden) for hidden in (False, True) for width in CHECK_WIDTHS),
-    *((1280, state, False) for state in STATES),
+    *(
+        Measurement(f"{width}{' shown' if shown else ''}", width, hidden_shown=shown)
+        for shown in (False, True)
+        for width in CHECK_WIDTHS
+    ),
+    *(Measurement(state, forced=forced_pseudos(state)) for state in STATES),
+    Measurement("visited hover", forced=forced_pseudos("visited", "hover")),
+    Measurement("focus, not visible", forced=("focus", "focus-within")),
+    *(Measurement(f".{name}", forced=(f"class-{name}",)) for name in JS_CLASSES),
+    Measurement(".active hover", forced=("class-active", *forced_pseudos("hover"))),
+    Measurement("motion", motion=True),
 ]
 
 HIDE_CSS = """
@@ -80,11 +117,26 @@ window.listProperties = () => {
   );
   return [[...names], state];
 };
+window.listAtRules = () => {
+  const result = [];
+  const visit = (rules, href) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSKeyframesRule || rule instanceof CSSFontFaceRule) {
+        result.push([href, rule.cssText]);
+      } else if (rule.cssRules) {
+        visit(rule.cssRules, href);
+      }
+    }
+  };
+  for (const sheet of document.styleSheets) visit(sheet.cssRules, sheet.href);
+  return result;
+};
 window.visitStyles = (properties, visit) => {
   const skip = "svg.rough-annotation, svg.rough-annotation *, script, style, head, head *";
   for (const element of document.querySelectorAll("*")) {
     if (element.matches(skip)) continue;
-    for (const pseudo of [null, "::before", "::after", "::marker", "::placeholder"]) {
+    for (const pseudo of [null, "::before", "::after", "::marker", "::placeholder", "::backdrop"]) {
+      if (pseudo === "::backdrop" && element.tagName !== "DIALOG") continue;
       const style = getComputedStyle(element, pseudo);
       if ((pseudo === "::before" || pseudo === "::after") && style.content === "none") {
         visit(element, pseudo, "");
@@ -132,15 +184,18 @@ window.describeStyles = (indexes, properties = window.comparedProperties) => {
   });
   return result;
 };
-window.toggleState = (pseudoClasses, on) => {
-  for (const element of document.querySelectorAll("body, body *")) {
-    for (const pseudoClass of pseudoClasses) {
-      element.classList.toggle("forced-" + pseudoClass, on);
-    }
+window.toggleState = (names, on) => {
+  for (const element of document.querySelectorAll("*")) {
+    for (const name of names) element.classList.toggle("forced-" + name, on);
   }
-  // the rules are rewritten, so keep the ones for elements which really are disabled
+  // the rules are rewritten, so keep them for elements which naturally match
   for (const element of document.querySelectorAll(":disabled")) {
     element.classList.add("forced-disabled");
+  }
+  for (const name of window.jsClasses) {
+    for (const element of document.querySelectorAll("." + name)) {
+      element.classList.add("forced-class-" + name);
+    }
   }
 };
 window.toggleHidden = (on) => {
@@ -203,7 +258,9 @@ def check(before: Path, after: Path, pattern: str, workers: int, limit: int):
     pages.sort(key=lambda page: (before / page).stat().st_size, reverse=True)
     properties, state_properties = list_properties([before, after], "chromium")
     job = partial(check_pages, before, after, properties, state_properties)
-    differences = []
+    differences = diff_at_rules(
+        *(list_at_rules(root, "chromium") for root in (before, after))
+    )
     with ProcessPoolExecutor(workers) as executor:
         for result in executor.map(job, chunk(pages, workers * 8)):
             differences.extend(result)
@@ -335,19 +392,17 @@ def chunk(items: list, count: int) -> list[list]:
     return [part for i in range(count) if (part := items[i::count])]
 
 
-def force_states(css: str, states: list[str]) -> str:
-    """Turns pseudo-classes to classes with the same specificity"""
+def force_states(css: str, states: list[str], classes: Sequence[str] = ()) -> str:
+    """Turns pseudo-classes and classes to classes with the same specificity"""
+    for name in classes:
+        css = re.sub(rf"\.{re.escape(name)}(?![\w-])", f".forced-class-{name}", css)
     for state in states:
         for pseudo in STATES[state]:
             css = re.sub(re.escape(pseudo) + r"(?![\w-])", f".forced-{pseudo[1:]}", css)
     return css
 
 
-def pseudo_classes(state: str) -> list[str]:
-    return [pseudo[1:] for pseudo in STATES[state]]
-
-
-def serve(root: Path, states: list[str], route: Route):
+def serve(root: Path, states: list[str], classes: Sequence[str], route: Route):
     url = urlparse(route.request.url)
     path = root / unquote(url.path).lstrip("/")
     if path.is_dir():
@@ -356,16 +411,18 @@ def serve(root: Path, states: list[str], route: Route):
         return route.abort()
     content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     if path.suffix == ".css":
-        body = force_states(path.read_text(), states).encode()
+        body = force_states(path.read_text(), states, classes).encode()
     else:
         body = path.read_bytes()
     route.fulfill(body=body, content_type=content_type)
 
 
-def open_page(browser, root: Path, states: Sequence[str] = ()) -> Page:
+def open_page(
+    browser, root: Path, states: Sequence[str] = (), classes: Sequence[str] = ()
+) -> Page:
     context = browser.new_context(reduced_motion="reduce")
     page = context.new_page()
-    page.route("**/*", partial(serve, root, states))
+    page.route("**/*", partial(serve, root, states, classes))
     page.clock.install()
     page.add_init_script(INIT_JS)
     return page
@@ -407,7 +464,7 @@ def compare_styles(
                 load(page, url, widths[0], script)
                 if states:
                     page.evaluate(
-                        "(names) => toggleState(names, true)", pseudo_classes(state)
+                        "(names) => toggleState(names, true)", forced_pseudos(state)
                     )
             for width in widths:
                 result.extend(
@@ -418,11 +475,18 @@ def compare_styles(
 
 
 def open_pages(
-    browser, roots: tuple[Path, Path], states: list[str], properties: list[str]
+    browser,
+    roots: tuple[Path, Path],
+    states: list[str],
+    properties: list[str],
+    classes: Sequence[str] = (),
 ) -> list[Page]:
-    pages = [open_page(browser, root, states) for root in roots]
+    pages = [open_page(browser, root, states, classes) for root in roots]
     for page in pages:
-        page.add_init_script(f"window.comparedProperties = {json.dumps(properties)}")
+        page.add_init_script(
+            f"window.comparedProperties = {json.dumps(properties)};"
+            f"window.jsClasses = {json.dumps(list(classes))}"
+        )
     return pages
 
 
@@ -462,21 +526,31 @@ def check_pages(
     result = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        pages = open_pages(browser, (before, after), list(STATES), properties)
+        pages = open_pages(
+            browser, (before, after), list(STATES), properties, JS_CLASSES
+        )
         for url in urls:
+            measurements = CHECK_MEASUREMENTS
             for _ in range(4):  # a differing page is compared again before reporting
-                if not (
-                    differences := check_page(pages, url, properties, state_properties)
-                ):
+                differences = check_page(
+                    pages, url, measurements, properties, state_properties
+                )
+                # only what differed is worth measuring again
+                measurements = list(dict.fromkeys(m for m, _ in differences))
+                if not differences:
                     break
-            result.extend(differences)
+            result.extend((url, m.label, key) for m, key in differences)
         browser.close()
     return result
 
 
 def check_page(
-    pages: list[Page], url: str, properties: list[str], state_properties: list[str]
-) -> list[tuple[str, str, str]]:
+    pages: list[Page],
+    url: str,
+    measurements: list[Measurement],
+    properties: list[str],
+    state_properties: list[str],
+) -> list[tuple[Measurement, str]]:
     for page in pages:
         load(page, url, CHECK_WIDTHS[0])
         page.evaluate("toggleState([], false)")
@@ -484,31 +558,61 @@ def check_page(
         page.evaluate("!!document.querySelector('[hidden]')") for page in pages
     )
     result = []
-    for width, state, show_hidden in CHECK_MEASUREMENTS:
-        if show_hidden and not has_hidden:
+    for measurement in measurements:
+        if measurement.hidden_shown and not has_hidden:
             continue
         for page in pages:
-            if state:
-                page.evaluate(
-                    "(names) => toggleState(names, true)", pseudo_classes(state)
-                )
-            if show_hidden:
-                page.evaluate("toggleHidden(true)")
-        where = " ".join(
-            filter(None, [str(width), state, "shown" if show_hidden else None])
-        )
-        compared = state_properties if state else properties
+            prepare(page, measurement, True)
+        compared = state_properties if measurement.forced else properties
         result.extend(
-            (url, where, key) for key in compare_pages(pages, width, compared)
+            (measurement, key)
+            for key in compare_pages(pages, measurement.width, compared)
         )
         for page in pages:
-            if state:
-                page.evaluate(
-                    "(names) => toggleState(names, false)", pseudo_classes(state)
-                )
-            if show_hidden:
-                page.evaluate("toggleHidden(false)")
+            prepare(page, measurement, False)
     return result
+
+
+def prepare(page: Page, measurement: Measurement, on: bool):
+    if measurement.forced:
+        page.evaluate(
+            "([names, on]) => toggleState(names, on)", [list(measurement.forced), on]
+        )
+    if measurement.hidden_shown:
+        page.evaluate("(on) => toggleHidden(on)", on)
+    if measurement.motion:
+        page.emulate_media(reduced_motion="no-preference" if on else "reduce")
+
+
+def list_at_rules(root: Path, browser_name: str) -> Counter[str]:
+    with sync_playwright() as playwright:
+        browser = getattr(playwright, browser_name).launch()
+        page = open_page(browser, root)
+        page.goto(f"{ORIGIN}/index.html", wait_until="load")
+        rules = page.evaluate("listAtRules()")
+        browser.close()
+    return Counter(hash_urls(css, href, root) for href, css in rules)
+
+
+def hash_urls(css: str, base_url: str, root: Path) -> str:
+    """Replaces URLs of files with hashes of their contents, so that moves don't count"""
+
+    def replace(match: re.Match[str]) -> str:
+        url = match.group(1)
+        if url.startswith("data:"):
+            return match.group(0)
+        path = root / unquote(urlparse(urljoin(base_url, url)).path).lstrip("/")
+        return f'url("{hashlib.md5(path.read_bytes()).hexdigest()}")'
+
+    return re.sub(r'url\("([^"]*)"\)', replace, css)
+
+
+def diff_at_rules(before: Counter[str], after: Counter[str]) -> list[tuple]:
+    return [
+        ("stylesheets", "rules", f"{sign} {css[:200]}")
+        for sign, rules in (("-", before - after), ("+", after - before))
+        for css in rules.elements()
+    ]
 
 
 def list_properties(
@@ -519,7 +623,7 @@ def list_properties(
     with sync_playwright() as playwright:
         browser = getattr(playwright, browser_name).launch()
         for root in roots:
-            page = open_page(browser, root, list(STATES))
+            page = open_page(browser, root, list(STATES), JS_CLASSES)
             page.goto(f"{ORIGIN}/index.html", wait_until="load")
             all_found, state_found = page.evaluate("listProperties()")
             names.update(all_found)
