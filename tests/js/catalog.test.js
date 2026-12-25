@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 
+// jobs and candidates are imported to catch a second setup of the tag filter
 import "../../src/jg/coop/js/jobs";
 import "../../src/jg/coop/js/candidates";
 import { placeBoxes } from "../../src/jg/coop/js/catalog";
@@ -14,17 +15,17 @@ const regularJob = (id, hidden = false) =>
   `<li class="catalog-item tagged" id="${id}"${hidden ? " hidden" : ""}></li>`;
 
 describe("catalog.js", () => {
-  it("toggles a tag only once on click", () => {
+  it("sets up the tag filter only once", () => {
     document.body.innerHTML = `
       <dl class="catalog-filters noscript">
         <button class="catalog-tag" data-tag="python" data-tag-type="tech" aria-pressed="false" hidden></button>
       </dl>
     `;
     document.dispatchEvent(new Event("DOMContentLoaded"));
-    const button = document.querySelector(".catalog-tag");
-    button.click();
+    const historyLength = window.history.length;
+    document.querySelector(".catalog-tag").click();
 
-    expect(button.getAttribute("aria-pressed")).toBe("true");
+    expect(window.history.length).toBe(historyLength + 1);
   });
 
   describe("placeBoxes()", () => {
