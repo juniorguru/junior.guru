@@ -198,7 +198,7 @@ def test_club_box_follows_fourth_visible_regular_job_when_filtered(
     page.locator(".catalog-filters [data-tag='python']").click()
 
     items = page.locator(".catalog-item:visible").evaluate_all(
-        """items => items.map(item => item.classList.contains("jobs-box")
+        """items => items.map(item => item.classList.contains("catalog-box")
             ? item.classList.contains("club") ? "club" : "form"
             : item.querySelector(".catalog-title-link").textContent.trim())"""
     )
