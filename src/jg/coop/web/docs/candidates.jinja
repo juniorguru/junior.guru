@@ -134,7 +134,7 @@ template: main.html
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Praxe</h4>
             <ul class="icon-links">
-              <li class="candidate-details-item">
+              <li class="catalog-details-item">
                 {{ candidate.experience_text }}
               </li>
             </ul>
@@ -144,7 +144,7 @@ template: main.html
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Škola</h4>
             <ul class="icon-links">
-              <li class="candidate-details-item">
+              <li class="catalog-details-item">
                 {{ candidate.school_text }}
               </li>
             </ul>
@@ -155,7 +155,7 @@ template: main.html
             <h4 class="catalog-details-heading">Čemu také rozumí</h4>
             <ul class="icon-links">
               {% for domain in candidate.domains %}
-              <li class="candidate-details-item">
+              <li class="catalog-details-item">
                 {{ domain }}
               </li>
               {% endfor %}
@@ -166,7 +166,7 @@ template: main.html
           <div class="catalog-details" data-openable-visible="open" hidden>
             <h4 class="catalog-details-heading">Co chybí doladit</h4>
             <ul class="icon-links">
-              <li class="candidate-details-item">
+              <li class="catalog-details-item">
                 <a href="{{ candidate.report_url }}" rel="nofollow noopener" target="_blank">{{ candidate.report_url|github_url }}</a>
               </li>
             </ul>

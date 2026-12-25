@@ -266,7 +266,7 @@ def test_school(
     candidate = page.locator(".catalog-item.tagged")
     candidate.locator(".catalog-title-link").click()
     school = candidate.locator(".catalog-details", has_text="Škola")
-    expect(school.locator(".candidate-details-item")).to_have_text(text)
+    expect(school.locator(".catalog-details-item")).to_have_text(text)
 
 
 def test_school_is_shown_only_if_known(page: Page, candidates_page):
@@ -298,10 +298,10 @@ def test_details(page: Page, candidates_page):
     expect(details.locator(".catalog-details-heading")).to_have_text(
         ["Praxe", "Čemu také rozumí"]
     )
-    expect(details.first.locator(".candidate-details-item")).to_have_text(
+    expect(details.first.locator(".catalog-details-item")).to_have_text(
         "vlastní projekty, dobrovolnictví v IT, práce v IT"
     )
-    expect(details.last.locator(".candidate-details-item")).to_have_text(
+    expect(details.last.locator(".catalog-details-item")).to_have_text(
         ["finance", "zdravotnictví"]
     )
 
