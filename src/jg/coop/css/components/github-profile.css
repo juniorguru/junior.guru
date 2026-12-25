@@ -41,10 +41,10 @@
 
 .github-profile.homepage {
   --chick-size: 23%;
+  --box-bg: var(--color-white);
 
   padding: var(--space-lg);
   margin: 0;
-  background: var(--color-white);
 
   @media (width >= 992px) {
     animation: pulse 3s infinite;
