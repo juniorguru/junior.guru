@@ -66,3 +66,19 @@ def test_github_profile_form_is_a_box_unless_on_jobs(placement: str, expected: s
     html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
 
     assert re.search(r'<fieldset class="([^"]*)"', html).group(1) == expected
+
+
+@pytest.mark.parametrize(
+    "call, expected",
+    [
+        ("club_testimonials()", "box blockquotes-roll animated standout-top"),
+        (
+            "club_testimonials(people=True)",
+            "blockquotes-roll animated single avatars standout-bottom",
+        ),
+    ],
+)
+def test_club_testimonials_are_a_box_unless_with_people(call: str, expected: str):
+    html = render_macro("club_testimonials", call)
+
+    assert re.search(r'<div class="([^"]*)"', html).group(1) == expected

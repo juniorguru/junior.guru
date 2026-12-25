@@ -176,10 +176,8 @@
     "dots"
     "stage";
   max-width: 48rem;
-  padding: 0;
   margin-right: auto;
   margin-left: auto;
-  background: none;
 }
 
 .blockquotes-roll.animated.avatars .blockquotes-roll-dots {
