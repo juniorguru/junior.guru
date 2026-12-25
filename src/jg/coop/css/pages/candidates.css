@@ -36,7 +36,8 @@ button.candidates-badge {
 }
 
 .candidates-project {
-  border-color: var(--color-dark);
+  --card-border-color: var(--color-dark);
+
   border-style: solid;
   border-width: 1px 2px 2px 1px;
 }

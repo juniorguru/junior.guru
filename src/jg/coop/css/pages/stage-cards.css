@@ -23,8 +23,9 @@
 }
 
 .stage-card {
+  --card-bg: var(--color-blue-light);
+
   margin: 0 0 var(--space-lg);
-  background-color: var(--color-blue-light);
   background-position: 3.25rem center;
   border: none;
 }
