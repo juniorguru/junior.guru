@@ -1,15 +1,3 @@
-@keyframes heartbeat {
-  0%,
-  30%,
-  100% {
-    scale: 0.9;
-  }
-
-  15% {
-    scale: 1;
-  }
-}
-
 .love-btn {
   --btn-color: var(--color-white);
   --btn-bg: var(--color-pink);
@@ -18,8 +6,4 @@
   --btn-active-bg: #af4e82;
   --btn-active-border-color: #a44979;
   --btn-focus-color: rgb(224 121 176 / 50%);
-}
-
-.heartbeat {
-  animation: heartbeat 5s ease-in-out infinite;
 }

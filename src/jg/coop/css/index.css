@@ -47,6 +47,7 @@
 @import "./components/figure.css";
 @import "./components/github-profile.css";
 @import "./components/guarantor.css";
+@import "./components/heartbeat.css";
 @import "./components/icon-links.css";
 @import "./components/illustration.css";
 @import "./components/interests.css";
@@ -54,7 +55,7 @@
 @import "./components/juniors.css";
 @import "./components/link-cards.css";
 @import "./components/logos.css";
-@import "./components/love.css";
+@import "./components/love-btn.css";
 @import "./components/masthead.css";
 @import "./components/media-cards.css";
 @import "./components/members.css";
