@@ -11,17 +11,30 @@
 .comparison table {
   width: 100%;
   margin: 0 auto;
+
+  @media (width >= 768px) {
+    width: auto;
+  }
 }
 
 .comparison th,
 .comparison td {
   text-align: center;
   vertical-align: top;
+
+  @media (width >= 768px) {
+    min-width: 15rem;
+  }
 }
 
 .comparison td {
   padding: 0.5rem;
   font-size: var(--font-size-sm);
+
+  @media (width >= 576px) {
+    padding-right: var(--space-md);
+    padding-left: var(--space-md);
+  }
 }
 
 .comparison th {
@@ -29,6 +42,16 @@
   font-size: 1.25rem;
   font-weight: 500;
   line-height: 1;
+
+  @media (width >= 576px) {
+    padding: var(--space-md);
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  @media (width >= 768px) {
+    font-size: 1.75rem;
+  }
 }
 
 .comparison tr:last-child td {
@@ -60,32 +83,4 @@
 
 .comparison i {
   display: block;
-}
-
-@media (width >= 576px) {
-  .comparison td {
-    padding-right: var(--space-md);
-    padding-left: var(--space-md);
-  }
-
-  .comparison th {
-    padding: var(--space-md);
-    padding-bottom: 0.5rem;
-    font-size: 1.5rem;
-  }
-}
-
-@media (width >= 768px) {
-  .comparison table {
-    width: auto;
-  }
-
-  .comparison th,
-  .comparison td {
-    min-width: 15rem;
-  }
-
-  .comparison th {
-    font-size: 1.75rem;
-  }
 }

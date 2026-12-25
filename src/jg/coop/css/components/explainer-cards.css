@@ -2,10 +2,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
-}
 
-@media (width >= 768px) {
-  .explainer-cards {
+  @media (width >= 768px) {
     grid-template-columns: 1fr 1fr;
   }
 }

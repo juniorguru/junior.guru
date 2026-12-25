@@ -2,6 +2,10 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 6rem;
+
+  @media (width >= 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .juniors-column {
@@ -21,15 +25,8 @@
   color: var(--color-gray-light);
   content: "\F229"; /* https://icons.getbootstrap.com/icons/caret-down-fill/ */
   transform: translateX(-50%);
-}
 
-@media (width >= 768px) {
-  .juniors {
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-  }
-
-  .juniors .juniors-column:first-child::after {
+  @media (width >= 768px) {
     top: 50%;
     left: calc(100% + 1.5rem);
     content: "\F231"; /* https://icons.getbootstrap.com/icons/caret-right-fill/ */
