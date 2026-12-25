@@ -61,12 +61,6 @@
   margin-bottom: 0;
 }
 
-.club-section .blockquotes-roll {
-  padding: var(--space-sm);
-  background: rgb(255 255 255 / 40%);
-  border: 1px solid rgb(var(--color-blue-rgb) / 20%);
-}
-
 .club-section .blockquote-content {
   background-color: rgb(255 255 255 / 85%);
 }
