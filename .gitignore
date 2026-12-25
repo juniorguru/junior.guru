@@ -132,6 +132,3 @@ backup.tgz.gpg
 
 # Agent design notes and plans
 docs/superpowers/
-
-# Temporary comparison of builds
-.compare/
