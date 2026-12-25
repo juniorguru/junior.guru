@@ -111,13 +111,3 @@
   --btn-active-border-color: #272727;
   --btn-focus-color: rgb(82 82 82 / 50%);
 }
-
-.brand-btn.calendar {
-  --btn-color: var(--color-white);
-  --btn-bg: #4285f4;
-  --btn-hover-bg: #3871cf;
-  --btn-hover-border-color: #356ac3;
-  --btn-active-bg: #356ac3;
-  --btn-active-border-color: #3264b7;
-  --btn-focus-color: rgb(94 151 246 / 50%);
-}
