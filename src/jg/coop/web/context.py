@@ -37,7 +37,9 @@ from jg.coop.models.job import (
     TagType,
 )
 from jg.coop.models.jobs_listing import (
+    ALL_JOBS_NAME,
     JOBS_CLUB_POSITION,
+    JOBS_DOC_PATH,
     JOBS_FORM_POSITION,
     JobsListingPage,
     get_jobs_filters,
@@ -240,6 +242,8 @@ def get_jobs_context() -> dict:
         ),
         "jobs_filters": get_jobs_filters(ListedJob.tags_by_type(), location_tags),
         "jobs_listings": {listing.slug: listing for listing in listings},
+        "jobs_doc_path": JOBS_DOC_PATH,
+        "jobs_all_name": ALL_JOBS_NAME,
         "jobs_by_listing": jobs_by_listing,
         "jobs_slots_by_listing": {
             slug: get_jobs_slots(listing_jobs, jobs_discord)
