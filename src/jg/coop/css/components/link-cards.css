@@ -29,11 +29,11 @@
 }
 
 .link-card {
-  width: 100%;
-  overflow: hidden;
-
   --card-bg: var(--color-blue-light);
   --card-border-color: var(--color-blue-light);
+
+  width: 100%;
+  overflow: hidden;
 }
 
 .avatars .link-card {

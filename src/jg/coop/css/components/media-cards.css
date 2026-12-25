@@ -1,13 +1,13 @@
 .media-card {
+  --card-bg: var(--color-blue-light);
+  --card-border-color: var(--color-blue-light);
+
   flex-grow: 0;
   flex-shrink: 0;
   width: 100%;
   max-width: 60ch;
   margin: 0 auto var(--space-md);
   overflow: hidden;
-
-  --card-bg: var(--color-blue-light);
-  --card-border-color: var(--color-blue-light);
 }
 
 .media-card-featured {
