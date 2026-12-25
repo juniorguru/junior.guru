@@ -3,20 +3,20 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { placeBoxes } from "../../src/jg/coop/js/jobs";
 
 const ids = () =>
-  Array.from(document.querySelectorAll(".jobs-item"), (element) => element.id);
+  Array.from(document.querySelectorAll(".catalog-item"), (element) => element.id);
 
 const regularJob = (id, hidden = false) =>
-  `<li class="jobs-item tagged" id="${id}"${hidden ? " hidden" : ""}></li>`;
+  `<li class="catalog-item tagged" id="${id}"${hidden ? " hidden" : ""}></li>`;
 
 describe("jobs.js", () => {
   describe("placeBoxes()", () => {
     beforeEach(() => {
       document.body.innerHTML = `
         <ul>
-          <li class="jobs-item tagged highlighted" id="h1"></li>
-          <li class="jobs-item manual highlighted" id="m1"></li>
-          <li class="jobs-item jobs-box form" id="form" data-jobs-box-position="1"></li>
-          <li class="jobs-item jobs-box club" id="club" data-jobs-box-position="2"></li>
+          <li class="catalog-item tagged highlighted" id="h1"></li>
+          <li class="catalog-item manual highlighted" id="m1"></li>
+          <li class="catalog-item jobs-box form" id="form" data-jobs-box-position="1"></li>
+          <li class="catalog-item jobs-box club" id="club" data-jobs-box-position="2"></li>
           ${regularJob("r1", true)}
           ${regularJob("r2")}
           ${regularJob("r3", true)}

@@ -56,80 +56,80 @@ template: main.html
 {%- endcall %}
 #}
 
-<dl class="candidates-filters standout noscript">
-  <dt class="candidates-filters-heading">{{ "geo-alt"|icon }} Místo:</dt>
-  <dd class="candidates-tags">
+<dl class="catalog-filters standout noscript">
+  <dt class="catalog-filters-heading">{{ "geo-alt"|icon }} Místo:</dt>
+  <dd class="catalog-tags">
       {% for tag in candidates_region_tags %}
         <button
           type="button"
-          class="badge candidates-tag"
+          class="badge catalog-tag"
           aria-pressed="false"
           hidden
-          data-candidates-tag="{{ tag.slug }}"
-          data-candidates-tag-type="{{ tag.type|lower }}"
+          data-tag="{{ tag.slug }}"
+          data-tag-type="{{ tag.type|lower }}"
         >
           {{- tag.name -}}
         </button>
       {% endfor %}
-      <span class="candidates-noscript">Stala se chyba a filtrování nefunguje</span>
+      <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
-  <dt class="candidates-filters-heading">{{ "tools"|icon }} Zaměření:</dt>
-  <dd class="candidates-tags">
+  <dt class="catalog-filters-heading">{{ "tools"|icon }} Zaměření:</dt>
+  <dd class="catalog-tags">
     {% for tag in candidates_tags.skill %}
       <button
         type="button"
-        class="badge candidates-tag"
+        class="badge catalog-tag"
         aria-pressed="false"
         hidden
-        data-candidates-tag="{{ tag.slug }}"
-        data-candidates-tag-type="{{ tag.type|lower }}"
+        data-tag="{{ tag.slug }}"
+        data-tag-type="{{ tag.type|lower }}"
       >
         {{- tag.name -}}
       </button>
     {% endfor %}
-    <span class="candidates-noscript">Stala se chyba a filtrování nefunguje</span>
+    <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
-  <dt class="candidates-filters-heading">{{ "chat-dots"|icon }} Jazyky:</dt>
-  <dd class="candidates-tags">
+  <dt class="catalog-filters-heading">{{ "chat-dots"|icon }} Jazyky:</dt>
+  <dd class="catalog-tags">
     {% for tag in candidates_tags.language %}
       <button
         type="button"
-        class="badge candidates-tag"
+        class="badge catalog-tag"
         aria-pressed="false"
         hidden
-        data-candidates-tag="{{ tag.slug }}"
-        data-candidates-tag-type="{{ tag.type|lower }}"
+        data-tag="{{ tag.slug }}"
+        data-tag-type="{{ tag.type|lower }}"
       >
         {{- tag.name -}}
       </button>
     {% endfor %}
-    <span class="candidates-noscript">Stala se chyba a filtrování nefunguje</span>
+    <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
   </dd>
 </dl>
 
 <div class="candidates">
-  <ul class="candidates-list">
+  <ul class="catalog-list">
     {% for candidate in candidates %}
-    <li class="candidates-item openable tagged{% if candidate.is_highlighted %} highlighted{% elif not candidate.is_ready %} muted{% endif %}" data-openable>
-      <div class="candidates-item-container">
-        <div class="candidates-avatar">
-          {{ img('static/' + candidate.avatar_path, candidate.name + ' (avatar)', 100, 100, class="candidates-image") }}
+    <li class="catalog-item openable tagged{% if candidate.is_highlighted %} highlighted{% elif not candidate.is_ready %} muted{% endif %}" data-openable>
+      <div class="catalog-item-container">
+        <div class="catalog-picture">
+          {{ img('static/' + candidate.avatar_path, candidate.name + ' (avatar)', 100, 100, class="catalog-image") }}
         </div>
-        <div class="candidates-body">
-          <h3 class="candidates-title">
-            <a class="stretched-link candidates-title-link"
+        <div class="catalog-body">
+          <h3 class="catalog-title">
+            <a class="stretched-link catalog-title-link"
                 data-openable-action="open"
                 data-openable-visible="closed"
                 href="{{ candidate.github_url }}" rel="nofollow noopener" target="_blank"
             >
               {{ candidate.name }}
             </a>
-            <span class="candidates-title-text" data-openable-visible="open" hidden>{{ candidate.name }}</span>
-            <span class="candidates-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-            <button class="candidates-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
+            <span class="catalog-title-text" data-openable-visible="open" hidden>{{ candidate.name }}</span>
+            <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
+            <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
           </h3>
-          <p class="candidates-info">
-            <span class="candidates-info-item">{{ "geo-alt"|icon }} {{ candidate.location_text|default("všudezdejší", true) }}</span>
+          <p class="catalog-info">
+            <span class="catalog-info-item">{{ "geo-alt"|icon }} {{ candidate.location_text|default("všudezdejší", true) }}</span>
           </p>
           <p class="candidates-badges">
             {% for badge in candidate.badges %}
@@ -144,12 +144,12 @@ template: main.html
               </{{ badge_tag }}>
             {% endfor %}
           </p>
-          <p class="candidates-tags">
+          <p class="catalog-tags">
             {% for tag in candidate.tags %}
               <span
-                class="badge candidates-tag"
-                data-candidates-tag="{{ tag.slug }}"
-                data-candidates-tag-type="{{ tag.type|lower }}"
+                class="badge catalog-tag"
+                data-tag="{{ tag.slug }}"
+                data-tag-type="{{ tag.type|lower }}"
               >
                 {{- tag.name -}}
               </span>
@@ -192,8 +192,8 @@ template: main.html
             {% endfor %}
           </div>
           {% if candidate.experience_text %}
-          <div class="candidates-details" data-openable-visible="open" hidden>
-            <h4 class="candidates-details-heading">Praxe</h4>
+          <div class="catalog-details" data-openable-visible="open" hidden>
+            <h4 class="catalog-details-heading">Praxe</h4>
             <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 {{ candidate.experience_text }}
@@ -202,8 +202,8 @@ template: main.html
           </div>
           {% endif %}
           {% if candidate.school_text %}
-          <div class="candidates-details" data-openable-visible="open" hidden>
-            <h4 class="candidates-details-heading">Škola</h4>
+          <div class="catalog-details" data-openable-visible="open" hidden>
+            <h4 class="catalog-details-heading">Škola</h4>
             <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 {{ candidate.school_text }}
@@ -212,8 +212,8 @@ template: main.html
           </div>
           {% endif %}
           {% if candidate.domains %}
-          <div class="candidates-details" data-openable-visible="open" hidden>
-            <h4 class="candidates-details-heading">Čemu také rozumí</h4>
+          <div class="catalog-details" data-openable-visible="open" hidden>
+            <h4 class="catalog-details-heading">Čemu také rozumí</h4>
             <ul class="icon-links candidates-details-items">
               {% for domain in candidate.domains %}
               <li class="candidate-details-item">
@@ -224,8 +224,8 @@ template: main.html
           </div>
           {% endif %}
           {% if not candidate.is_ready %}
-          <div class="candidates-details" data-openable-visible="open" hidden>
-            <h4 class="candidates-details-heading">Co chybí doladit</h4>
+          <div class="catalog-details" data-openable-visible="open" hidden>
+            <h4 class="catalog-details-heading">Co chybí doladit</h4>
             <ul class="icon-links candidates-details-items">
               <li class="candidate-details-item">
                 <a href="{{ candidate.report_url }}" rel="nofollow noopener" target="_blank">{{ candidate.report_url|github_url }}</a>
@@ -235,35 +235,35 @@ template: main.html
           {% endif %}
         </div>
       </div>
-      <div class="candidates-actions" data-openable-visible="open" hidden>
-        <ul class="candidates-actions-list">
-          <li class="candidates-action-contact">
+      <div class="catalog-actions" data-openable-visible="open" hidden>
+        <ul class="catalog-actions-list">
+          <li class="catalog-action">
             <a
               href="{{ candidate.github_url }}"
               rel="nofollow noopener"
               target="_blank"
-              class="btn btn-sm {% if candidate.linkedin_url or candidate.email %}btn-dark{% else %}btn-primary{% endif %} candidates-action-button"
+              class="btn btn-sm {% if candidate.linkedin_url or candidate.email %}btn-dark{% else %}btn-primary{% endif %} catalog-action-button"
             >
               {{ "github"|icon }} GitHub
             </a>
           </li>
           {% if candidate.linkedin_url %}
-          <li class="candidates-action-contact">
+          <li class="catalog-action">
             <a
               href="{{ candidate.linkedin_url }}"
               rel="nofollow noopener"
               target="_blank"
-              class="btn btn-sm {% if candidate.email %}btn-dark{% else %}btn-primary{% endif %} candidates-action-button"
+              class="btn btn-sm {% if candidate.email %}btn-dark{% else %}btn-primary{% endif %} catalog-action-button"
             >
               {{ "linkedin"|icon }} LinkedIn
             </a>
           </li>
           {% endif %}
           {% if candidate.email %}
-          <li class="candidates-action-contact">
+          <li class="catalog-action">
             <a
               href="mailto:{{ candidate.email }}"
-              class="btn btn-sm btn-primary candidates-action-button"
+              class="btn btn-sm btn-primary catalog-action-button"
             >
               {{ "envelope-fill"|icon }} E-mail
             </a>
@@ -278,12 +278,12 @@ template: main.html
         {% endif %}
     </li>
   {% endfor %}
-    <li class="candidates-empty" hidden>
+    <li class="catalog-empty" hidden>
       {% call note() -%}
         {{ 'search'|icon }}
         Tvým filtrům neodpovídají žádní kandidáti.
         {{- ' ' -}}
-        Pokud hledáš podle místa, zkus přidat <span class="badge candidates-tag active">#{{ candidates_anywhere_tag_slug }}</span>.
+        Pokud hledáš podle místa, zkus přidat <span class="badge catalog-tag active">#{{ candidates_anywhere_tag_slug }}</span>.
       {%- endcall %}
     </li>
   </ul>

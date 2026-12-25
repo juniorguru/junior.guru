@@ -43,7 +43,7 @@ def test_candidate_is_highlighted_or_muted(
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
+    candidate = page.locator(".catalog-item.tagged")
     expect(candidate).to_have_class(re.compile(rf"\b{css_class}\b"))
     expect(candidate).not_to_have_class(re.compile(rf"\b{other_class}\b"))
 
@@ -55,7 +55,7 @@ def test_ready_candidate_who_is_not_member_is_neither_highlighted_nor_muted(
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
+    candidate = page.locator(".catalog-item.tagged")
     expect(candidate).not_to_have_class(re.compile(r"\bhighlighted\b"))
     expect(candidate).not_to_have_class(re.compile(r"\bmuted\b"))
 
@@ -69,7 +69,7 @@ def test_candidates_are_ordered_by_readiness_and_membership(
     candidates_page()
     page.goto("/candidates/")
 
-    expect(page.locator(".candidates-item.tagged .candidates-title-link")).to_have_text(
+    expect(page.locator(".catalog-item.tagged .catalog-title-link")).to_have_text(
         ["Highlighted", "Ready", "Muted"]
     )
 
@@ -79,11 +79,9 @@ def test_location_is_shown(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
-    expect(candidate.locator(".candidates-info")).to_have_text("Brno")
-    expect(candidate.locator("[data-candidates-tag-type='location']")).to_have_text(
-        ["#brno"]
-    )
+    candidate = page.locator(".catalog-item.tagged")
+    expect(candidate.locator(".catalog-info")).to_have_text("Brno")
+    expect(candidate.locator("[data-tag-type='location']")).to_have_text(["#brno"])
 
 
 @pytest.mark.parametrize(
@@ -112,11 +110,9 @@ def test_candidate_without_specific_location_can_work_anywhere(
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
-    expect(candidate.locator(".candidates-info")).to_have_text("všudezdejší")
-    expect(candidate.locator("[data-candidates-tag-type='location']")).to_have_text(
-        ["#kdekoliv"]
-    )
+    candidate = page.locator(".catalog-item.tagged")
+    expect(candidate.locator(".catalog-info")).to_have_text("všudezdejší")
+    expect(candidate.locator("[data-tag-type='location']")).to_have_text(["#kdekoliv"])
 
 
 def test_tags_list_skills_location_and_languages(page: Page, candidates_page):
@@ -129,7 +125,7 @@ def test_tags_list_skills_location_and_languages(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    tags = page.locator(".candidates-item.tagged .candidates-tag")
+    tags = page.locator(".catalog-item.tagged .catalog-tag")
     expect(tags).to_have_text(
         ["#python", "#sql", "#hradeckralove", "#english", "#deutsch"]
     )
@@ -150,7 +146,7 @@ def test_projects_badge(page: Page, candidates_page, projects_count: int, label:
     candidates_page()
     page.goto("/candidates/")
 
-    badges = page.locator(".candidates-item.tagged .candidates-badge")
+    badges = page.locator(".catalog-item.tagged .candidates-badge")
     expect(badges).to_have_count(1)
     expect(badges).to_have_text(label)
 
@@ -176,7 +172,7 @@ def test_university_badge(page: Page, candidates_page, university: str, label: s
     candidates_page()
     page.goto("/candidates/")
 
-    badges = page.locator(".candidates-item.tagged .candidates-badge")
+    badges = page.locator(".catalog-item.tagged .candidates-badge")
     expect(badges).to_have_text([label])
 
 
@@ -267,9 +263,9 @@ def test_school(
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
-    candidate.locator(".candidates-title-link").click()
-    school = candidate.locator(".candidates-details", has_text="Škola")
+    candidate = page.locator(".catalog-item.tagged")
+    candidate.locator(".catalog-title-link").click()
+    school = candidate.locator(".catalog-details", has_text="Škola")
     expect(school.locator(".candidate-details-item")).to_have_text(text)
 
 
@@ -281,9 +277,9 @@ def test_school_is_shown_only_if_known(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    candidate = page.locator(".candidates-item.tagged")
-    candidate.locator(".candidates-title-link").click()
-    expect(candidate.locator(".candidates-details-heading")).to_have_count(0)
+    candidate = page.locator(".catalog-item.tagged")
+    candidate.locator(".catalog-title-link").click()
+    expect(candidate.locator(".catalog-details-heading")).to_have_count(0)
 
 
 def test_details(page: Page, candidates_page):
@@ -296,10 +292,10 @@ def test_details(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
-    details = item.locator(".candidates-details")
-    expect(details.locator(".candidates-details-heading")).to_have_text(
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
+    details = item.locator(".catalog-details")
+    expect(details.locator(".catalog-details-heading")).to_have_text(
         ["Praxe", "Čemu také rozumí"]
     )
     expect(details.first.locator(".candidate-details-item")).to_have_text(
@@ -317,15 +313,15 @@ def test_report_is_linked_only_if_candidate_is_not_ready(page: Page, candidates_
     candidates_page()
     page.goto("/candidates/")
 
-    not_ready = page.locator(".candidates-item.tagged", has_text="Ada Lovelace")
-    not_ready.locator(".candidates-title-link").click()
-    report = not_ready.locator(".candidates-details", has_text="Co chybí doladit")
+    not_ready = page.locator(".catalog-item.tagged", has_text="Ada Lovelace")
+    not_ready.locator(".catalog-title-link").click()
+    report = not_ready.locator(".catalog-details", has_text="Co chybí doladit")
     expect(report.locator("a")).to_have_attribute("href", report_url)
     expect(report.locator("a")).to_have_text("github.com/juniorguru/eggtray#42")
 
-    ready = page.locator(".candidates-item.tagged", has_text="Grace Hopper")
-    ready.locator(".candidates-title-link").click()
-    expect(ready.locator(".candidates-details", has_text="Co chybí")).to_have_count(0)
+    ready = page.locator(".catalog-item.tagged", has_text="Grace Hopper")
+    ready.locator(".catalog-title-link").click()
+    expect(ready.locator(".catalog-details", has_text="Co chybí")).to_have_count(0)
 
 
 def test_only_two_projects_are_shown(page: Page, candidates_page):
@@ -336,8 +332,8 @@ def test_only_two_projects_are_shown(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     expect(item.locator(".candidates-project-heading")).to_have_text(
         ["First", "Second"]
     )
@@ -354,8 +350,8 @@ def test_project_title_falls_back_to_repo_name_without_emoji(
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     expect(item.locator(".candidates-project-heading")).to_have_text(
         ["Snake Game", "todo-app"]
     )
@@ -370,8 +366,8 @@ def test_project_without_description(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     expect(item.locator(".candidates-project-text")).to_have_text(
         "2 měsíce práce, hotovo 2025"
     )
@@ -388,8 +384,8 @@ def test_project_with_demo(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     expect(item.locator(".candidates-project-text")).to_contain_text("Hra pro děti")
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Ukázka", "Zdrojový kód"])
@@ -405,8 +401,8 @@ def test_project_without_demo(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     links = item.locator(".candidates-project-link")
     expect(links).to_have_text(["Zdrojový kód"])
     expect(links).to_have_class(re.compile(r"\bbtn-dark\b"))

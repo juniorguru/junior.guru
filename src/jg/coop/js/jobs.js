@@ -1,8 +1,4 @@
-import { setupTagFilter } from "./tag-filter";
-
 function setupJobs() {
-  setupTagFilter("jobs", { onRender: placeBoxes });
-
   const subscribe = document.querySelector(".jobs-subscribe");
   subscribe?.addEventListener("click", () => {
     subscribe.hidden = true;
@@ -18,11 +14,11 @@ function setupJobs() {
  * If there aren't enough visible regular jobs, the box goes at the end.
  */
 export function placeBoxes() {
-  const boxes = Array.from(document.querySelectorAll(".jobs-item.jobs-box"));
+  const boxes = Array.from(document.querySelectorAll(".catalog-item.jobs-box"));
   if (!boxes.length) return;
 
   const regularJobs = Array.from(
-    document.querySelectorAll(".jobs-item.tagged:not(.highlighted)"),
+    document.querySelectorAll(".catalog-item.tagged:not(.highlighted)"),
   ).filter((element) => !element.hidden);
   boxes
     .sort((a, b) => getBoxPosition(a) - getBoxPosition(b))

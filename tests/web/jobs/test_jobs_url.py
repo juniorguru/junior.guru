@@ -15,9 +15,9 @@ def test_url_lists_types_and_tags_in_stable_order(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    page.locator(".jobs-filters [data-jobs-tag='python']").click()
-    page.locator(".jobs-filters [data-jobs-tag='internship']").click()
-    page.locator(".jobs-filters [data-jobs-tag='java']").click()
+    page.locator(".catalog-filters [data-tag='python']").click()
+    page.locator(".catalog-filters [data-tag='internship']").click()
+    page.locator(".catalog-filters [data-tag='java']").click()
 
     expect(page).to_have_url(
         re.compile(r"/jobs/\?employment=internship&technology=java%7Cpython$")
@@ -37,9 +37,9 @@ def test_url_with_multiple_types_restores_filter(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/?technology=java|python&employment=internship")
 
-    active_tags = page.locator(".jobs-filters .jobs-tag.active")
+    active_tags = page.locator(".catalog-filters .catalog-tag.active")
     expect(active_tags).to_have_count(3)
-    visible_jobs = page.locator(".jobs-item.tagged:visible")
+    visible_jobs = page.locator(".catalog-item.tagged:visible")
     expect(visible_jobs).to_have_count(2)
     expect(visible_jobs.filter(has_text="Python Full-time")).to_have_count(0)
 
@@ -50,8 +50,8 @@ def test_url_with_unknown_tag_shows_all_jobs(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/?technology=cobol")
 
-    expect(page.locator(".jobs-filters .jobs-tag.active")).to_have_count(0)
-    expect(page.locator(".jobs-item.tagged:visible")).to_have_count(2)
+    expect(page.locator(".catalog-filters .catalog-tag.active")).to_have_count(0)
+    expect(page.locator(".catalog-item.tagged:visible")).to_have_count(2)
 
 
 def test_unrelated_query_parameters_are_kept_on_load(page: Page, jobs_page):
@@ -59,7 +59,7 @@ def test_unrelated_query_parameters_are_kept_on_load(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/?utm_source=newsletter")
 
-    expect(page.locator(".jobs-item.tagged:visible")).to_have_count(1)
+    expect(page.locator(".catalog-item.tagged:visible")).to_have_count(1)
     expect(page).to_have_url(re.compile(r"/jobs/\?utm_source=newsletter$"))
 
 
@@ -68,7 +68,7 @@ def test_unrelated_query_parameters_are_kept_on_filtering(page: Page, jobs_page)
     jobs_page()
     page.goto("/jobs/?utm_source=newsletter")
 
-    page.locator(".jobs-filters [data-jobs-tag='python']").click()
+    page.locator(".catalog-filters [data-tag='python']").click()
 
     expect(page).to_have_url(re.compile(r"[?&]utm_source=newsletter(&|$)"))
     expect(page).to_have_url(re.compile(r"[?&]technology=python(&|$)"))
@@ -91,7 +91,7 @@ def test_url_with_odd_values_shows_jobs(page: Page, jobs_page, query: str, count
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(f"/jobs/?{query}")
 
-    expect(page.locator(".jobs-noscript")).to_have_count(0)
-    expect(page.locator(".jobs-item.tagged:visible")).to_have_count(count)
-    expect(page.locator(".jobs-empty")).to_be_hidden()
+    expect(page.locator(".catalog-noscript")).to_have_count(0)
+    expect(page.locator(".catalog-item.tagged:visible")).to_have_count(count)
+    expect(page.locator(".catalog-empty")).to_be_hidden()
     assert errors == []

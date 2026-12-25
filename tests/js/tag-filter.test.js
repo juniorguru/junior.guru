@@ -230,33 +230,33 @@ describe("tag-filter.js", () => {
     beforeEach(() => {
       window.history.replaceState({}, "", "/jobs/brno/");
       document.body.innerHTML = `
-        <dl class="jobs-filters noscript">
-          <button class="jobs-tag" data-jobs-tag="remote" data-jobs-tag-type="location" aria-pressed="false" hidden></button>
-          <button class="jobs-tag active disabled" data-jobs-tag="brno" data-jobs-tag-type="location" aria-pressed="true" disabled></button>
-          <button class="jobs-tag" data-jobs-tag="python" data-jobs-tag-type="tech" aria-pressed="false" hidden></button>
-          <span class="jobs-noscript">Error</span>
+        <dl class="catalog-filters noscript">
+          <button class="catalog-tag" data-tag="remote" data-tag-type="location" aria-pressed="false" hidden></button>
+          <button class="catalog-tag active disabled" data-tag="brno" data-tag-type="location" aria-pressed="true" disabled></button>
+          <button class="catalog-tag" data-tag="python" data-tag-type="tech" aria-pressed="false" hidden></button>
+          <span class="catalog-noscript">Error</span>
         </dl>
         <ul>
-          <li class="jobs-item tagged" id="brno-java">
-            <span class="jobs-tag" data-jobs-tag="brno" data-jobs-tag-type="location"></span>
-            <span class="jobs-tag" data-jobs-tag="java" data-jobs-tag-type="tech"></span>
+          <li class="catalog-item tagged" id="brno-java">
+            <span class="catalog-tag" data-tag="brno" data-tag-type="location"></span>
+            <span class="catalog-tag" data-tag="java" data-tag-type="tech"></span>
           </li>
-          <li class="jobs-item tagged" id="praha-python">
-            <span class="jobs-tag" data-jobs-tag="praha" data-jobs-tag-type="location"></span>
-            <span class="jobs-tag" data-jobs-tag="python" data-jobs-tag-type="tech"></span>
+          <li class="catalog-item tagged" id="praha-python">
+            <span class="catalog-tag" data-tag="praha" data-tag-type="location"></span>
+            <span class="catalog-tag" data-tag="python" data-tag-type="tech"></span>
           </li>
-          <li class="jobs-empty" hidden></li>
+          <li class="catalog-empty" hidden></li>
         </ul>
       `;
-      setupTagFilter("jobs");
+      setupTagFilter();
     });
 
     it("shows selectable tags and removes noscript fallbacks", () => {
       expect([
-        isHidden("[data-jobs-tag='remote']"),
-        isHidden("[data-jobs-tag='python']"),
-        select(".jobs-filters").classList.contains("noscript"),
-        select(".jobs-noscript"),
+        isHidden("[data-tag='remote']"),
+        isHidden("[data-tag='python']"),
+        select(".catalog-filters").classList.contains("noscript"),
+        select(".catalog-noscript"),
       ]).toEqual([false, false, false, null]);
     });
 
@@ -264,15 +264,15 @@ describe("tag-filter.js", () => {
       expect([
         isHidden("#brno-java"),
         isHidden("#praha-python"),
-        isHidden(".jobs-empty"),
-        select("#brno-java [data-jobs-tag='brno']").classList.contains(
+        isHidden(".catalog-empty"),
+        select("#brno-java [data-tag='brno']").classList.contains(
           "matching",
         ),
       ]).toEqual([false, true, true, true]);
     });
 
     it("toggles a tag on click", () => {
-      const button = select(".jobs-filters [data-jobs-tag='python']");
+      const button = select(".catalog-filters [data-tag='python']");
       button.click();
       expect([
         button.classList.contains("active"),
@@ -281,48 +281,48 @@ describe("tag-filter.js", () => {
     });
 
     it("writes clicked tags to the URL without the fixed tag", () => {
-      select(".jobs-filters [data-jobs-tag='python']").click();
-      select(".jobs-filters [data-jobs-tag='remote']").click();
+      select(".catalog-filters [data-tag='python']").click();
+      select(".catalog-filters [data-tag='remote']").click();
       expect(window.location.search).toBe("?location=remote&tech=python");
     });
 
     it("shows the empty state when nothing matches", () => {
-      select(".jobs-filters [data-jobs-tag='python']").click();
+      select(".catalog-filters [data-tag='python']").click();
       expect([
         isHidden("#brno-java"),
         isHidden("#praha-python"),
-        isHidden(".jobs-empty"),
+        isHidden(".catalog-empty"),
       ]).toEqual([true, true, false]);
     });
 
     it("restores the filter from the URL on popstate", () => {
-      select(".jobs-filters [data-jobs-tag='python']").click();
+      select(".catalog-filters [data-tag='python']").click();
       window.history.replaceState({}, "", "/jobs/brno/");
       window.dispatchEvent(new PopStateEvent("popstate"));
       expect([
-        select(".jobs-filters [data-jobs-tag='python']").classList.contains(
+        select(".catalog-filters [data-tag='python']").classList.contains(
           "active",
         ),
         isHidden("#brno-java"),
-        isHidden(".jobs-empty"),
+        isHidden(".catalog-empty"),
       ]).toEqual([false, false, true]);
     });
 
     it("tells apart an empty listing page from the user's filters", () => {
       select("#brno-java").remove();
-      select(".jobs-empty").insertAdjacentHTML(
+      select(".catalog-empty").insertAdjacentHTML(
         "beforebegin",
-        '<li class="jobs-empty-listing" hidden></li>',
+        '<li class="catalog-empty-listing" hidden></li>',
       );
-      setupTagFilter("jobs");
+      setupTagFilter();
       const listingEmpty = [
-        isHidden(".jobs-empty-listing"),
-        isHidden(".jobs-empty"),
+        isHidden(".catalog-empty-listing"),
+        isHidden(".catalog-empty"),
       ];
-      select(".jobs-filters [data-jobs-tag='python']").click();
+      select(".catalog-filters [data-tag='python']").click();
       const filterEmpty = [
-        isHidden(".jobs-empty-listing"),
-        isHidden(".jobs-empty"),
+        isHidden(".catalog-empty-listing"),
+        isHidden(".catalog-empty"),
       ];
       expect([listingEmpty, filterEmpty]).toEqual([
         [false, true],

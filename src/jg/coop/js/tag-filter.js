@@ -1,17 +1,17 @@
 /**
  * Filters a list of items, such as jobs or candidates, by tags
  *
- * Expects markup with class names starting with the given prefix, e.g. "jobs":
+ * Expects the following markup:
  *
- * - `.jobs-filters` container with `.jobs-tag` buttons, one per tag
- * - `.jobs-item.tagged` items, each containing `.jobs-tag` elements
- * - `.jobs-empty` element, shown when no item matches the user's filters
- * - optional `.jobs-empty-listing` element, shown instead of `.jobs-empty`
+ * - `.catalog-filters` container with `.catalog-tag` buttons, one per tag
+ * - `.catalog-item.tagged` items, each containing `.catalog-tag` elements
+ * - `.catalog-empty` element, shown when no item matches the user's filters
+ * - optional `.catalog-empty-listing` element, shown instead of `.catalog-empty`
  *   when the listing page itself has no matching items, e.g. /jobs/brno/
  *   with no jobs in Brno, so the empty list isn't caused by the user
- * - `.jobs-noscript` elements, removed once the filtering works
+ * - `.catalog-noscript` elements, removed once the filtering works
  *
- * Each tag has `data-jobs-tag` (slug) and `data-jobs-tag-type` attributes.
+ * Each tag has `data-tag` (slug) and `data-tag-type` attributes.
  * Tags of the same type combine with OR, tags of different types with AND.
  * The selected tags are kept in the URL, e.g. `?tech=java|python&location=remote`.
  * Disabled buttons are fixed tags, e.g. the region on a region listing page.
@@ -19,28 +19,28 @@
  *
  * The optional `onRender` callback runs every time the items get filtered.
  */
-export function setupTagFilter(prefix, { onRender } = {}) {
-  const container = document.querySelector(`.${prefix}-filters`);
+export function setupTagFilter({ onRender } = {}) {
+  const container = document.querySelector(".catalog-filters");
   if (!container) return;
 
   const readTag = (element) => ({
     element,
-    type: element.getAttribute(`data-${prefix}-tag-type`),
-    slug: element.getAttribute(`data-${prefix}-tag`),
+    type: element.getAttribute("data-tag-type"),
+    slug: element.getAttribute("data-tag"),
   });
   const buttons = Array.from(
-    container.querySelectorAll(`.${prefix}-tag`),
+    container.querySelectorAll(".catalog-tag"),
     readTag,
   );
   const items = Array.from(
-    document.querySelectorAll(`.${prefix}-item.tagged`),
+    document.querySelectorAll(".catalog-item.tagged"),
     (element) => ({
       element,
-      tags: Array.from(element.querySelectorAll(`.${prefix}-tag`), readTag),
+      tags: Array.from(element.querySelectorAll(".catalog-tag"), readTag),
     }),
   );
-  const empty = document.querySelector(`.${prefix}-empty`);
-  const emptyListing = document.querySelector(`.${prefix}-empty-listing`);
+  const empty = document.querySelector(".catalog-empty");
+  const emptyListing = document.querySelector(".catalog-empty-listing");
 
   const fixedTags = createTags(
     buttons.filter(({ element }) => element.disabled),
@@ -103,7 +103,7 @@ export function setupTagFilter(prefix, { onRender } = {}) {
 
   container.classList.remove("noscript");
   document
-    .querySelectorAll(`.${prefix}-noscript`)
+    .querySelectorAll(".catalog-noscript")
     .forEach((element) => element.remove());
 }
 
