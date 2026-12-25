@@ -11,10 +11,15 @@
   font-size: var(--font-size-sm);
 }
 
-.catalog-item.club,
-.catalog-item.form {
+.catalog-box {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
   background-color: var(--color-white);
   border-color: var(--color-border);
+
+  @media (width >= 576px) {
+    padding: var(--space-xl) var(--space-lg);
+  }
 }
 
 .jobs-club {
@@ -24,13 +29,8 @@
   border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
-.catalog-item.club .jobs-club {
-  padding: var(--space-lg) var(--space-md);
-  border-radius: var(--radius-md);
-
-  @media (width >= 576px) {
-    padding: var(--space-xl) var(--space-lg);
-  }
+.catalog-box .jobs-club {
+  padding: 0;
 }
 
 .jobs-club-heading {
