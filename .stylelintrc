@@ -3,7 +3,10 @@
   "rules": {
     "import-notation": "string",
     "no-descending-specificity": null,
-    "max-nesting-depth": 1,
+    "max-nesting-depth": [
+      1,
+      { "message": "Write flat selectors, only media queries can be nested" }
+    ],
     "selector-nested-pattern": [
       "(?!)",
       { "message": "Write flat selectors, only media queries can be nested" }
