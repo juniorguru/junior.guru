@@ -2,6 +2,7 @@ import re
 from datetime import date
 from enum import StrEnum, auto
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
@@ -49,16 +50,21 @@ def test_jobs_inline_links_to_jobs_url(call: str, expected: str):
     assert re.findall(r'href="([^"]*)"', html) == [expected, expected]
 
 
-def render_macro(name: str, call: str) -> str:
+def render_macro(name: str, call: str, **context: Any) -> str:
+    """
+    Renders given macro call as if it was on the /club/ page, unless the context
+    says otherwise
+    """
     template = create_template_env().from_string(
         "{% from 'macros.html' import " + name + " with context %}{{ " + call + " }}"
     )
-    return template.render(
-        page=SimpleNamespace(url="club/"),
-        pages=[SimpleNamespace(src_path="club.md", url="club/")],
-        base_url="..",
-        today=date(2026, 12, 25),
-    )
+    defaults = {
+        "page": SimpleNamespace(url="club/"),
+        "pages": [SimpleNamespace(src_path="club.md", url="club/")],
+        "base_url": "..",
+        "today": date(2026, 12, 25),
+    }
+    return template.render(defaults | context)
 
 
 @pytest.mark.parametrize(
@@ -116,16 +122,7 @@ def test_club_testimonials_are_a_box_unless_with_people(call: str, expected: str
     ],
 )
 def test_club_teaser_is_a_box_unless_said_otherwise(call: str, expected: str):
-    template = create_template_env().from_string(
-        "{% from 'macros.html' import club_teaser with context %}{{ " + call + " }}"
-    )
-    html = template.render(
-        members=[],
-        members_total_count=0,
-        page=SimpleNamespace(url="jobs/"),
-        pages=[SimpleNamespace(src_path="club.md", url="club/")],
-        base_url="..",
-    )
+    html = render_macro("club_teaser", call, members=[], members_total_count=0)
 
     assert re.search(r'<div class="([^"]*)"', html).group(1) == expected
 
@@ -153,10 +150,6 @@ def test_catalog_title_link(call: str, expected: str):
 
 
 def test_catalog_filters_form_links_to_the_filter_browse_all_page():
-    template = create_template_env().from_string(
-        "{% from 'macros.html' import catalog_filters_form with context %}"
-        "{{ catalog_filters_form(filters) }}"
-    )
     browsable = Filter(
         type=KindType.COLOR,
         heading="Barva",
@@ -164,7 +157,9 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
         tags=[],
         browse_all=BrowseAllLink(text="Všechny barvy", doc_path="colors.jinja"),
     )
-    html = template.render(
+    html = render_macro(
+        "catalog_filters_form",
+        "catalog_filters_form(filters)",
         filters={"color": browsable},
         page=SimpleNamespace(url="colors/red/"),
         pages=[SimpleNamespace(src_path="colors.jinja", url="colors/")],
@@ -186,8 +181,6 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
 )
 def test_catalog_filter_tag_is_pressed_for_good_if_fixed(is_fixed: bool, expected: str):
     tag = FilterTag(slug="red", type=KindType.COLOR, is_fixed=is_fixed)
-    template = create_template_env().from_string(
-        "{% from 'macros.html' import catalog_filter_tag %}{{ catalog_filter_tag(tag) }}"
-    )
+    html = render_macro("catalog_filter_tag", "catalog_filter_tag(tag)", tag=tag)
 
-    assert expected in " ".join(template.render(tag=tag).split())
+    assert expected in " ".join(html.split())
