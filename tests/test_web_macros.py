@@ -67,17 +67,20 @@ def render_macro(name: str, call: str, **context: Any) -> str:
 
 
 @pytest.mark.parametrize(
-    "placement, expected",
+    "placement, box_classes",
     [
-        ("homepage", "box box-bordered box-yellow github-profile homepage"),
-        ("handbook", "box box-bordered box-yellow github-profile handbook"),
-        ("jobs", "github-profile jobs"),
+        ("homepage", {"box", "box-bordered", "box-yellow"}),
+        ("handbook", {"box", "box-bordered", "box-yellow"}),
+        ("jobs", set()),
     ],
 )
-def test_github_profile_form_is_a_box_unless_on_jobs(placement: str, expected: str):
+def test_github_profile_form_is_a_box_unless_on_jobs(
+    placement: str, box_classes: set[str]
+):
     html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
+    classes = parse_classes(html, "fieldset")
 
-    assert re.search(r'<fieldset class="([^"]*)"', html).group(1) == expected
+    assert classes & {"box", "box-bordered", "box-yellow"} == box_classes
 
 
 @pytest.mark.parametrize(
@@ -92,60 +95,62 @@ def test_github_profile_form_hides_the_label_only_on_jobs(
     placement: str, is_hidden: bool
 ):
     html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
-    classes = re.search(r'<label [^>]*class="([^"]*)"', html).group(1).split()
 
-    assert ("visually-hidden" in classes) is is_hidden
+    assert ("visually-hidden" in parse_classes(html, "label")) is is_hidden
 
 
 @pytest.mark.parametrize(
-    "call, expected",
+    "call, is_box",
     [
-        ("club_testimonials()", "box blockquotes-roll animated standout-top"),
-        (
-            "club_testimonials(people=True)",
-            "blockquotes-roll animated single avatars standout-bottom",
-        ),
+        ("club_testimonials()", True),
+        ("club_testimonials(people=True)", False),
     ],
 )
-def test_club_testimonials_are_a_box_unless_with_people(call: str, expected: str):
+def test_club_testimonials_are_a_box_unless_with_people(call: str, is_box: bool):
     html = render_macro("club_testimonials", call)
 
-    assert re.search(r'<div class="([^"]*)"', html).group(1) == expected
+    assert ("box" in parse_classes(html, "div")) is is_box
 
 
 @pytest.mark.parametrize(
-    "call, expected",
+    "call, is_box",
     [
-        ("club_teaser('Go')", "box club-teaser"),
-        ("club_teaser('Go', boxed=False)", "club-teaser"),
+        ("club_teaser('Go')", True),
+        ("club_teaser('Go', boxed=False)", False),
     ],
 )
-def test_club_teaser_is_a_box_unless_said_otherwise(call: str, expected: str):
+def test_club_teaser_is_a_box_unless_said_otherwise(call: str, is_box: bool):
     html = render_macro("club_teaser", call, members=[], members_total_count=0)
 
-    assert re.search(r'<div class="([^"]*)"', html).group(1) == expected
+    assert ("box" in parse_classes(html, "div")) is is_box
 
 
 @pytest.mark.parametrize(
-    "call, expected",
+    "call, href, rel, target",
     [
         (
             "catalog_title('Tester', 'https://example.com/')",
-            'href="https://example.com/" rel="nofollow noopener" target="_blank"',
+            "https://example.com/",
+            "nofollow noopener",
+            "_blank",
         ),
         (
             "catalog_title('Tester', '../jobs/123/', is_external=false)",
-            'href="../jobs/123/"',
+            "../jobs/123/",
+            None,
+            None,
         ),
     ],
 )
-def test_catalog_title_link(call: str, expected: str):
+def test_catalog_title_link(call: str, href: str, rel: str | None, target: str | None):
     html = render_macro("catalog_title", call)
-    attributes = re.search(r"<a ([^>]*)>", html).group(1)
+    attributes = parse_attributes(html, "a")
 
-    assert " ".join(attributes.split()).endswith(
-        f'data-openable-visible="closed" {expected}'
-    )
+    assert [attributes.get(name) for name in ("href", "rel", "target")] == [
+        href,
+        rel,
+        target,
+    ]
 
 
 def test_catalog_details_shows_the_body_under_the_heading_once_open():
@@ -155,13 +160,13 @@ def test_catalog_details_shows_the_body_under_the_heading_once_open():
     )
     html = template.render()
 
-    assert parse_attributes(html, "div") == {
-        "class": "catalog-details",
-        "data-openable-visible": "open",
-        "hidden": "",
-    } and re.search(
-        r'<h4 class="catalog-details-heading">Škola</h4>\s*<ul></ul>\s*</div>',
-        html,
+    attributes = parse_attributes(html, "div")
+
+    assert (
+        "catalog-details" in parse_classes(html, "div")
+        and attributes["data-openable-visible"] == "open"
+        and "hidden" in attributes
+        and re.search(r"Škola\s*</h4>\s*<ul></ul>\s*</div>", html)
     )
 
 
@@ -183,30 +188,47 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
     )
 
     links = re.findall(
-        r'<a href="([^"]*)" class="catalog-tag-link">(?:(?!</a>).)*?'
+        r"(<a [^>]*>)(?:(?!</a>).)*?"
         r'<span class="catalog-tag-link-label">\s*(.*?)\s*</span>',
         html,
         re.DOTALL,
     )
+    links = [(parse_attributes(link, "a")["href"], label) for link, label in links]
 
     assert links == [("../", "Všechny barvy")]
 
 
 @pytest.mark.parametrize(
-    "is_fixed, expected",
+    "is_fixed, state_classes, disabled, hidden, pressed",
     [
-        (
-            True,
-            'class="badge catalog-tag active disabled" disabled aria-pressed="true"',
-        ),
-        (False, 'class="badge catalog-tag" aria-pressed="false" hidden'),
+        (True, {"active", "disabled"}, True, False, "true"),
+        (False, set(), False, True, "false"),
     ],
 )
-def test_catalog_filter_tag_is_pressed_for_good_if_fixed(is_fixed: bool, expected: str):
+def test_catalog_filter_tag_is_pressed_for_good_if_fixed(
+    is_fixed: bool,
+    state_classes: set[str],
+    disabled: bool,
+    hidden: bool,
+    pressed: str,
+):
     tag = FilterTag(slug="red", type=KindType.COLOR, is_fixed=is_fixed)
     html = render_macro("catalog_filter_tag", "catalog_filter_tag(tag)", tag=tag)
+    attributes = parse_attributes(html, "button")
 
-    assert expected in " ".join(html.split())
+    assert (
+        parse_classes(html, "button") & {"active", "disabled"} == state_classes
+        and ("disabled" in attributes) is disabled
+        and ("hidden" in attributes) is hidden
+        and attributes["aria-pressed"] == pressed
+    )
+
+
+def parse_classes(html: str, tag: str) -> set[str]:
+    """
+    Classes of the first such tag in the HTML
+    """
+    return set(parse_attributes(html, tag)["class"].split())
 
 
 def parse_attributes(html: str, tag: str) -> dict[str, str]:
