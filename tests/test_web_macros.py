@@ -230,6 +230,23 @@ def test_catalog_filter_tag_is_pressed_for_good_if_fixed(
     )
 
 
+def test_jobs_club_box_keeps_short_words_on_the_same_line():
+    html = render_macro(
+        "jobs_club_box",
+        "jobs_club_box()",
+        jobs_club_position=4,
+        members=[],
+        members_total_count=0,
+    )
+    text = " ".join(
+        re.findall(r'<p class="jobs-club-\w+">(.*?)</p>', html, re.DOTALL)
+        + re.findall(r"Nakoukni\s+do\s+klubu", html)
+    )
+
+    # a plain space after a word of one or two letters lets the line break there
+    assert text and not re.findall(r"\b\w{1,2}[ \n]", text)
+
+
 def parse_classes(html: str, tag: str) -> set[str]:
     """
     Classes of the first such tag in the HTML
