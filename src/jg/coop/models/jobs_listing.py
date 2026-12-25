@@ -6,6 +6,7 @@ from peewee import CharField, IntegerField
 from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
 from jg.coop.models.base import BaseModel, JSONField
+from jg.coop.models.filter import Filter, FilterTag
 from jg.coop.models.job import ListedJob, Tag, TagType
 
 
@@ -94,24 +95,6 @@ class JobsNavGroup(PydanticBaseModel):
     links: list[JobsNavLink]
 
 
-class JobsFilterTag(Tag):
-    is_fixed: bool = False
-
-
-class JobsFilter(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    type: TagType
-    heading: str
-    icon: str
-    tags: list[JobsFilterTag]
-    browse_all_text: str | None = None
-
-    @property
-    def selectable_slugs(self) -> list[str]:
-        return [tag.slug for tag in self.tags if not tag.is_fixed]
-
-
 def get_listing_doc_path(slug: str) -> str:
     """
     Path to the source document of a jobs listing page, as used by docs_url
@@ -164,7 +147,7 @@ def get_jobs_filters(
     tags_by_type: dict[str, Sequence[Tag]],
     location_tags: Sequence[Tag],
     listing: Listing | None = None,
-) -> dict[str, JobsFilter]:
+) -> dict[str, Filter]:
     """
     Decides which tags to offer in each jobs filter, keyed by tag type
 
@@ -179,8 +162,8 @@ def get_jobs_filters(
         if is_listing_type:
             filter_tags = get_listing_filter_tags(listing, tags)
         else:
-            filter_tags = [JobsFilterTag(slug=tag.slug, type=type) for tag in tags]
-        filters[str(type)] = JobsFilter(
+            filter_tags = [FilterTag(slug=tag.slug, type=type) for tag in tags]
+        filters[str(type)] = Filter(
             type=type,
             heading=heading,
             icon=icon,
@@ -190,15 +173,15 @@ def get_jobs_filters(
     return filters
 
 
-def get_listing_filter_tags(
-    listing: Listing, tags: Iterable[Tag]
-) -> list[JobsFilterTag]:
+def get_listing_filter_tags(listing: Listing, tags: Iterable[Tag]) -> list[FilterTag]:
     if len(listing.tag_slugs) == 1:
         return [
-            JobsFilterTag(slug=listing.tag_slugs[0], type=listing.type, is_fixed=True)
+            FilterTag(
+                slug=listing.tag_slugs[0], type=TagType(listing.type), is_fixed=True
+            )
         ]
     return [
-        JobsFilterTag(slug=tag.slug, type=listing.type)
+        FilterTag(slug=tag.slug, type=TagType(listing.type))
         for tag in tags
         if tag.slug in listing.tag_slugs
     ]

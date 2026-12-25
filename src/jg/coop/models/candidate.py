@@ -23,21 +23,23 @@ from jg.coop.lib.location import REGIONS, FuzzyLocation, Location, repr_location
 from jg.coop.lib.text import get_tag_slug, remove_emoji
 from jg.coop.models.base import BaseModel, JSONField, check_enum
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
+from jg.coop.models.filter import Filter, FilterTag
 
 
 ANYWHERE_TAG_SLUG = "kdekoliv"
-
-FILTERS = [
-    ("location", "Místo", "geo-alt"),
-    ("skill", "Zaměření", "tools"),
-    ("language", "Jazyky", "chat-dots"),
-]
 
 
 class TagType(StrEnum):
     LOCATION = auto()
     SKILL = auto()
     LANGUAGE = auto()
+
+
+FILTERS = [
+    (TagType.LOCATION, "Místo", "geo-alt"),
+    (TagType.SKILL, "Zaměření", "tools"),
+    (TagType.LANGUAGE, "Jazyky", "chat-dots"),
+]
 
 
 class CandidateStatsName(StrEnum):
@@ -66,23 +68,6 @@ class Badge(PydanticBaseModel):
     label: str
     help_text: str
     promo: bool = False
-
-
-class CandidatesFilterTag(Tag):
-    is_fixed: bool = False
-
-
-class CandidatesFilter(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    heading: str
-    icon: str
-    tags: list[CandidatesFilterTag]
-    browse_all_text: str | None = None
-
-    @property
-    def selectable_slugs(self) -> list[str]:
-        return [tag.slug for tag in self.tags if not tag.is_fixed]
 
 
 class Candidate(BaseModel):
@@ -484,7 +469,7 @@ class CandidateStats(BaseModel):
 
 def get_candidates_filters(
     tags_by_type: dict[str, list[Tag]], region_tags: list[Tag]
-) -> dict[str, CandidatesFilter]:
+) -> dict[str, Filter]:
     """
     Decides which tags to offer in each candidates filter, keyed by tag type
 
@@ -492,11 +477,12 @@ def get_candidates_filters(
     """
     tags_by_type = tags_by_type | {"location": region_tags}
     return {
-        type: CandidatesFilter(
+        str(type): Filter(
+            type=type,
             heading=heading,
             icon=icon,
             tags=[
-                CandidatesFilterTag(slug=tag.slug, type=tag.type)
+                FilterTag(slug=tag.slug, type=tag.type)
                 for tag in tags_by_type.get(type, [])
             ],
         )
