@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from types import SimpleNamespace
 
 import pytest
@@ -39,3 +40,29 @@ def test_jobs_inline_links_to_jobs_url(call: str, expected: str):
 
     # One link for the job, one for the button in the footer
     assert re.findall(r'href="([^"]*)"', html) == [expected, expected]
+
+
+def render_macro(name: str, call: str) -> str:
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import " + name + " with context %}{{ " + call + " }}"
+    )
+    return template.render(
+        page=SimpleNamespace(url="club/"),
+        pages=[SimpleNamespace(src_path="club.md", url="club/")],
+        base_url="..",
+        today=date(2026, 12, 25),
+    )
+
+
+@pytest.mark.parametrize(
+    "placement, expected",
+    [
+        ("homepage", "box box-bordered box-yellow github-profile homepage"),
+        ("handbook", "box box-bordered box-yellow github-profile handbook"),
+        ("jobs", "github-profile jobs"),
+    ],
+)
+def test_github_profile_form_is_a_box_unless_on_jobs(placement: str, expected: str):
+    html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
+
+    assert re.search(r'<fieldset class="([^"]*)"', html).group(1) == expected

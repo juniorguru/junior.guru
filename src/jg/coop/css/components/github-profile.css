@@ -83,8 +83,6 @@
   padding: var(--space-lg) var(--space-md);
   border-radius: var(--radius-md);
   text-align: center;
-  background: none;
-  border: 0;
 
   @media (width >= 576px) {
     padding: var(--space-xl) var(--space-lg);
