@@ -73,15 +73,9 @@ template: main.html
           </p>
           <p class="candidates-badges">
             {% for badge in candidate.badges %}
-              {% set badge_tag = "button" if badge.help_text else "span" %}
-              <{{ badge_tag }}
-                class="badge candidates-badge {{ badge.color|lower }}"
-                {% if badge.help_text %}
-                  title="{{ badge.help_text }}"
-                {% endif -%}
-              >
+              <button class="badge candidates-badge" title="{{ badge.help_text }}">
                 {{- badge.icon|icon }} {{ badge.label -}}
-              </{{ badge_tag }}>
+              </button>
             {% endfor %}
           </p>
           <p class="catalog-tags">

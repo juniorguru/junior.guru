@@ -18,21 +18,19 @@
   line-height: 2;
 }
 
-.candidates-badge {
+/* The element is needed, so that the cursor wins over the one of all buttons */
+button.candidates-badge {
+  position: relative;
+  z-index: 2; /* above the stretched title link */
   font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--color-dark);
+  cursor: help;
   user-select: none;
   background-color: transparent;
   border-color: var(--color-dark);
   border-style: solid;
   border-width: 1px 2px 2px 1px;
-}
-
-button.candidates-badge {
-  position: relative;
-  z-index: 2; /* above the stretched title link */
-  cursor: help;
 }
 
 .candidates-project {
