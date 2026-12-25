@@ -3,7 +3,10 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { placeBoxes } from "../../src/jg/coop/js/jobs";
 
 const ids = () =>
-  Array.from(document.querySelectorAll(".catalog-item"), (element) => element.id);
+  Array.from(
+    document.querySelectorAll(".catalog-item"),
+    (element) => element.id,
+  );
 
 const regularJob = (id, hidden = false) =>
   `<li class="catalog-item tagged" id="${id}"${hidden ? " hidden" : ""}></li>`;

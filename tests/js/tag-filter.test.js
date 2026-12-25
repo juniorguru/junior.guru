@@ -265,9 +265,7 @@ describe("tag-filter.js", () => {
         isHidden("#brno-java"),
         isHidden("#praha-python"),
         isHidden(".catalog-empty"),
-        select("#brno-java [data-tag='brno']").classList.contains(
-          "matching",
-        ),
+        select("#brno-java [data-tag='brno']").classList.contains("matching"),
       ]).toEqual([false, true, true, true]);
     });
 

@@ -23,11 +23,6 @@ export function setupTagFilter({ onRender } = {}) {
   const container = document.querySelector(".catalog-filters");
   if (!container) return;
 
-  const readTag = (element) => ({
-    element,
-    type: element.getAttribute("data-tag-type"),
-    slug: element.getAttribute("data-tag"),
-  });
   const buttons = Array.from(
     container.querySelectorAll(".catalog-tag"),
     readTag,
@@ -105,6 +100,14 @@ export function setupTagFilter({ onRender } = {}) {
   document
     .querySelectorAll(".catalog-noscript")
     .forEach((element) => element.remove());
+}
+
+function readTag(element) {
+  return {
+    element,
+    type: element.getAttribute("data-tag-type"),
+    slug: element.getAttribute("data-tag"),
+  };
 }
 
 /**
