@@ -41,16 +41,16 @@
 .card-header {
   margin-bottom: 0;
   border-bottom: 1px solid;
+}
 
-  &:first-child {
-    border-radius: var(--card-inner-radius) var(--card-inner-radius) 0 0;
-  }
+.card-header:first-child {
+  border-radius: var(--card-inner-radius) var(--card-inner-radius) 0 0;
 }
 
 .card-footer {
   border-top: 1px solid;
+}
 
-  &:last-child {
-    border-radius: 0 0 var(--card-inner-radius) var(--card-inner-radius);
-  }
+.card-footer:last-child {
+  border-radius: 0 0 var(--card-inner-radius) var(--card-inner-radius);
 }

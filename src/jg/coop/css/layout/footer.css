@@ -11,11 +11,9 @@
   background-color: var(--color-yellow);
 }
 
-.footer-dark-bg,
-.footer-yellow-bg {
-  a {
-    color: inherit;
-  }
+.footer-dark-bg a,
+.footer-yellow-bg a {
+  color: inherit;
 }
 
 .footer-section {

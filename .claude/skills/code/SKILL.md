@@ -20,7 +20,13 @@ description: Implement or modify Python, JavaScript, CSS, templates, CLI, HTTP, 
 - Do not place imports inside functions or methods. Keep them at module level.
 - When a comment at the start of a function documents the whole function, write it as a docstring, not a leading `#` comment block. Keep `#` comments for individual steps inside the function.
 - CSS is plain, no preprocessor or framework. Use the variables from `src/jg/coop/css/base/variables.css` for colors, spacing, font sizes, and radii.
-- Shared components (`btn`, `card`, `badge`, `container-*`, `form-*`, `nav`…) live in `src/jg/coop/css/base/`. Put their classes in the template next to the element's own class: `class="btn btn-primary comments-button"`.
+- CSS files in `src/jg/coop/css/` are split to folders, `index.css` imports them in this order:
+  - `base/`: shared classes (`btn`, `card`, `badge`, `box`, `card-grid`, `container-*`, `form-*`, `nav`…). Put their classes in the template next to the element's own class: `class="btn btn-primary comments-button"`.
+  - `components/`: parts of content which appear on multiple pages.
+  - `pages/`: styles of particular pages.
+  - `layout/`: the frame around the content, such as navigation or footer.
+- Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). If a rule needs to win over another, make it more specific, don't move the import.
+- Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested.
 - CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`.
 
 ## Pure core, I/O shell

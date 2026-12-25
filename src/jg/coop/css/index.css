@@ -23,82 +23,82 @@
 @import "lite-youtube-embed/src/lite-yt-embed.css";
 
 /*
-  SHARED CONTENT COMPONENTS
+  COMPONENTS
 */
-@import "./content/breathe.css";
-@import "./content/document.css";
-@import "./content/pulse.css";
+@import "./components/article.css";
+@import "./components/audio.css";
+@import "./components/blockquote.css";
+@import "./components/brand-btn.css";
+@import "./components/breadcrumb.css";
+@import "./components/breakout.css";
+@import "./components/breathe.css";
+@import "./components/c2a.css";
+@import "./components/card-badge.css";
+@import "./components/catalog.css";
+@import "./components/charts.css";
+@import "./components/club-section.css";
+@import "./components/club-teaser.css";
+@import "./components/discord-dialog.css";
+@import "./components/document.css";
+@import "./components/document-toc.css";
+@import "./components/explainer-cards.css";
+@import "./components/external-stories.css";
+@import "./components/figure.css";
+@import "./components/github-profile.css";
+@import "./components/guarantor.css";
+@import "./components/icon-links.css";
+@import "./components/illustration.css";
+@import "./components/interests.css";
+@import "./components/jobs-inline.css";
+@import "./components/juniors.css";
+@import "./components/link-cards.css";
+@import "./components/logos.css";
+@import "./components/love.css";
+@import "./components/masthead.css";
+@import "./components/media-cards.css";
+@import "./components/members.css";
+@import "./components/newsletter.css";
+@import "./components/note.css";
+@import "./components/note-explainer.css";
+@import "./components/numbers.css";
+@import "./components/pagination.css";
+@import "./components/pulse.css";
+@import "./components/see-also.css";
+@import "./components/sponsors.css";
+@import "./components/table.css";
+@import "./components/team.css";
+@import "./components/tooltip.css";
+@import "./components/topics.css";
 
 /*
-  CONTENT COMPONENTS
+  PAGES
 */
-@import "./content/article.css";
-@import "./content/audio.css";
-@import "./content/blockquote.css";
-@import "./content/brand-btn.css";
-@import "./content/breadcrumb.css";
-@import "./content/breakout.css";
-@import "./content/c2a.css";
-@import "./content/catalog.css";
-@import "./content/candidates.css";
-@import "./content/card-badge.css";
-@import "./content/charts.css";
-@import "./content/club-section.css";
-@import "./content/club-teaser.css";
-@import "./content/comparison.css";
-@import "./content/explainer-cards.css";
-@import "./content/details.css";
-@import "./content/diaries.css";
-@import "./content/discord-dialog.css";
-@import "./content/document-toc.css";
-@import "./content/external-stories.css";
-@import "./content/figure.css";
-@import "./content/github-profile.css";
-@import "./content/guarantor.css";
-@import "./content/icon-links.css";
-@import "./content/illustration.css";
-@import "./content/interests.css";
-@import "./content/job.css";
-@import "./content/jobs-inline.css";
-@import "./content/jobs.css";
-@import "./content/juniors.css";
-@import "./content/link-cards.css";
-@import "./content/logos.css";
-@import "./content/love.css";
-@import "./content/masthead.css";
-@import "./content/media-cards.css";
-@import "./content/members.css";
-@import "./content/news-page.css";
-@import "./content/newsletter-issue.css";
-@import "./content/newsletter.css";
-@import "./content/numbers.css";
-@import "./content/note-explainer.css";
-@import "./content/note.css";
-@import "./content/offer-cards.css";
-@import "./content/pagination.css";
-@import "./content/pricing.css";
-@import "./content/see-also.css";
-@import "./content/sponsors.css";
-@import "./content/stage-cards.css";
-@import "./content/student-pass.css";
-@import "./content/table.css";
-@import "./content/team.css";
-@import "./content/tooltip.css";
-@import "./content/topics.css";
-@import "./content/wisdom.css";
+@import "./pages/candidates.css";
+@import "./pages/comparison.css";
+@import "./pages/details.css";
+@import "./pages/diaries.css";
+@import "./pages/job.css";
+@import "./pages/jobs.css";
+@import "./pages/news-page.css";
+@import "./pages/newsletter-issue.css";
+@import "./pages/offer-cards.css";
+@import "./pages/pricing.css";
+@import "./pages/stage-cards.css";
+@import "./pages/student-pass.css";
+@import "./pages/wisdom.css";
 
 /*
   LAYOUT
 */
 @import "./layout/announcement.css";
 @import "./layout/comments.css";
-@import "./layout/related.css";
 @import "./layout/footer.css";
 @import "./layout/logobar.css";
 @import "./layout/main-sections.css";
 @import "./layout/main-sidebar.css";
 @import "./layout/main-simple.css";
 @import "./layout/mainnav.css";
+@import "./layout/related.css";
 @import "./layout/subnav.css";
 
 /*

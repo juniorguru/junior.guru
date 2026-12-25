@@ -5,6 +5,7 @@
   max-width: 60ch;
   margin: 0 auto var(--space-md);
   overflow: hidden;
+
   --card-bg: var(--color-blue-light);
   --card-border-color: var(--color-blue-light);
 }

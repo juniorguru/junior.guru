@@ -1,5 +1,6 @@
 .offer-card {
   overflow: hidden;
+
   --card-bg: var(--color-blue-white);
   --card-border-color: var(--color-blue-light);
 }

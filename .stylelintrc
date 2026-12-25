@@ -2,6 +2,7 @@
   "extends": "stylelint-config-standard",
   "rules": {
     "import-notation": "string",
-    "no-descending-specificity": null
+    "no-descending-specificity": null,
+    "max-nesting-depth": [0, { "ignoreAtRules": ["media"] }]
   }
 }

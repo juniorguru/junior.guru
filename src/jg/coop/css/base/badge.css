@@ -9,8 +9,8 @@
   white-space: nowrap;
   vertical-align: baseline;
   border-radius: var(--radius-md);
+}
 
-  &:empty {
-    display: none;
-  }
+.badge:empty {
+  display: none;
 }

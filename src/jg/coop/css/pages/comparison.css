@@ -1,0 +1,91 @@
+.comparison {
+  margin-bottom: var(--space-md);
+}
+
+.comparison table,
+.comparison td,
+.comparison th {
+  border: none;
+}
+
+.comparison table {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.comparison th,
+.comparison td {
+  text-align: center;
+  vertical-align: top;
+}
+
+.comparison td {
+  padding: 0.5rem;
+  font-size: var(--font-size-sm);
+}
+
+.comparison th {
+  padding: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.comparison tr:last-child td {
+  padding-bottom: var(--space-md);
+}
+
+.comparison th:nth-child(1),
+.comparison td:nth-child(1) {
+  padding-left: 0;
+}
+
+.comparison th:nth-child(3),
+.comparison td:nth-child(3) {
+  padding-right: 0;
+}
+
+.comparison th:nth-child(2),
+.comparison td:nth-child(2) {
+  background: var(--color-yellow);
+}
+
+.comparison th:nth-child(2) {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.comparison tr:last-child td:nth-child(2) {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.comparison i {
+  display: block;
+}
+
+@media (width >= 576px) {
+  .comparison td {
+    padding-right: var(--space-md);
+    padding-left: var(--space-md);
+  }
+
+  .comparison th {
+    padding: var(--space-md);
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (width >= 768px) {
+  .comparison table {
+    width: auto;
+  }
+
+  .comparison th,
+  .comparison td {
+    min-width: 15rem;
+  }
+
+  .comparison th {
+    font-size: 1.75rem;
+  }
+}

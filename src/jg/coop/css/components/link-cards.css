@@ -12,25 +12,26 @@
   @media (width >= 768px) {
     grid-template-columns: repeat(3, 1fr);
   }
+}
 
-  &.wide {
-    @media (width >= 768px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  &.avatars {
+.link-cards.wide {
+  @media (width >= 768px) {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-    @media (width >= 768px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
+.link-cards.avatars {
+  grid-template-columns: repeat(2, 1fr);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .link-card {
   width: 100%;
   overflow: hidden;
+
   --card-bg: var(--color-blue-light);
   --card-border-color: var(--color-blue-light);
 }
