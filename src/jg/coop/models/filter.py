@@ -14,6 +14,15 @@ class FilterTag(Tag):
     is_fixed: bool = False
 
 
+class BrowseAllLink(PydanticBaseModel):
+    """Link to a page where all tags of a filter can be browsed"""
+
+    model_config = ConfigDict(frozen=True)
+
+    text: str
+    doc_path: str
+
+
 class Filter(PydanticBaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -21,8 +30,7 @@ class Filter(PydanticBaseModel):
     heading: str
     icon: str
     tags: list[FilterTag]
-    browse_all_text: str | None = None
-    browse_all_doc_path: str | None = None
+    browse_all: BrowseAllLink | None = None
 
     @property
     def selectable_slugs(self) -> list[str]:

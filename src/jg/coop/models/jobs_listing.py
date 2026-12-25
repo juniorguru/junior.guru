@@ -6,7 +6,7 @@ from peewee import CharField, IntegerField
 from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
 from jg.coop.models.base import BaseModel, JSONField
-from jg.coop.models.filter import Filter, FilterTag, get_filters
+from jg.coop.models.filter import BrowseAllLink, Filter, FilterTag, get_filters
 from jg.coop.models.job import ListedJob, Tag, TagType
 
 
@@ -167,8 +167,9 @@ def get_jobs_filters(
         filters[listing.type] = filter.model_copy(
             update={
                 "tags": get_listing_filter_tags(listing, filter.tags),
-                "browse_all_text": BROWSE_ALL_TEXTS[filter.type],
-                "browse_all_doc_path": JOBS_DOC_PATH,
+                "browse_all": BrowseAllLink(
+                    text=BROWSE_ALL_TEXTS[filter.type], doc_path=JOBS_DOC_PATH
+                ),
             }
         )
     return filters

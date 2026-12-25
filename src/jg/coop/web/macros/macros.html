@@ -644,11 +644,11 @@
       {% for tag in filter.tags %}
         {{ catalog_filter_tag(tag) }}
       {% endfor %}
-      {% if filter.browse_all_text %}
-        <a href="{{ pages|docs_url(filter.browse_all_doc_path)|url }}" class="catalog-tag-link">
+      {% if filter.browse_all %}
+        <a href="{{ pages|docs_url(filter.browse_all.doc_path)|url }}" class="catalog-tag-link">
           {{ 'sliders'|icon }}
           <span class="catalog-tag-link-label">
-            {{ filter.browse_all_text }}
+            {{ filter.browse_all.text }}
           </span>
         </a>
       {% endif %}

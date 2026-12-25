@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from jg.coop.models.filter import Filter, FilterTag
+from jg.coop.models.filter import BrowseAllLink, Filter, FilterTag
 
 from testing_utils import create_template_env
 
@@ -162,8 +162,7 @@ def test_catalog_filters_form_links_to_the_filter_browse_all_page():
         heading="Barva",
         icon="palette",
         tags=[],
-        browse_all_text="Všechny barvy",
-        browse_all_doc_path="colors.jinja",
+        browse_all=BrowseAllLink(text="Všechny barvy", doc_path="colors.jinja"),
     )
     html = template.render(
         filters={"color": browsable},
