@@ -97,7 +97,6 @@
   background-position: 0 0.15rem;
 }
 
-.blockquote-container,
 .jobs-inline {
   margin-top: var(--space-lg);
   margin-bottom: var(--space-lg);
@@ -107,13 +106,4 @@
 .external-stories {
   margin-top: var(--space-lg);
   margin-bottom: 0.5rem;
-}
-
-[popover] {
-  padding: 0 0.5rem;
-  font-size: 0.875em;
-  color: var(--color-white);
-  background: var(--color-dark);
-  border: none;
-  border-radius: var(--radius-md);
 }

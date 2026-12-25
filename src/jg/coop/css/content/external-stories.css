@@ -29,14 +29,6 @@
   font-size: var(--font-size-lg);
 }
 
-.external-stories-title a:visited {
-  color: var(--color-link);
-}
-
-.external-stories-title a:visited:hover {
-  color: var(--color-link-hover);
-}
-
 .external-stories-details {
   color: var(--color-text-secondary);
   margin: 0;

@@ -14,16 +14,6 @@
   margin-bottom: 0;
 }
 
-.section-background.dark {
-  color: var(--color-white);
-  background: var(--color-dark);
-}
-
-.section-background.blue {
-  color: var(--color-white);
-  background: var(--color-blue);
-}
-
 .section-background.blue-light {
   background: var(--color-blue-light);
 }
@@ -34,8 +24,4 @@
 
 .section-background.yellow-light {
   background: var(--color-yellow-light);
-}
-
-.section-background.gray-white {
-  background: var(--color-gray-white);
 }

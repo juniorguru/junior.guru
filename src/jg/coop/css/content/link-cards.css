@@ -83,14 +83,6 @@
   font-size: var(--font-size-md);
 }
 
-.link-card-title a:visited {
-  color: var(--color-link);
-}
-
-.link-card-title a:visited:hover {
-  color: var(--color-link-hover);
-}
-
 .link-card-link {
   text-decoration: none;
 }

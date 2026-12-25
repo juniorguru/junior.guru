@@ -46,10 +46,6 @@
   border-color: var(--color-blue-light-border);
 }
 
-.offer-card.soldout {
-  opacity: 0.5;
-}
-
 .offer-card-footer {
   display: flex;
   flex-wrap: wrap;

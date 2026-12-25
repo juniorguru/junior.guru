@@ -13,10 +13,6 @@
   margin: 0;
 }
 
-.c2a.airy {
-  gap: var(--space-lg);
-}
-
 .c2a-button {
   width: fit-content;
 }

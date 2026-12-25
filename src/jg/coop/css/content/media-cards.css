@@ -135,14 +135,6 @@
   text-decoration: underline;
 }
 
-.media-card-title a:visited {
-  color: var(--color-link);
-}
-
-.media-card-title a:visited:hover {
-  color: var(--color-link-hover);
-}
-
 .media-card-body {
   padding-top: 0;
 }
