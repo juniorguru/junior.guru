@@ -1,15 +1,13 @@
 .note-explainer {
-  padding-left: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
 }
 
-.note-explainer.blue {
-  padding: var(--space-md);
-  background: var(--color-blue-light);
-  border-radius: var(--radius-md);
+/* a box keeps its padding on all sides */
+.note-explainer:not(.box) {
+  padding-left: 0;
 }
 
 .note-explainer-item {
