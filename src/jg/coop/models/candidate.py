@@ -23,7 +23,7 @@ from jg.coop.lib.location import REGIONS, FuzzyLocation, Location, repr_location
 from jg.coop.lib.text import get_tag_slug, remove_emoji
 from jg.coop.models.base import BaseModel, JSONField, check_enum
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
-from jg.coop.models.filter import Filter, FilterTag
+from jg.coop.models.filter import Filter, get_filters
 from jg.coop.models.tag import Tag as BaseTag, group_tags_by_type
 
 
@@ -461,19 +461,7 @@ def get_candidates_filters(
 
     Regions are always offered in full, other tags only if any candidate has them.
     """
-    tags_by_type = tags_by_type | {TagType.LOCATION: region_tags}
-    return {
-        str(type): Filter(
-            type=type,
-            heading=heading,
-            icon=icon,
-            tags=[
-                FilterTag(slug=tag.slug, type=tag.type)
-                for tag in tags_by_type.get(type, [])
-            ],
-        )
-        for type, heading, icon in FILTERS
-    }
+    return get_filters(FILTERS, tags_by_type | {TagType.LOCATION: region_tags})
 
 
 def calc_ptc(count: int | None, total_count: int | None) -> float | None:
