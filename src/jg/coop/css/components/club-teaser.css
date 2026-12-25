@@ -1,9 +1,10 @@
 .club-teaser {
-  padding: var(--space-lg) var(--space-md);
   margin: 0;
   text-align: center;
-  background: var(--color-blue-light);
-  border-radius: var(--radius-md);
+}
+
+.club-teaser.box {
+  padding: var(--space-lg) var(--space-md);
 }
 
 .club-teaser-button {

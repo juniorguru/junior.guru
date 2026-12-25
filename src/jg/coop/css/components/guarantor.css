@@ -1,9 +1,6 @@
 .guarantor {
   display: flex;
-  padding: var(--space-md);
   margin: 0 auto var(--space-md);
-  background: var(--color-yellow-light);
-  border: 1px solid var(--color-yellow);
   border-radius: var(--radius-sm);
 }
 

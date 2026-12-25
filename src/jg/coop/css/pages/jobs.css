@@ -44,11 +44,6 @@
   margin-bottom: var(--space-md);
 }
 
-.jobs-club .club-teaser {
-  padding: 0;
-  background: none;
-}
-
 .jobs-subscribe {
   position: fixed;
   right: 0;

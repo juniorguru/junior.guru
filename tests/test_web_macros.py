@@ -111,6 +111,28 @@ def test_club_testimonials_are_a_box_unless_with_people(call: str, expected: str
 @pytest.mark.parametrize(
     "call, expected",
     [
+        ("club_teaser('Go')", "box club-teaser"),
+        ("club_teaser('Go', boxed=False)", "club-teaser"),
+    ],
+)
+def test_club_teaser_is_a_box_unless_said_otherwise(call: str, expected: str):
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import club_teaser with context %}{{ " + call + " }}"
+    )
+    html = template.render(
+        members=[],
+        members_total_count=0,
+        page=SimpleNamespace(url="jobs/"),
+        pages=[SimpleNamespace(src_path="club.md", url="club/")],
+        base_url="..",
+    )
+
+    assert re.search(r'<div class="([^"]*)"', html).group(1) == expected
+
+
+@pytest.mark.parametrize(
+    "call, expected",
+    [
         (
             "catalog_title('Tester', 'https://example.com/')",
             'href="https://example.com/" rel="nofollow noopener" target="_blank"',

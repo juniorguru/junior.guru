@@ -473,7 +473,7 @@
 
 
 {% macro guarantor(name, avatar_path, url=none, standout=False) %}
-<div class="guarantor{% if standout %} standout{% endif %}" role="alert">
+<div class="box box-bordered box-yellow guarantor{% if standout %} standout{% endif %}" role="alert">
   {{ img('static/' + avatar_path, name, 100, 100, class='guarantor-image') }}
   <div class="guarantor-body">
     <h4 class="guarantor-title">
@@ -505,8 +505,8 @@
 {% endmacro %}
 
 
-{% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False) %}
-<div class="club-teaser">
+{% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False, boxed=True) %}
+<div class="{% if boxed %}box {% endif %}club-teaser">
   {% if url %}
   <a class="btn btn-lg btn-primary club-teaser-button" href="{{ url }}" rel="nofollow noopener" target="_blank"
     {%- if utm_source %} {{ discord_dialog_utm(utm_source, utm_content) }}{% endif %}>
@@ -829,6 +829,7 @@
       url=job.url,
       lazy=True,
       utm_source="jobs-manual",
+      boxed=False,
     ) }}
   </div>
 </li>
@@ -946,6 +947,7 @@
     {{ club_teaser(
       "Nakoukni do klubu",
       utm_source="jobs-box",
+      boxed=False,
     ) }}
   </div>
 </li>
