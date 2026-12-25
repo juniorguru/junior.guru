@@ -207,7 +207,11 @@ def test_get_jobs_filters_browse_all_link_for_listing_type():
     listing = create_listing(slug="python", tag_slugs=["python"])
     filters = get_jobs_filters(TAGS_BY_TYPE, LOCATION_TAGS, listing)
 
-    assert [type for type, f in filters.items() if f.browse_all] == ["technology"]
+    assert {type: f.browse_all for type, f in filters.items() if f.browse_all} == {
+        "technology": BrowseAllLink(
+            text="Procházej všechny technologie", doc_path="jobs.jinja"
+        )
+    }
 
 
 def create_job(name: str, is_highlighted: bool = False) -> SimpleNamespace:
@@ -281,12 +285,3 @@ def test_get_jobs_slots_highlighted_first():
         *["job:h1", "job:h2", "manual_job:m1"],
         *["job:r1", "job:r2", "form", "club"],
     ]
-
-
-def test_get_jobs_filters_browse_all_link_target():
-    listing = create_listing(slug="python", type=TagType.TECHNOLOGY)
-    filters = get_jobs_filters(TAGS_BY_TYPE, LOCATION_TAGS, listing)
-
-    assert filters["technology"].browse_all == BrowseAllLink(
-        text="Procházej všechny technologie", doc_path="jobs.jinja"
-    )
