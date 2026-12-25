@@ -29,10 +29,6 @@
   border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
-.catalog-box .jobs-club {
-  padding: 0;
-}
-
 .jobs-club-heading {
   font-size: var(--font-size-lg);
   margin-bottom: var(--space-sm);

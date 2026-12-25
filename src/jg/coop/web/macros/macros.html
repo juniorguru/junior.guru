@@ -938,18 +938,16 @@
 
 {% macro jobs_club_box() %}
 <li class="catalog-item catalog-box club" data-catalog-box-position="{{ jobs_club_position }}">
-  <div class="jobs-club">
-    <p class="jobs-club-heading">S hledáním práce ti pomůže komunita</p>
-    <p class="jobs-club-text">
-      V klubu na Discordu si junioři sdílí tipy na inzeráty, radí si s CV a pohovory
-      a mají se koho zeptat, když se zaseknou.
-    </p>
-    {{ club_teaser(
-      "Nakoukni do klubu",
-      utm_source="jobs-box",
-      boxed=False,
-    ) }}
-  </div>
+  <p class="jobs-club-heading">S hledáním práce ti pomůže komunita</p>
+  <p class="jobs-club-text">
+    V klubu na Discordu si junioři sdílí tipy na inzeráty, radí si s CV a pohovory
+    a mají se koho zeptat, když se zaseknou.
+  </p>
+  {{ club_teaser(
+    "Nakoukni do klubu",
+    utm_source="jobs-box",
+    boxed=False,
+  ) }}
 </li>
 {% endmacro %}
 
