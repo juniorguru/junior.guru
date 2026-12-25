@@ -11,17 +11,6 @@
   font-size: var(--font-size-sm);
 }
 
-.catalog-item.catalog-box {
-  padding: var(--space-lg) var(--space-md);
-  text-align: center;
-  background-color: var(--color-white);
-  border-color: var(--color-border);
-
-  @media (width >= 576px) {
-    padding: var(--space-xl) var(--space-lg);
-  }
-}
-
 .jobs-club {
   padding: var(--space-md);
   text-align: center;

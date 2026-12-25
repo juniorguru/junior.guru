@@ -108,6 +108,21 @@
   border-color: var(--color-blue);
 }
 
+.catalog-item.muted {
+  opacity: 0.5;
+}
+
+.catalog-item.catalog-box {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  background-color: var(--color-white);
+  border-color: var(--color-border);
+
+  @media (width >= 576px) {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
 .catalog-item-container {
   display: flex;
   align-items: flex-start;
