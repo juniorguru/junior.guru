@@ -40,8 +40,7 @@
   border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
-.catalog-item.club .jobs-club,
-.catalog-item.form .github-profile {
+.catalog-item.club .jobs-club {
   padding: var(--space-lg) var(--space-md);
   border-radius: var(--radius-md);
 

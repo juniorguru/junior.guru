@@ -1,4 +1,6 @@
 .link-cards {
+  margin-top: var(--space-lg);
+  margin-bottom: 0.5rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);

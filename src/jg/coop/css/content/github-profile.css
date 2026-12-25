@@ -80,9 +80,15 @@
 /* Box in the jobs listing, made to look like the club box (.jobs-club) */
 .github-profile.jobs {
   margin: 0;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-md);
   text-align: center;
   background: none;
   border: 0;
+
+  @media (width >= 576px) {
+    padding: var(--space-xl) var(--space-lg);
+  }
 }
 
 .github-profile.jobs .github-profile-title {

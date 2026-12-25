@@ -96,14 +96,3 @@
   background-repeat: no-repeat;
   background-position: 0 0.15rem;
 }
-
-.jobs-inline {
-  margin-top: var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-.link-cards,
-.external-stories {
-  margin-top: var(--space-lg);
-  margin-bottom: 0.5rem;
-}

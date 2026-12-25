@@ -1,4 +1,5 @@
 .jobs-inline {
+  margin-top: var(--space-lg);
   margin-bottom: var(--space-md);
 }
 

@@ -4,6 +4,11 @@
   The {{ external_stories_list() }} macro relies on it.
 */
 
+.external-stories {
+  margin-top: var(--space-lg);
+  margin-bottom: 0.5rem;
+}
+
 .external-stories-item {
   position: relative;
   display: flex;
