@@ -1,0 +1,635 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:ics.py 0.8.0.dev1 - http://git.io/lLljaA
+BEGIN:VTIMEZONE
+TZID:/ics.py/2020.1/Europe/Prague
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+RDATE:19700329T020000
+TZNAME:CEST
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+RDATE:19701025T030000
+TZNAME:CET
+END:STANDARD
+LAST-MODIFIED:20200620T153818Z
+X-LIC-LOCATION:Europe/Prague
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20270119T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20270119T193000
+SUMMARY:O kariérní změně a o tom\, jak do toho zasahuje AI (bude upřesněno)
+UID:885d705f-4c81-425a-94c6-d20ab25ddea7@885d.org
+DESCRIPTION:https://junior.guru/events/68/
+LOCATION:https://discord.com/events/769966886598737931/1577703480859168850
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20270106T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20270106T193000
+SUMMARY:Trh práce pro juniory: co změnila AI
+UID:d7eeb6eb-c8b5-4227-8701-3a86c85ab49e@d7ee.org
+DESCRIPTION:https://junior.guru/events/67/
+LOCATION:https://discord.com/events/769966886598737931/1567199902252142652
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20261208T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20261208T194046
+SUMMARY:Od zdrojáku ke strojáku: Jak fungují kompilátory a interpretery
+UID:e5d5e7f8-987b-4f1e-ab6a-d605a76d8eaa@e5d5.org
+DESCRIPTION:https://junior.guru/events/66/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260924T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260924T201224
+SUMMARY:Jak fungují jazykové modely a co z toho plyne pro práci s nimi
+UID:3cec82f0-ad4a-435d-952c-361ce65003fe@3cec.org
+DESCRIPTION:https://junior.guru/events/65/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260728T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260728T191235
+SUMMARY:Reframing Your Narrative workshop: Nenech za sebe mluvit impostor 
+ syndrom
+UID:04e90520-7a99-4d1f-b023-24ed2782ea19@04e9.org
+DESCRIPTION:https://junior.guru/events/64/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260630T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260630T195045
+SUMMARY:Focus v době AI
+UID:3c47dded-23cf-40a3-9f56-1643d069156e@3c47.org
+DESCRIPTION:https://junior.guru/events/63/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260528T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260528T201542
+SUMMARY:Web scraping: Nechte internet pracovat za vás
+UID:c6c18cc1-70c4-4db7-97bf-9e169fa03435@c6c1.org
+DESCRIPTION:https://junior.guru/events/62/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260415T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260415T203251
+SUMMARY:Co nám může nabídnout Rust?
+UID:4a582a50-b31a-46bf-8914-2f916ce56e74@4a58.org
+DESCRIPTION:https://junior.guru/events/61/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260318T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260318T185315
+SUMMARY:Jak se dělá Infrastructure as Code
+UID:a11b9baf-8809-4d60-a674-437c2c7500ae@a11b.org
+DESCRIPTION:https://junior.guru/events/60/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260218T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260218T192355
+SUMMARY:Jak se vzdělává a přemýšlí product-oriented vývojář v roce 2026
+UID:26be508d-429a-443a-b58d-e83c8297a047@26be.org
+DESCRIPTION:https://junior.guru/events/59/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20260127T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20260127T191748
+SUMMARY:Proč programátoři kašlou na testy
+UID:d0d193cf-592c-4134-940a-2df28d67cc61@d0d1.org
+DESCRIPTION:https://junior.guru/events/58/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20251210T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20251210T192421
+SUMMARY:Jak vytěžit z IT eventů maximum: Strategie pro introverty (i 
+ extroverty)
+UID:d9676869-f19b-413e-82c9-69b4f164fba9@d967.org
+DESCRIPTION:https://junior.guru/events/57/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20251126T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20251126T191838
+SUMMARY:Z diplomacie do jednorožce: Jak jsem se ocitl v IT bez řádku kódu
+UID:3e6cc7d2-c5f7-4f75-85c4-7ced9496f74c@3e6c.org
+DESCRIPTION:https://junior.guru/events/56/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20251122T093000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20251122T111208
+SUMMARY:Jak se učit v době AI
+UID:50d042b0-ff72-45d1-9aae-536ae3762fd9@50d0.org
+DESCRIPTION:https://junior.guru/events/55/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20250819T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20250819T194813
+SUMMARY:DevOps/SRE - co to vlastně je a chci to vůbec vědět?
+UID:4a762120-bef8-4a73-a47c-c0cad51f003d@4a76.org
+DESCRIPTION:https://junior.guru/events/54/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20250611T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20250611T183646
+SUMMARY:Jak rozjet svou IT kariéru ve státní správě
+UID:80fcbf5b-98b7-4803-ac18-a72d107d6514@80fc.org
+DESCRIPTION:https://junior.guru/events/52/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20250513T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20250513T190313
+SUMMARY:Proč se certifikovat?
+UID:bb90f199-8adb-4a6e-af37-d2c7f0d6bb52@bb90.org
+DESCRIPTION:https://junior.guru/events/51/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20250312T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20250312T194827
+SUMMARY:Jak se jako junior nepos#at z LinkedInu a nebát se ukázat
+UID:a730308f-d8c2-427d-9a26-c524eb16cad7@a730.org
+DESCRIPTION:https://junior.guru/events/50/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20250204T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20250204T192701
+SUMMARY:Q&A: Generalista nebo specialista? PyLadies\, Linux\, cloud\, cesta
+  do NTK
+UID:fb922688-ab35-46fd-b2d8-e76ef619a0c0@fb92.org
+DESCRIPTION:https://junior.guru/events/49/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20241217T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20241217T193415
+SUMMARY:Jak používat AI asistenty a odnést si z nich maximum
+UID:5581040a-c9e1-4cd6-83d2-6f68287be6a2@5581.org
+DESCRIPTION:https://junior.guru/events/48/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20241130T093000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20241130T111708
+SUMMARY:Úvod do Obsidianu a organizace poznámek (workshop)
+UID:0f5bb5ad-6809-4a8f-97e1-0de954134ca8@0f5b.org
+DESCRIPTION:https://junior.guru/events/47/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20241120T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20241120T200700
+SUMMARY:Programování jako kariéra? Ptej se! (Q&A)
+UID:0d588533-22bd-4c47-b68f-bd3b8ce42105@0d58.org
+DESCRIPTION:https://junior.guru/events/46/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20241119T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20241119T214636
+SUMMARY:Jak na CV při změně kariéry do IT
+UID:5167e3fe-ecb1-48a4-bc24-18598cdadde7@5167.org
+DESCRIPTION:https://junior.guru/events/45/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20241015T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20241015T192413
+SUMMARY:Kubernetes: Co\, proč a jak – průvodce pro začátečníky
+UID:a99f7963-e80b-4a47-8ea5-0097bac1196e@a99f.org
+DESCRIPTION:https://junior.guru/events/44/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20240806T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20240806T192425
+SUMMARY:Docker pro začátečníky: Základy kontejnerizace
+UID:6a2b82f0-11b2-43f1-8731-27407ef7207e@6a2b.org
+DESCRIPTION:https://junior.guru/events/43/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20240528T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20240528T194553
+SUMMARY:Situace na IT trhu z pohledu dat a co to znamená pro juniory
+UID:8e7dd072-4b02-406d-b758-739d4c9da14a@8e7d.org
+DESCRIPTION:https://junior.guru/events/42/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20240312T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20240312T195001
+SUMMARY:„Agile is dead!“ …nebo ne?
+UID:b8bcc87c-c8e3-487d-845d-920ece856b29@b8bc.org
+DESCRIPTION:https://junior.guru/events/41/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20231219T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20231219T194255
+SUMMARY:Směrem k úspěchu aneb jak vykročit tou správnou nohou
+UID:1ef19bd9-183d-492f-ba91-b8499a505978@1ef1.org
+DESCRIPTION:https://junior.guru/events/38/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20231205T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20231205T194325
+SUMMARY:Proč mají programátoři rádi šifrovací hry a proč by mohly bavit i 
+ vás
+UID:1cbdf565-efe1-41b1-8e5b-65dc8036675c@1cbd.org
+DESCRIPTION:https://junior.guru/events/37/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20231128T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20231128T191648
+SUMMARY:Úvod do Advent of Code a „přátelský pokec u kakaa“
+UID:c5d300b5-8d60-4356-a71f-3396a7779550@c5d3.org
+DESCRIPTION:https://junior.guru/events/40/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20231121T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20231121T195046
+SUMMARY:Programování jako kariéra? Ptej se! (Q&A v rámci Týdne pro 
+ Digitální Česko)
+UID:dc37f57f-a9ae-4222-adc0-d7e88e9cc3d8@dc37.org
+DESCRIPTION:https://junior.guru/events/39/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230620T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230620T185322
+SUMMARY:Jak se jako ajťák/čka zbavit pochyb a pocitu\, že nejsem dost
+UID:5a2f0174-9077-4deb-aed5-3bf0465b9a1d@5a2f.org
+DESCRIPTION:https://junior.guru/events/36/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230502T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230502T191221
+SUMMARY:Začínáme správně: klíčové faktory pro úspěšný frontend projekt
+UID:a36069eb-4434-4232-9194-e19921221353@a360.org
+DESCRIPTION:https://junior.guru/events/35/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230425T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230425T190813
+SUMMARY:Dev Fiction: Junioři a realita vývojářského týmu
+UID:753addff-f765-4336-9a71-3be21eec5336@753a.org
+DESCRIPTION:https://junior.guru/events/34/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230411T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230411T191055
+SUMMARY:Programování jako kariéra? Ptej se! (Q&A)
+UID:8b3cf9ee-50a1-4b7b-a03e-b06ca5fab471@8b3c.org
+DESCRIPTION:https://junior.guru/events/33/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230321T183000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230321T195633
+SUMMARY:Práce a dítě: Jak být k sobě laskavější
+UID:35c24d0c-8903-49bd-b246-9979d17462d1@35c2.org
+DESCRIPTION:https://junior.guru/events/32/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230221T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230221T192110
+SUMMARY:Vývoj desktopových aplikací v C#: Nové trendy a možnosti
+UID:feaefd18-a293-4b26-a0d2-9d7a20450f21@feae.org
+DESCRIPTION:https://junior.guru/events/31/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230207T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230207T194846
+SUMMARY:Základy bezpečnosti pro vývojáře
+UID:768ec5a7-2768-493e-9bd5-b90f7957590e@768e.org
+DESCRIPTION:https://junior.guru/events/30/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230125T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230125T192315
+SUMMARY:Analýza geoprostorových dat\, GIS a geospatial data science
+UID:8fe5bae0-a4c0-404f-a1f4-d1ea3fd401b7@8fe5.org
+DESCRIPTION:https://junior.guru/events/29/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20230110T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20230110T195018
+SUMMARY:Kdo je to IT analytik a jak se jím stát?
+UID:8549923f-861f-4eb3-9077-9c3d52859525@8549.org
+DESCRIPTION:https://junior.guru/events/28/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20221206T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20221206T192939
+SUMMARY:Posuďme Javu podle obalu
+UID:bb95660b-03c1-47f2-b189-3ed5860654a5@bb95.org
+DESCRIPTION:https://junior.guru/events/27/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20221115T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20221115T190150
+SUMMARY:Jak funguje mentoring a uvítání mentorů z Mews
+UID:19fa39b4-d017-4409-825e-8db6fbc54e0e@19fa.org
+DESCRIPTION:https://junior.guru/events/26/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20221101T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20221101T193000
+SUMMARY:Technologický dluh\, zabiják inovace
+UID:639d1e37-0e3f-44e8-a363-fdf3eb38feed@639d.org
+DESCRIPTION:https://junior.guru/events/25/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20221018T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20221018T194915
+SUMMARY:Jak se správně připravit na pohovor
+UID:41d22480-a088-4b71-b689-b30ed2d98d2e@41d2.org
+DESCRIPTION:https://junior.guru/events/24/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20221012T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20221012T193125
+SUMMARY:Jak se stát webovým analytikem
+UID:be171d49-9c06-4fc6-9913-6777ff2ef9e2@be17.org
+DESCRIPTION:https://junior.guru/events/23/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220607T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220607T193155
+SUMMARY:Od C# k .NETu
+UID:2f263961-7f51-47f7-9201-cbfd95570087@2f26.org
+DESCRIPTION:https://junior.guru/events/22/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220511T183000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220511T192107
+SUMMARY:Jak funguje mentoring a uvítání mentorů z Pure Storage
+UID:410eb463-652d-4ba8-b088-7341ecd908bf@410e.org
+DESCRIPTION:https://junior.guru/events/21/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220419T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220419T190343
+SUMMARY:Next.js úvod pre juniorov
+UID:ab10f55e-d226-49e7-88ac-512843e1ce44@ab10.org
+DESCRIPTION:https://junior.guru/events/20/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220223T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220223T185312
+SUMMARY:Představení Jetveo
+UID:7e30003d-552b-4d7a-8a3c-cb0577f6edfc@7e30.org
+DESCRIPTION:https://junior.guru/events/19/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220222T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220222T183948
+SUMMARY:Jak přežít cestu juniora po psychické stránce
+UID:1fd4e1f3-4321-4372-81aa-1a6e97b326f1@1fd4.org
+DESCRIPTION:https://junior.guru/events/18/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220208T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220208T193435
+SUMMARY:Chcem mobilnú aplikáciu. Ako a kde začať?
+UID:7baf652a-2f48-4f53-a49b-f500c3ca720f@7baf.org
+DESCRIPTION:https://junior.guru/events/17/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20220111T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20220111T190421
+SUMMARY:Dobrá mzda je jen začátkem
+UID:bfec9e06-46cf-476e-9f70-d9fb575f1e91@bfec.org
+DESCRIPTION:https://junior.guru/events/16/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20211207T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20211207T191410
+SUMMARY:Tester jako ideální první práce\, aneb čím začít kariéru v IT
+UID:d8dbfa63-29f7-4f72-8069-1a7f5b8a19ce@d8db.org
+DESCRIPTION:https://junior.guru/events/15/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20211116T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20211116T192618
+SUMMARY:10 klíčových otázek\, na které by každý junior měl znát odpověď
+UID:280cfdab-ed50-49c5-9d35-b64e2c01942c@280c.org
+DESCRIPTION:https://junior.guru/events/14/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20211102T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20211102T195101
+SUMMARY:Případová studie: Jak se staví rychlý\, moderní prezentační web
+UID:5825e1be-8f3b-4e15-b63c-0c2ba9cf25d1@5825.org
+DESCRIPTION:https://junior.guru/events/13/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20211019T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20211019T194322
+SUMMARY:AMA: Expert na škálování a architekturu
+UID:8639a1e8-ed5c-4335-a1b5-a83b134dff4d@8639.org
+DESCRIPTION:https://junior.guru/events/12/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210929T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210929T190510
+SUMMARY:AMA: Mentoři na frontend
+UID:96998dcb-40fd-4cff-8dbe-4999ae23c6af@9699.org
+DESCRIPTION:https://junior.guru/events/11/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210831T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210831T191416
+SUMMARY:Relační databáze efektivně
+UID:4e8a79a8-c070-495f-a696-8cddd82ffa44@4e8a.org
+DESCRIPTION:https://junior.guru/events/10/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210817T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210817T190202
+SUMMARY:Od recruitingu cez Lambda School až do globálneho startupu
+UID:2af2c691-fbb3-4804-af8f-34c9b81a5780@2af2.org
+DESCRIPTION:https://junior.guru/events/9/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210810T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210810T194933
+SUMMARY:Jak jsou datové struktury uloženy v paměti
+UID:e0c7cf9d-328b-4478-a123-6a80c8696c4d@e0c7.org
+DESCRIPTION:https://junior.guru/events/8/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210727T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210727T185724
+SUMMARY:Proč a jak být technickým redaktorem?
+UID:7d3acde2-4536-4866-9444-2fc3f41f2e5a@7d3a.org
+DESCRIPTION:https://junior.guru/events/7/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210518T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210518T192822
+SUMMARY:Život HTTP požadavku
+UID:a954e8b8-ae7c-44b8-b21c-d494dbfd4b2c@a954.org
+DESCRIPTION:https://junior.guru/events/6/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210505T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210505T201413
+SUMMARY:AMA: Recruiter se zaměřením na juniory
+UID:d06f2e7a-10df-45d5-8778-1300e8f8cffa@d06f.org
+DESCRIPTION:https://junior.guru/events/5/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210413T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210413T192621
+SUMMARY:Designování vysněné práce
+UID:0481734a-46b1-4b9a-9c6a-136655f42414@0481.org
+DESCRIPTION:https://junior.guru/events/4/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210331T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210331T190229
+SUMMARY:Jamstack
+UID:922c47b2-0716-4d4b-ba3c-eea42de22c59@922c.org
+DESCRIPTION:https://junior.guru/events/3/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210316T180000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210316T184243
+SUMMARY:#Junioring 101 - How Not To Go Bonkers At The Start
+UID:9ca7e7fd-44ed-420c-b8f6-e2a9d0f41b4d@9ca7.org
+DESCRIPTION:https://junior.guru/events/2/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=/ics.py/2020.1/Europe/Prague:20210211T183000
+DTEND;TZID=/ics.py/2020.1/Europe/Prague:20210211T200000
+SUMMARY:První klubový sraz
+UID:fc835bfd-be73-4f82-83ec-2f75bc38708e@fc83.org
+DESCRIPTION:https://junior.guru/events/1/
+DTSTAMP:20261226T044933Z
+ORGANIZER;CN=junior.guru klub:honza@junior.guru
+END:VEVENT
+END:VCALENDAR
