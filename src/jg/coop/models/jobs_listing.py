@@ -6,6 +6,7 @@ from peewee import CharField, IntegerField
 from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
 from jg.coop.models.base import BaseModel, JSONField
+from jg.coop.models.filter import BrowseAllLink, Filter, FilterTag, get_filters
 from jg.coop.models.job import ListedJob, Tag, TagType
 
 
@@ -22,11 +23,17 @@ NAV_HEADINGS = {
 }
 
 FILTERS = [
-    (TagType.LOCATION, "Místo", "geo-alt", "Procházej všechna místa"),
-    (TagType.EMPLOYMENT, "Úvazek", "hourglass-split", "Procházej i plné úvazky"),
-    (TagType.TECHNOLOGY, "Nářadí", "tools", "Procházej všechny technologie"),
-    (TagType.SOURCE, "Zdroj", "box-arrow-down", None),
+    (TagType.LOCATION, "Místo", "geo-alt"),
+    (TagType.EMPLOYMENT, "Úvazek", "hourglass-split"),
+    (TagType.TECHNOLOGY, "Nářadí", "tools"),
+    (TagType.SOURCE, "Zdroj", "box-arrow-down"),
 ]
+
+BROWSE_ALL_TEXTS = {
+    TagType.LOCATION: "Procházej všechna místa",
+    TagType.EMPLOYMENT: "Procházej i plné úvazky",
+    TagType.TECHNOLOGY: "Procházej všechny technologie",
+}
 
 
 JOBS_CLUB_POSITION = 4
@@ -94,24 +101,6 @@ class JobsNavGroup(PydanticBaseModel):
     links: list[JobsNavLink]
 
 
-class JobsFilterTag(Tag):
-    is_fixed: bool = False
-
-
-class JobsFilter(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    type: TagType
-    heading: str
-    icon: str
-    tags: list[JobsFilterTag]
-    browse_all_text: str | None = None
-
-    @property
-    def selectable_slugs(self) -> list[str]:
-        return [tag.slug for tag in self.tags if not tag.is_fixed]
-
-
 def get_listing_doc_path(slug: str) -> str:
     """
     Path to the source document of a jobs listing page, as used by docs_url
@@ -164,7 +153,7 @@ def get_jobs_filters(
     tags_by_type: dict[str, Sequence[Tag]],
     location_tags: Sequence[Tag],
     listing: Listing | None = None,
-) -> dict[str, JobsFilter]:
+) -> dict[str, Filter]:
     """
     Decides which tags to offer in each jobs filter, keyed by tag type
 
@@ -172,36 +161,30 @@ def get_jobs_filters(
     The listing's own filter offers only the listing's tags. A single one is
     fixed, i.e. always active, several can be selected to narrow the listing.
     """
-    filters = {}
-    for type, heading, icon, browse_all_text in FILTERS:
-        tags = location_tags if type == TagType.LOCATION else tags_by_type.get(type, [])
-        is_listing_type = listing is not None and listing.type == type
-        if is_listing_type:
-            filter_tags = get_listing_filter_tags(listing, tags)
-        else:
-            filter_tags = [JobsFilterTag(slug=tag.slug, type=type) for tag in tags]
-        filters[str(type)] = JobsFilter(
-            type=type,
-            heading=heading,
-            icon=icon,
-            tags=filter_tags,
-            browse_all_text=browse_all_text if is_listing_type else None,
+    filters = get_filters(FILTERS, tags_by_type | {TagType.LOCATION: location_tags})
+    if listing:
+        filter = filters[listing.type]
+        filters[listing.type] = filter.model_copy(
+            update={
+                "tags": get_listing_filter_tags(listing, filter.tags),
+                "browse_all": BrowseAllLink(
+                    text=BROWSE_ALL_TEXTS[filter.type], doc_path=JOBS_DOC_PATH
+                ),
+            }
         )
     return filters
 
 
 def get_listing_filter_tags(
-    listing: Listing, tags: Iterable[Tag]
-) -> list[JobsFilterTag]:
+    listing: Listing, tags: Iterable[FilterTag]
+) -> list[FilterTag]:
     if len(listing.tag_slugs) == 1:
         return [
-            JobsFilterTag(slug=listing.tag_slugs[0], type=listing.type, is_fixed=True)
+            FilterTag(
+                slug=listing.tag_slugs[0], type=TagType(listing.type), is_fixed=True
+            )
         ]
-    return [
-        JobsFilterTag(slug=tag.slug, type=listing.type)
-        for tag in tags
-        if tag.slug in listing.tag_slugs
-    ]
+    return [tag for tag in tags if tag.slug in listing.tag_slugs]
 
 
 @dataclass(frozen=True)

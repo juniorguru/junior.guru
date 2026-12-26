@@ -148,10 +148,10 @@ sup {
 a {
   color: var(--color-link);
   text-decoration: underline;
+}
 
-  &:where(:hover) {
-    color: var(--color-link-hover);
-  }
+a:where(:hover) {
+  color: var(--color-link-hover);
 }
 
 code,
@@ -242,10 +242,10 @@ textarea {
 button {
   text-transform: none;
   border-radius: 0;
+}
 
-  &:focus:not(:focus-visible) {
-    outline: 0;
-  }
+button:focus:not(:focus-visible) {
+  outline: 0;
 }
 
 button:not(:disabled),
@@ -272,10 +272,10 @@ legend {
   margin-bottom: var(--space-sm);
   font-size: var(--font-size-h4);
   line-height: inherit;
+}
 
-  & + * {
-    clear: left;
-  }
+legend + * {
+  clear: left;
 }
 
 /* Must win over any 'display' set by classes, scripts rely on it */

@@ -61,11 +61,11 @@ def test_link_to_all_regions_only_on_region_page(page: Page, jobs_page):
     create_job(title="Brno Developer", regions=["Brno"])
     jobs_page("/jobs/brno/")
     page.goto("/jobs/brno/")
-    expect(page.locator(".jobs-filters .jobs-tag-link")).to_be_visible()
+    expect(page.locator(".catalog-filters .catalog-tag-link")).to_be_visible()
 
     jobs_page()
     page.goto("/jobs/")
-    expect(page.locator(".jobs-filters .jobs-tag-link")).to_have_count(0)
+    expect(page.locator(".catalog-filters .catalog-tag-link")).to_have_count(0)
 
 
 def test_location_is_shown_only_if_known(page: Page, jobs_page):
@@ -77,12 +77,12 @@ def test_location_is_shown_only_if_known(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    brno = page.locator(".jobs-item", has_text="Brno Developer")
-    expect(brno.locator(".jobs-info-item")).to_have_count(2)
-    expect(brno.locator(".jobs-info")).to_contain_text("Brno")
-    nowhere = page.locator(".jobs-item", has_text="Nowhere Developer")
-    expect(nowhere.locator(".jobs-info-item")).to_have_count(1)
-    expect(nowhere.locator(".jobs-info")).not_to_contain_text("?")
+    brno = page.locator(".catalog-item", has_text="Brno Developer")
+    expect(brno.locator(".catalog-info-item")).to_have_count(2)
+    expect(brno.locator(".catalog-info")).to_contain_text("Brno")
+    nowhere = page.locator(".catalog-item", has_text="Nowhere Developer")
+    expect(nowhere.locator(".catalog-info-item")).to_have_count(1)
+    expect(nowhere.locator(".catalog-info")).not_to_contain_text("?")
 
 
 def test_company_website_link_only_if_known(page: Page, jobs_page):
@@ -91,12 +91,12 @@ def test_company_website_link_only_if_known(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    with_website = page.locator(".jobs-item", has_text="With Website")
+    with_website = page.locator(".catalog-item", has_text="With Website")
     expect(with_website.locator(".jobs-company-link")).to_have_count(5)
     expect(with_website.locator(".jobs-company-link").last).to_have_attribute(
         "href", "https://example.com/company"
     )
-    without_website = page.locator(".jobs-item", has_text="Without Website")
+    without_website = page.locator(".catalog-item", has_text="Without Website")
     expect(without_website.locator(".jobs-company-link")).to_have_count(4)
 
 
@@ -107,14 +107,14 @@ def test_submitted_job_is_highlighted_and_links_to_junior_guru(page: Page, jobs_
     page.goto("/jobs/")
 
     hide_subscribe_box(page)
-    jobs = page.locator(".jobs-item.tagged")
+    jobs = page.locator(".catalog-item.tagged")
     submitted = jobs.first
     expect(submitted).to_contain_text("Submitted Developer")
     expect(submitted).to_have_class(re.compile(r"\bhighlighted\b"))
     expect(jobs.last).not_to_have_class(re.compile(r"\bhighlighted\b"))
 
-    submitted.locator(".jobs-title-link").click()
-    continue_link = submitted.locator(".jobs-action-button.continue")
+    submitted.locator(".catalog-title-link").click()
+    continue_link = submitted.locator(".catalog-action-button.continue")
     expect(continue_link).to_have_attribute("href", "/jobs/abc123/")
     expect(continue_link).not_to_have_attribute("target", "_blank")
     continue_link.click()
@@ -149,15 +149,15 @@ def test_discussion_button_only_if_job_is_in_club(
     jobs_page()
     page.goto("/jobs/")
 
-    discussed = page.locator(".jobs-item", has_text="Discussed Developer")
+    discussed = page.locator(".catalog-item", has_text="Discussed Developer")
     club = discussed.locator(".jobs-action-club")
-    expect(club.locator(".jobs-action-button.club")).to_have_attribute(
+    expect(club.locator(".catalog-action-button.club")).to_have_attribute(
         "href", "https://discord.com/channels/1/2/3"
     )
     expect(club.locator("span")).to_have_text(counts)
-    quiet = page.locator(".jobs-item", has_text="Quiet Developer")
+    quiet = page.locator(".catalog-item", has_text="Quiet Developer")
     expect(quiet.locator(".jobs-action-club")).to_have_count(0)
-    expect(quiet.locator(".jobs-action-button.continue")).to_have_count(1)
+    expect(quiet.locator(".catalog-action-button.continue")).to_have_count(1)
 
 
 def test_logos_exist(page: Page, jobs_page):
@@ -169,7 +169,7 @@ def test_logos_exist(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    urls = page.locator(".jobs-image").evaluate_all(
+    urls = page.locator(".catalog-image").evaluate_all(
         "images => images.map(image => image.src)"
     )
     assert len(urls) == 2
@@ -219,7 +219,7 @@ def test_discussion_button_passes_utm_params_to_dialog(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    expect(page.locator(".jobs-action-button.club")).to_have_attribute(
+    expect(page.locator(".catalog-action-button.club")).to_have_attribute(
         "data-discord-dialog-utm",
         "utm_source=jobs-discuss&utm_medium=web&utm_campaign=jaro",
     )

@@ -19,11 +19,11 @@ def test_close_button_stays_at_top_of_wrapped_title(page: Page, jobs_page):
     page.set_viewport_size({"width": 600, "height": 800})
     page.goto("/jobs/")
 
-    job = page.locator(".jobs-item.tagged")
-    job.locator(".jobs-title-link").click()
+    job = page.locator(".catalog-item.tagged")
+    job.locator(".catalog-title-link").click()
 
-    title = job.locator(".jobs-title-text").bounding_box()
-    close = job.locator(".jobs-close").bounding_box()
+    title = job.locator(".catalog-title-text").bounding_box()
+    close = job.locator(".catalog-close").bounding_box()
     assert title["height"] > close["height"] * 2, "title should wrap"
     assert abs(close["y"] - title["y"]) < 8
 
@@ -36,9 +36,9 @@ def test_region_tag_is_not_stretched(page: Page, jobs_page):
     jobs_page("/jobs/brno/")
     page.goto("/jobs/brno/")
 
-    region_tag = page.locator(".jobs-filters [data-jobs-tag='brno']")
+    region_tag = page.locator(".catalog-filters [data-tag='brno']")
     expect(region_tag).to_be_visible()
-    employment_tag = page.locator(".jobs-filters [data-jobs-tag='fulltime']")
+    employment_tag = page.locator(".catalog-filters [data-tag='fulltime']")
     region_box = region_tag.bounding_box()
     employment_box = employment_tag.bounding_box()
     assert abs(region_box["height"] - employment_box["height"]) < 1
@@ -61,7 +61,7 @@ def test_no_horizontal_scroll_on_mobile(page: Page, jobs_page, url: str):
     )
     jobs_page(url)
     page.goto(url)
-    page.locator(".jobs-item.tagged .jobs-title-link").click()
+    page.locator(".catalog-item.tagged .catalog-title-link").click()
 
     scroll_width = page.evaluate("document.documentElement.scrollWidth")
     assert scroll_width <= 360

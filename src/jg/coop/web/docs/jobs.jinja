@@ -4,7 +4,7 @@ description: Procházej nabídky práce, stáže a brigády zaměřené výhrad
 template: main_jobs.html
 ---
 
-{% from 'macros.html' import discord_dialog_utm, job_card, jobs_club_box, jobs_filters_form, jobs_form_box, jobs_posting_note, lead, manual_job_card, note with context %}
+{% from 'macros.html' import catalog_filters_form, discord_dialog_utm, job_card, jobs_club_box, jobs_form_box, jobs_posting_note, lead, manual_job_card, note with context %}
 
 {% if jobs_listing %}
   {% set jobs = jobs_by_listing[jobs_listing.slug] %}
@@ -37,7 +37,7 @@ template: main_jobs.html
 
 {{ jobs_posting_note() }}
 
-{{ jobs_filters_form(filters) }}
+{{ catalog_filters_form(filters) }}
 
 <div class="jobs-subscribe">
   <p class="jobs-subscribe-text">
@@ -55,10 +55,10 @@ template: main_jobs.html
 </div>
 
 <div class="jobs">
-  <ul class="jobs-list">
+  <ul class="catalog-list">
     {% if jobs_listing %}
       {% set fallback = jobs_listings[jobs_listing.fallback_slug] if jobs_listing.fallback_slug else none %}
-      <li class="jobs-empty-listing"{% if jobs %} hidden{% endif %}>
+      <li class="catalog-empty-listing"{% if jobs %} hidden{% endif %}>
         {% call note() -%}
           {{ 'search'|icon }}
           {% if jobs_discord -%}
@@ -71,18 +71,18 @@ template: main_jobs.html
           {% if fallback -%}
             <a href="{{ pages|docs_url(fallback.doc_path)|url }}">{{ fallback.name }}</a>
           {%- else -%}
-            <a href="{{ pages|docs_url('jobs.jinja')|url }}">Všechny nabídky</a>
+            <a href="{{ pages|docs_url(jobs_doc_path)|url }}">{{ jobs_all_name }}</a>
           {%- endif %}
         {%- endcall %}
       </li>
     {% endif %}
-    <li class="jobs-empty" hidden>
+    <li class="catalog-empty" hidden>
       {% call note() -%}
         {{ 'search'|icon }}
         Tvým filtrům neodpovídají žádné inzeráty.
         {{- ' ' -}}
         {%- if jobs_remote_tag_slug in filters.location.selectable_slugs -%}
-          Pokud hledáš podle místa, zkus přidat <span class="badge jobs-tag active">#{{ jobs_remote_tag_slug }}</span>.
+          Pokud hledáš podle místa, zkus přidat <span class="badge catalog-tag active">#{{ jobs_remote_tag_slug }}</span>.
         {%- endif -%}
       {%- endcall %}
     </li>

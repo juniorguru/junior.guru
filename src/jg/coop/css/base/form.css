@@ -28,22 +28,22 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
 
-  &:focus {
-    border-color: #8baae8;
-    outline: 0;
-    box-shadow: var(--focus-ring);
-  }
+.form-control:focus {
+  border-color: #8baae8;
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
 
-  &::placeholder {
-    color: var(--color-text-secondary);
-    opacity: 1;
-  }
+.form-control::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
 
-  &:disabled {
-    background-color: var(--color-gray-light);
-    opacity: 1;
-  }
+.form-control:disabled {
+  background-color: var(--color-gray-light);
+  opacity: 1;
 }
 
 /* A field and its button side by side, looking like one element */
@@ -53,32 +53,32 @@
   flex-wrap: wrap;
   align-items: stretch;
   width: 100%;
+}
 
-  & > .form-control {
-    position: relative;
-    flex: 1 1 auto;
-    width: 1%;
-    min-width: 0;
-  }
+.input-group > .form-control {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
 
-  & > .btn {
-    position: relative;
-    z-index: 2;
-  }
+.input-group > .btn {
+  position: relative;
+  z-index: 2;
+}
 
-  & > .form-control:focus,
-  & > .btn:focus {
-    z-index: 5;
-  }
+.input-group > .form-control:focus,
+.input-group > .btn:focus {
+  z-index: 5;
+}
 
-  & > :not(:last-child) {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
+.input-group > :not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
 
-  & > :not(:first-child) {
-    margin-left: -1px;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
+.input-group > :not(:first-child) {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }

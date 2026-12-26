@@ -13,7 +13,7 @@ def test_parttime_page_shows_only_parttime_jobs(page: Page, jobs_page):
     jobs_page("/jobs/part-time/")
     page.goto("/jobs/part-time/")
 
-    jobs = page.locator(".jobs-item.tagged")
+    jobs = page.locator(".catalog-item.tagged")
     expect(jobs).to_have_count(3)
     expect(jobs.filter(has_text="Full-time")).to_have_count(0)
     expect(jobs.filter(has_text="Untagged")).to_have_count(0)
@@ -27,10 +27,10 @@ def test_parttime_page_offers_only_parttime_employment_types(page: Page, jobs_pa
     page.goto("/jobs/part-time/")
 
     employment_tags = page.locator(
-        ".jobs-filters [data-jobs-tag-type='employment']:visible"
+        ".catalog-filters [data-tag-type='employment']:visible"
     )
     expect(employment_tags).to_have_count(1)
-    expect(employment_tags).to_have_attribute("data-jobs-tag", "internship")
+    expect(employment_tags).to_have_attribute("data-tag", "internship")
 
 
 def test_parttime_page_offers_all_locations(page: Page, jobs_page):
@@ -43,9 +43,9 @@ def test_parttime_page_offers_all_locations(page: Page, jobs_page):
     jobs_page("/jobs/part-time/")
     page.goto("/jobs/part-time/")
 
-    page.locator(".jobs-filters [data-jobs-tag='brno']").click()
+    page.locator(".catalog-filters [data-tag='brno']").click()
 
-    visible_jobs = page.locator(".jobs-item.tagged:visible")
+    visible_jobs = page.locator(".catalog-item.tagged:visible")
     expect(visible_jobs).to_have_count(1)
     expect(visible_jobs).to_contain_text("Brno Internship")
     expect(page).to_have_url(re.compile(r"/jobs/part-time/\?location=brno$"))

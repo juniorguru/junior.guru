@@ -16,8 +16,8 @@ def test_without_js_all_jobs_are_listed(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    expect(page.locator(".jobs-item.tagged:visible")).to_have_count(2)
-    expect(page.locator(".jobs-empty")).to_be_hidden()
+    expect(page.locator(".catalog-item.tagged:visible")).to_have_count(2)
+    expect(page.locator(".catalog-empty")).to_be_hidden()
 
 
 def test_without_js_filters_show_error(page: Page, jobs_page):
@@ -25,8 +25,8 @@ def test_without_js_filters_show_error(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    expect(page.locator(".jobs-noscript").first).to_be_visible()
-    expect(page.locator(".jobs-filters [data-jobs-tag='python']")).to_be_hidden()
+    expect(page.locator(".catalog-noscript").first).to_be_visible()
+    expect(page.locator(".catalog-filters [data-tag='python']")).to_be_hidden()
 
 
 def test_without_js_jobs_are_closed_links(page: Page, jobs_page):
@@ -34,13 +34,13 @@ def test_without_js_jobs_are_closed_links(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    job = page.locator(".jobs-item.tagged")
-    expect(job.locator(".jobs-title-link")).to_be_visible()
-    expect(job.locator(".jobs-title-link")).to_have_attribute(
+    job = page.locator(".catalog-item.tagged")
+    expect(job.locator(".catalog-title-link")).to_be_visible()
+    expect(job.locator(".catalog-title-link")).to_have_attribute(
         "href", "https://example.com/jobs/1"
     )
-    expect(job.locator(".jobs-actions")).to_be_hidden()
-    expect(job.locator(".jobs-company")).to_be_hidden()
+    expect(job.locator(".catalog-actions")).to_be_hidden()
+    expect(job.locator(".catalog-details")).to_be_hidden()
 
 
 def test_without_js_discord_job_title_opens_thread(page: Page, jobs_page):
@@ -49,11 +49,11 @@ def test_without_js_discord_job_title_opens_thread(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    job = page.locator(".jobs-item.manual")
+    job = page.locator(".catalog-item.manual")
     requested_urls = []
     page.context.on("request", lambda request: requested_urls.append(request.url))
     with page.context.expect_page() as new_page_info:
-        job.locator(".jobs-title-link").click()
+        job.locator(".catalog-title-link").click()
 
     assert new_page_info.value.opener() == page
     assert "https://discord.com/channels/1/2/1" in requested_urls

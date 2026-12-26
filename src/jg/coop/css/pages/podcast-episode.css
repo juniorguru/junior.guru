@@ -1,0 +1,9 @@
+/*
+  This is a remnant of the old podcast page design.
+  It should be revamped and possibly deleted.
+  The detail pages of podcast episodes rely on it now.
+*/
+
+.podcast-episode-player {
+  clear: both;
+}

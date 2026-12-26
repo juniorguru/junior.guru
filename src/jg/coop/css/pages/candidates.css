@@ -1,0 +1,83 @@
+.candidates .catalog-item .catalog-tag {
+  border: 1px solid #f5f6f8;
+  border-radius: var(--radius-md);
+}
+
+.candidates .catalog-item .catalog-tag.matching {
+  border-color: var(--color-dark);
+}
+
+.candidates-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  line-height: 2;
+}
+
+/* The element is needed, so that the cursor wins over the one of all buttons */
+button.candidates-badge {
+  position: relative;
+  z-index: 2; /* above the stretched title link */
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-dark);
+  cursor: help;
+  user-select: none;
+  background-color: transparent;
+  border-color: var(--color-dark);
+  border-style: solid;
+  border-width: 1px 2px 2px 1px;
+}
+
+.candidates-project {
+  --card-border-color: var(--color-dark);
+
+  border-style: solid;
+  border-width: 1px 2px 2px 1px;
+}
+
+.candidates-project-image {
+  height: 150px;
+  object-fit: cover;
+  background-color: var(--color-dark);
+  border-bottom: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.candidates-project-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.candidates-project-text {
+  font-size: var(--font-size-sm);
+}
+
+.candidates-project-heading {
+  font-size: var(--font-size-lg);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.candidates-project-links {
+  margin-top: auto;
+}
+
+.candidates .catalog-details-heading {
+  font-weight: 700;
+}
+
+.candidates-action-email {
+  width: 100%;
+  padding: 0 var(--space-md) var(--space-md);
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-align: center;
+
+  @media (width >= 576px) {
+    text-align: right;
+  }
+}

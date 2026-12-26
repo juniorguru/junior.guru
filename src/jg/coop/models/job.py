@@ -1,11 +1,9 @@
-import itertools
 import json
 import textwrap
 from collections import Counter
 from collections.abc import Iterable
 from datetime import date, datetime, time, timedelta
 from enum import StrEnum, auto
-from operator import attrgetter
 from typing import Self
 from urllib.parse import quote_plus
 
@@ -20,7 +18,6 @@ from peewee import (
     fn,
 )
 from playhouse.shortcuts import model_to_dict
-from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
 from jg.coop.lib import charts
 from jg.coop.lib.discord_markdown import to_discord_markdown
@@ -29,6 +26,7 @@ from jg.coop.lib.location import REGION_ABBREVIATIONS, Location, repr_locations
 from jg.coop.lib.text import get_tag_slug
 from jg.coop.models.base import BaseModel, JSONField
 from jg.coop.models.club import ClubUser
+from jg.coop.models.tag import Tag as BaseTag, group_tags_by_type
 
 
 JOB_EXPIRED_SOON_DAYS = 10
@@ -45,26 +43,8 @@ class TagType(StrEnum):
     SOURCE = auto()
 
 
-class Tag(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    slug: str
+class Tag(BaseTag):
     type: TagType
-
-    @property
-    def name(self) -> str:
-        return f"#{self.slug}"
-
-
-def group_tags_by_type(tags: Iterable[Tag]) -> dict[str, list[Tag]]:
-    """
-    Maps each tag type to given tags of that type, keeping their order
-    """
-    tags = sorted(tags, key=attrgetter("type"))
-    return {
-        str(type): list(tags)
-        for type, tags in itertools.groupby(tags, key=attrgetter("type"))
-    }
 
 
 class SubmittedJob(BaseModel):

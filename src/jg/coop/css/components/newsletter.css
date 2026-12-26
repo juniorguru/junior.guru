@@ -1,0 +1,42 @@
+.newsletter {
+  --box-bg: var(--color-yellow);
+}
+
+.newsletter-container *:last-child {
+  margin-bottom: 0;
+}
+
+.newsletter-heading {
+  font-size: var(--font-size-h3);
+  margin-top: 0;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+.newsletter-label {
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.newsletter-email-control {
+  border-color: var(--color-blue);
+}
+
+.newsletter-note {
+  margin-top: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.newsletter-note a {
+  color: var(--color-text-secondary);
+}
+
+.newsletter-button {
+  margin-bottom: var(--space-md);
+}
+
+.newsletter-message {
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+}

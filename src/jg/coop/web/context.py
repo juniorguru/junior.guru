@@ -18,7 +18,11 @@ from jg.coop.lib.donations import (
 )
 from jg.coop.models.base import db
 from jg.coop.models.blog import BlogArticle
-from jg.coop.models.candidate import ANYWHERE_TAG_SLUG, Candidate
+from jg.coop.models.candidate import (
+    ANYWHERE_TAG_SLUG,
+    Candidate,
+    get_candidates_filters,
+)
 from jg.coop.models.chart import Chart
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
 from jg.coop.models.course_provider import CourseProvider
@@ -33,7 +37,9 @@ from jg.coop.models.job import (
     TagType,
 )
 from jg.coop.models.jobs_listing import (
+    ALL_JOBS_NAME,
     JOBS_CLUB_POSITION,
+    JOBS_DOC_PATH,
     JOBS_FORM_POSITION,
     JobsListingPage,
     get_jobs_filters,
@@ -236,6 +242,8 @@ def get_jobs_context() -> dict:
         ),
         "jobs_filters": get_jobs_filters(ListedJob.tags_by_type(), location_tags),
         "jobs_listings": {listing.slug: listing for listing in listings},
+        "jobs_doc_path": JOBS_DOC_PATH,
+        "jobs_all_name": ALL_JOBS_NAME,
         "jobs_by_listing": jobs_by_listing,
         "jobs_slots_by_listing": {
             slug: get_jobs_slots(listing_jobs, jobs_discord)
@@ -257,8 +265,9 @@ def get_jobs_context() -> dict:
 def get_candidates_context() -> dict:
     return {
         "candidates": Candidate.listing(),
-        "candidates_tags": Candidate.tags_by_type(),
-        "candidates_region_tags": Candidate.region_tags(),
+        "candidates_filters": get_candidates_filters(
+            Candidate.tags_by_type(), Candidate.region_tags()
+        ),
         "candidates_anywhere_tag_slug": ANYWHERE_TAG_SLUG,
     }
 

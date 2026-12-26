@@ -312,7 +312,7 @@
 
 {% macro github_profile_form(placement) %}
 <form id="github-profile-form" action="https://github.com/juniorguru/eggtray/issues/new" target="_blank" data-placement="{{ placement }}">
-  <fieldset class="github-profile {{ placement }}">
+  <fieldset class="{% if placement != "jobs" %}box box-bordered box-yellow {% endif %}github-profile {{ placement }}">
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
@@ -329,7 +329,7 @@
       Firmy se na něj dívají. Robot ti zdarma poradí, co na něm zlepšit.
     </p>
     {% endif %}
-    <label for="github-profile-input" class="form-label github-profile-label">Adresa tvého GitHub profilu:</label>
+    <label for="github-profile-input" class="form-label github-profile-label{% if placement == 'jobs' %} visually-hidden{% endif %}">Adresa tvého GitHub profilu:</label>
     <div class="input-group github-profile-row">
       <input id="github-profile-input" class="form-control github-profile-input" required placeholder="https://github.com/username">
       <input type="submit" value="Otestovat" class="btn btn-primary github-profile-button">
@@ -473,7 +473,7 @@
 
 
 {% macro guarantor(name, avatar_path, url=none, standout=False) %}
-<div class="guarantor{% if standout %} standout{% endif %}" role="alert">
+<div class="box box-bordered box-yellow guarantor{% if standout %} standout{% endif %}" role="alert">
   {{ img('static/' + avatar_path, name, 100, 100, class='guarantor-image') }}
   <div class="guarantor-body">
     <h4 class="guarantor-title">
@@ -505,8 +505,8 @@
 {% endmacro %}
 
 
-{% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False) %}
-<div class="club-teaser">
+{% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False, boxed=True) %}
+<div class="{% if boxed %}box {% endif %}club-teaser">
   {% if url %}
   <a class="btn btn-lg btn-primary club-teaser-button" href="{{ url }}" rel="nofollow noopener" target="_blank"
     {%- if utm_source %} {{ discord_dialog_utm(utm_source, utm_content) }}{% endif %}>
@@ -593,46 +593,74 @@
 </ul>
 {% endmacro %}
 
-{% macro jobs_filters_form(filters) %}
-<dl class="jobs-filters standout noscript">
+{% macro catalog_filter_tag(tag) %}
+<button
+  type="button"
+  class="badge catalog-tag{% if tag.is_fixed %} active disabled{% endif %}"
+  {% if tag.is_fixed %}
+    disabled
+    aria-pressed="true"
+  {% else %}
+    aria-pressed="false"
+    hidden
+  {% endif %}
+  data-tag="{{ tag.slug }}"
+  data-tag-type="{{ tag.type }}"
+>
+  {{- tag.name -}}
+</button>
+{% endmacro %}
+
+{% macro catalog_item_tag(tag) %}
+<span
+  class="badge catalog-tag"
+  data-tag="{{ tag.slug }}"
+  data-tag-type="{{ tag.type }}"
+>
+  {{- tag.name -}}
+</span>
+{% endmacro %}
+
+{% macro catalog_title(title, url, is_external=true) %}
+<h3 class="catalog-title">
+  <a class="stretched-link catalog-title-link"
+    data-openable-action="open"
+    data-openable-visible="closed"
+    href="{{ url }}"{% if is_external %} rel="nofollow noopener" target="_blank"{% endif %}
+  >
+    {{ title }}
+  </a>
+  <span class="catalog-title-text" data-openable-visible="open" hidden>{{ title }}</span>
+  <span class="catalog-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
+  <button class="catalog-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon(alt="Zavřít") }}</button>
+</h3>
+{% endmacro %}
+
+{% macro catalog_details(heading) %}
+<div class="catalog-details" data-openable-visible="open" hidden>
+  <h4 class="catalog-details-heading">{{ heading }}</h4>
+  {{ caller() }}
+</div>
+{% endmacro %}
+
+{% macro catalog_filters_form(filters) %}
+<dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
-    <dt class="jobs-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
-    <dd class="jobs-tags">
+    <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
+    <dd class="catalog-tags">
       {% for tag in filter.tags %}
-        {% if tag.is_fixed %}
-          <button
-            type="button"
-            class="badge jobs-tag active disabled"
-            disabled
-            aria-pressed="true"
-            data-jobs-tag="{{ tag.slug }}"
-            data-jobs-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </button>
-        {% else %}
-          <button
-            type="button"
-            class="badge jobs-tag"
-            aria-pressed="false"
-            hidden
-            data-jobs-tag="{{ tag.slug }}"
-            data-jobs-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </button>
-        {% endif %}
+        {{ catalog_filter_tag(tag) }}
       {% endfor %}
-      {% if filter.browse_all_text %}
-        <a href="{{ pages|docs_url('jobs.jinja')|url }}" class="jobs-tag-link">
+      {% if filter.browse_all %}
+        <a href="{{ pages|docs_url(filter.browse_all.doc_path)|url }}" class="catalog-tag-link">
           {{ 'sliders'|icon }}
-          <span class="jobs-tag-link-label">
-            {{ filter.browse_all_text }}
+          <span class="catalog-tag-link-label">
+            {{ filter.browse_all.text }}
           </span>
         </a>
       {% endif %}
       {% if filter.selectable_slugs %}
-        <span class="jobs-noscript">Stala se chyba a filtrování nefunguje</span>
+        <span class="catalog-noscript">Stala se chyba a filtrování nefunguje</span>
       {% endif %}
     </dd>
   {% endfor %}
@@ -640,47 +668,29 @@
 {% endmacro %}
 
 {% macro job_card(job) %}
-<li class="jobs-item openable tagged{% if job.is_highlighted %} highlighted{% endif %}" data-openable>
-  <div class="jobs-item-container">
-    <div class="jobs-logo">
-      {{ img('static/' + job.company_logo_path, 'Logo ' + job.company_name, 100, 100, class="jobs-image") }}
+<li class="catalog-item openable tagged{% if job.is_highlighted %} highlighted{% endif %}" data-openable>
+  <div class="catalog-item-container">
+    <div class="catalog-picture">
+      {{ img('static/' + job.company_logo_path, 'Logo ' + job.company_name, 100, 100, class="catalog-image") }}
     </div>
-    <div class="jobs-body">
-      <h3 class="jobs-title">
-        <a class="stretched-link jobs-title-link"
-          data-openable-action="open"
-          data-openable-visible="closed"
-          {% if job.is_submitted %}
-            href="{{ job.url|relative_url }}"
-          {% else %}
-            href="{{ job.url }}" rel="nofollow noopener" target="_blank"
-          {% endif %}
-        >
-          {{ job.title }}
-        </a>
-        <span class="jobs-title-text" data-openable-visible="open" hidden>{{ job.title }}</span>
-        <span class="jobs-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-        <button class="jobs-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
-      </h3>
-      <p class="jobs-info">
-        <strong class="jobs-info-item">{{ job.company_name }}</strong>
+    <div class="catalog-body">
+      {% if job.is_submitted %}
+        {{ catalog_title(job.title, job.url|relative_url, is_external=false) }}
+      {% else %}
+        {{ catalog_title(job.title, job.url) }}
+      {% endif %}
+      <p class="catalog-info">
+        <strong class="catalog-info-item">{{ job.company_name }}</strong>
         {% if job.location_text %}
-          <span class="jobs-info-item">{{ "geo-alt"|icon }} {{ job.location_text }}</span>
+          <span class="catalog-info-item">{{ "geo-alt"|icon }} {{ job.location_text }}</span>
         {% endif %}
       </p>
-      <p class="jobs-tags">
+      <p class="catalog-tags">
         {% for tag in job.tags %}
-          <span
-            class="badge jobs-tag"
-            data-jobs-tag="{{ tag.slug }}"
-            data-jobs-tag-type="{{ tag.type|lower }}"
-          >
-            {{- tag.name -}}
-          </span>
+          {{ catalog_item_tag(tag) }}
         {% endfor %}
       </p>
-      <div class="jobs-company" data-openable-visible="open" hidden>
-        <h4 class="jobs-company-heading">Vyhledat firmu</h4>
+      {% call catalog_details('Vyhledat firmu') %}
         <ul class="icon-links jobs-company-links">
           <li>
             <a
@@ -740,13 +750,13 @@
             </li>
           {% endif %}
         </ul>
-      </div>
+      {% endcall %}
     </div>
   </div>
-  <div class="jobs-actions" data-openable-visible="open" hidden>
-    <ul class="jobs-actions-list">
+  <div class="catalog-panel catalog-actions" data-openable-visible="open" hidden>
+    <ul class="catalog-actions-list">
       {% if job.discord_url %}
-        <li class="jobs-action-club">
+        <li class="catalog-action jobs-action-club">
           {% if job.upvotes_count %}
             <span>
               {{ "hand-thumbs-up"|icon }} {{ job.upvotes_count }}
@@ -760,7 +770,7 @@
           <a
             href="{{ job.discord_url }}"
             {{ discord_dialog_utm("jobs-discuss") }}
-            class="btn btn-sm btn-dark jobs-action-button club"
+            class="btn btn-sm btn-dark catalog-action-button club"
             rel="nofollow noopener"
             target="_blank"
           >
@@ -768,7 +778,7 @@
           </a>
         </li>
       {% endif %}
-      <li class="jobs-action-continue">
+      <li class="catalog-action">
         <a
           {% if job.is_submitted %}
             href="{{ job.url|relative_url }}"
@@ -777,7 +787,7 @@
             rel="nofollow noopener"
             target="_blank"
           {% endif %}
-          class="btn btn-sm btn-primary jobs-action-button continue"
+          class="btn btn-sm btn-primary catalog-action-button continue"
         >
           Celý inzerát
         </a>
@@ -789,42 +799,31 @@
 
 
 {% macro manual_job_card(job, manual_jobs_count) %}
-<li class="jobs-item openable manual highlighted" data-openable>
-  <div class="jobs-item-container">
-    <div class="jobs-logo">
-      {{ img('static/logos-jobs/unknown.webp', 'Bez loga', 100, 100, class="jobs-image") }}
+<li class="catalog-item openable manual highlighted" data-openable>
+  <div class="catalog-item-container">
+    <div class="catalog-picture">
+      {{ img('static/logos-jobs/unknown.webp', 'Bez loga', 100, 100, class="catalog-image") }}
     </div>
-    <div class="jobs-body">
-      <h3 class="jobs-title">
-        <a class="stretched-link jobs-title-link"
-          data-openable-action="open"
-          data-openable-visible="closed"
-          href="{{ job.url }}" rel="nofollow noopener" target="_blank"
-        >
-          {{ job.title }}
-        </a>
-        <span class="jobs-title-text" data-openable-visible="open" hidden>{{ job.title }}</span>
-        <span class="jobs-open" data-openable-visible="closed">{{ "arrow-down-square"|icon }}</span>
-        <button class="jobs-close" data-openable-action="close" data-openable-visible="open" hidden>{{ "x-lg"|icon }}</button>
-      </h3>
-      <p class="jobs-info">
-        <span class="jobs-info-item">
+    <div class="catalog-body">
+      {{ catalog_title(job.title, job.url) }}
+      <p class="catalog-info">
+        <span class="catalog-info-item">
           Děkujeme <strong>{{ job.author.initials }}</strong> za sdílení!
         </span>
         {% if job.upvotes_count %}
-          <span class="jobs-info-item">
+          <span class="catalog-info-item">
             {{ "hand-thumbs-up"|icon }} {{ job.upvotes_count }}
           </span>
         {% endif %}
         {% if job.comments_count %}
-          <span class="jobs-info-item">
+          <span class="catalog-info-item">
             {{ "chat"|icon }} {{ job.comments_count }}
           </span>
         {% endif %}
       </p>
     </div>
   </div>
-  <div class="jobs-club" data-openable-visible="open" hidden>
+  <div class="catalog-panel jobs-club" data-openable-visible="open" hidden>
     <p class="jobs-club-text">
       Když někdo narazí na zajímavou nabídku práce, nebo dokonce sám hledá nové kolegy,
       může to na našem Discordu sdílet s ostatními.
@@ -832,10 +831,11 @@
       {{ manual_jobs_count }} {{ manual_jobs_count|nplurals("takový inzerát", "takové inzeráty", "takových inzerátů") }}.
     </p>
     {{ club_teaser(
-      "Otevřít inzerát v klubu",
+      "Otevřít inzerát v klubu",
       url=job.url,
       lazy=True,
       utm_source="jobs-manual",
+      boxed=False,
     ) }}
   </div>
 </li>
@@ -868,7 +868,7 @@
       </a>
     </p>
   </div>
-  <div class="juniors-column yellow">
+  <div class="juniors-column">
     <h2>{{ stories_heading }}</h2>
     {% set listing_size = 4 %}
     {% for story_page in stories_pages[:listing_size] %}
@@ -890,7 +890,7 @@
 
 
 {% macro juniors_candidate(candidate) %}
-<div class="juniors-item">
+<div class="box box-bordered juniors-item">
   {{ img('static/' + candidate.avatar_path, '', 100, 100, class='juniors-avatar') }}
   <div class="juniors-content">
     <h3 class="juniors-name">
@@ -919,7 +919,7 @@
 
 
 {% macro juniors_story(story_page) %}
-<div class="juniors-item">
+<div class="box box-bordered box-yellow juniors-item">
   {{ img('static/' + story_page.meta.interviewee_avatar_path, '', 100, 100, class='juniors-avatar') }}
   <div class="juniors-content">
     <h3 class="juniors-name">
@@ -936,32 +936,31 @@
 
 
 {% macro jobs_form_box() %}
-<li class="jobs-item jobs-box form" data-jobs-box-position="{{ jobs_form_position }}">
+<li class="catalog-item catalog-box form" data-catalog-box-position="{{ jobs_form_position }}">
   {{ github_profile_form("jobs") }}
 </li>
 {% endmacro %}
 
 
 {% macro jobs_club_box() %}
-<li class="jobs-item jobs-box club" data-jobs-box-position="{{ jobs_club_position }}">
-  <div class="jobs-club">
-    <p class="jobs-club-heading">S hledáním práce ti pomůže komunita</p>
-    <p class="jobs-club-text">
-      V klubu na Discordu si junioři sdílí tipy na inzeráty, radí si s CV a pohovory
-      a mají se koho zeptat, když se zaseknou.
-    </p>
-    {{ club_teaser(
-      "Nakoukni do klubu",
-      utm_source="jobs-box",
-    ) }}
-  </div>
+<li class="catalog-item catalog-box club" data-catalog-box-position="{{ jobs_club_position }}">
+  <p class="jobs-club-heading">S hledáním práce ti pomůže komunita</p>
+  <p class="jobs-club-text">
+    V klubu na Discordu si junioři sdílí tipy na inzeráty, radí si s CV a pohovory
+    a mají se koho zeptat, když se zaseknou.
+  </p>
+  {{ club_teaser(
+    "Nakoukni do klubu",
+    utm_source="jobs-box",
+    boxed=False,
+  ) }}
 </li>
 {% endmacro %}
 
 
 {% macro explainer_cards_club(student_pass=False) %}
   <div class="explainer-cards">
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ ("people-fill" if student_pass else "shuffle")|icon }}
       </div>
@@ -985,7 +984,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "person-bounding-box"|icon }}
       </div>
@@ -1005,7 +1004,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "chat-text-fill"|icon }}
       </div>
@@ -1021,7 +1020,7 @@
       </div>
     </article>
 
-    <article class="explainer-card">
+    <article class="box explainer-card">
       <div class="explainer-card-icon">
         {{ "life-preserver"|icon }}
       </div>
@@ -1048,9 +1047,9 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 {% endcall %}
 {% set top_topic_discussions = topic_discussions[:6] %}
 {% if top_topic_discussions %}
-<ul class="interests blue standout">
+<ul class="interests standout">
 {% for topic_discussion in top_topic_discussions %}
-  <li class="interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
+  <li class="box box-bordered interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
     <span class="interests-icon-container">
       {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
     </span>
@@ -1066,9 +1065,9 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 Chceš mít jistotu, že v klubu najdeš lidi, které zajímá totéž co tebe? Že najdeš publikum pro svůj dotaz nebo parťáky pro svůj projekt? Toto je {{ limit }} věcí, které v klubu zajímají nejvíc lidí:
 {% endcall %}
 {% set other_interests = interests[limit:limit + 6]|map(attribute=0)|map(attribute='interest_name')|list %}
-<ul class="interests blue {{ 'standout' if other_interests|length > 1 else 'standout-top' }}">
+<ul class="interests {{ 'standout' if other_interests|length > 1 else 'standout-top' }}">
 {% for role, members_count in interests[:limit] %}
-  <li class="interests-item">
+  <li class="box box-bordered interests-item">
     <span class="interests-icon-container">
       {{ img('static/' + role.icon_path, 'Logo: ' + role.interest_name, 50, 50, lazy=False, class="interests-icon") }}
     </span>
@@ -1131,7 +1130,7 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
 
 
 {% macro club_testimonials(people=False) %}
-<div class="blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
+<div class="{% if not people %}box {% endif %}blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
 {{ blockquote_avatar(
   'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
   'josef-b.jpg',
@@ -1217,7 +1216,7 @@ Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloup
 Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství, opakují nejrůznější mýty, doporučují staré postupy. Vycházejí z toho, že když něco vyhovovalo jednomu, zákonitě musí i druhému. Na jednoduchou otázku běžně dostaneš **desítky rozcházejících se odpovědí**, mnohdy zcela nevhodných.
 {% endif %}
 {% endcall %}
-<div class="blockquotes-roll standout">
+<div class="box blockquotes-roll standout">
 {{ blockquote_avatar(
   'Ty diskuze jsou úžasné. Když to lidi zaplatí, tak je to úplně jiné. Extrémně kultivované, srozumitelné, každý příspěvek dává smysl.',
   'jakub-mrozek.jpg',
@@ -1246,7 +1245,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% call lead() %}
 Šetři čas a energii. Posouvej se vpřed bez zakopávání o nezralé názory, hulváty, sexisty a přebujelá ega. Případné úlety se u nás řídí <a href="{{ pages|docs_url('coc.md')|url }}">pravidly chování</a>.
 {% endcall %}
-<div class="blockquotes-roll standout-top">
+<div class="box blockquotes-roll standout-top">
 {{ blockquote_toxic(
   'Asistentky? Nene, my máme asistenty, na tuhle pozici se holka nemůže dostat. Neuměla by otvírat pivo a zahřívat playstation',
   'Vojtěch P., skupina Programátoři začátečníci na FB',

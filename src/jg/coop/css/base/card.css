@@ -1,5 +1,7 @@
 .card {
   --card-inner-radius: calc(var(--radius-md) - 1px);
+  --card-bg: var(--color-white);
+  --card-border-color: rgb(0 0 0 / 17.5%);
 
   position: relative;
   display: flex;
@@ -7,8 +9,8 @@
   min-width: 0;
   color: var(--color-dark);
   overflow-wrap: break-word;
-  background-color: var(--color-white);
-  border: 1px solid rgb(0 0 0 / 17.5%);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border-color);
   border-radius: var(--radius-md);
 }
 
@@ -39,16 +41,16 @@
 .card-header {
   margin-bottom: 0;
   border-bottom: 1px solid;
+}
 
-  &:first-child {
-    border-radius: var(--card-inner-radius) var(--card-inner-radius) 0 0;
-  }
+.card-header:first-child {
+  border-radius: var(--card-inner-radius) var(--card-inner-radius) 0 0;
 }
 
 .card-footer {
   border-top: 1px solid;
+}
 
-  &:last-child {
-    border-radius: 0 0 var(--card-inner-radius) var(--card-inner-radius);
-  }
+.card-footer:last-child {
+  border-radius: 0 0 var(--card-inner-radius) var(--card-inner-radius);
 }

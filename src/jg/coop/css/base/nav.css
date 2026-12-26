@@ -19,14 +19,14 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
 
-  &:hover,
-  &:focus {
-    color: var(--color-dark);
-  }
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--color-dark);
+}
 
-  &:focus-visible {
-    outline: 0;
-    box-shadow: var(--focus-ring);
-  }
+.nav-link:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
 }

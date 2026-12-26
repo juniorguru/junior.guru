@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from jg.coop.models.base import SqliteDatabase
+from jg.coop.models.filter import BrowseAllLink
 from jg.coop.models.job import JobTag, ListedJob, Tag, TagType
 from jg.coop.models.jobs_listing import (
     JobsListingPage,
@@ -172,7 +173,7 @@ def test_get_jobs_filters_offers_tags_of_jobs():
 def test_get_jobs_filters_without_listing_has_no_browse_all_link():
     filters = get_jobs_filters(TAGS_BY_TYPE, LOCATION_TAGS)
 
-    assert all(not f.browse_all_text for f in filters.values())
+    assert all(f.browse_all is None for f in filters.values())
 
 
 def test_get_jobs_filters_fixes_single_listing_tag():
@@ -206,7 +207,11 @@ def test_get_jobs_filters_browse_all_link_for_listing_type():
     listing = create_listing(slug="python", tag_slugs=["python"])
     filters = get_jobs_filters(TAGS_BY_TYPE, LOCATION_TAGS, listing)
 
-    assert [type for type, f in filters.items() if f.browse_all_text] == ["technology"]
+    assert {type: f.browse_all for type, f in filters.items() if f.browse_all} == {
+        "technology": BrowseAllLink(
+            text="Procházej všechny technologie", doc_path="jobs.jinja"
+        )
+    }
 
 
 def create_job(name: str, is_highlighted: bool = False) -> SimpleNamespace:

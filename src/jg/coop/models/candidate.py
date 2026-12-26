@@ -23,6 +23,8 @@ from jg.coop.lib.location import REGIONS, FuzzyLocation, Location, repr_location
 from jg.coop.lib.text import get_tag_slug, remove_emoji
 from jg.coop.models.base import BaseModel, JSONField, check_enum
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
+from jg.coop.models.filter import Filter, get_filters
+from jg.coop.models.tag import Tag as BaseTag, group_tags_by_type
 
 
 ANYWHERE_TAG_SLUG = "kdekoliv"
@@ -34,6 +36,13 @@ class TagType(StrEnum):
     LANGUAGE = auto()
 
 
+FILTERS = [
+    (TagType.LOCATION, "Místo", "geo-alt"),
+    (TagType.SKILL, "Zaměření", "tools"),
+    (TagType.LANGUAGE, "Jazyky", "chat-dots"),
+]
+
+
 class CandidateStatsName(StrEnum):
     LISTED_TOTAL = "listed_total"
     LISTED_READY = "listed_ready"
@@ -42,15 +51,8 @@ class CandidateStatsName(StrEnum):
     CHECKS = "checks"
 
 
-class Tag(PydanticBaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    slug: str
+class Tag(BaseTag):
     type: TagType
-
-    @property
-    def name(self) -> str:
-        return f"#{self.slug}"
 
 
 class Badge(PydanticBaseModel):
@@ -346,18 +348,10 @@ class Candidate(BaseModel):
 
     @classmethod
     def tags_by_type(cls) -> dict[str, list[Tag]]:
-        tags = sorted(
-            set(
-                itertools.chain.from_iterable(
-                    candidate.tags for candidate in cls.listing()
-                )
-            ),
-            key=attrgetter("type", "slug"),
+        tags = set(
+            itertools.chain.from_iterable(candidate.tags for candidate in cls.listing())
         )
-        return {
-            str(type).lower(): list(tags)
-            for type, tags in itertools.groupby(tags, key=attrgetter("type"))
-        }
+        return group_tags_by_type(sorted(tags, key=attrgetter("slug")))
 
 
 class CandidateProject(BaseModel):
@@ -457,6 +451,17 @@ class CandidateStats(BaseModel):
         breakdown = cls.listed_breakdown(month)
         total_count = breakdown.pop("listed_total")
         return {name: calc_ptc(count, total_count) for name, count in breakdown.items()}
+
+
+def get_candidates_filters(
+    tags_by_type: dict[str, list[Tag]], region_tags: list[Tag]
+) -> dict[str, Filter]:
+    """
+    Decides which tags to offer in each candidates filter, keyed by tag type
+
+    Regions are always offered in full, other tags only if any candidate has them.
+    """
+    return get_filters(FILTERS, tags_by_type | {TagType.LOCATION: region_tags})
 
 
 def calc_ptc(count: int | None, total_count: int | None) -> float | None:

@@ -1,0 +1,17 @@
+.box {
+  --box-bg: var(--color-blue-light);
+  --box-border-color: var(--box-bg);
+
+  padding: var(--space-md);
+  background-color: var(--box-bg);
+  border-radius: var(--radius-md);
+}
+
+.box-bordered {
+  border: 1px solid var(--box-border-color);
+}
+
+.box-yellow {
+  --box-bg: var(--color-yellow-light);
+  --box-border-color: var(--color-yellow);
+}

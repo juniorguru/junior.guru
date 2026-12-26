@@ -68,7 +68,7 @@ Jsme **online komunita** na [Discordu](https://discord.com/). Občas pořádáme
 - {{ 'hand-thumbs-up'|icon }} Podporuješ junior.guru
 {% endcall %}
 </div></div>
-<div class="blockquotes-roll animated">
+<div class="box blockquotes-roll animated">
 {{ blockquote_avatar(
   'Jemně popostrkující a nějakou činnost vyvolávající a podněcující síla, kterou jsem potřebovala. Nacpat se sem byl moc dobrej napád.',
   'radka.jpg',
