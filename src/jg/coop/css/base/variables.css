@@ -25,6 +25,7 @@
   --color-dark-rgb: 52 52 52;
   --color-blue-light-border: #ebf1fd;
   --color-border: #dee2e6;
+  --color-tag-border: #f5f6f8;
   --color-link: var(--color-blue);
   --color-link-hover: var(--color-blue-dark);
 
