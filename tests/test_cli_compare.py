@@ -1,0 +1,107 @@
+from collections import Counter
+
+from PIL import Image
+
+from jg.coop.cli.compare import (
+    choose_pages,
+    chunk,
+    diff_at_rules,
+    diff_slices,
+    diff_styles,
+    differing_files,
+    force_states,
+    page_features,
+    sample_pages,
+)
+
+
+def test_force_states_turns_pseudo_classes_to_classes():
+    assert force_states(".btn:hover, .btn:focus-visible {}", ["hover"]) == (
+        ".btn.forced-hover, .btn:focus-visible {}"
+    )
+
+
+def test_force_states_turns_classes_to_forced_classes():
+    assert force_states(".open .open-item {}", [], ["open"]) == (
+        ".forced-class-open .open-item {}"
+    )
+
+
+def test_sample_pages_picks_top_level_and_few_from_each_directory():
+    pages = ["index.html", "a/1/index.html", "a/2/index.html"]
+    assert sample_pages(pages, per_type=1) == ["index.html", "a/1/index.html"]
+
+
+def test_chunk_spreads_items_across_chunks():
+    assert chunk([1, 2, 3], 2) == [[1, 3], [2]]
+
+
+def test_diff_styles_lists_changed_properties():
+    assert diff_styles("color:red\nwidth:1px", "color:blue\nwidth:1px") == [
+        "color: red -> blue"
+    ]
+
+
+def test_diff_at_rules_lists_removed_and_added_rules():
+    assert diff_at_rules(Counter(["a"]), Counter(["b"])) == [
+        ("stylesheets", "rules", "- a"),
+        ("stylesheets", "rules", "+ b"),
+    ]
+
+
+def test_diff_slices_returns_none_for_equal_images():
+    before = [Image.new("RGB", (10, 10), "white")]
+    after = [Image.new("RGB", (10, 10), "white")]
+    assert diff_slices(before, after) is None
+
+
+def test_diff_slices_reports_where_images_differ():
+    before = [Image.new("RGB", (10, 10), "white")]
+    after = Image.new("RGB", (10, 10), "white")
+    after.putpixel((3, 4), (0, 0, 0))
+    assert diff_slices(before, [after]) == "slice 0 differs in (3, 4, 4, 5)"
+
+
+def test_page_features_lists_elements_classes_and_parents():
+    content = '<html><body><div class="card b a"><a href="x" id="y">text</a></div></body></html>'
+    assert page_features(content) == {
+        "html",
+        "body",
+        "html > body",
+        "div.a.b.card",
+        "body > div.a.b.card",
+        "a",
+        "div.a.b.card > a",
+    }
+
+
+def test_page_features_ignores_repetition_and_ignored_attributes():
+    single = '<html><body><p class="x" data-a="1">one</p></body></html>'
+    repeated = '<html><body><p class="x" data-a="2">one</p><p class="x" data-a="3">two</p></body></html>'
+    assert page_features(single) == page_features(repeated)
+    assert "p.x[data-a]" in page_features(single)
+
+
+def test_choose_pages_takes_one_of_identical_structures():
+    features = {"x": frozenset({"1"}), "y": frozenset({"1"})}
+    assert choose_pages(features) == ["x"]
+
+
+def test_choose_pages_covers_every_feature_greedily():
+    features = {
+        "a": frozenset({"1", "2"}),
+        "b": frozenset({"2", "3"}),
+        "c": frozenset({"3"}),
+        "d": frozenset({"1", "2"}),
+    }
+    assert choose_pages(features) == ["a", "b"]
+
+
+def test_differing_files_lists_changed_and_missing_files():
+    before = {"a.css": "1", "b.html": "2"}
+    after = {"a.css": "1", "b.html": "3", "c.css": "4"}
+    assert differing_files(before, after) == ["b.html", "c.css"]
+
+
+def test_differing_files_is_empty_for_identical_builds():
+    assert differing_files({"a.css": "1"}, {"a.css": "1"}) == []

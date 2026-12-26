@@ -46,6 +46,16 @@ Every rule has one obvious file. Within a folder, files are imported alphabetica
 - CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
 - Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.
 
+### Checking looks
+
+When a CSS change isn't supposed to change looks, prove it. Build the site before and after the change, and compare the builds:
+
+    uv run jg compare build .compare/before    # from the code before the change
+    uv run jg compare build .compare/after     # from the code after it
+    uv run jg compare check .compare/before .compare/after
+
+The check must end with `0 pages differ`. By default it compares one page per distinct structure, which covers every class and tag combination of the site at a fraction of the cost. Use `--all` to compare every page, or `--page REGEX` to compare only some. It runs at low priority with a few workers, and a page which takes longer than five minutes fails the command. It doesn't see classes which are on no page or which only JS adds, nor image templates, so compare rules for those by reading them.
+
 ## Pure core, I/O shell
 
 A function either computes or does I/O (database, HTTP, files, Discord, CLI output), never both.
