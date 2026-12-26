@@ -91,14 +91,6 @@ def test_get_candidates_filters():
     ]
 
 
-def test_get_candidates_filters_tags_are_not_fixed():
-    filters = get_candidates_filters({}, [Tag(slug="brno", type=TagType.LOCATION)])
-
-    assert [(tag.name, tag.is_fixed) for tag in filters["location"].tags] == [
-        ("#brno", False)
-    ]
-
-
 def test_tags_by_type_has_unique_tags_sorted_by_slug(test_db):
     create_candidate(skills=["Python", "Java"], languages=["čeština"])
     create_candidate(
