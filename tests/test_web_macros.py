@@ -287,6 +287,45 @@ def test_manual_job_card_shows_the_club_in_a_catalog_panel():
     assert re.search(r'<div class="catalog-panel jobs-club"', html)
 
 
+@pytest.mark.parametrize(
+    "is_submitted, link",
+    [
+        (True, ("/jobs/123/", None, None)),
+        (False, ("https://junior.guru/jobs/123/", "nofollow noopener", "_blank")),
+    ],
+)
+def test_job_card_links_are_internal_if_submitted(
+    is_submitted: bool, link: tuple[str, str | None, str | None]
+):
+    job = SimpleNamespace(
+        title="Junior Tester",
+        url="https://junior.guru/jobs/123/",
+        is_submitted=is_submitted,
+        is_highlighted=False,
+        company_logo_path="logos-jobs/unknown.webp",
+        company_name="Mergado",
+        location_text=None,
+        tags=[],
+        discord_url=None,
+        company_url=None,
+        company_linkedin_url="https://example.com/linkedin",
+        company_atmoskop_url="https://example.com/atmoskop",
+        company_jakybylpohovor_url="https://example.com/jakybylpohovor",
+        company_search_url="https://example.com/search",
+    )
+    html = render_macro("job_card", "job_card(job)", job=job, base_url="..")
+    links = [
+        parse_attributes(tag, "a")
+        for tag in re.findall(r"<a\b[^>]*>", html)
+        if "catalog-title-link" in tag or "continue" in tag
+    ]
+
+    assert [
+        tuple(attributes.get(name) for name in ("href", "rel", "target"))
+        for attributes in links
+    ] == [link, link]
+
+
 def parse_classes(html: str, tag: str) -> set[str]:
     """
     Classes of the first such tag in the HTML
