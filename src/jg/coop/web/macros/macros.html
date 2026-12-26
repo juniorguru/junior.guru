@@ -310,9 +310,9 @@
 {% endmacro %}
 
 
-{% macro github_profile_form(placement) %}
+{% macro github_profile_form(placement, boxed=True) %}
 <form id="github-profile-form" action="https://github.com/juniorguru/eggtray/issues/new" target="_blank" data-placement="{{ placement }}">
-  <fieldset class="{% if placement != "jobs" %}box box-bordered box-yellow {% endif %}github-profile {{ placement }}">
+  <fieldset class="{% if boxed %}box box-bordered box-yellow {% endif %}github-profile {{ placement }}">
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
@@ -933,7 +933,7 @@
 
 {% macro jobs_form_box() %}
 <li class="catalog-item catalog-box form" data-catalog-box-position="{{ jobs_form_position }}">
-  {{ github_profile_form("jobs") }}
+  {{ github_profile_form("jobs", boxed=False) }}
 </li>
 {% endmacro %}
 

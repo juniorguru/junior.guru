@@ -67,24 +67,35 @@ def render_macro(name: str, call: str, **context: Any) -> str:
 
 
 @pytest.mark.parametrize(
-    "placement, box_classes",
+    "call, box_classes",
     [
-        ("homepage", {"box", "box-bordered", "box-yellow"}),
-        ("handbook", {"box", "box-bordered", "box-yellow"}),
-        ("jobs", set()),
+        ("github_profile_form('homepage')", {"box", "box-bordered", "box-yellow"}),
+        ("github_profile_form('jobs')", {"box", "box-bordered", "box-yellow"}),
+        ("github_profile_form('jobs', boxed=False)", set()),
     ],
 )
-def test_github_profile_form_is_a_box_unless_on_jobs(
-    placement: str, box_classes: set[str]
+def test_github_profile_form_is_a_box_unless_said_otherwise(
+    call: str, box_classes: set[str]
 ):
-    html = render_macro("github_profile_form", f"github_profile_form('{placement}')")
+    html = render_macro("github_profile_form", call)
     classes = parse_classes(html, "fieldset")
 
-    assert {"github-profile", placement} <= classes and classes & {
-        "box",
-        "box-bordered",
-        "box-yellow",
-    } == box_classes
+    assert (
+        "github-profile" in classes
+        and classes
+        & {
+            "box",
+            "box-bordered",
+            "box-yellow",
+        }
+        == box_classes
+    )
+
+
+def test_jobs_form_box_is_not_a_box_within_a_box():
+    html = render_macro("jobs_form_box", "jobs_form_box()", jobs_form_position=2)
+
+    assert parse_classes(html, "fieldset") == {"github-profile", "jobs"}
 
 
 @pytest.mark.parametrize(
