@@ -23,7 +23,7 @@ from jg.coop.lib.location import REGIONS, FuzzyLocation, Location, repr_location
 from jg.coop.lib.text import get_tag_slug, remove_emoji
 from jg.coop.models.base import BaseModel, JSONField, check_enum
 from jg.coop.models.club import ClubChannel, ClubMessage, ClubUser
-from jg.coop.models.filter import Filter, get_filters
+from jg.coop.models.filter import Filter, FilterDefinition, get_filters
 from jg.coop.models.tag import Tag as BaseTag, group_tags_by_type
 
 
@@ -37,9 +37,9 @@ class TagType(StrEnum):
 
 
 FILTERS = [
-    (TagType.LOCATION, "Místo", "geo-alt"),
-    (TagType.SKILL, "Zaměření", "tools"),
-    (TagType.LANGUAGE, "Jazyky", "chat-dots"),
+    FilterDefinition(type=TagType.LOCATION, heading="Místo", icon="geo-alt"),
+    FilterDefinition(type=TagType.SKILL, heading="Zaměření", icon="tools"),
+    FilterDefinition(type=TagType.LANGUAGE, heading="Jazyky", icon="chat-dots"),
 ]
 
 

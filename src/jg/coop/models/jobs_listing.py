@@ -6,7 +6,13 @@ from peewee import CharField, IntegerField
 from pydantic import BaseModel as PydanticBaseModel, ConfigDict
 
 from jg.coop.models.base import BaseModel, JSONField
-from jg.coop.models.filter import BrowseAllLink, Filter, FilterTag, get_filters
+from jg.coop.models.filter import (
+    BrowseAllLink,
+    Filter,
+    FilterDefinition,
+    FilterTag,
+    get_filters,
+)
 from jg.coop.models.job import ListedJob, Tag, TagType
 
 
@@ -23,17 +29,26 @@ NAV_HEADINGS = {
 }
 
 FILTERS = [
-    (TagType.LOCATION, "Místo", "geo-alt"),
-    (TagType.EMPLOYMENT, "Úvazek", "hourglass-split"),
-    (TagType.TECHNOLOGY, "Nářadí", "tools"),
-    (TagType.SOURCE, "Zdroj", "box-arrow-down"),
+    FilterDefinition(
+        type=TagType.LOCATION,
+        heading="Místo",
+        icon="geo-alt",
+        browse_all_text="Procházej všechna místa",
+    ),
+    FilterDefinition(
+        type=TagType.EMPLOYMENT,
+        heading="Úvazek",
+        icon="hourglass-split",
+        browse_all_text="Procházej i plné úvazky",
+    ),
+    FilterDefinition(
+        type=TagType.TECHNOLOGY,
+        heading="Nářadí",
+        icon="tools",
+        browse_all_text="Procházej všechny technologie",
+    ),
+    FilterDefinition(type=TagType.SOURCE, heading="Zdroj", icon="box-arrow-down"),
 ]
-
-BROWSE_ALL_TEXTS = {
-    TagType.LOCATION: "Procházej všechna místa",
-    TagType.EMPLOYMENT: "Procházej i plné úvazky",
-    TagType.TECHNOLOGY: "Procházej všechny technologie",
-}
 
 
 JOBS_CLUB_POSITION = 4
@@ -164,11 +179,14 @@ def get_jobs_filters(
     filters = get_filters(FILTERS, tags_by_type | {TagType.LOCATION: location_tags})
     if listing:
         filter = filters[listing.type]
+        browse_all_texts = {
+            definition.type: definition.browse_all_text for definition in FILTERS
+        }
         filters[listing.type] = filter.model_copy(
             update={
                 "tags": get_listing_filter_tags(listing, filter.tags),
                 "browse_all": BrowseAllLink(
-                    text=BROWSE_ALL_TEXTS[filter.type], doc_path=JOBS_DOC_PATH
+                    text=browse_all_texts[filter.type], doc_path=JOBS_DOC_PATH
                 ),
             }
         )

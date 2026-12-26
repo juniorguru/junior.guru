@@ -23,6 +23,17 @@ class BrowseAllLink(PydanticBaseModel):
     doc_path: str
 
 
+class FilterDefinition(PydanticBaseModel):
+    """Which tags a filter offers and how it looks"""
+
+    model_config = ConfigDict(frozen=True)
+
+    type: StrEnum
+    heading: str
+    icon: str
+    browse_all_text: str | None = None
+
+
 class Filter(PydanticBaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -38,23 +49,19 @@ class Filter(PydanticBaseModel):
 
 
 def get_filters(
-    filters: Iterable[tuple[StrEnum, str, str]],
+    definitions: Iterable[FilterDefinition],
     tags_by_type: Mapping[str, Sequence[Tag]],
 ) -> dict[str, Filter]:
-    """
-    Offers all given tags of each type, keyed by tag type
-
-    Each filter is a tag type, heading, and icon.
-    """
+    """Offers all given tags of each type, keyed by tag type"""
     return {
-        str(type): Filter(
-            type=type,
-            heading=heading,
-            icon=icon,
+        str(definition.type): Filter(
+            type=definition.type,
+            heading=definition.heading,
+            icon=definition.icon,
             tags=[
                 FilterTag(slug=tag.slug, type=tag.type)
-                for tag in tags_by_type.get(type, [])
+                for tag in tags_by_type.get(definition.type, [])
             ],
         )
-        for type, heading, icon in filters
+        for definition in definitions
     }

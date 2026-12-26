@@ -1,6 +1,11 @@
 from enum import StrEnum, auto
 
-from jg.coop.models.filter import Filter, FilterTag, get_filters
+from jg.coop.models.filter import (
+    Filter,
+    FilterDefinition,
+    FilterTag,
+    get_filters,
+)
 from jg.coop.models.tag import Tag
 
 
@@ -21,9 +26,12 @@ def test_filter_selectable_slugs_skip_fixed_tags():
     assert filter.selectable_slugs == ["blue"]
 
 
+COLOR_FILTER = FilterDefinition(type=KindType.COLOR, heading="Barva", icon="palette")
+
+
 def test_get_filters():
     filters = get_filters(
-        [(KindType.COLOR, "Barva", "palette")],
+        [COLOR_FILTER],
         {"color": [Tag(slug="red", type=KindType.COLOR)]},
     )
 
@@ -33,6 +41,6 @@ def test_get_filters():
 
 
 def test_get_filters_without_tags():
-    filters = get_filters([(KindType.COLOR, "Barva", "palette")], {})
+    filters = get_filters([COLOR_FILTER], {})
 
     assert filters["color"].tags == []
