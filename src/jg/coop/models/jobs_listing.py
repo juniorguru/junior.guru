@@ -175,18 +175,16 @@ def get_jobs_filters(
     return filters
 
 
-def get_listing_filter_tags(listing: Listing, tags: Iterable[Tag]) -> list[FilterTag]:
+def get_listing_filter_tags(
+    listing: Listing, tags: Iterable[FilterTag]
+) -> list[FilterTag]:
     if len(listing.tag_slugs) == 1:
         return [
             FilterTag(
                 slug=listing.tag_slugs[0], type=TagType(listing.type), is_fixed=True
             )
         ]
-    return [
-        FilterTag(slug=tag.slug, type=TagType(listing.type))
-        for tag in tags
-        if tag.slug in listing.tag_slugs
-    ]
+    return [tag for tag in tags if tag.slug in listing.tag_slugs]
 
 
 @dataclass(frozen=True)
