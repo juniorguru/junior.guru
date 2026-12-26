@@ -1,7 +1,7 @@
 {% from 'macros.html' import club_events_section, club_interests_section, club_safety_section, club_section, club_testimonials, explainer_cards_club, img with context %}
 
 {% macro student_pass_form(id) %}
-<div id="{{ id }}" class="student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
+<div id="{{ id }}" class="box box-bordered student-pass" style="--student-pass-color: {{ course_provider.brand_color }}">
   <form class="student-pass-form" data-slug="{{ course_provider.slug }}">
     <div class="student-pass-title">
       <h4 class="student-pass-heading">{{ 'gift-fill'|icon }} Získej měsíc v klubu zdarma</h4>

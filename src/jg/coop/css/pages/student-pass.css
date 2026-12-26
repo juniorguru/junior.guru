@@ -3,14 +3,15 @@
   The template sets --student-pass-color to the course provider's brand color.
 */
 .student-pass {
+  --box-bg: var(--color-white);
+  --box-border-color: var(--student-pass-color);
+
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 14rem; /* keeps the card from collapsing while preparing the code */
   padding: var(--space-lg);
-  background: var(--color-white);
-  border: 5px solid var(--student-pass-color);
-  border-radius: var(--radius-md);
+  border-width: 5px;
 
   @media (width >= 992px) {
     animation: pulse 3s infinite;

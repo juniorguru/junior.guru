@@ -11,6 +11,9 @@
 }
 
 .diaries-item {
+  --box-bg: var(--color-blue-white);
+  --box-border-color: var(--color-blue-light);
+
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: var(--space-md);
@@ -19,9 +22,6 @@
   font-size: var(--font-size-sm);
   font-weight: 500;
   overflow-wrap: anywhere;
-  background: var(--color-blue-white);
-  border: 1px solid var(--color-blue-light);
-  border-radius: var(--radius-md);
 }
 
 .diaries-item .bi {
