@@ -11,7 +11,7 @@ const ids = () =>
     (element) => element.id,
   );
 
-const regularJob = (id, hidden = false) =>
+const regularItem = (id, hidden = false) =>
   `<li class="catalog-item tagged" id="${id}"${hidden ? " hidden" : ""}></li>`;
 
 describe("catalog.js", () => {
@@ -36,16 +36,16 @@ describe("catalog.js", () => {
           <li class="catalog-item manual highlighted" id="m1"></li>
           <li class="catalog-item catalog-box form" id="form" data-catalog-box-position="1"></li>
           <li class="catalog-item catalog-box club" id="club" data-catalog-box-position="2"></li>
-          ${regularJob("r1", true)}
-          ${regularJob("r2")}
-          ${regularJob("r3", true)}
-          ${regularJob("r4")}
-          ${regularJob("r5")}
+          ${regularItem("r1", true)}
+          ${regularItem("r2")}
+          ${regularItem("r3", true)}
+          ${regularItem("r4")}
+          ${regularItem("r5")}
         </ul>
       `;
     });
 
-    it("moves the boxes after the given numbers of visible regular jobs", () => {
+    it("moves the boxes after the given numbers of visible regular items", () => {
       placeBoxes();
 
       expect(ids()).toEqual([
@@ -61,7 +61,7 @@ describe("catalog.js", () => {
       ]);
     });
 
-    it("moves a box to the end if there aren't enough visible regular jobs", () => {
+    it("moves a box to the end if there aren't enough visible regular items", () => {
       document.querySelector("#r4").hidden = true;
       document.querySelector("#r5").hidden = true;
       placeBoxes();
