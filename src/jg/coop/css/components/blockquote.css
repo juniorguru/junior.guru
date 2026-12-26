@@ -49,8 +49,7 @@
   content: "\2014\a0";
 }
 
-.blockquote-footer a,
-.blockquote-footer a:visited {
+.blockquote-footer a {
   color: var(--color-gray);
 }
 

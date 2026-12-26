@@ -58,13 +58,11 @@
 }
 
 .document :is(small, .small),
-.document :is(small, .small) a,
-.document :is(small, .small) a:visited {
+.document :is(small, .small) a {
   color: var(--color-gray);
 }
 
-.document .headerlink,
-.document .headerlink:visited {
+.document .headerlink {
   margin-left: var(--space-md);
   font-size: 0.875em;
   color: var(--color-gray-light);

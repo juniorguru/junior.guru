@@ -175,8 +175,7 @@
 }
 
 .student-pass-note,
-.student-pass-note a,
-.student-pass-note a:visited {
+.student-pass-note a {
   color: var(--color-text-secondary);
 }
 

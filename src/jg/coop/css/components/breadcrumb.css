@@ -8,7 +8,6 @@
 
 .breadcrumb,
 .breadcrumb a,
-.breadcrumb a:visited,
 .breadcrumb-item,
 .breadcrumb-item + .breadcrumb-item::before {
   color: var(--color-gray);
