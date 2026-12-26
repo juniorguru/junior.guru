@@ -71,7 +71,7 @@ template: main_jobs.html
           {% if fallback -%}
             <a href="{{ pages|docs_url(fallback.doc_path)|url }}">{{ fallback.name }}</a>
           {%- else -%}
-            <a href="{{ pages|docs_url(jobs_doc_path)|url }}">{{ jobs_all_name }}</a>
+            <a href="{{ pages|docs_url('jobs.jinja')|url }}">{{ jobs_all_name }}</a>
           {%- endif %}
         {%- endcall %}
       </li>
