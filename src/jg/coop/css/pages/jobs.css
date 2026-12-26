@@ -14,8 +14,6 @@
 .jobs-club {
   padding: var(--space-md);
   text-align: center;
-  background: var(--color-white);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
 .jobs-club-heading {

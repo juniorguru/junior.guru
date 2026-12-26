@@ -76,8 +76,6 @@ button.candidates-badge {
   overflow: hidden;
   font-size: var(--font-size-sm);
   text-align: center;
-  background: var(--color-white);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
 
   @media (width >= 576px) {
     text-align: right;

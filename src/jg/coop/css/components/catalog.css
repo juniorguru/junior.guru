@@ -253,14 +253,18 @@
   text-decoration: underline;
 }
 
+/* The white bottom part of an open item */
+.catalog-panel {
+  background: var(--color-white);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
 .catalog-actions {
   display: flex;
   justify-content: center;
   width: 100%;
   padding: var(--space-md);
   overflow: hidden;
-  background: var(--color-white);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
 
   @media (width >= 576px) {
     justify-content: flex-end;

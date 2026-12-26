@@ -270,6 +270,25 @@ def test_club_interests_section_items_are_bordered_boxes():
     )
 
 
+def test_manual_job_card_shows_the_club_in_a_catalog_panel():
+    job = SimpleNamespace(
+        title="Junior Tester",
+        url="https://example.com/",
+        author=SimpleNamespace(initials="A. B."),
+        upvotes_count=0,
+        comments_count=0,
+    )
+    template = create_template_env().from_string(
+        "{% from 'macros.html' import manual_job_card with context %}"
+        "{{ manual_job_card(job, 2) }}"
+    )
+    html = template.render(
+        job=job, page=SimpleNamespace(url="jobs/"), base_url="..", members=[]
+    )
+
+    assert re.search(r'<div class="catalog-panel jobs-club"', html)
+
+
 def parse_classes(html: str, tag: str) -> set[str]:
     """
     Classes of the first such tag in the HTML

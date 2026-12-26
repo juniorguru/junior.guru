@@ -159,7 +159,7 @@ template: main.html
           {% endif %}
         </div>
       </div>
-      <div class="catalog-actions" data-openable-visible="open" hidden>
+      <div class="catalog-panel catalog-actions" data-openable-visible="open" hidden>
         <ul class="catalog-actions-list">
           <li class="catalog-action">
             <a
@@ -196,7 +196,7 @@ template: main.html
         </ul>
       </div>
       {% if candidate.email %}
-        <address class="candidates-action-email" data-openable-visible="open" hidden>
+        <address class="catalog-panel candidates-action-email" data-openable-visible="open" hidden>
           {{ candidate.email|replace("@", "&#64;<!---->")|safe }}
         </address>
         {% endif %}
