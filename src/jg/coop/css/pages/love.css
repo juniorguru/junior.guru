@@ -78,3 +78,39 @@
   font-weight: 700;
   color: var(--color-pink);
 }
+
+.offer-card {
+  --card-bg: var(--color-blue-white);
+  --card-border-color: var(--color-blue-light);
+
+  overflow: hidden;
+}
+
+.offer-card-header {
+  font-size: var(--font-size-lg);
+  background: var(--color-blue-light);
+  border-color: var(--color-blue-light-border);
+}
+
+.offer-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--space-md);
+  margin-bottom: 0;
+  text-align: right;
+  background-color: var(--color-blue-light);
+  border-color: var(--color-blue-light-border);
+}
+
+.offer-card-price {
+  font-size: var(--font-size-lg);
+  width: 100%;
+  margin-bottom: var(--space-sm);
+}
+
+.offer-card-footer :is(small, .small) {
+  width: 100%;
+  margin-top: var(--space-sm);
+}
