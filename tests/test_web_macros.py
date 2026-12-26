@@ -245,13 +245,11 @@ def test_jobs_club_box_keeps_short_words_on_the_same_line():
         members=[],
         members_total_count=0,
     )
-    text = " ".join(
-        re.findall(r'<p class="jobs-club-\w+">(.*?)</p>', html, re.DOTALL)
-        + re.findall(r"Nakoukni\s+do\s+klubu", html)
-    )
+    paragraphs = re.findall(r'<p class="jobs-club-\w+">(.*?)</p>', html, re.DOTALL)
+    text = " ".join(paragraphs + re.findall(r"Nakoukni\s+do\s+klubu", html))
 
     # a plain space after a word of one or two letters lets the line break there
-    assert text and not re.findall(r"\b\w{1,2}[ \n]", text)
+    assert len(paragraphs) == 2 and not re.findall(r"\b\w{1,2}[ \n]", text)
 
 
 def test_club_interests_section_items_are_bordered_boxes():
