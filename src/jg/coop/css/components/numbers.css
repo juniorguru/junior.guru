@@ -4,7 +4,6 @@
   display: flex;
   gap: var(--space-xl);
   border: 2px solid transparent;
-  border-radius: var(--radius-md);
 }
 
 .numbers li {
