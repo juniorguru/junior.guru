@@ -46,6 +46,13 @@
   padding: var(--space-lg);
   margin: 0;
 
+  /* Side layout: md only (reserve right column for chick across whole form) */
+  @media (768px <= width < 992px) {
+    --chick-size: 20%;
+
+    padding-right: calc(var(--chick-size) + var(--space-md));
+  }
+
   @media (width >= 992px) {
     animation: pulse 3s infinite;
   }
@@ -71,6 +78,16 @@
   max-height: 4.2em;
   margin-left: auto;
   transform: rotate(-1deg);
+
+  @media (768px <= width < 992px) {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-md);
+    z-index: 1;
+    width: var(--chick-size);
+    max-height: calc(var(--chick-size) * 2);
+    transform: rotate(0deg);
+  }
 }
 
 .github-profile-chick {
@@ -146,24 +163,5 @@
   @media (width >= 576px) {
     padding: 0.5rem 1rem;
     font-size: var(--font-size-lg);
-  }
-}
-
-/* Side layout: md only (reserve right column for chick across whole form) */
-@media (768px <= width < 992px) {
-  .github-profile.homepage {
-    --chick-size: 20%;
-
-    padding-right: calc(var(--chick-size) + var(--space-md));
-  }
-
-  .github-profile.homepage .github-profile-chick {
-    position: absolute;
-    top: var(--space-lg);
-    right: var(--space-md);
-    z-index: 1;
-    width: var(--chick-size);
-    max-height: calc(var(--chick-size) * 2);
-    transform: rotate(0deg);
   }
 }

@@ -92,6 +92,10 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
+
+  @media (width >= 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .blockquotes-roll .blockquote-container {
@@ -137,6 +141,17 @@
 
 .blockquotes-roll.animated .blockquotes-roll-track > .blockquote-container {
   flex: 0 0 100%;
+
+  @media (width >= 768px) {
+    flex-basis: calc((100% - var(--space-md)) / 2);
+  }
+}
+
+/* Always one testimonial at a time, e.g. in a narrow column */
+.blockquotes-roll.single .blockquotes-roll-track > .blockquote-container {
+  @media (width >= 768px) {
+    flex-basis: 100%;
+  }
 }
 
 .blockquotes-roll.animated .blockquotes-roll-dots {
@@ -236,20 +251,5 @@
 @media (prefers-reduced-motion: reduce) {
   .blockquotes-roll.animated .blockquotes-roll-track.is-animating {
     transition: none;
-  }
-}
-
-@media (width >= 768px) {
-  .blockquotes-roll {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .blockquotes-roll.animated .blockquotes-roll-track > .blockquote-container {
-    flex-basis: calc((100% - var(--space-md)) / 2);
-  }
-
-  /* Always one testimonial at a time, e.g. in a narrow column */
-  .blockquotes-roll.single .blockquotes-roll-track > .blockquote-container {
-    flex-basis: 100%;
   }
 }
