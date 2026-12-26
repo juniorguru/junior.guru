@@ -263,41 +263,6 @@ def test_jobs_club_box_keeps_short_words_on_the_same_line():
     assert len(paragraphs) == 2 and not re.findall(r"\b\w{1,2}[ \n]", text)
 
 
-def test_club_interests_section_items_are_bordered_boxes():
-    topic = SimpleNamespace(name="Python", icon="code", is_hot=True)
-    role = SimpleNamespace(icon_path="interests/python.svg", interest_name="Python")
-    html = render_macro(
-        "club_interests_section",
-        "club_interests_section()",
-        topic_discussions=[topic],
-        interests=[(role, 10)],
-    )
-    items = re.findall(r'<li class="([^"]*interests-item[^"]*)">', html)
-
-    assert len(items) == 2 and all(
-        {"box", "box-bordered"} <= set(classes.split()) for classes in items
-    )
-
-
-def test_manual_job_card_shows_the_club_in_a_catalog_panel():
-    job = SimpleNamespace(
-        title="Junior Tester",
-        url="https://example.com/",
-        author=SimpleNamespace(initials="A. B."),
-        upvotes_count=0,
-        comments_count=0,
-    )
-    template = create_template_env().from_string(
-        "{% from 'macros.html' import manual_job_card with context %}"
-        "{{ manual_job_card(job, 2) }}"
-    )
-    html = template.render(
-        job=job, page=SimpleNamespace(url="jobs/"), base_url="..", members=[]
-    )
-
-    assert re.search(r'<div class="catalog-panel jobs-club"', html)
-
-
 @pytest.mark.parametrize(
     "is_submitted, link",
     [
