@@ -81,15 +81,9 @@ def test_github_profile_form_is_a_box_unless_said_otherwise(
     classes = parse_classes(html, "fieldset")
 
     assert (
-        "github-profile" in classes
-        and classes
-        & {
-            "box",
-            "box-bordered",
-            "box-yellow",
-        }
-        == box_classes
-    )
+        "github-profile" in classes,
+        classes & {"box", "box-bordered", "box-yellow"},
+    ) == (True, box_classes)
 
 
 def test_jobs_form_box_is_not_a_box_within_a_box():
@@ -183,12 +177,12 @@ def test_catalog_details_shows_the_body_under_the_heading_once_open():
     attributes = parse_attributes(html, "div")
 
     assert (
-        "catalog-details" in parse_classes(html, "div")
-        and attributes["data-openable-visible"] == "open"
-        and "hidden" in attributes
-        and "catalog-details-heading" in parse_classes(html, "h4")
-        and re.search(r"Škola\s*</h4>\s*<ul></ul>\s*</div>", html)
-    )
+        "catalog-details" in parse_classes(html, "div"),
+        attributes["data-openable-visible"],
+        "hidden" in attributes,
+        "catalog-details-heading" in parse_classes(html, "h4"),
+        bool(re.search(r"Škola\s*</h4>\s*<ul></ul>\s*</div>", html)),
+    ) == (True, "open", True, True, True)
 
 
 def test_catalog_filters_form_links_to_the_filter_browse_all_page():
@@ -240,12 +234,12 @@ def test_catalog_filter_tag_is_pressed_for_good_if_fixed(
     classes = parse_classes(html, "button")
 
     assert (
-        {"badge", "catalog-tag"} <= classes
-        and classes & {"active", "disabled"} == state_classes
-        and ("disabled" in attributes) is disabled
-        and ("hidden" in attributes) is hidden
-        and attributes["aria-pressed"] == pressed
-    )
+        classes & {"badge", "catalog-tag"},
+        classes & {"active", "disabled"},
+        "disabled" in attributes,
+        "hidden" in attributes,
+        attributes["aria-pressed"],
+    ) == ({"badge", "catalog-tag"}, state_classes, disabled, hidden, pressed)
 
 
 def test_jobs_club_box_keeps_short_words_on_the_same_line():
