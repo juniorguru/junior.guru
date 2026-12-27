@@ -202,6 +202,11 @@ svg {
   vertical-align: middle;
 }
 
+audio {
+  display: block;
+  width: 100%;
+}
+
 table {
   caption-side: bottom;
   border-collapse: collapse;
