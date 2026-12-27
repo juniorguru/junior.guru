@@ -1,7 +1,12 @@
 from collections import Counter
+from contextlib import nullcontext
+from types import SimpleNamespace
 
+import pytest
+from click.testing import CliRunner
 from PIL import Image
 
+from jg.coop.cli import compare
 from jg.coop.cli.compare import (
     choose_pages,
     chunk,
@@ -110,3 +115,28 @@ def test_representative_pages_keeps_pages_which_differ_only_after(tmp_path):
         "x.html",
         "y.html",
     ]
+
+
+@pytest.mark.parametrize(
+    "command, difference, exit_code",
+    [
+        ("styles", ("index.html", 1280, "p { color: red -> blue }"), 1),
+        ("styles", None, 0),
+        ("screenshots", "index.html @1280: slice 0 differs", 1),
+        ("screenshots", None, 0),
+    ],
+)
+def test_commands_fail_when_pages_differ(
+    monkeypatch, tmp_path, command, difference, exit_code
+):
+    results = [[difference] if difference else []]
+    executor = SimpleNamespace(map=lambda job, chunks: results)
+    monkeypatch.setattr(compare.os, "nice", lambda increment: None)
+    monkeypatch.setattr(compare, "list_pages", lambda *args: ["index.html"])
+    monkeypatch.setattr(compare, "list_properties", lambda *args: ([], []))
+    monkeypatch.setattr(compare, "worker_pool", lambda workers: nullcontext(executor))
+    args = [command, str(tmp_path), str(tmp_path)]
+    if command == "screenshots":
+        args += ["--output", str(tmp_path / "output")]
+
+    assert CliRunner().invoke(compare.main, args).exit_code == exit_code

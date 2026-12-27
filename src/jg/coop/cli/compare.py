@@ -380,6 +380,8 @@ def styles(
         f"{len(pages)} pages, widths {widths}, state {state}: "
         f"{len(broken)} pages differ"
     )
+    if broken:
+        raise SystemExit(1)
 
 
 @main.command()
@@ -405,6 +407,8 @@ def screenshots(
                 differing += 1
                 click.echo(line)
     click.echo(f"{browser}: {len(pages)} pages, widths {widths}: {differing} differ")
+    if differing:
+        raise SystemExit(1)
 
 
 def list_pages(before: Path, after: Path, pattern: str, sample: bool) -> list[str]:
