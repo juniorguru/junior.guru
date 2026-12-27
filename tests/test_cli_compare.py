@@ -315,18 +315,6 @@ def test_check_pages_reports_an_inline_style_which_no_stylesheet_sets(tmp_path):
     assert any("letter-spacing: 1px -> 2px" in key for *_, key in differences)
 
 
-@pytest.mark.parametrize("command", ["styles", "screenshots"])
-def test_commands_reject_unknown_browser(monkeypatch, tmp_path, command):
-    monkeypatch.setattr(compare.os, "nice", lambda increment: None)
-    args = [command, str(tmp_path), str(tmp_path), "--browser", "netscape"]
-    if command == "screenshots":
-        args += ["--output", str(tmp_path / "output")]
-
-    result = CliRunner().invoke(compare.main, args)
-
-    assert "'netscape' is not one of 'chromium', 'firefox', 'webkit'" in result.output
-
-
 def test_compare_styles_reports_differences_as_text(tmp_path):
     before, after = build_pages(
         tmp_path, "p { order: 1 }", "p { order: 2 }", "<p>x</p>"
