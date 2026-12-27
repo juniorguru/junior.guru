@@ -3,6 +3,7 @@ from contextlib import nullcontext
 from types import SimpleNamespace
 
 import click
+import peewee
 import pytest
 from click.testing import CliRunner
 from PIL import Image
@@ -19,7 +20,17 @@ from jg.coop.cli.compare import (
     page_features,
     representative_pages,
     sample_pages,
+    seed_randomness,
 )
+
+
+def test_seed_randomness_fixes_order_given_by_the_database(monkeypatch):
+    functions = type(peewee.fn)
+    monkeypatch.setattr(functions, "__getattr__", functions.__getattr__)
+    seed_randomness()
+
+    assert peewee.fn.RANDOM().sql == "1"
+    assert isinstance(peewee.fn.count(), peewee.Function)
 
 
 def test_force_states_turns_pseudo_classes_to_classes():

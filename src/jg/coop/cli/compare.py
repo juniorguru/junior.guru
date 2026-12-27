@@ -262,11 +262,7 @@ def build(output: Path):
 def seed_randomness():
     random.seed(0)
     # random order of candidates comes from SQLite, which can't be seeded
-    _getattr = (
-        peewee._fn.__getattr__
-        if hasattr(peewee, "_fn")
-        else type(peewee.fn).__getattr__
-    )
+    _getattr = type(peewee.fn).__getattr__
 
     def getattr_(self, name):
         return (
