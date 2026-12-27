@@ -1,7 +1,3 @@
-:root {
-  --z-index-above-link: 2;
-}
-
 .candidates .catalog-item .catalog-tag {
   border: 1px solid var(--color-tag-border);
   border-radius: var(--radius-md);

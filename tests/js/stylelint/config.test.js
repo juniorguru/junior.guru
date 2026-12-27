@@ -40,4 +40,24 @@ describe(".stylelintrc", () => {
   ])("accepts %s", async (code) => {
     expect(await lint("components/logos.css", code)).toEqual([]);
   });
+
+  test.each(["components", "pages", "layout"])(
+    "rejects a variable of the scale defined in %s",
+    async (folder) => {
+      const code = ":root {\n  --z-index-above-link: 2;\n}";
+      expect(await lint(`${folder}/candidates.css`, code)).toContain(
+        "property-disallowed-list",
+      );
+    },
+  );
+
+  test.each(["space", "font", "radius"])(
+    "rejects a component defining --%s-*",
+    async (scale) => {
+      const code = `.logos {\n  --${scale}-odd: 3px;\n}`;
+      expect(await lint("components/logos.css", code)).toContain(
+        "property-disallowed-list",
+      );
+    },
+  );
 });

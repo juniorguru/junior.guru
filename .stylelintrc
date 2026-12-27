@@ -18,6 +18,12 @@
       }
     },
     {
+      "files": ["**/css/{components,pages,layout}/**"],
+      "rules": {
+        "property-disallowed-list": ["/^--(space|font|radius|z-index)-/"]
+      }
+    },
+    {
       "files": ["**/image_templates/**"],
       "rules": {
         "value-type-custom-property-required-list": [
