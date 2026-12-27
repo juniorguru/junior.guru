@@ -1,0 +1,54 @@
+.table.finances-mood {
+  font-size: var(--font-size-h2);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.finances-mood-heading {
+  font-size: var(--font-size-h3);
+  font-weight: 400;
+}
+
+.finances-mood-half {
+  width: 50%;
+}
+
+.finances-mood .finances-mood-face {
+  background-color: var(--color-yellow-light);
+  border-color: var(--color-finances-mood-border);
+}
+
+.finances-goals-labels {
+  font-size: var(--font-size-sm);
+
+  @media (width >= 768px) {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.finances-goals-faces {
+  font-size: var(--font-size-h2);
+}
+
+.finances-goals .progress {
+  height: var(--space-lg);
+}
+
+.finances-goals-cell {
+  width: 33.33%;
+  font-weight: 400;
+  text-align: center;
+}
+
+.finances-goal {
+  filter: grayscale(100%);
+}
+
+.finances-goal-reached {
+  filter: grayscale(0%);
+}
+
+.finances-mood .finances-mood-half,
+.finances-goals .finances-goals-cell {
+  border-bottom-width: 0;
+}

@@ -17,10 +17,10 @@ Transparentně o zisku, příjmech, výdajích. Čísla a grafy. Data se každý
 
 Cílem není zbohatnout, ale dlouhodobě pomáhat juniorům, pohodlně živit rodinu a žít při tom šťastný život. Vlevo vidíte měsíční čistý zisk junior.guru a vpravo jak se na to Honza tváří.
 
-<table class="table table-mood"><tbody class="table-body">
+<table class="table finances-mood"><tbody class="table-body">
     <tr>
-        <th class="table-cell table-mood-half table-mood-heading">{{ profit_ttm|thousands }} Kč <small class="table-mood-half">čistého</small></th>
-        <td class="table-cell table-mood-half table-mood-face">
+        <th class="table-cell finances-mood-half finances-mood-heading">{{ profit_ttm|thousands }} Kč <small class="finances-mood-half">čistého</small></th>
+        <td class="table-cell finances-mood-half finances-mood-face">
             {% if profit_ttm < 20000 %}
                 😱
             {% elif profit_ttm < 40000 %}
@@ -42,32 +42,32 @@ Honza žije s rodinou v Praze, na Žižkově. Děti má, auto nemá, hypotéku m
 Seniorní programátor s [jeho zkušenostmi]({{ brand.FOUNDER_LINKEDIN_URL }}), který pracuje pro pražskou nebo zahraniční firmu, vydělává běžně 100.000 Kč měsíčně čistého a víc.
 Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své rodiny věnuje i přesto, že vydělá méně.
 
-<table class="table table-goals"><tbody class="table-body">
+<table class="table finances-goals"><tbody class="table-body">
     {% set progress_40_ptc = ((profit_ttm * 100) / 40000)|round|int %}
     {% set progress_60_ptc = ((profit_ttm * 100) / 60000)|round|int %}
     {% set progress_80_ptc = ((profit_ttm * 100) / 80000)|round|int %}
-    <tr class="table-goals-labels">
-        <th class="table-cell table-goals-cell goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">40.000 Kč</th>
-        <th class="table-cell table-goals-cell goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">60.000 Kč</th>
-        <th class="table-cell table-goals-cell goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">80.000 Kč</th>
+    <tr class="finances-goals-labels">
+        <th class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">40.000 Kč</th>
+        <th class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">60.000 Kč</th>
+        <th class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">80.000 Kč</th>
     </tr>
-    <tr class="table-goals-faces">
-        <td class="table-cell table-goals-cell goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">🤨</td>
-        <td class="table-cell table-goals-cell goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">😀</td>
-        <td class="table-cell table-goals-cell goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">🤩</td>
+    <tr class="finances-goals-faces">
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">🤨</td>
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">😀</td>
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">🤩</td>
     </tr>
     <tr>
-        <td class="table-cell table-goals-cell goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">
             <div class="progress">
                 <div class="progress-bar" style="width: {{ progress_40_ptc }}%">{{ progress_40_ptc }} %</div>
             </div>
         </td>
-        <td class="table-cell table-goals-cell goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">
             <div class="progress">
                 <div class="progress-bar" style="width: {{ progress_60_ptc }}%">{{ progress_60_ptc }} %</div>
             </div>
         </td>
-        <td class="table-cell table-goals-cell goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">
+        <td class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">
             <div class="progress">
                 <div class="progress-bar" style="width: {{ progress_80_ptc }}%">{{ progress_80_ptc }} %</div>
             </div>

@@ -79,6 +79,7 @@
 @import "./pages/candidates.css";
 @import "./pages/details.css";
 @import "./pages/diaries.css";
+@import "./pages/finances.css";
 @import "./pages/job.css";
 @import "./pages/jobs.css";
 @import "./pages/love.css";
@@ -86,6 +87,7 @@
 @import "./pages/offer-cards.css";
 @import "./pages/podcast-episode.css";
 @import "./pages/pricing.css";
+@import "./pages/sponsors-partners.css";
 @import "./pages/stage-cards.css";
 @import "./pages/student-pass.css";
 @import "./pages/wisdom.css";

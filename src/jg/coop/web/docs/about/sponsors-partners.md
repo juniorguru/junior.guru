@@ -47,9 +47,9 @@ Firmy, které finančně podporují provoz junior.guru.
       </td>
       <td class="table-cell" style="width: 5rem">
         <span {% if sponsor.days_until_renew() < 30 %}
-        class="problem-very-soon"
+        class="sponsors-partners-ending-soon"
       {% elif sponsor.days_until_renew() < 60 %}
-        class="problem-soon"
+        class="sponsors-partners-ending"
       {%- endif %}>
           {{ sponsor.days_until_renew() }} dní<br>
           <small>zbývá</small>
