@@ -61,6 +61,10 @@ from jg.coop.models.wisdom import Wisdom
 logger = loggers.from_path(__file__)
 
 
+# monthly net profit in CZK and how Honza feels about it
+FINANCES_GOALS = [(40_000, "🤨"), (60_000, "😀"), (80_000, "🤩")]
+
+
 ####################################################################
 # SHARED DOCS AND THEME CONTEXT                                    #
 ####################################################################
@@ -80,6 +84,7 @@ def on_shared_context(context):
     # main.html, about/*.md
     profit_ttm = Transaction.profit_ttm(today)
     context["profit_ttm"] = profit_ttm
+    context["finances_goals"] = build_finances_goals(profit_ttm)
     context["revenue_ttm_breakdown"] = Transaction.revenue_ttm_breakdown(today)
 
     # about/*.md
@@ -94,6 +99,21 @@ def on_shared_context(context):
 
     # about/handbook.md, main_handbook.html
     context["sponsors_handbook"] = Sponsor.handbook_listing()
+
+
+def build_finances_goals(profit_ttm: int) -> list[dict]:
+    goals = []
+    for amount, face in FINANCES_GOALS:
+        progress_ptc = round(profit_ttm * 100 / amount)
+        goals.append(
+            {
+                "amount": amount,
+                "face": face,
+                "progress_ptc": progress_ptc,
+                "is_reached": progress_ptc >= 100,
+            }
+        )
+    return goals
 
 
 def on_shared_page_context(context, page, config, files):
