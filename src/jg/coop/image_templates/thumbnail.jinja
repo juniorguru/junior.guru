@@ -62,7 +62,7 @@
             {% if platforms %}
               <div class="thumbnail-platforms">
                 {% for platform in platforms %}
-                  <button class="btn brand-btn circle {{ platform }}">
+                  <button class="btn brand-btn brand-btn-circle brand-btn-{{ platform }}">
                     {{ platform|icon }}
                   </button>
                 {% endfor %}
