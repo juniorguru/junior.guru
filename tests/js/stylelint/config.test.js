@@ -29,6 +29,8 @@ describe(".stylelintrc", () => {
       ".logos {\n  color: color-mix(in srgb, var(--color-dark), transparent);\n}",
       "plugin/use-baseline",
     ],
+    ["audio {\n  top: 0;\n}", "jg/class-ownership"],
+    ['.logos [class|="logos"] {\n  top: 0;\n}', "jg/class-ownership"],
   ])("rejects %s", async (code, rule) => {
     expect(await lint("components/logos.css", code)).toContain(rule);
   });

@@ -7,6 +7,10 @@ import { getClasses, getSubject, walkSelectors } from "./selectors.js";
 const ruleName = "jg/class-ownership";
 
 const messages = stylelint.utils.ruleMessages(ruleName, {
+  noClass: (selector, name) =>
+    `"${selector}" has no class, start it with one of "${name}"`,
+  classAttribute: (selector) =>
+    `"${selector}" matches the class attribute as text, use a class selector`,
   noOwnClass: (selector, name) =>
     `"${selector}" has no class starting with "${name}"`,
   restyles: (selector, className, owner) =>
@@ -20,11 +24,15 @@ const MAY_RESTYLE = ["pages/", "layout/"];
 
 function checkSelector(selector, path, paths, shared) {
   const classes = getClasses(selector);
-  if (classes.length === 0) {
-    return null;
-  }
   const text = selector.toString().trim();
   const name = getFileName(path);
+  if (matchesClassAttribute(selector)) {
+    return messages.classAttribute(text);
+  }
+  // only base/ styles plain elements
+  if (classes.length === 0) {
+    return path.startsWith("base/") ? null : messages.noClass(text, name);
+  }
   const isOwn = (className) => findOwner(className, paths) === path;
   if (!classes.some(isOwn)) {
     return messages.noOwnClass(text, name);
@@ -47,6 +55,14 @@ function checkSelector(selector, path, paths, shared) {
   return restyled === undefined
     ? null
     : messages.restyles(text, restyled, findOwner(restyled, paths));
+}
+
+function matchesClassAttribute(selector) {
+  let found = false;
+  selector.walkAttributes((node) => {
+    found ||= node.attribute.toLowerCase() === "class";
+  });
+  return found;
 }
 
 const rule =

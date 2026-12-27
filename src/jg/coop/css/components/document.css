@@ -81,11 +81,13 @@
   animation: headerlink-highlight 4s ease-out 1;
 }
 
+/* stylelint-disable-next-line jg/class-ownership -- lists from Markdown have no class */
 .document > ul[class=""] {
   /* skips components using ul/li markup */
   padding-left: 0;
 }
 
+/* stylelint-disable-next-line jg/class-ownership -- lists from Markdown have no class */
 .document > ul[class=""] li {
   /* skips components using ul/li markup */
   /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */

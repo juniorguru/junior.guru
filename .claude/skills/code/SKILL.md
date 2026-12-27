@@ -40,6 +40,8 @@ Files are split into folders, which `index.css` imports in this order:
 A class belongs to the file whose name it starts with: `.logos` and `.logos-item` to `logos.css`, `.link-card-title` to `link-cards.css` (a plural name matches the singular), and the longest name wins, so `.card-badge` isn't a class of `card.css`. The rule is `jg/class-ownership`, which skips `reset.css` and `helpers.css`:
 
 - Every selector with classes has one of its own file.
+- Outside `base/`, every selector has a class. Rules for plain elements and `:root` go to `base/`.
+- Don't match the class attribute as text (`[class*="logos"]`), use a class selector. The only exceptions are the two `ul[class=""]` in `document.css`.
 - In `base/` and `components/`, the element being styled (the last part of the selector) has only classes of the file. To change an element of another component, give it a class of yours as well (`class="members masthead-avatars"`), or let the other component read a custom property, as testimonials do with `--blockquote-bg`. Files in `pages/` and `layout/` may restyle classes of other files under their own class.
 - A class which no file owns and isn't shared is reported in every folder, anywhere in the selector, so a variant of one component starts with its name (`brand-btn brand-btn-rss`, not `brand-btn rss`).
 - Exempt are classes listed as `shared` in `.stylelintrc`: states (`above`, `active`, `animated`, `disabled`, `highlighted`, `is-animating`, `is-preparing`, `matching`, `muted`, `noscript`, `open`), variants (`avatars`, `homepage`, `single`, `wide`), helpers which Markdown needs (`headerlink`, `lead`, `small`) and `bi` of the icon font. Add to the list only a state, or a variant used by at least two components. They never stand alone.

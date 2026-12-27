@@ -18,9 +18,31 @@ describe("jg/class-ownership", () => {
   test.each([
     ".logos-item.active .bi {}",
     ".logos > :first-child {}",
-    "audio {}",
   ])("accepts %s", async (css) => {
     expect(await lint("components/logos.css", css)).toEqual([]);
+  });
+
+  test.each(["audio", ":root", "[hidden]"])(
+    "reports %s without a class",
+    async (selector) => {
+      expect(await lint("components/logos.css", `${selector} {}`)).toEqual([
+        `"${selector}" has no class, start it with one of "logos"`,
+      ]);
+    },
+  );
+
+  test("accepts a selector without a class in base", async () => {
+    expect(await lint("base/card.css", "audio {}")).toEqual([]);
+  });
+
+  test.each([
+    ["components/logos.css", '.logos[class=""]'],
+    ["components/logos.css", '.logos:not([class*="big"])'],
+    ["base/card.css", '[class^="card"]'],
+  ])("reports matching the class attribute in %s: %s", async (path, selector) => {
+    expect(await lint(path, `${selector} {}`)).toEqual([
+      `"${selector}" matches the class attribute as text, use a class selector`,
+    ]);
   });
 
   test.each([".foo", ".active"])(
