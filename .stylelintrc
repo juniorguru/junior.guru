@@ -9,6 +9,15 @@
     "src/jg/coop/css/**/*.css",
     "src/jg/coop/image_templates/variables.css"
   ],
+  "overrides": [
+    {
+      "files": ["**/variables.css", "**/css/components/brand-btn.css"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ],
   "rules": {
     "import-notation": "string",
     "no-descending-specificity": null,
@@ -24,6 +33,17 @@
       { "message": "Write flat selectors, only media queries can be nested" }
     ],
     "color-named": "never",
+    "color-no-hex": true,
+    "value-type-custom-property-required-list": [
+      ["color"],
+      { "ignoreValues": ["transparent", "currentcolor"] }
+    ],
+    "declaration-property-value-disallowed-list": [
+      { "/^--/": ["/\\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(\\s*[-+.\\d]/i"] },
+      {
+        "message": "Write colors in base/variables.css, then use a variable or rgb(var(--color-white-rgb) / 20%)"
+      }
+    ],
     "no-unknown-animations": true,
     "no-unknown-custom-properties": true,
     "selector-max-id": 0,

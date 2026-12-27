@@ -38,7 +38,7 @@
 
 .table-mood tr > :nth-child(2) {
   background-color: var(--color-yellow-light);
-  border-color: #cccbb5;
+  border-color: var(--color-table-mood-border);
 }
 
 .table.table-mood tr > *,

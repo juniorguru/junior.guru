@@ -42,6 +42,7 @@ Every rule has one obvious file. Within a folder, files are imported alphabetica
 - Before writing a pattern again, look for a shared class in `base/` (`btn`, `card`, `card-grid`, `box`, `badge`, `container-*`, `form-*`, `nav`…). Put it in the template next to the element's own class: `class="btn btn-primary comments-button"`.
 - `card`, `box` and `btn` take their colors from custom properties (`--card-bg`, `--box-bg`, `--btn-color`…). Set those in a variant rather than `background` or `border`.
 - Use the variables from `base/variables.css` for colors, spacing, font sizes, and radii.
+- Write colors only in `base/variables.css`, named by their use (`--color-<component>-<purpose>`), and in `components/brand-btn.css` for the colors of other brands. Everywhere else use a variable, `rgb(var(--color-white-rgb) / 20%)` for a transparent version of one, or `transparent`. Stylelint enforces this.
 - Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested, stylelint checks it.
 - CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
 - Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.

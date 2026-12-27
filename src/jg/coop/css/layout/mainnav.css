@@ -81,15 +81,15 @@
   --btn-hover-color: var(--color-black);
   --btn-hover-bg: var(--color-yellow-dark);
   --btn-active-bg: var(--color-yellow-dark);
-  --btn-focus-color: rgb(229 223 103 / 50%);
+  --btn-focus-color: var(--color-mainnav-account-focus);
 }
 
 .mainnav-btn.club {
   --btn-color: var(--color-yellow);
-  --btn-hover-bg: #52523d;
-  --btn-hover-border-color: #48483a;
-  --btn-active-bg: #5d5c40;
-  --btn-active-border-color: #48483a;
+  --btn-hover-bg: var(--color-mainnav-club-hover);
+  --btn-hover-border-color: var(--color-mainnav-club-hover-border);
+  --btn-active-bg: var(--color-mainnav-club-active);
+  --btn-active-border-color: var(--color-mainnav-club-active-border);
 }
 
 .mainnav-buttons .bi {

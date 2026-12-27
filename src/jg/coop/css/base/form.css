@@ -32,7 +32,7 @@
 
 .form-control:focus {
   outline: 0;
-  border-color: #8baae8;
+  border-color: var(--color-form-focus-border);
   box-shadow: var(--focus-ring);
 }
 

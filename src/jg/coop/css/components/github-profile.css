@@ -136,7 +136,7 @@
 .github-profile-illustration-tilde {
   font-size: 0.75em;
   font-weight: 700;
-  color: #adb5bd;
+  color: var(--color-github-profile-tilde);
 }
 
 .github-profile-illustration .bi {

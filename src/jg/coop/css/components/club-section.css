@@ -62,7 +62,7 @@
 }
 
 .club-section .blockquote-content {
-  background-color: rgb(255 255 255 / 85%);
+  background-color: rgb(var(--color-white-rgb) / 85%);
 }
 
 .club-section-cta {

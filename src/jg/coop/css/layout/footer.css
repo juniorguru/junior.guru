@@ -1,12 +1,12 @@
 .footer-dark-bg {
-  --color-text-secondary: #ccc;
+  --color-text-secondary: var(--color-footer-dark-text-secondary);
 
   color: var(--color-white);
   background-color: var(--color-dark);
 }
 
 .footer-yellow-bg {
-  --color-text-secondary: #676767;
+  --color-text-secondary: var(--color-footer-yellow-text-secondary);
 
   background-color: var(--color-yellow);
 }
@@ -61,7 +61,7 @@
 }
 
 .footer-hr {
-  border-bottom: 1px solid rgb(255 255 255 / 20%);
+  border-bottom: 1px solid rgb(var(--color-white-rgb) / 20%);
 }
 
 .footer-columns {
@@ -126,7 +126,7 @@
 .footer-progress {
   height: 1.8rem;
   margin: var(--space-md) 0;
-  background-color: #884a6b;
+  background-color: var(--color-footer-progress);
 }
 
 .footer-progress-bar {
@@ -160,7 +160,7 @@
 }
 
 .footer-featured-link:hover {
-  color: #1a1a1a;
+  color: var(--color-footer-featured-link-hover);
   text-decoration: underline;
 }
 

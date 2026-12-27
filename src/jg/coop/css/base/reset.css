@@ -33,7 +33,7 @@ body {
   color: var(--color-dark);
   background-color: var(--color-white);
   text-size-adjust: 100%;
-  -webkit-tap-highlight-color: rgb(0 0 0 / 0%);
+  -webkit-tap-highlight-color: transparent;
 }
 
 /*

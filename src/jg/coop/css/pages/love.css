@@ -59,7 +59,7 @@
   max-width: 30rem;
   height: 1.8rem;
   margin: var(--space-md) 0;
-  background-color: #f8dfec;
+  background-color: var(--color-love-progress);
 }
 
 .love-progress-bar {

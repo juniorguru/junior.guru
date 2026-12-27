@@ -103,7 +103,7 @@
   background-image: linear-gradient(
     to right,
     var(--color-border),
-    rgb(222 226 230 / 0%)
+    rgb(var(--color-border-rgb) / 0%)
   );
   background-repeat: no-repeat;
   background-position: left bottom;
