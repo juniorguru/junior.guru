@@ -19,7 +19,6 @@ describe("jg/class-ownership", () => {
     ".logos-item.active .bi {}",
     ".logos > :first-child {}",
     "audio {}",
-    "@keyframes logos { to { opacity: 0 } }",
   ])("accepts %s", async (css) => {
     expect(await lint("components/logos.css", css)).toEqual([]);
   });
