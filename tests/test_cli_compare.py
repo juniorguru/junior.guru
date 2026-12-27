@@ -2,6 +2,7 @@ from collections import Counter
 from contextlib import nullcontext
 from types import SimpleNamespace
 
+import click
 import pytest
 from click.testing import CliRunner
 from PIL import Image
@@ -14,6 +15,7 @@ from jg.coop.cli.compare import (
     diff_slices,
     diff_styles,
     force_states,
+    list_pages,
     page_features,
     representative_pages,
     sample_pages,
@@ -115,6 +117,20 @@ def test_representative_pages_keeps_pages_which_differ_only_after(tmp_path):
         "x.html",
         "y.html",
     ]
+
+
+@pytest.mark.parametrize(
+    "content, pattern",
+    [
+        ("<p></p>", "nothing"),
+        ('<meta http-equiv="refresh" content="0">', "."),
+    ],
+)
+def test_list_pages_fails_when_there_is_nothing_to_compare(tmp_path, content, pattern):
+    (tmp_path / "index.html").write_text(content)
+
+    with pytest.raises(click.ClickException, match="No pages to compare"):
+        list_pages(tmp_path, tmp_path, pattern, sample=False)
 
 
 @pytest.mark.parametrize(

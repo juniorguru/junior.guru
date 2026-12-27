@@ -424,6 +424,8 @@ def list_pages(before: Path, after: Path, pattern: str, sample: bool) -> list[st
         if re.search(pattern, page)
         and not REDIRECT_RE.search((before / page).read_text())
     )
+    if not pages:
+        raise click.ClickException(f"No pages to compare match {pattern!r}")
     return sample_pages(pages) if sample else pages
 
 
