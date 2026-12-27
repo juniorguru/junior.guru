@@ -22,7 +22,7 @@ from playhouse.shortcuts import model_to_dict
 from jg.coop.lib import charts
 from jg.coop.lib.discord_markdown import to_discord_markdown
 from jg.coop.lib.job_urls import url_to_id
-from jg.coop.lib.location import REGION_ABBREVIATIONS, Location, repr_locations
+from jg.coop.lib.location import Location, abbreviate_region, repr_locations
 from jg.coop.lib.text import get_tag_slug
 from jg.coop.models.base import BaseModel, JSONField
 from jg.coop.models.club import ClubUser
@@ -279,7 +279,12 @@ class ListedJob(BaseModel):
     @property
     def thread_name(self) -> str:
         """Discord forum search only looks into thread names, so locations must be there"""
-        locations = sorted(REGION_ABBREVIATIONS[region] for region in self.regions)
+        locations = sorted(
+            {
+                abbreviate_region(location["region"], location["country_code"])
+                for location in self.locations or []
+            }
+        )
         if self.remote:
             locations.append("remote")
         suffix = f" · {', '.join(locations)}" if locations else ""
