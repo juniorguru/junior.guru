@@ -9,11 +9,13 @@ and serves it to Playwright as if it was https://junior.guru/<path>.
 
 import subprocess
 from collections.abc import Callable, Generator
+from functools import cache
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from jinja2 import Environment, Template
 from mkdocs.utils.meta import get_data as parse_document
 from peewee import SqliteDatabase
 from playwright.sync_api import (
@@ -24,12 +26,12 @@ from playwright.sync_api import (
     expect,
     sync_playwright,
 )
-from web.helpers import create_listing_pages
 
 from jg.coop.lib.browser import launch_browser
 from jg.coop.models.jobs_listing import JobsListingPage
 from jg.coop.web.context import get_candidates_context, get_jobs_context
 from jg.coop.web.generators import build_listing_meta
+from web.helpers import create_listing_pages
 
 from testing_utils import create_template_env, prepare_test_db
 
@@ -77,12 +79,27 @@ def render_string(
     """
     Renders given Jinja source, e.g. a snippet calling a macro, as a page
     """
+    page = SimpleNamespace(url=url.lstrip("/"), meta=page_meta or {})
+    html = compile_template(source).render(page=page, pages=[], base_url="/", **context)
+    return wrap_html(html)
+
+
+@cache
+def create_web_template_env() -> Environment:
+    """
+    Creates a Jinja environment for pages, cached, because compiling is slow
+    """
     env = create_template_env()
     env.filters["docs_url"] = lambda files, src_path: docs_url_stub(src_path)
+    return env
 
-    page = SimpleNamespace(url=url.lstrip("/"), meta=page_meta or {})
-    html = env.from_string(source).render(page=page, pages=[], base_url="/", **context)
-    return wrap_html(html)
+
+@cache
+def compile_template(source: str) -> Template:
+    """
+    Compiles given Jinja source, cached, so that each page is compiled only once
+    """
+    return create_web_template_env().from_string(source)
 
 
 def docs_url_stub(src_path: str) -> str:
@@ -109,9 +126,11 @@ def wrap_html(html: str) -> str:
     )
 
 
-# Module scope, because the sync Playwright API keeps an event loop running,
-# which would break any async tests executed while the browser is open
-@pytest.fixture(scope="module")
+# Package scope, because the sync Playwright API keeps an event loop running,
+# which would break any async tests executed while the browser is open. Session
+# scope would keep the browser open for the whole run. Needs __init__.py here,
+# otherwise the package scope is the whole session
+@pytest.fixture(scope="package")
 def browser() -> Generator[Browser]:
     with sync_playwright() as playwright:
         try:
