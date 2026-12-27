@@ -20,6 +20,15 @@ describe("jg/no-unused", () => {
     expect(await lint(".card {}", { [path]: text })).toEqual([]);
   });
 
+  test.each(["cli/sync.py", "sync/jobs.py", "models/job.py"])(
+    "ignores strings of %s, which produces no markup",
+    async (path) => {
+      expect(await lint(".card {}", { [path]: 'NAME = "card"' })).toEqual([
+        'Class "card" isn\'t used in templates, Python or JS',
+      ]);
+    },
+  );
+
   test("reports an unused class", async () => {
     expect(await lint(".foo {}")).toEqual([
       'Class "foo" isn\'t used in templates, Python or JS',

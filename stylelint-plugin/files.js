@@ -6,8 +6,7 @@ import { extractCssNames, extractNames } from "./names.js";
 const PACKAGE_MARKER = "/src/jg/coop/";
 const CSS_MARKER = `${PACKAGE_MARKER}css/`;
 
-const SOURCES =
-  "{web,lib,sync,models,cli,js,image_templates}/**/*.{html,jinja,md,py,js}";
+const SOURCES = "{web,lib,js,image_templates}/**/*.{html,jinja,md,py,js}";
 const STYLESHEETS = ["css/**/*.css", "image_templates/*.css"];
 const NAMES_TTL_MS = 5000;
 

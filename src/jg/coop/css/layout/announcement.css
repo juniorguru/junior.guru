@@ -1,3 +1,4 @@
+/* stylelint-disable-next-line jg/no-unused -- its markup is commented out in main.html */
 .announcement {
   display: block;
   padding: var(--space-xs);
