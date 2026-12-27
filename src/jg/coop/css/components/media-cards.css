@@ -108,13 +108,13 @@
   padding-bottom: var(--space-sm);
 }
 
-.media-card-title a {
+.media-card-title-link {
   text-decoration: none;
 }
 
-.media-card-title a:hover,
-.media-card-title a:focus,
-.media-card-title a:active {
+.media-card-title-link:hover,
+.media-card-title-link:focus,
+.media-card-title-link:active {
   text-decoration: underline;
 }
 

@@ -193,7 +193,7 @@
       </div>
     </div>
     <h4 class="card-title card-body media-card-title{% if not (caption or caller is defined or note) %} standalone{% endif %}">
-      <a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a>
+      <a class="media-card-title-link" href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a>
     </h4>
   </div>
   {% if caption or caller is defined or note %}
