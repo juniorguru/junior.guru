@@ -34,13 +34,10 @@
   height: var(--space-lg);
 }
 
-.finances-goals-cell {
+.finances-goal {
   width: 33.33%;
   font-weight: 400;
   text-align: center;
-}
-
-.finances-goal {
   filter: grayscale(100%);
 }
 
@@ -49,6 +46,6 @@
 }
 
 .finances-mood .finances-mood-half,
-.finances-goals .finances-goals-cell {
+.finances-goals .finances-goal {
   border-bottom-width: 0;
 }

@@ -43,35 +43,28 @@ Seniorní programátor s [jeho zkušenostmi]({{ brand.FOUNDER_LINKEDIN_URL }}), 
 Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své rodiny věnuje i přesto, že vydělá méně.
 
 <table class="table finances-goals"><tbody class="table-body">
-    {% set progress_40_ptc = ((profit_ttm * 100) / 40000)|round|int %}
-    {% set progress_60_ptc = ((profit_ttm * 100) / 60000)|round|int %}
-    {% set progress_80_ptc = ((profit_ttm * 100) / 80000)|round|int %}
+    {% set goals = [(40000, '40.000', '🤨'), (60000, '60.000', '😀'), (80000, '80.000', '🤩')] %}
     <tr class="finances-goals-labels">
-        <th class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">40.000 Kč</th>
-        <th class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">60.000 Kč</th>
-        <th class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">80.000 Kč</th>
+    {% for goal, label, face in goals %}
+        {% set progress_ptc = ((profit_ttm * 100) / goal)|round|int %}
+        <th class="table-cell finances-goal{% if progress_ptc >= 100 %} finances-goal-reached{% endif %}">{{ label }} Kč</th>
+    {% endfor %}
     </tr>
     <tr class="finances-goals-faces">
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">🤨</td>
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">😀</td>
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">🤩</td>
+    {% for goal, label, face in goals %}
+        {% set progress_ptc = ((profit_ttm * 100) / goal)|round|int %}
+        <td class="table-cell finances-goal{% if progress_ptc >= 100 %} finances-goal-reached{% endif %}">{{ face }}</td>
+    {% endfor %}
     </tr>
     <tr>
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_40_ptc >= 100 %} finances-goal-reached{% endif %}">
+    {% for goal, label, face in goals %}
+        {% set progress_ptc = ((profit_ttm * 100) / goal)|round|int %}
+        <td class="table-cell finances-goal{% if progress_ptc >= 100 %} finances-goal-reached{% endif %}">
             <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_40_ptc }}%">{{ progress_40_ptc }} %</div>
+                <div class="progress-bar" style="width: {{ progress_ptc }}%">{{ progress_ptc }} %</div>
             </div>
         </td>
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_60_ptc >= 100 %} finances-goal-reached{% endif %}">
-            <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_60_ptc }}%">{{ progress_60_ptc }} %</div>
-            </div>
-        </td>
-        <td class="table-cell finances-goals-cell finances-goal{% if progress_80_ptc >= 100 %} finances-goal-reached{% endif %}">
-            <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_80_ptc }}%">{{ progress_80_ptc }} %</div>
-            </div>
-        </td>
+    {% endfor %}
     </tr>
 </tbody></table>
 
