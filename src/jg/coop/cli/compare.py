@@ -299,18 +299,9 @@ def check(
     limit: int,
 ):
     """Compares styles of pages at several widths and in all states"""
-    # a filter means the pages are wanted rendered, even if the CSS is the same
-    if (
-        pattern == "."
-        and not all_pages
-        and not differing_files(build_hashes(before), build_hashes(after))
-    ):
-        click.echo("builds are identical, nothing to compare")
-        click.echo("0 pages differ")
-        return
     pages = list_pages(before, after, pattern, sample=False)
     if not all_pages and pattern == ".":
-        pages = representative_pages(before, pages)
+        pages = representative_pages(before, after, pages)
     logger.info(f"Comparing {len(pages)} pages in all states and widths")
     # the biggest first and spread across chunks, to keep all workers busy
     pages.sort(key=lambda page: (before / page).stat().st_size, reverse=True)
@@ -494,24 +485,6 @@ def stop_timer():
     signal.alarm(0)
 
 
-def build_hashes(root: Path) -> dict[str, str]:
-    """Hashes of all CSS and HTML files of a build, by their paths"""
-    return {
-        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(root.rglob("*"))
-        if path.suffix in {".css", ".html"}
-    }
-
-
-def differing_files(before: dict[str, str], after: dict[str, str]) -> list[str]:
-    """Paths of files which are missing in one build or differ between them"""
-    return sorted(
-        path
-        for path in before.keys() | after.keys()
-        if before.get(path) != after.get(path)
-    )
-
-
 def page_features(content: str) -> frozenset[str]:
     """Tags, classes and attributes of elements, and which element is in which, without text and repetition"""
     features: set[str] = set()
@@ -535,11 +508,7 @@ def page_features(content: str) -> frozenset[str]:
 
 def choose_pages(features: dict[str, frozenset[str]]) -> list[str]:
     """Greedily picks pages until each feature is in at least one of them"""
-    # pages of the same structure are interchangeable, so the first one stands for all
-    representatives = {}
-    for page in sorted(features):
-        representatives.setdefault(features[page], page)
-    remaining = {page: feats for feats, page in representatives.items()}
+    remaining = dict(features)
     uncovered = set().union(*features.values())
     chosen = []
     while uncovered:
@@ -549,8 +518,21 @@ def choose_pages(features: dict[str, frozenset[str]]) -> list[str]:
     return sorted(chosen)
 
 
-def representative_pages(root: Path, pages: list[str]) -> list[str]:
-    features = {page: page_features((root / page).read_text()) for page in pages}
+def tag_features(before: frozenset[str], after: frozenset[str]) -> frozenset[str]:
+    """Features of a page in both builds, which don't mix"""
+    return frozenset(
+        [f"before {feature}" for feature in before]
+        + [f"after {feature}" for feature in after]
+    )
+
+
+def representative_pages(before: Path, after: Path, pages: list[str]) -> list[str]:
+    features = {
+        page: tag_features(
+            *(page_features((root / page).read_text()) for root in (before, after))
+        )
+        for page in pages
+    }
     chosen = choose_pages(features)
     logger.info(f"Picked {len(chosen)} of {len(pages)} pages covering all structures")
     return chosen

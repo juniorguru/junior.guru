@@ -8,9 +8,9 @@ from jg.coop.cli.compare import (
     diff_at_rules,
     diff_slices,
     diff_styles,
-    differing_files,
     force_states,
     page_features,
+    representative_pages,
     sample_pages,
 )
 
@@ -97,11 +97,16 @@ def test_choose_pages_covers_every_feature_greedily():
     assert choose_pages(features) == ["a", "b"]
 
 
-def test_differing_files_lists_changed_and_missing_files():
-    before = {"a.css": "1", "b.html": "2"}
-    after = {"a.css": "1", "b.html": "3", "c.css": "4"}
-    assert differing_files(before, after) == ["b.html", "c.css"]
+def test_representative_pages_keeps_pages_which_differ_only_after(tmp_path):
+    before, after = tmp_path / "before", tmp_path / "after"
+    before.mkdir()
+    after.mkdir()
+    for name in ["x.html", "y.html"]:
+        (before / name).write_text('<p class="a">text</p>')
+    (after / "x.html").write_text('<p class="a">text</p>')
+    (after / "y.html").write_text('<p class="b">text</p>')
 
-
-def test_differing_files_is_empty_for_identical_builds():
-    assert differing_files({"a.css": "1"}, {"a.css": "1"}) == []
+    assert representative_pages(before, after, ["x.html", "y.html"]) == [
+        "x.html",
+        "y.html",
+    ]
