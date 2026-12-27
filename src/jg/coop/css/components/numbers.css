@@ -1,23 +1,23 @@
 .numbers ul {
-  padding-left: 0;
-  list-style: none;
   display: flex;
   gap: var(--space-xl);
+  padding-left: 0;
+  list-style: none;
   border: 2px solid transparent;
 }
 
 .numbers li {
-  font-size: 0.875em;
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-size: 0.875em;
   text-align: center;
 }
 
 .numbers strong {
-  font-size: var(--font-size-h1);
   font-family: var(--font-mono);
-  word-spacing: -0.5ch;
+  font-size: var(--font-size-h1);
   font-weight: 400;
   line-height: 1;
+  word-spacing: -0.5ch;
 }

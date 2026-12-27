@@ -1,5 +1,14 @@
 {
-  "extends": "stylelint-config-standard",
+  "extends": ["stylelint-config-standard", "stylelint-config-recess-order"],
+  "plugins": ["stylelint-plugin-use-baseline"],
+  "reportDescriptionlessDisables": true,
+  "reportInvalidScopeDisables": true,
+  "reportNeedlessDisables": true,
+  "reportUnscopedDisables": true,
+  "referenceFiles": [
+    "src/jg/coop/css/**/*.css",
+    "src/jg/coop/image_templates/variables.css"
+  ],
   "rules": {
     "import-notation": "string",
     "no-descending-specificity": null,
@@ -13,6 +22,21 @@
     "selector-nested-pattern": [
       "(?!)",
       { "message": "Write flat selectors, only media queries can be nested" }
+    ],
+    "color-named": "never",
+    "no-unknown-animations": true,
+    "no-unknown-custom-properties": true,
+    "selector-max-id": 0,
+    "plugin/use-baseline": [
+      true,
+      {
+        "available": "widely",
+        "ignoreProperties": {
+          "/user-select$/": ["/.*/"],
+          "/text-size-adjust$/": ["/.*/"],
+          "/backdrop-filter$/": ["/.*/"]
+        }
+      }
     ]
   }
 }

@@ -81,7 +81,7 @@
 }
 
 .stage-card-pages {
-  column-gap: var(--space-md);
   display: flex;
   flex-wrap: wrap;
+  column-gap: var(--space-md);
 }

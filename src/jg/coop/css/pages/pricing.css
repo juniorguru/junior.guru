@@ -41,12 +41,12 @@
 }
 
 .pricing-benefits {
-  padding-left: 0;
-  list-style: none;
   width: 90%;
+  padding-left: 0;
   margin: var(--space-md) auto var(--space-lg);
   font-size: var(--font-size-sm);
   text-align: left;
+  list-style: none;
 
   @media (width >= 992px) {
     font-size: var(--font-size-md);

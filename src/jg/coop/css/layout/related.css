@@ -6,12 +6,12 @@
 }
 
 .related-pages {
-  padding-left: 0;
-  list-style: none;
-  gap: var(--space-sm) var(--space-md);
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
 .related-pages-title {

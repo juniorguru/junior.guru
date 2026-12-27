@@ -17,7 +17,9 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "stylelint": "18.3.0",
+    "stylelint-config-recess-order": "7.10.2",
     "stylelint-config-standard": "41.1.0",
+    "stylelint-plugin-use-baseline": "1.5.0",
     "vitest": "5.1.2"
   },
   "engines": {

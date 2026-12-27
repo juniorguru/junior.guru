@@ -1,12 +1,12 @@
 .sponsors-logos,
 .sponsors-avatars {
-  padding-left: 0;
-  list-style: none;
   display: grid;
   align-items: center;
   justify-content: center;
   width: 100%;
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
 .sponsors-logos {
@@ -38,7 +38,7 @@
 }
 
 .sponsors-note {
-  font-size: 0.875em;
   margin: var(--space-md) 0;
+  font-size: 0.875em;
   color: var(--color-text-secondary);
 }

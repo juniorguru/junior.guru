@@ -17,8 +17,8 @@
 }
 
 .jobs-club-heading {
-  font-size: var(--font-size-lg);
   margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--color-dark);
 }
@@ -85,20 +85,20 @@
 }
 
 .jobs-listings-group-heading {
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   margin-top: 0;
   margin-bottom: var(--space-sm);
+  font-family: var(--font-mono);
   font-weight: 400;
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 }
 
 .jobs-listings-list {
-  padding-left: 0;
-  list-style: none;
-  column-gap: 2rem;
-  margin-bottom: 2.5rem;
   column-count: 2;
+  column-gap: 2rem;
+  padding-left: 0;
+  margin-bottom: 2.5rem;
+  list-style: none;
 }
 
 .jobs-listings-list li {

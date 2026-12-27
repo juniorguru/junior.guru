@@ -127,10 +127,10 @@ html {
 }
 
 .thumbnail-subheading {
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   order: -1;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 }
 
 .thumbnail-subheading,

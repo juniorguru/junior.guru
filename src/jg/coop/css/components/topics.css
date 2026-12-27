@@ -1,11 +1,11 @@
 .topics ul {
-  padding-left: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
   justify-content: space-around;
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
 .topics li {

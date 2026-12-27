@@ -54,9 +54,9 @@ button.candidates-badge {
 }
 
 .candidates-project-heading {
-  font-size: var(--font-size-lg);
   margin-top: 0;
   margin-bottom: 0.5rem;
+  font-size: var(--font-size-lg);
   font-weight: 500;
   line-height: 1.2;
 }

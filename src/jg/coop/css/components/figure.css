@@ -5,19 +5,19 @@
 }
 
 .figure-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
   padding: 0.25rem;
+  margin: 0;
+  line-height: 1;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  max-width: 100%;
-  height: auto;
-  width: 100%;
-  margin: 0;
-  line-height: 1;
 }
 
 .figure-caption {
+  margin-top: var(--space-xs);
   font-size: 0.875em;
   color: var(--color-text-secondary);
-  margin-top: var(--space-xs);
 }

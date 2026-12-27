@@ -7,7 +7,6 @@
 }
 
 .catalog-filters {
-  list-style: none;
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
@@ -16,6 +15,7 @@
   padding-top: 1.8rem;
   margin-bottom: var(--space-xl);
   vertical-align: middle;
+  list-style: none;
   border: 2px solid var(--color-blue);
   border-radius: var(--radius-md);
 
@@ -83,8 +83,8 @@
 
 .catalog-list {
   padding-left: 0;
-  list-style: none;
   margin-bottom: var(--space-md);
+  list-style: none;
 }
 
 .catalog-list .catalog-tag {
@@ -158,10 +158,10 @@
 }
 
 .catalog-title {
-  font-size: var(--font-size-lg);
   display: flex;
   align-items: flex-start;
   margin-bottom: -0.5rem;
+  font-size: var(--font-size-lg);
   color: var(--color-blue);
 }
 
@@ -245,8 +245,8 @@
   align-self: center;
   width: fit-content;
   margin-left: 0.75rem;
-  text-decoration: none;
   white-space: nowrap;
+  text-decoration: none;
 }
 
 .catalog-tag-link-label {
@@ -272,13 +272,13 @@
 }
 
 .catalog-actions-list {
-  padding-left: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
   justify-content: center;
+  padding-left: 0;
   white-space: nowrap;
+  list-style: none;
 
   @media (width >= 576px) {
     flex-wrap: nowrap;

@@ -43,8 +43,8 @@
 }
 
 .document > h2 .bi {
-  font-size: var(--font-size-h3);
   margin-right: var(--space-xs);
+  font-size: var(--font-size-h3);
   line-height: 1.2;
   color: var(--color-blue);
 }

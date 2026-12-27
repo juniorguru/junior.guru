@@ -49,8 +49,8 @@
 }
 
 .juniors-name {
-  font-size: var(--font-size-lg);
   margin: 0;
+  font-size: var(--font-size-lg);
 }
 
 .juniors-name-link {
@@ -74,9 +74,9 @@
 }
 
 .juniors-details {
-  color: var(--color-text-secondary);
   display: flex;
   flex-wrap: wrap;
+  color: var(--color-text-secondary);
 }
 
 .juniors-details-item {
@@ -92,9 +92,9 @@
 }
 
 .juniors-listing-link {
-  color: var(--color-text-secondary);
   margin: 0;
   margin-top: auto;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 

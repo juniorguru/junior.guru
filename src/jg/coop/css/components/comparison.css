@@ -19,8 +19,8 @@
 
 .comparison th,
 .comparison td {
-  text-align: center;
   vertical-align: top;
+  text-align: center;
 
   @media (width >= 768px) {
     min-width: 15rem;

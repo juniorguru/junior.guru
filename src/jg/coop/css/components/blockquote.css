@@ -17,9 +17,9 @@
 .blockquote {
   margin-bottom: var(--space-md);
   font-family: var(--font-mono);
-  word-spacing: -0.5ch;
   font-size: var(--font-size-md);
   color: var(--color-blue);
+  word-spacing: -0.5ch;
 }
 
 .blockquote > :last-child {
@@ -58,12 +58,12 @@
 }
 
 .blockquote-avatar {
-  display: block;
   float: left;
+  display: block;
   width: var(--space-xl);
   height: auto;
-  filter: contrast(1.1);
   border-radius: 100%;
+  filter: contrast(1.1);
 }
 
 .blockquote-container.avatar .blockquote,
@@ -72,8 +72,8 @@
 }
 
 .blockquote-icon {
-  display: block;
   float: left;
+  display: block;
   font-size: var(--space-xl);
   line-height: 100%;
 }
@@ -208,8 +208,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  align-items: center;
   place-self: start center;
+  align-items: center;
   max-width: 100%;
   padding: var(--space-xs);
   font-size: var(--font-size-sm);
@@ -225,9 +225,9 @@
   width: 3.5rem;
   height: 3.5rem;
   object-fit: cover;
-  filter: contrast(1.1);
   border: 3px solid transparent;
   border-radius: 50%;
+  filter: contrast(1.1);
   transition: border-color 160ms ease-in-out;
 }
 

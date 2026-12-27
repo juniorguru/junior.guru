@@ -1,9 +1,9 @@
 .diaries {
-  padding-left: 0;
-  list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
+  padding-left: 0;
+  list-style: none;
 
   @media (width >= 992px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));

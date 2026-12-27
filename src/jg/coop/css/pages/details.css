@@ -53,9 +53,9 @@
 }
 
 .details-heading {
-  font-size: var(--font-size-h4);
   padding: var(--space-sm) var(--space-md);
   margin: var(--space-md) 0 0 0;
+  font-size: var(--font-size-h4);
 }
 
 .details-note {

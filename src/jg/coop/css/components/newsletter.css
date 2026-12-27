@@ -7,11 +7,11 @@
 }
 
 .newsletter-heading {
-  font-size: var(--font-size-h3);
   margin-top: 0;
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-h3);
   font-weight: 500;
   line-height: 1.2;
-  margin-bottom: var(--space-md);
 }
 
 .newsletter-label {

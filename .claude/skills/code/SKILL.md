@@ -45,6 +45,8 @@ Every rule has one obvious file. Within a folder, files are imported alphabetica
 - Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested, stylelint checks it.
 - CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
 - Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.
+- Declarations are in the order of `stylelint-config-recess-order`. Don't order them by hand: `uv run jg tidy --code` fixes the order, and stops with errors for what it can't fix.
+- Custom properties set by JS or by a template aren't defined in CSS, so stylelint flags them. Disable the rule with a reason, as the last resort: `/* stylelint-disable-next-line no-unknown-custom-properties -- set by JS */` in front of the declaration, or `/* stylelint-disable no-unknown-custom-properties -- set by the template */` at the top of a file.
 
 ### Checking looks
 

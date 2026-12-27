@@ -1,9 +1,9 @@
 .subnav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  position: relative;
   padding: var(--space-sm) 0;
   background-color: var(--color-blue-light);
 

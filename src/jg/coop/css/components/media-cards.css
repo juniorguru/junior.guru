@@ -19,8 +19,8 @@
 }
 
 .media-card-heading {
-  font-size: var(--font-size-h4);
   margin: 0;
+  font-size: var(--font-size-h4);
 }
 
 .media-card-meta {
@@ -90,8 +90,8 @@
 }
 
 .media-card-duration {
-  font-size: var(--font-size-lg);
   margin-left: 0.5rem;
+  font-size: var(--font-size-lg);
 }
 
 .media-card-link-section {
@@ -99,8 +99,8 @@
 }
 
 .media-card-title {
-  font-size: var(--font-size-lg);
   margin: 0;
+  font-size: var(--font-size-lg);
 }
 
 .media-card-title:not(.standalone) {

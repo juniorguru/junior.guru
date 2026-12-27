@@ -23,8 +23,8 @@
 }
 
 .love-donate-heading {
-  font-size: var(--font-size-h4);
   margin-top: 0;
+  font-size: var(--font-size-h4);
 }
 
 .love-donate-details {
@@ -37,8 +37,8 @@
 }
 
 .love-donate-account dt {
-  color: var(--color-text-secondary);
   font-weight: 400;
+  color: var(--color-text-secondary);
 }
 
 .love-donate-account dd {
@@ -105,9 +105,9 @@
 }
 
 .offer-card-price {
-  font-size: var(--font-size-lg);
   width: 100%;
   margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
 }
 
 .offer-card-footer :is(small, .small) {

@@ -17,10 +17,10 @@
   font-size: var(--btn-font-size);
   font-weight: 400;
   line-height: 1.5;
+  vertical-align: middle;
   color: var(--btn-color);
   text-align: center;
   text-decoration: none;
-  vertical-align: middle;
   cursor: pointer;
   user-select: none;
   background-color: var(--btn-bg);
@@ -46,9 +46,9 @@
 /* Separate, because Safari < 15.4 drops rules with :focus-visible */
 .btn:focus-visible {
   color: var(--btn-hover-color, var(--btn-color));
+  outline: 0;
   background-color: var(--btn-hover-bg);
   border-color: var(--btn-hover-border-color, var(--btn-hover-bg));
-  outline: 0;
   box-shadow: 0 0 0 0.25rem var(--btn-focus-color);
 }
 

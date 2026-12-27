@@ -41,12 +41,12 @@
 }
 
 .toc-heading {
-  font-size: var(--font-size-h4);
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   margin-top: 0;
   margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-h4);
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 
   @media (width >= 992px) {
     margin-bottom: var(--space-xl);
@@ -54,14 +54,14 @@
 }
 
 .toc-list {
-  padding-left: 0;
-  list-style: none;
   display: block;
   column-count: 2;
-  column-gap: var(--space-md);
   column-fill: balance;
+  column-gap: var(--space-md);
+  padding-left: 0;
   margin: 0;
   font-size: var(--font-size-sm);
+  list-style: none;
 
   @media (width >= 576px) {
     column-gap: 2rem;
@@ -97,8 +97,8 @@
   font-weight: inherit;
   color: var(--color-dark);
   text-align: left;
-  text-decoration: none;
   white-space: normal;
+  text-decoration: none;
   background-color: transparent;
   background-image: linear-gradient(
     to right,

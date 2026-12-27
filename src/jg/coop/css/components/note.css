@@ -3,9 +3,9 @@
   padding: var(--space-md);
   margin-bottom: var(--space-md);
   color: inherit;
-  border-radius: var(--radius-md);
   background: var(--color-blue-white);
   border: 1px dotted var(--color-blue);
+  border-radius: var(--radius-md);
 }
 
 .note i {
