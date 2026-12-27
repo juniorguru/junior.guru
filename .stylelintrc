@@ -58,9 +58,10 @@
     "no-descending-specificity": true,
     "declaration-no-important": true,
     "declaration-property-unit-disallowed-list": {
-      "font-size": ["px"],
-      "line-height": ["px", "rem", "em", "%"]
+      "font-size": ["px", "vw", "vh", "%"],
+      "line-height": ["px", "rem", "em", "%", "vw", "vh"]
     },
+    "declaration-property-value-allowed-list": { "font": ["inherit"] },
     "selector-max-class": 3,
     "selector-max-combinators": 2,
     "selector-max-specificity": "0,3,0",

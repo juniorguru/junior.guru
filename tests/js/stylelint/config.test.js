@@ -31,6 +31,18 @@ describe(".stylelintrc", () => {
     ],
     ["audio {\n  top: 0;\n}", "jg/class-ownership"],
     ['.logos [class|="logos"] {\n  top: 0;\n}', "jg/class-ownership"],
+    [
+      ".logos {\n  font: 700 1rem serif;\n}",
+      "declaration-property-value-allowed-list",
+    ],
+    ...["vw", "vh", "%"].map((unit) => [
+      `.logos {\n  font-size: 4${unit};\n}`,
+      "declaration-property-unit-disallowed-list",
+    ]),
+    ...["vw", "vh"].map((unit) => [
+      `.logos {\n  line-height: 4${unit};\n}`,
+      "declaration-property-unit-disallowed-list",
+    ]),
   ])("rejects %s", async (code, rule) => {
     expect(await lint("components/logos.css", code)).toContain(rule);
   });
@@ -39,6 +51,7 @@ describe(".stylelintrc", () => {
     ".logos {\n  hyphens: none;\n  outline: 0;\n}",
     ".logos:focus-visible {\n  top: 0;\n}",
     ".logos {\n  height: 100vh;\n  user-select: none;\n}",
+    ".logos {\n  font: inherit;\n}",
   ])("accepts %s", async (code) => {
     expect(await lint("components/logos.css", code)).toEqual([]);
   });
