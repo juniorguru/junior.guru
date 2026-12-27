@@ -1,10 +1,15 @@
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import httpx2
 import pytest
+from gql import Client
+from gql.transport.httpx import HTTPXTransport
 from lxml import html
 
 from jg.coop.lib.memberful import (
+    MemberfulAPI,
     checkout_url,
     is_one_time_code_url,
     is_student_pass_coupon,
@@ -23,6 +28,43 @@ from jg.coop.lib.memberful import (
 FIXTURES_DIR = Path(__file__).parent / "lib_memberful"
 
 SENT_AT = datetime(2026, 11, 24, 12, 39, 37, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    "method, operation, variables",
+    [
+        ("get", "query ($id: ID!) { subscription(id: $id) { id } }", {"id": "42"}),
+        (
+            "mutate",
+            """
+            mutation ($id: ID!, $expiresAt: Int!) {
+                subscriptionChangeExpirationTime(id: $id, expiresAt: $expiresAt) {
+                    subscription { id }
+                }
+            }
+            """,
+            {"id": "42", "expiresAt": 1800000000},
+        ),
+    ],
+)
+def test_memberful_sends_graphql_variables(
+    monkeypatch: pytest.MonkeyPatch, method: str, operation: str, variables: dict
+) -> None:
+    def handle(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(200, json={"data": json.loads(request.content)})
+
+    transport = HTTPXTransport(
+        url="https://example.com/graphql", transport=httpx2.MockTransport(handle)
+    )
+    monkeypatch.setattr(MemberfulAPI, "client", Client(transport=transport))
+    # Bypass the query cache so every run exercises the HTTP request.
+    monkeypatch.setattr(
+        MemberfulAPI, "_execute_query", MemberfulAPI._execute_query.__wrapped__
+    )
+
+    result = getattr(MemberfulAPI(), method)(operation, variables)
+
+    assert result["variables"] == variables
 
 
 @pytest.fixture
