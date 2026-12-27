@@ -29,10 +29,6 @@ main div {
   padding-bottom: 40vh;
 }
 
-main div:first-child {
-  background: var(--color-white);
-}
-
 main img {
   width: auto;
   max-width: 100%;
@@ -62,6 +58,10 @@ aside div {
   background: var(--color-blue);
   border-radius: 0.3rem;
   box-shadow: var(--shadow-color) 0 8px 24px;
+}
+
+main div:first-child {
+  background: var(--color-white);
 }
 
 aside img {

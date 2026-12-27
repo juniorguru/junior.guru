@@ -17,16 +17,6 @@
   text-align: center;
 }
 
-/* Hot topics stand out in yellow */
-.interests-item.hot {
-  --box-bg: var(--color-yellow-light);
-  --box-border-color: var(--color-yellow);
-}
-
-.interests-item.hot .interests-icon-container {
-  border-color: var(--color-yellow);
-}
-
 .interests-icon-container {
   display: flex;
   align-items: center;
@@ -37,6 +27,16 @@
   background: var(--color-white);
   border: 1px solid var(--color-blue-light);
   border-radius: 50%;
+}
+
+/* Hot topics stand out in yellow */
+.interests-item.hot {
+  --box-bg: var(--color-yellow-light);
+  --box-border-color: var(--color-yellow);
+}
+
+.interests-item.hot .interests-icon-container {
+  border-color: var(--color-yellow);
 }
 
 .interests-icon {

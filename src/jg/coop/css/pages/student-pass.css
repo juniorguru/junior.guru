@@ -142,12 +142,7 @@
   margin: 0;
 }
 
-/* Fills the card, so that the spinner ends up in its vertical middle */
-.student-pass.is-preparing .student-pass-status {
-  display: flex;
-  flex-grow: 1;
-  gap: var(--space-sm);
-  align-items: center;
+.student-pass-ticket .student-pass-heading {
   justify-content: center;
 }
 
@@ -160,12 +155,17 @@
   outline: none;
 }
 
-.student-pass-status .spinner-border {
-  flex-shrink: 0;
+/* Fills the card, so that the spinner ends up in its vertical middle */
+.student-pass.is-preparing .student-pass-status {
+  display: flex;
+  flex-grow: 1;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
 }
 
-.student-pass-ticket .student-pass-heading {
-  justify-content: center;
+.student-pass-status .spinner-border {
+  flex-shrink: 0;
 }
 
 .student-pass-ticket {

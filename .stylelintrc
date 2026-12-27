@@ -25,11 +25,23 @@
           { "ignoreValues": ["transparent", "currentcolor"] }
         ]
       }
+    },
+    {
+      "files": ["**/css/base/helpers.css"],
+      "rules": { "declaration-no-important": null }
     }
   ],
   "rules": {
     "import-notation": "string",
-    "no-descending-specificity": null,
+    "no-descending-specificity": true,
+    "declaration-no-important": true,
+    "declaration-property-unit-disallowed-list": {
+      "font-size": ["px"],
+      "line-height": ["px", "rem", "em", "%"]
+    },
+    "selector-max-class": 3,
+    "selector-max-combinators": 2,
+    "selector-max-specificity": "0,3,0",
     "media-feature-name-value-allowed-list": {
       "width": ["576px", "768px", "992px", "1200px", "1400px"]
     },

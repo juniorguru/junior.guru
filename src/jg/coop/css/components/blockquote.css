@@ -30,6 +30,10 @@
   color: var(--color-red);
 }
 
+.blockquotes-roll .blockquote {
+  font-size: var(--font-size-md);
+}
+
 .blockquote p:first-child::before {
   content: "„";
 }
@@ -75,7 +79,7 @@
   float: left;
   display: block;
   font-size: var(--font-size-xl);
-  line-height: 100%;
+  line-height: 1;
 }
 
 .toxic .blockquote-icon {
@@ -105,10 +109,6 @@
   margin-bottom: 0;
 }
 
-.blockquotes-roll .blockquote {
-  font-size: var(--font-size-md);
-}
-
 .blockquotes-roll.animated {
   --blockquotes-roll-step-duration: 6s;
   --blockquotes-roll-swipe-duration: 500ms;
@@ -134,11 +134,11 @@
   will-change: transform;
 }
 
-.blockquotes-roll.animated .blockquotes-roll-track.is-animating {
+.blockquotes-roll-track.is-animating {
   transition: transform var(--blockquotes-roll-swipe-duration) ease-in-out;
 }
 
-.blockquotes-roll.animated .blockquotes-roll-track > .blockquote-container {
+.blockquotes-roll-track > .blockquote-container {
   flex: 0 0 100%;
 
   @media (width >= 768px) {
@@ -147,7 +147,7 @@
 }
 
 /* Always one testimonial at a time, e.g. in a narrow column */
-.blockquotes-roll.single .blockquotes-roll-track > .blockquote-container {
+.blockquotes-roll.single .blockquote-container {
   @media (width >= 768px) {
     flex-basis: 100%;
   }
@@ -194,7 +194,7 @@
   margin-left: auto;
 }
 
-.blockquotes-roll.animated.avatars .blockquotes-roll-dots {
+.blockquotes-roll.avatars .blockquotes-roll-dots {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md) var(--space-sm);
@@ -248,7 +248,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blockquotes-roll.animated .blockquotes-roll-track.is-animating {
+  .blockquotes-roll-track.is-animating {
     transition: none;
   }
 }

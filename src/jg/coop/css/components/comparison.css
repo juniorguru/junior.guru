@@ -56,10 +56,6 @@
   }
 }
 
-.comparison tr:last-child td {
-  padding-bottom: var(--space-md);
-}
-
 .comparison th:nth-child(1),
 .comparison td:nth-child(1) {
   padding-left: 0;
@@ -79,8 +75,12 @@
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-.comparison tr:last-child td:nth-child(2) {
+.comparison :where(tr:last-child) td:nth-child(2) {
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.comparison tr:last-child td {
+  padding-bottom: var(--space-md);
 }
 
 .comparison i {

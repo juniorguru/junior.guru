@@ -15,7 +15,7 @@
   gap: var(--space-md);
 }
 
-.juniors .juniors-column:first-child::after {
+.juniors-column:first-child::after {
   position: absolute;
   top: calc(100% + 1.5rem);
   left: 50%;

@@ -64,6 +64,10 @@
   }
 }
 
+.catalog-list .catalog-tag {
+  background-color: var(--color-white);
+}
+
 .catalog-filters .catalog-tag {
   cursor: pointer;
   border: 0;
@@ -86,10 +90,6 @@
   padding-left: 0;
   margin-bottom: var(--space-md);
   list-style: none;
-}
-
-.catalog-list .catalog-tag {
-  background-color: var(--color-white);
 }
 
 .catalog-item {

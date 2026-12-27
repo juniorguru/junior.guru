@@ -5,7 +5,7 @@
   border-color: var(--color-border);
 }
 
-.table > * > tr > * {
+.table tr > * {
   padding: var(--space-sm);
   color: var(--color-black);
   background-color: var(--color-white);

@@ -7,7 +7,7 @@
   border-radius: var(--radius-md);
 }
 
-.candidates .catalog-item .catalog-tag.matching {
+.candidates .catalog-tag.matching {
   border-color: var(--color-dark);
 }
 

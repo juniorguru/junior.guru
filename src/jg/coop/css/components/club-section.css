@@ -56,13 +56,13 @@
   width: auto;
 }
 
-.club-section .blockquote-container:last-child,
-.club-section .blockquote-container:last-child .blockquote-content {
-  margin-bottom: 0;
-}
-
 .club-section .blockquote-content {
   background-color: rgb(var(--color-white-rgb) / 85%);
+}
+
+.club-section .blockquote-container:last-child,
+.club-section .blockquote-container:last-child :where(.blockquote-content) {
+  margin-bottom: 0;
 }
 
 .club-section-cta {

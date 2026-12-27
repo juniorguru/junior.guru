@@ -35,6 +35,12 @@ html {
   aspect-ratio: 1 / 1;
 }
 
+/* The junior.guru logo above the main image, e.g. above a partner's logo */
+.thumbnail-image-container:has(.thumbnail-logo) {
+  flex-direction: column;
+  gap: 4rem;
+}
+
 /* For logos and similar images, which must be shown whole */
 .thumbnail-image-container:has(.thumbnail-image.contain) {
   background: var(--color-white);
@@ -47,12 +53,6 @@ html {
   aspect-ratio: auto;
   margin-right: 10%;
   object-fit: contain;
-}
-
-/* The junior.guru logo above the main image, e.g. above a partner's logo */
-.thumbnail-image-container:has(.thumbnail-logo) {
-  flex-direction: column;
-  gap: 4rem;
 }
 
 /* Same size as the main image when it's a logo */
@@ -113,7 +113,7 @@ html {
   letter-spacing: -0.02em;
 }
 
-.thumbnail-title.with-lead .thumbnail-heading.lead-long {
+.thumbnail-title .thumbnail-heading.lead-long {
   font-size: 3.5rem;
 }
 

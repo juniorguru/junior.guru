@@ -24,7 +24,7 @@
   text-decoration: none;
 }
 
-.explainer-card.link a:hover {
+.explainer-card.link :where(a):hover {
   text-decoration: underline;
 }
 

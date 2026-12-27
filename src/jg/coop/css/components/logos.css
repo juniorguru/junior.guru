@@ -63,9 +63,9 @@
   filter: saturate(0) brightness(0.7) contrast(3);
 }
 
-.logos.muted a:hover .logos-image,
-.logos.muted a:focus .logos-image,
-.logos.muted a:active .logos-image {
+.logos.muted :where(a:hover) .logos-image,
+.logos.muted :where(a:focus) .logos-image,
+.logos.muted :where(a:active) .logos-image {
   opacity: 1;
   filter: none;
 }

@@ -136,7 +136,7 @@
   border-radius: 0;
 }
 
-.toc-item.active .toc-link:hover {
+.toc-item.active :where(.toc-link):hover {
   color: var(--color-dark);
   border-color: var(--color-dark);
   border-radius: 0;
@@ -150,7 +150,7 @@
   height: 1.3125rem;
   margin-right: var(--space-2xs);
   font-size: calc(var(--font-size-sm) * 0.75);
-  line-height: 1.3125rem;
+  line-height: 2;
   text-align: center;
 
   @media (width >= 576px) {

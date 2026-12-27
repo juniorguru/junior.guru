@@ -245,13 +245,13 @@ button {
   border-radius: 0;
 }
 
-button:focus:not(:focus-visible) {
-  outline: 0;
-}
-
 button:not(:disabled),
 [type="submit"]:not(:disabled) {
   cursor: pointer;
+}
+
+button:focus:not(:focus-visible) {
+  outline: 0;
 }
 
 [role="button"] {
@@ -279,7 +279,7 @@ legend + * {
   clear: left;
 }
 
-/* Must win over any 'display' set by classes, scripts rely on it */
 [hidden] {
+  /* stylelint-disable-next-line declaration-no-important -- must win over any 'display' set by classes, scripts rely on it */
   display: none !important;
 }

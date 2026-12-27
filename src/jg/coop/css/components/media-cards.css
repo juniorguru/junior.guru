@@ -79,7 +79,7 @@
 }
 
 .media-card-button.disabled,
-.media-card:hover .media-card-button.disabled {
+.media-card:hover :where(.media-card-button).disabled {
   color: var(--color-dark);
   cursor: not-allowed;
   background: var(--color-gray-light);

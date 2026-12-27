@@ -49,16 +49,16 @@
   }
 }
 
+.logobar-list .logos-item {
+  margin-bottom: 0;
+}
+
 .logobar-list .logos-item:first-child {
   margin-left: 0;
 }
 
 .logobar-list .logos-item:last-child {
   margin-right: 0;
-}
-
-.logobar-list .logos-item {
-  margin-bottom: 0;
 }
 
 .logobar-list .logos-link {

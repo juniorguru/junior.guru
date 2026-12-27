@@ -59,7 +59,7 @@
   border-bottom: 0 none;
 }
 
-.stage-card:first-child .stage-card-media::before {
+:where(.stage-card):first-child .stage-card-media::before {
   display: none;
 }
 

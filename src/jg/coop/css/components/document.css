@@ -37,7 +37,7 @@
   margin-top: var(--space-lg);
 }
 
-.document > p a[role=""]:visited {
+.document > :where(p) [role=""]:visited {
   /* skips role="button" */
   color: var(--color-dark);
 }

@@ -45,6 +45,10 @@ Every rule has one obvious file. Within a folder, files are imported alphabetica
 - A `/* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */` comment marks a value which is not on the scale yet. These comments are leftovers, not examples: don't write new values that way. Use a variable, or add one to the scale in the same change.
 - Write colors only in `base/variables.css`, named by their use (`--color-<component>-<purpose>`), and in `components/brand-btn.css` for the colors of other brands. Everywhere else use a variable, `rgb(var(--color-white-rgb) / 20%)` for a transparent version of one, or `transparent`. Stylelint enforces this.
 - Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested, stylelint checks it.
+- Keep selectors small: at most 3 classes, 2 combinators and specificity `0,3,0`. Drop ancestors which aren't needed, or wrap a condition in `:where()`, which adds no specificity (classes inside it still count towards the limit of 3). Check that nothing weaker starts to win.
+- Within a file, a less specific selector goes above a more specific one for the same element. Stylelint checks it.
+- Don't use `!important`, except in the helper classes in `base/helpers.css`. Where only `!important` can win, such as over an inline style set by a script, disable the rule with a reason.
+- Don't write `line-height` with units or `%`, only as a number, and don't write `font-size` in `px`.
 - CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
 - Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.
 - Declarations are in the order of `stylelint-config-recess-order`. Don't order them by hand: `uv run jg tidy --code` fixes the order, and stops with errors for what it can't fix.
