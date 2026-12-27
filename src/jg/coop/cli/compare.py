@@ -379,7 +379,10 @@ def stop_timer() -> None:
 
 
 def page_features(content: str) -> frozenset[str]:
-    """Tags, classes and attributes of elements, and which element is in which, without text and repetition"""
+    """
+    Tags, classes, attributes and inline styles of elements, and which element
+    is in which, without text and repetition
+    """
     features: set[str] = set()
 
     def visit(element: lxml_html.HtmlElement, parent: str) -> None:
@@ -391,6 +394,8 @@ def page_features(content: str) -> frozenset[str]:
         for attribute in element.attrib:
             if attribute != "class" and attribute not in IGNORED_ATTRIBUTES:
                 features.add(f"{name}[{attribute}]")
+        if style := element.get("style"):
+            features.add(f"{name}[style={style}]")
         for child in element:
             if isinstance(child.tag, str):
                 visit(child, name)

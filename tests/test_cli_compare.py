@@ -107,6 +107,21 @@ def test_page_features_ignores_repetition_and_ignored_attributes():
     assert "p.x[data-a]" in page_features(single)
 
 
+def test_representative_pages_keeps_pages_which_differ_only_in_inline_style(tmp_path):
+    before, after = tmp_path / "before", tmp_path / "after"
+    before.mkdir()
+    after.mkdir()
+    for name in ["x.html", "y.html"]:
+        (before / name).write_text('<p style="order: 1">text</p>')
+    (after / "x.html").write_text('<p style="order: 1">text</p>')
+    (after / "y.html").write_text('<p style="order: 2">text</p>')
+
+    assert representative_pages(before, after, ["x.html", "y.html"]) == [
+        "x.html",
+        "y.html",
+    ]
+
+
 def test_choose_pages_takes_one_of_identical_structures():
     features = {"x": frozenset({"1"}), "y": frozenset({"1"})}
     assert choose_pages(features) == ["x"]
