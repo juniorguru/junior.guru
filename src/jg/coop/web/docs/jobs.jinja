@@ -59,7 +59,7 @@ template: main_jobs.html
     {% if jobs_listing %}
       {% set fallback = jobs_listings[jobs_listing.fallback_slug] if jobs_listing.fallback_slug else none %}
       <li class="catalog-empty-listing"{% if jobs %} hidden{% endif %}>
-        {% call note() -%}
+        {% call note(class='catalog-note') -%}
           {{ 'search'|icon }}
           {% if jobs_discord -%}
             Zrovna tu nejsou žádné vhodné inzeráty, zbývají jen ty klubové.
@@ -77,7 +77,7 @@ template: main_jobs.html
       </li>
     {% endif %}
     <li class="catalog-empty" hidden>
-      {% call note() -%}
+      {% call note(class='catalog-note') -%}
         {{ 'search'|icon }}
         Tvým filtrům neodpovídají žádné inzeráty.
         {{- ' ' -}}

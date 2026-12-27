@@ -7,20 +7,20 @@
   width: 100%;
 }
 
-.input-group > .form-control {
+.input-group > .input-group-field {
   position: relative;
   flex: 1 1 auto;
   width: 1%;
   min-width: 0;
 }
 
-.input-group > .btn {
+.input-group > .input-group-button {
   position: relative;
   z-index: var(--z-index-field-button);
 }
 
-.input-group > .form-control:focus,
-.input-group > .btn:focus {
+.input-group > .input-group-field:focus,
+.input-group > .input-group-button:focus {
   z-index: var(--z-index-field-focus);
 }
 

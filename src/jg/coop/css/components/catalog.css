@@ -302,7 +302,7 @@
   }
 }
 
-.catalog-empty .note,
-.catalog-empty-listing .note {
+.catalog-empty .catalog-note,
+.catalog-empty-listing .catalog-note {
   background-color: var(--color-blue-light);
 }

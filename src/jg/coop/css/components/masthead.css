@@ -95,7 +95,7 @@
   flex-shrink: 0;
 }
 
-.masthead-members .members {
+.masthead-members .masthead-avatars {
   flex-wrap: nowrap;
   margin-bottom: 0;
 }

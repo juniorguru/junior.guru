@@ -19,7 +19,7 @@ template: main.html
 {% endcall %}
 
 <h2 hidden>Jak to funguje</h2>
-<ul class="box note-explainer">
+<ul class="box note-explainer note-explainer-boxed">
   <li class="note-explainer-item">
     {{ 'github'|icon }}
     <span>
@@ -203,7 +203,7 @@ template: main.html
     </li>
   {% endfor %}
     <li class="catalog-empty" hidden>
-      {% call note() -%}
+      {% call note(class='catalog-note') -%}
         {{ 'search'|icon }}
         Tvým filtrům neodpovídají žádní kandidáti.
         {{- ' ' -}}

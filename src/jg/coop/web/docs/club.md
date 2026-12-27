@@ -31,7 +31,7 @@ Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáha
 
 <div class="masthead-row">
 <a class="btn btn-lg btn-primary masthead-button" href="#cenik">Přidej se</a>
-<div class="masthead-members"><span class="members">
+<div class="masthead-members"><span class="members masthead-avatars">
     {% for member in members|sample(8) %}
       {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False, class='members-avatar') }}
     {% endfor %}

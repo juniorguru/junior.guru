@@ -331,8 +331,8 @@
     {% endif %}
     <label for="github-profile-input" class="form-label github-profile-label{% if placement == 'jobs' %} visually-hidden{% endif %}">Adresa tvého GitHub profilu:</label>
     <div class="input-group github-profile-row">
-      <input id="github-profile-input" class="form-control github-profile-input" required placeholder="https://github.com/username">
-      <input type="submit" value="Otestovat" class="btn btn-primary github-profile-button">
+      <input id="github-profile-input" class="form-control input-group-field github-profile-input" required placeholder="https://github.com/username">
+      <input type="submit" value="Otestovat" class="btn btn-primary input-group-button github-profile-button">
     </div>
     {% if placement == "jobs" %}
     <div class="github-profile-illustration" aria-hidden="true">
@@ -465,8 +465,8 @@
 {% endmacro %}
 
 
-{% macro note(standout=False) %}
-<div class="note{% if standout %} standout{% endif %}" role="alert">
+{% macro note(standout=False, class=none) %}
+<div class="note{% if standout %} standout{% endif %}{% if class %} {{ class }}{% endif %}" role="alert">
   {{ caller()|md }}
 </div>
 {% endmacro %}
@@ -506,7 +506,7 @@
 
 
 {% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False, boxed=True) %}
-<div class="{% if boxed %}box {% endif %}club-teaser">
+<div class="{% if boxed %}box club-teaser-boxed {% endif %}club-teaser">
   {% if url %}
   <a class="btn btn-lg btn-primary club-teaser-button" href="{{ url }}" rel="nofollow noopener" target="_blank"
     {%- if utm_source %} {{ discord_dialog_utm(utm_source, utm_content) }}{% endif %}>
@@ -516,7 +516,7 @@
     {{ 'discord'|icon }} {{ button_text }}
   </a>
   <div class="club-teaser-members">
-    <span class="members" aria-hidden="true">
+    <span class="members club-teaser-avatars" aria-hidden="true">
     {% for member in members|sample(10) %}
       {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=lazy, class='members-avatar') }}
     {% endfor %}
@@ -1334,7 +1334,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% if cta %}
 <p class="club-section-cta">
   <a href="{{ pages|docs_url('club.md')|url }}" class="btn btn-lg btn-primary">Zjistit víc o klubu {{ "arrow-right"|icon }}</a>
-  <small class="text-muted">14 dní zdarma, bez zadávání karty</small>
+  <small class="text-muted club-section-cta-note">14 dní zdarma, bez zadávání karty</small>
 </p>
 {% endif %}
 </div>

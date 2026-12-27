@@ -1,13 +1,31 @@
+/* Components around testimonials change margins and sizes by custom properties */
 .blockquote-container {
+  flex: var(--blockquote-flex-grow, 0) var(--blockquote-flex-shrink, 1)
+    var(--blockquote-flex-basis, auto);
   margin: 0;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--blockquote-margin-bottom, var(--space-md));
+}
+
+.blockquote-container:where(:last-child) {
+  margin-bottom: var(
+    --blockquote-last-margin-bottom,
+    var(--blockquote-margin-bottom, var(--space-md))
+  );
 }
 
 .blockquote-content {
   padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-white);
+  margin-bottom: var(--blockquote-content-margin-bottom, var(--space-md));
+  background-color: var(--blockquote-bg, var(--color-white));
   border-left: 7.5px solid var(--color-blue);
   border-radius: var(--radius-md);
+}
+
+:where(.blockquote-container:last-child) > .blockquote-content {
+  margin-bottom: var(
+    --blockquote-last-margin-bottom,
+    var(--blockquote-content-margin-bottom, var(--space-md))
+  );
 }
 
 .toxic .blockquote-content {

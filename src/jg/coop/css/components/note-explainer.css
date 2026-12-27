@@ -6,7 +6,7 @@
 }
 
 /* a box keeps its padding on all sides */
-.note-explainer:not(.box) {
+.note-explainer:not(.note-explainer-boxed) {
   padding-left: 0;
 }
 

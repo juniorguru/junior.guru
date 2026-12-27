@@ -1,4 +1,7 @@
 .club-section {
+  --blockquote-bg: rgb(var(--color-white-rgb) / 85%);
+  --blockquote-last-margin-bottom: 0;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-lg-wide);
@@ -56,21 +59,12 @@
   width: auto;
 }
 
-.club-section .blockquote-content {
-  background-color: rgb(var(--color-white-rgb) / 85%);
-}
-
-.club-section .blockquote-container:last-child,
-.club-section .blockquote-container:last-child :where(.blockquote-content) {
-  margin-bottom: 0;
-}
-
 .club-section-cta {
   margin: 0;
   text-align: center;
 }
 
-.club-section-cta .text-muted {
+.club-section-cta .club-section-cta-note {
   display: block;
   margin-top: var(--space-sm);
 }

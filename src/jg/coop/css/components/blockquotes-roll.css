@@ -1,8 +1,7 @@
-.blockquotes-roll .blockquote {
-  font-size: var(--font-size-md);
-}
-
 .blockquotes-roll {
+  --blockquote-margin-bottom: 0;
+  --blockquote-content-margin-bottom: 0;
+
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
@@ -10,14 +9,6 @@
   @media (width >= 768px) {
     grid-template-columns: 1fr 1fr;
   }
-}
-
-.blockquotes-roll .blockquote-container {
-  margin-bottom: 0;
-}
-
-.blockquotes-roll .blockquote-content {
-  margin-bottom: 0;
 }
 
 .blockquotes-roll.animated {
@@ -39,6 +30,15 @@
   overflow: hidden;
 }
 
+.blockquotes-roll-track {
+  --blockquote-flex-shrink: 0;
+  --blockquote-flex-basis: 100%;
+
+  @media (width >= 768px) {
+    --blockquote-flex-basis: calc((100% - var(--space-md)) / 2);
+  }
+}
+
 .blockquotes-roll.animated .blockquotes-roll-track {
   display: flex;
   gap: var(--space-md);
@@ -49,18 +49,11 @@
   transition: transform var(--blockquotes-roll-swipe-duration) ease-in-out;
 }
 
-.blockquotes-roll-track > .blockquote-container {
-  flex: 0 0 100%;
-
-  @media (width >= 768px) {
-    flex-basis: calc((100% - var(--space-md)) / 2);
-  }
-}
-
 /* Always one testimonial at a time, e.g. in a narrow column */
-.blockquotes-roll.single .blockquote-container {
+.blockquotes-roll.single,
+.blockquotes-roll.single .blockquotes-roll-track {
   @media (width >= 768px) {
-    flex-basis: 100%;
+    --blockquote-flex-basis: 100%;
   }
 }
 
