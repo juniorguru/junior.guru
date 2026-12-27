@@ -89,7 +89,10 @@ def test_github_profile_form_is_a_box_unless_said_otherwise(
 def test_jobs_form_box_is_not_a_box_within_a_box():
     html = render_macro("jobs_form_box", "jobs_form_box()", jobs_form_position=2)
 
-    assert parse_classes(html, "fieldset") == {"github-profile", "jobs"}
+    assert parse_classes(html, "fieldset") == {
+        "github-profile",
+        "github-profile-jobs",
+    }
 
 
 @pytest.mark.parametrize(

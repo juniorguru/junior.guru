@@ -68,11 +68,11 @@
   position: relative;
 }
 
-.link-card.has-stretched-link {
+.link-card-stretched {
   position: relative;
 }
 
-.link-card.has-stretched-link .link-card-header {
+.link-card-stretched .link-card-header {
   position: static;
 }
 

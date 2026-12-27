@@ -30,12 +30,12 @@
 }
 
 /* Hot topics stand out in yellow */
-.interests-item.hot {
+.interests-item-hot {
   --box-bg: var(--color-yellow-light);
   --box-border-color: var(--color-yellow);
 }
 
-.interests-item.hot .interests-icon-container {
+.interests-item-hot .interests-icon-container {
   border-color: var(--color-yellow);
 }
 

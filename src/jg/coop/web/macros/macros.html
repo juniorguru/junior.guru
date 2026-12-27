@@ -183,7 +183,7 @@
     <div class="media-card-image-cover">
       {{ img(thumbnail_url, title, 640, 360, class='card-img-top media-card-image') }}
       {% if badge_icon and badge_text %}
-        <div class="badge card-badge lg media-card-badge">
+        <div class="badge card-badge card-badge-lg media-card-badge">
           {{ badge_icon|icon }} {{ badge_text }}
         </div>
       {% endif %}
@@ -192,7 +192,7 @@
         <span class="media-card-duration">{{ duration }}</span>
       </div>
     </div>
-    <h4 class="card-title card-body media-card-title{% if not (caption or caller is defined or note) %} standalone{% endif %}">
+    <h4 class="card-title card-body media-card-title{% if not (caption or caller is defined or note) %} media-card-standalone{% endif %}">
       <a class="media-card-title-link" href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a>
     </h4>
   </div>
@@ -227,7 +227,7 @@
     <div class="media-card-image-cover">
       {{ img("static/" + event.plain_poster_path, event.get_full_title(), 1280, 720, class='card-img-top media-card-image') }}
       {% if video.badge_icon %}
-        <div class="badge card-badge lg media-card-badge">
+        <div class="badge card-badge card-badge-lg media-card-badge">
           {{ video.badge_icon|icon }}{% if video.badge_text %} {{ video.badge_text }}{% endif %}
         </div>
       {% endif %}
@@ -312,7 +312,7 @@
 
 {% macro github_profile_form(placement, boxed=True) %}
 <form id="github-profile-form" action="https://github.com/juniorguru/eggtray/issues/new" target="_blank" data-placement="{{ placement }}">
-  <fieldset class="{% if boxed %}box box-bordered box-yellow {% endif %}github-profile {{ placement }}">
+  <fieldset class="{% if boxed %}box box-bordered box-yellow {% endif %}github-profile {% if placement == "jobs" %}github-profile-jobs{% else %}{{ placement }}{% endif %}">
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
@@ -1045,7 +1045,7 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 {% if top_topic_discussions %}
 <ul class="interests standout">
 {% for topic_discussion in top_topic_discussions %}
-  <li class="box box-bordered interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
+  <li class="box box-bordered interests-item{% if topic_discussion.is_hot %} interests-item-hot{% endif %}">
     <span class="interests-icon-container">
       {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
     </span>

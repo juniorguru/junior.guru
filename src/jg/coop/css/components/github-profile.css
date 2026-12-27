@@ -71,6 +71,50 @@
   display: block;
 }
 
+/* Inside a box in the jobs listing, see .catalog-item.catalog-box */
+.github-profile-jobs {
+  margin: 0;
+}
+
+.github-profile-jobs .github-profile-title {
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.github-profile-jobs .github-profile-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.github-profile-text {
+  margin-bottom: var(--space-md);
+}
+
+.github-profile-jobs .github-profile-row {
+  max-width: 32rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.github-profile-jobs .github-profile-button {
+  @media (width >= 576px) {
+    --btn-padding-y: 0.5rem;
+    --btn-padding-x: 1rem;
+    --btn-font-size: var(--font-size-lg);
+    --btn-radius: var(--radius-lg);
+  }
+}
+
+.github-profile-jobs .github-profile-input {
+  @media (width >= 576px) {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-lg);
+  }
+}
+
 .github-profile.homepage {
   --chick-size: 23%;
   --box-bg: var(--color-white);
@@ -119,49 +163,5 @@
     width: var(--chick-size);
     max-height: calc(var(--chick-size) * 2);
     transform: rotate(0deg);
-  }
-}
-
-/* Inside a box in the jobs listing, see .catalog-item.catalog-box */
-.github-profile.jobs {
-  margin: 0;
-}
-
-.github-profile.jobs .github-profile-title {
-  justify-content: center;
-  margin-bottom: var(--space-sm);
-  font-size: var(--font-size-lg);
-}
-
-.jobs .github-profile-heading {
-  margin: 0;
-  font-size: inherit;
-  font-weight: 700;
-  color: var(--color-dark);
-}
-
-.github-profile-text {
-  margin-bottom: var(--space-md);
-}
-
-.github-profile.jobs .github-profile-row {
-  max-width: 32rem;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.github-profile.jobs .github-profile-button {
-  @media (width >= 576px) {
-    --btn-padding-y: 0.5rem;
-    --btn-padding-x: 1rem;
-    --btn-font-size: var(--font-size-lg);
-    --btn-radius: var(--radius-lg);
-  }
-}
-
-.github-profile.jobs .github-profile-input {
-  @media (width >= 576px) {
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--font-size-lg);
   }
 }

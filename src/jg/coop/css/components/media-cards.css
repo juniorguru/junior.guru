@@ -105,7 +105,7 @@
   font-size: var(--font-size-lg);
 }
 
-.media-card-title:not(.standalone) {
+.media-card-title:not(.media-card-standalone) {
   padding-bottom: var(--space-sm);
 }
 
