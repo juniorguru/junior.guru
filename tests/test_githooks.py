@@ -13,8 +13,11 @@ CSS_PATH = "src/jg/coop/css/standout.css"
 
 TEMPLATE_PATH = "src/jg/coop/web/docs/index.jinja"
 
+# What the linter needs next to the linted files
+SETUP_PATHS = [".stylelintrc", "stylelint-plugin/index.js", "package.json"]
+
 NPX_STUB = """#!/usr/bin/env bash
-cp -R src "$SEEN_SRC"
+cp -R . "$SEEN_DIR"
 printf '%s\\n' "$@" > "$SEEN_ARGS"
 exit "$NPX_EXIT_CODE"
 """
@@ -43,17 +46,19 @@ class Repo:
             "GIT_AUTHOR_EMAIL": "test@example.com",
             "GIT_COMMITTER_NAME": "Test",
             "GIT_COMMITTER_EMAIL": "test@example.com",
-            "SEEN_SRC": str(self.seen_path / "src"),
+            "SEEN_DIR": str(self.seen_path),
             "SEEN_ARGS": str(self.seen_args),
         }
         self.path.mkdir()
-        self.seen_path.mkdir()
         self.git("init", "--quiet")
         self.write(CSS_PATH, ".committed {}\n")
         self.write(TEMPLATE_PATH, "<p></p>\n")
         self.write("README.md", "Hello\n")
+        for name in SETUP_PATHS:
+            self.write(name, "{}\n")
         self.git("add", ".")
         self.git("commit", "--quiet", "-m", "initial")
+        self.write("node_modules/stylelint/package.json", "{}\n")
 
     def git(self, *args: str):
         subprocess.run(["git", *args], cwd=self.path, env=self.env, check=True)
@@ -74,7 +79,7 @@ class Repo:
 
     @property
     def is_linted(self) -> bool:
-        return (self.seen_path / "src").exists()
+        return self.seen_path.exists()
 
     def read_seen(self, name: str) -> str:
         """Returns a file as the linter saw it"""
@@ -135,6 +140,29 @@ def test_pre_commit_lints_css_when_a_template_is_deleted(repo: Repo):
 
     assert repo.run_hook() == 0
     assert repo.is_linted
+
+
+@pytest.mark.parametrize("name", SETUP_PATHS)
+def test_pre_commit_lints_with_the_setup_of_the_linter(repo: Repo, name: str):
+    repo.stage(CSS_PATH, ".staged {}\n")
+
+    assert repo.run_hook() == 0
+    assert (repo.seen_path / name).is_file()
+
+
+def test_pre_commit_lints_with_the_installed_packages(repo: Repo):
+    repo.stage(CSS_PATH, ".staged {}\n")
+
+    assert repo.run_hook() == 0
+    assert (repo.seen_path / "node_modules" / "stylelint" / "package.json").is_file()
+
+
+@pytest.mark.parametrize("name", SETUP_PATHS)
+def test_pre_commit_lints_css_when_only_the_setup_is_staged(repo: Repo, name: str):
+    repo.stage(name, "[]\n")
+
+    assert repo.run_hook() == 0
+    assert repo.read_seen(name) == "[]\n"
 
 
 def test_pre_commit_skips_unrelated_files(repo: Repo):
