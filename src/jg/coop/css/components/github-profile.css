@@ -115,7 +115,7 @@
   }
 }
 
-.github-profile.homepage {
+.github-profile.github-profile-homepage {
   --chick-size: 23%;
   --box-bg: var(--color-white);
 
@@ -134,17 +134,17 @@
   }
 }
 
-.github-profile.homepage .github-profile-title {
+.github-profile.github-profile-homepage .github-profile-title {
   align-items: flex-start;
 }
 
-.homepage .github-profile-heading,
-.homepage .github-profile-title .bi {
+.github-profile-homepage .github-profile-heading,
+.github-profile-homepage .github-profile-title .bi {
   min-width: 0;
   margin: 0;
 }
 
-.github-profile.homepage .github-profile-chick {
+.github-profile.github-profile-homepage .github-profile-chick {
   position: static;
   z-index: auto;
   align-self: flex-start;

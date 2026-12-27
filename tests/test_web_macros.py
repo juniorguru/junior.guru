@@ -115,7 +115,7 @@ def test_github_profile_form_hides_the_label_only_on_jobs(
     "placement, classes",
     [
         ("jobs", {"github-profile", "github-profile-jobs"}),
-        ("homepage", {"github-profile", "homepage"}),
+        ("homepage", {"github-profile", "github-profile-homepage"}),
         ("handbook", {"github-profile"}),
     ],
 )
