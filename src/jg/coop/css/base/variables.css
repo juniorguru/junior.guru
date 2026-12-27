@@ -59,7 +59,7 @@
   --color-mainnav-club-active: #5d5c40;
   --color-mainnav-club-active-border: #48483a;
   --color-form-focus-border: #8baae8;
-  --color-blockquote-roll-dot: #ced4da;
+  --color-blockquotes-roll-dot: #ced4da;
   --color-finances-mood-border: #cccbb5;
   --color-github-profile-tilde: #adb5bd;
   --color-footer-dark-text-secondary: #ccc;
@@ -67,6 +67,9 @@
   --color-footer-progress: #884a6b;
   --color-footer-featured-link-hover: #1a1a1a;
   --color-love-progress: #f8dfec;
+
+  /* Used only by image templates */
+  --color-sponsor-shadow: rgb(149 157 165 / 20%);
 
   /* Differs on dark or yellow backgrounds, see .footer-dark-bg */
   --color-text-secondary: var(--color-gray);

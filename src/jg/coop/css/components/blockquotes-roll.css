@@ -69,7 +69,7 @@
   height: var(--space-sm);
   padding: 0;
   cursor: pointer;
-  background-color: var(--color-blockquote-roll-dot);
+  background-color: var(--color-blockquotes-roll-dot);
   border: 0;
   border-radius: 50%;
   transition:

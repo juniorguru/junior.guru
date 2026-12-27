@@ -58,7 +58,7 @@ aside div {
   text-align: center;
   background: var(--color-blue);
   border-radius: 0.3rem;
-  box-shadow: var(--shadow-color) 0 8px 24px;
+  box-shadow: var(--color-sponsor-shadow) 0 8px 24px;
 }
 
 main div:first-child {
