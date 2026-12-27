@@ -1,6 +1,8 @@
 import hashlib
+import re
 from collections import Counter
 from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 
 import click
@@ -29,6 +31,23 @@ from jg.coop.cli.compare import (
     sample_pages,
     seed_randomness,
 )
+
+
+JS_PATH = Path(compare.__file__).parent.parent / "js"
+
+
+def test_js_classes_list_every_class_which_scripts_toggle():
+    calls = [
+        call
+        for path in JS_PATH.glob("**/*.js")
+        for call in re.findall(
+            r"classList\s*\.\s*(?:add|toggle|remove)\(([^)]*)\)", path.read_text()
+        )
+    ]
+    classes = {name for call in calls for name in re.findall(r'"([\w-]+)"', call)}
+
+    # nothing styles the clones
+    assert classes and classes - {"is-clone"} <= set(compare.JS_CLASSES)
 
 
 def test_seed_randomness_fixes_order_given_by_the_database(monkeypatch):
