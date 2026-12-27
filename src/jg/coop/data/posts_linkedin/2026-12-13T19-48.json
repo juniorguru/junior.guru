@@ -7,8 +7,8 @@
           {
             "width": 402,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-shrink_720_1280/B4DaJwXpWiIgAo-/0/1797181578245?e=1798509600&v=beta&t=a9T72mD7iN3IENVV-3A23KXVMc5tAQeEzW0KWcIbOjw",
-            "expiresAt": 1798509600000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-shrink_720_1280/B4DaJwXpWiIgAo-/0/1797181578245?e=1798768800&v=beta&t=XUYrAUndiFQ_3lfpz7pDVt7lSDp8sjFaZUmYReLA5Ow",
+            "expiresAt": 1798768800000,
             "height": 720
           }
         ],
@@ -19,8 +19,8 @@
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/video-gif-5sec-360/B4DaJwXpWiIgCY-/0/1797181579258?e=1798509600&v=beta&t=AvAfRNUMzd6L6Scm2scpoQGbgSpR3OHHmQjlqj-v8as",
-            "expiresAt": 1798509600000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/video-gif-5sec-360/B4DaJwXpWiIgCY-/0/1797181579258?e=1798768800&v=beta&t=XYwAhteGupUz8Kugqy3zGnSl5hRToUcjFMnLC0wwDhE",
+            "expiresAt": 1798768800000,
             "height": 640
           }
         ],
@@ -30,8 +30,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-720p-30fp-crf28/B4DaJwXpWiIgCA-/0/1797181584580?e=1798509600&v=beta&t=Wroyi-ktQsuj3IM2eRNubbUPPRU3o_HAv2y1dNCStpo",
-              "expiresAt": 1798509600000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-720p-30fp-crf28/B4DaJwXpWiIgCA-/0/1797181584580?e=1798768800&v=beta&t=EL53vsYZqkQbswBOiMIwPAQ2dZXPw0fooIF8CxS45EM",
+              "expiresAt": 1798768800000
             }
           ],
           "size": 0,
@@ -43,8 +43,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-640p-30fp-crf28/B4DaJwXpWiIgB8-/0/1797181584580?e=1798509600&v=beta&t=UzROQhfuSSelOiPkdCWej3yPgWp-XXxhHz0QllP-4Jk",
-              "expiresAt": 1798509600000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-640p-30fp-crf28/B4DaJwXpWiIgB8-/0/1797181584580?e=1798768800&v=beta&t=cuu-o_Z_2wPcGN5FFIkP5EIYCs_UQv_9gBktlePE1E0",
+              "expiresAt": 1798768800000
             }
           ],
           "size": 0,
@@ -64,8 +64,8 @@
           "mediaType": "application/vnd.apple.mpegURL",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798509600&v=beta&t=_-YvTEB2lh3dcnHM0X-naf-KZWruDV_e5WfpRFWHaS8",
-              "expiresAt": 1798509600000
+              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798768800&v=beta&t=AC6tw6u-c1V-JO09ub5gjBeNikScuUffZ9XJBlU-Qlo",
+              "expiresAt": 1798768800000
             }
           ]
         },
@@ -75,8 +75,8 @@
           "mediaType": "application/dash+xml",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798509600&v=beta&t=l9swvDY4I5r09sqhrfBw9DoGeluDDOb2y6DhyMkkg44",
-              "expiresAt": 1798509600000
+              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798768800&v=beta&t=0aG8Q_8mxKhDsuh0nVSYpx-eVEWjjoNIykKIaF7Yw98",
+              "expiresAt": 1798768800000
             }
           ]
         }
@@ -87,8 +87,8 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-with-play-button-overlay-high/B4DaJwXpWiIgC8-/0/1797181579258?e=1798509600&v=beta&t=44xRvrAXTxr8SpBpyBtpkb04D_Eb037X0nKalfBpGxk",
-            "expiresAt": 1798509600000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-with-play-button-overlay-high/B4DaJwXpWiIgC8-/0/1797181579258?e=1798768800&v=beta&t=ApG_vAbwutoTHNXcAmWFlpEgcRm1bOJKILKfb_aijrk",
+            "expiresAt": 1798768800000,
             "height": 1280
           }
         ],
@@ -101,15 +101,15 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "high/B4DaJwXpWiIgBU-/0/1797181579258?e=1798509600&v=beta&t=5n2cmcZyr7crQOnv-aV78aoTPLMr_OPPFLo-FsAY31E",
-            "expiresAt": 1798509600000,
+            "fileIdentifyingUrlPathSegment": "high/B4DaJwXpWiIgBU-/0/1797181579258?e=1798768800&v=beta&t=2qZrSG8287QzvGRPYlmfbk4a9V12s7MqLtvkpoCLgYo",
+            "expiresAt": 1798768800000,
             "height": 1280
           },
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "low/B4DaJwXpWiIgBY-/0/1797181579258?e=1798509600&v=beta&t=eNvsiPPl7vfVl8rEnJoMB1SoTGmyNgsyEXGR_VcVyOY",
-            "expiresAt": 1798509600000,
+            "fileIdentifyingUrlPathSegment": "low/B4DaJwXpWiIgBY-/0/1797181579258?e=1798768800&v=beta&t=XGXH9gQGogaprt-aX4y-_XVd6l4erOTSigm-sbyU4xo",
+            "expiresAt": 1798768800000,
             "height": 640
           }
         ],
@@ -262,7 +262,7 @@
       "profile": {
         "firstName": "Veronika",
         "lastName": "Zpěváková",
-        "occupation": "BI/ Data Analyst, AI Engineer, quizmaker and host in DATA Mesh Prague, Enthustiastic IT student",
+        "occupation": "BI/ Data Analyst, enthusiastic agentic builder, quizmaker and host in DATA Mesh Prague, community volunteer",
         "id": "637440646",
         "publicId": "py-veronika-zpevakova",
         "profileId": "ACoAACX-koYBZCeuCb06SzAT8F955fJvI0OEIAc"
@@ -321,7 +321,7 @@
   },
   "authorType": "Company",
   "authorProfileId": "company",
-  "authorFollowersCount": "44,562",
+  "authorFollowersCount": "44,576",
   "authorName": "Na volné noze",
   "authorProfileUrl": "https://www.linkedin.com/company/navolnenoze/posts",
   "authorUrn": "urn:li:company:460097",
