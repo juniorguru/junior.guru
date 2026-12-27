@@ -20,11 +20,11 @@
   border: 1px solid transparent;
 }
 
-.explainer-card.link a {
+.explainer-card-link {
   text-decoration: none;
 }
 
-.explainer-card.link :where(a):hover {
+.explainer-card-link:hover {
   text-decoration: underline;
 }
 
