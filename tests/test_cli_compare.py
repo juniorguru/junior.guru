@@ -1,3 +1,4 @@
+import hashlib
 from collections import Counter
 from contextlib import nullcontext
 from types import SimpleNamespace
@@ -10,13 +11,17 @@ from PIL import Image
 
 from jg.coop.cli import compare
 from jg.coop.cli.compare import (
+    Measurement,
+    check_pages,
     choose_pages,
     chunk,
     diff_at_rules,
     diff_slices,
     diff_styles,
     force_states,
+    hash_urls,
     list_pages,
+    list_properties,
     page_features,
     representative_pages,
     sample_pages,
@@ -151,6 +156,8 @@ def test_list_pages_fails_when_there_is_nothing_to_compare(tmp_path, content, pa
         ("styles", None, 0),
         ("screenshots", "index.html @1280: slice 0 differs", 1),
         ("screenshots", None, 0),
+        ("check", ("index.html", "1280", "p { color: red -> blue }"), 1),
+        ("check", None, 0),
     ],
 )
 def test_commands_fail_when_pages_differ(
@@ -159,11 +166,97 @@ def test_commands_fail_when_pages_differ(
     results = [[difference] if difference else []]
     executor = SimpleNamespace(map=lambda job, chunks: results)
     monkeypatch.setattr(compare.os, "nice", lambda increment: None)
-    monkeypatch.setattr(compare, "list_pages", lambda *args: ["index.html"])
+    monkeypatch.setattr(compare, "list_pages", lambda *args, **kwargs: ["index.html"])
     monkeypatch.setattr(compare, "list_properties", lambda *args: ([], []))
+    monkeypatch.setattr(compare, "list_at_rules", lambda *args: Counter())
     monkeypatch.setattr(compare, "worker_pool", lambda workers: nullcontext(executor))
+    (tmp_path / "index.html").write_text("<p></p>")
     args = [command, str(tmp_path), str(tmp_path)]
     if command == "screenshots":
         args += ["--output", str(tmp_path / "output")]
 
     assert CliRunner().invoke(compare.main, args).exit_code == exit_code
+
+
+def test_hash_urls_replaces_urls_with_hashes_of_contents(tmp_path):
+    (tmp_path / "fonts").mkdir()
+    (tmp_path / "fonts" / "a b.woff").write_bytes(b"font")
+    css = 'src: url("../fonts/a%20b.woff?v=1"), url("data:font/woff;base64,AA")'
+
+    assert hash_urls(css, "http://site.test/css/index.css", tmp_path) == (
+        f'src: url("{hashlib.md5(b"font").hexdigest()}"), '
+        'url("data:font/woff;base64,AA")'
+    )
+
+
+SMALL = Measurement("375", 375)
+
+WIDE = Measurement("1280")
+
+
+@pytest.mark.parametrize(
+    "attempts, measured, expected",
+    [
+        pytest.param([[]], [2], [], id="same"),
+        pytest.param(
+            [[(WIDE, "a"), (WIDE, "b")], []], [2, 1], [], id="differs only once"
+        ),
+        pytest.param(
+            [[(WIDE, "a")]] * 4,
+            [2, 1, 1, 1],
+            [("index.html", "1280", "a")],
+            id="keeps differing",
+        ),
+    ],
+)
+def test_check_pages_compares_differing_pages_again(
+    monkeypatch, attempts, measured, expected
+):
+    counts = []
+    results = iter(attempts)
+
+    def check_page(pages, url, measurements, properties, state_properties):
+        counts.append(len(measurements))
+        return next(results)
+
+    browser = SimpleNamespace(close=lambda: None)
+    playwright = SimpleNamespace(chromium=SimpleNamespace(launch=lambda: browser))
+    monkeypatch.setattr(compare, "sync_playwright", lambda: nullcontext(playwright))
+    monkeypatch.setattr(compare, "open_pages", lambda *args: [])
+    monkeypatch.setattr(compare, "start_page", lambda url: None)
+    monkeypatch.setattr(compare, "stop_timer", lambda: None)
+    monkeypatch.setattr(compare, "check_page", check_page)
+    monkeypatch.setattr(compare, "CHECK_MEASUREMENTS", [SMALL, WIDE])
+
+    assert check_pages(None, None, [], [], ["index.html"]) == expected
+    assert counts == measured
+
+
+def build_pages(tmp_path, before: str, after: str, body: str):
+    roots = [tmp_path / "before", tmp_path / "after"]
+    for root, css in zip(roots, (before, after)):
+        root.mkdir()
+        (root / "index.css").write_text(css)
+        (root / "index.html").write_text(
+            f'<!DOCTYPE html><link rel="stylesheet" href="index.css">{body}'
+        )
+    return roots
+
+
+def check_builds(before, after):
+    properties, state_properties = list_properties([before, after], "chromium")
+    return check_pages(before, after, properties, state_properties, ["index.html"])
+
+
+def test_check_pages_reports_a_color_which_differs_in_a_real_browser(tmp_path):
+    before, after = build_pages(
+        tmp_path,
+        "a:hover { color: #f00 }",
+        "a:hover { color: #00f }",
+        "<a href='#'>x</a>",
+    )
+
+    differences = check_builds(before, after)
+
+    assert ("index.html", "hover") in {(url, where) for url, where, _ in differences}
+    assert all("rgb(255, 0, 0) -> rgb(0, 0, 255)" in key for *_, key in differences)
