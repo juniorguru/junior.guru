@@ -50,6 +50,7 @@
 .interests-icon.bi {
   width: auto;
   height: auto;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 2rem;
   line-height: 1;
   color: var(--color-dark);

@@ -2,7 +2,7 @@
   position: absolute;
   top: var(--space-sm);
   right: var(--space-sm);
-  z-index: 1;
+  z-index: var(--z-index-above);
   font-weight: 400;
   color: var(--color-white);
   background: var(--color-dark);

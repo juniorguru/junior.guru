@@ -1,3 +1,7 @@
+:root {
+  --z-index-above-link: 2;
+}
+
 .candidates .catalog-item .catalog-tag {
   border: 1px solid var(--color-tag-border);
   border-radius: var(--radius-md);
@@ -17,7 +21,7 @@
 /* The element is needed, so that the cursor wins over the one of all buttons */
 button.candidates-badge {
   position: relative;
-  z-index: 2; /* above the stretched title link */
+  z-index: var(--z-index-above-link); /* above the stretched title link */
   font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--color-dark);
@@ -55,7 +59,7 @@ button.candidates-badge {
 
 .candidates-project-heading {
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-sm);
   font-size: var(--font-size-lg);
   font-weight: 500;
   line-height: 1.2;

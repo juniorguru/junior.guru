@@ -1,10 +1,10 @@
 .love-donate {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: var(--space-lg-wide);
   align-items: flex-start;
   justify-content: center;
-  padding: 2rem;
+  padding: var(--space-lg-wide);
   margin-bottom: var(--space-md);
 }
 

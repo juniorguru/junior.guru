@@ -62,9 +62,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 1;
+  z-index: var(--z-index-above);
   display: flex;
   align-items: center;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding: 0.7em 0.975em;
   font-weight: 400;
   color: var(--color-white);
@@ -90,7 +91,7 @@
 }
 
 .media-card-duration {
-  margin-left: 0.5rem;
+  margin-left: var(--space-sm);
   font-size: var(--font-size-lg);
 }
 

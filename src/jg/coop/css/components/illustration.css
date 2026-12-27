@@ -45,7 +45,7 @@
 }
 
 .illustration-chick {
-  z-index: 1;
+  z-index: var(--z-index-above);
   display: block;
   flex: 0 0 auto;
   width: 25%;

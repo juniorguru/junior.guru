@@ -18,13 +18,14 @@
   grid-template-columns: auto 1fr;
   column-gap: var(--space-md);
   align-items: center;
-  padding: 0.5rem var(--space-md);
+  padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
 .diaries-item .bi {
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 2rem;
   line-height: 1;
 }

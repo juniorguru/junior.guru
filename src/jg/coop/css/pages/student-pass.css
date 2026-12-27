@@ -22,13 +22,13 @@
 
 /* The form again at the end of the page, with extra room around it */
 .section.student-pass-section {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
 }
 
 /* Standard section spacing between the longest testimonial and the form */
 .student-pass-section .blockquotes-roll {
-  margin-bottom: 6rem;
+  margin-bottom: var(--space-3xl);
 }
 
 .student-pass-bottom {
@@ -75,7 +75,7 @@
 
 /* The regular price, crossed out */
 .student-pass-price {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg-wide);
   font-size: var(--font-size-lg);
   font-weight: 700;
   text-align: center;

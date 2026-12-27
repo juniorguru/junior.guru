@@ -14,7 +14,7 @@
   flex-grow: 0;
   flex-shrink: 0;
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-sm);
   font-size: var(--font-size-h4);
   font-weight: 500;
   line-height: 1.2;
@@ -83,7 +83,7 @@
     position: absolute;
     top: var(--space-lg);
     right: var(--space-md);
-    z-index: 1;
+    z-index: var(--z-index-above);
     width: var(--chick-size);
     max-height: calc(var(--chick-size) * 2);
     transform: rotate(0deg);
@@ -124,7 +124,7 @@
   justify-content: center;
   height: 3rem;
   margin-bottom: var(--space-md);
-  font-size: 3rem;
+  font-size: var(--font-size-xl);
   line-height: 1;
 }
 
@@ -134,7 +134,7 @@
 }
 
 .github-profile-illustration-tilde {
-  font-size: 0.75em;
+  font-size: var(--font-size-em-xs);
   font-weight: 700;
   color: var(--color-github-profile-tilde);
 }
@@ -161,7 +161,7 @@
 
 .github-profile.jobs .github-profile-input {
   @media (width >= 576px) {
-    padding: 0.5rem 1rem;
+    padding: var(--space-sm) var(--space-md);
     font-size: var(--font-size-lg);
   }
 }

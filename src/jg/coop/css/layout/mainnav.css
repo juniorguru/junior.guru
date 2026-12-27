@@ -30,8 +30,8 @@
   flex-wrap: nowrap;
   justify-content: center;
   width: 100vw;
-  margin-right: -0.75rem;
-  margin-left: -0.75rem;
+  margin-right: calc(-1 * var(--space-sm-wide));
+  margin-left: calc(-1 * var(--space-sm-wide));
   font-size: var(--font-size-sm);
   border-top: 1px solid var(--color-yellow-dark);
 
@@ -47,10 +47,10 @@
 }
 
 .mainnav-link {
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-sm) var(--space-sm-wide);
 
   @media (width >= 576px) {
-    padding: 0.5rem 1rem;
+    padding: var(--space-sm) var(--space-md);
   }
 }
 

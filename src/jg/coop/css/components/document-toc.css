@@ -1,6 +1,7 @@
 .document-toc {
   position: relative;
   padding: var(--space-lg);
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding-top: 1.8rem;
   margin-bottom: var(--space-xl);
   border: 2px solid var(--color-blue);

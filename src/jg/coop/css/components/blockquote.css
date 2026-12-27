@@ -39,9 +39,9 @@
 }
 
 .blockquote-footer {
-  margin-top: -1rem;
+  margin-top: calc(-1 * var(--space-md));
   margin-bottom: 0;
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   color: var(--color-gray);
 }
 
@@ -68,13 +68,13 @@
 
 .blockquote-container.avatar .blockquote,
 .blockquote-container.avatar .blockquote-footer {
-  padding-left: 4rem;
+  padding-left: var(--space-2xl);
 }
 
 .blockquote-icon {
   float: left;
   display: block;
-  font-size: var(--space-xl);
+  font-size: var(--font-size-xl);
   line-height: 100%;
 }
 
@@ -84,7 +84,7 @@
 
 .blockquote-container.icon .blockquote,
 .blockquote-container.icon .blockquote-footer {
-  padding-left: 4rem;
+  padding-left: var(--space-2xl);
 }
 
 .blockquotes-roll {

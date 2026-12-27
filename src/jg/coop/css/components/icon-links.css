@@ -10,7 +10,7 @@
 .icon-link {
   display: inline-flex;
   flex-direction: row;
-  gap: 0.3rem;
+  gap: var(--space-xs-wide);
   align-items: center;
   white-space: nowrap;
   text-decoration: none;

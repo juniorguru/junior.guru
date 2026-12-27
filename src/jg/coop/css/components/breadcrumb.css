@@ -14,7 +14,7 @@
 }
 
 .breadcrumb-item {
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
 }
 
 .breadcrumb-item + .breadcrumb-item {

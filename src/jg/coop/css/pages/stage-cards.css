@@ -46,7 +46,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: start;
-  padding: var(--space-md) 0.5rem var(--space-md) 1.5rem;
+  padding: var(--space-md) var(--space-sm) var(--space-md) var(--space-lg);
 }
 
 .stage-card-media::before {
@@ -70,6 +70,7 @@
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 1.575rem;
   background-color: var(--color-blue-light);
   border: 0.1rem solid var(--color-black);

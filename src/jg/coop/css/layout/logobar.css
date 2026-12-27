@@ -62,7 +62,7 @@
 }
 
 .logobar-list .logos-link {
-  padding: 0.5rem 0;
+  padding: var(--space-sm) 0;
 }
 
 .logobar-list .logos-image {

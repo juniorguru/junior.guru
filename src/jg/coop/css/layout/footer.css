@@ -17,12 +17,12 @@
 }
 
 .footer-section {
-  padding: var(--space-xl) 2rem;
+  padding: var(--space-xl) var(--space-lg-wide);
 }
 
 .footer-heading {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-md);
   font-family: var(--font-mono);
   font-size: var(--font-size-h4);
   text-transform: uppercase;
@@ -32,7 +32,7 @@
 .footer-subheading {
   margin-bottom: var(--space-md);
   font-family: var(--font-mono);
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   text-transform: uppercase;
   word-spacing: -0.5ch;
 }
@@ -40,7 +40,7 @@
 .footer-list {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-sm) 2rem;
+  gap: var(--space-sm) var(--space-lg-wide);
   padding-left: 0;
   margin-bottom: var(--space-md);
   list-style: none;
@@ -67,7 +67,7 @@
 .footer-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4rem 2rem;
+  gap: var(--space-2xl) var(--space-lg-wide);
 
   @media (width >= 576px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -79,7 +79,7 @@
 }
 
 .footer-column .footer-subheading {
-  margin-top: 2rem;
+  margin-top: var(--space-lg-wide);
 }
 
 .footer-column .footer-subheading:first-of-type {
@@ -100,14 +100,14 @@
   width: 100%;
   max-width: 10rem;
   height: auto;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg-wide);
 }
 
 .footer-icons {
   display: flex;
   gap: var(--space-sm);
   padding-left: 0;
-  margin: 2rem 0;
+  margin: var(--space-lg-wide) 0;
   font-size: var(--font-size-h3);
   font-weight: 500;
   line-height: 1.2;
@@ -119,7 +119,7 @@
   flex-direction: column;
   gap: var(--space-sm);
   padding-left: 0;
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   list-style: none;
 }
 
@@ -182,7 +182,7 @@
   color: var(--color-dark);
 
   @media (width >= 576px) {
-    padding: 2rem;
+    padding: var(--space-lg-wide);
   }
 
   @media (width >= 992px) {
@@ -190,13 +190,13 @@
   }
 
   @media (width >= 1200px) {
-    padding: 2rem;
+    padding: var(--space-lg-wide);
   }
 }
 
 .footer-subcolumns {
   display: flex;
-  gap: 2rem;
+  gap: var(--space-lg-wide);
 }
 
 .footer-subcolumn-wide {
@@ -215,7 +215,7 @@
 .footer-love img {
   width: 8rem;
   height: auto;
-  margin-top: -2rem;
+  margin-top: calc(-1 * var(--space-lg-wide));
   margin-bottom: var(--space-lg);
 
   @media (width >= 576px) {

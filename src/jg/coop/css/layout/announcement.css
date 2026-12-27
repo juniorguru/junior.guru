@@ -1,7 +1,7 @@
 .announcement {
   display: block;
   padding: var(--space-xs);
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   text-align: center;
   text-decoration: none;
   background: var(--color-link);

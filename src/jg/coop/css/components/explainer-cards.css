@@ -43,6 +43,7 @@
   display: block;
   width: 1em;
   height: 1em;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 2.5rem;
   line-height: 1;
   color: var(--color-blue);
@@ -57,7 +58,7 @@
 }
 
 .explainer-card-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-sm);
   font-size: var(--font-size-h4);
 }
 

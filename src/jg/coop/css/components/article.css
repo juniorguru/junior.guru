@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   padding-left: 0;
-  margin: -1rem 0 var(--space-xl);
-  font-size: 0.875em;
+  margin: calc(-1 * var(--space-md)) 0 var(--space-xl);
+  font-size: var(--font-size-em-sm);
   color: var(--color-gray);
   text-transform: uppercase;
   list-style: none;
@@ -53,7 +53,7 @@
 .article-details-avatar {
   width: 2rem;
   height: 2rem;
-  margin-right: 0.5rem;
+  margin-right: var(--space-sm);
   border-radius: 50%;
   opacity: 0.8;
   filter: grayscale(100%);
@@ -80,7 +80,7 @@
   width: 10rem;
   max-width: 40%;
   height: auto;
-  padding: 0.25rem;
+  padding: var(--space-xs);
   margin-bottom: var(--space-xs);
   margin-left: var(--space-md);
   background-color: var(--color-white);

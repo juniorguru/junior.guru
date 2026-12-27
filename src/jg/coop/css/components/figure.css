@@ -8,7 +8,7 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  padding: 0.25rem;
+  padding: var(--space-xs);
   margin: 0;
   line-height: 1;
   background-color: var(--color-white);
@@ -18,6 +18,6 @@
 
 .figure-caption {
   margin-top: var(--space-xs);
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   color: var(--color-text-secondary);
 }

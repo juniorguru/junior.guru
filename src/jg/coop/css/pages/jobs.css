@@ -32,7 +32,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1030;
+  z-index: var(--z-index-fixed);
   display: flex;
   gap: var(--space-md);
   align-items: center;
@@ -65,12 +65,12 @@
 .jobs-listings-container {
   max-width: var(--document-width);
   padding-top: var(--space-xl);
-  padding-bottom: 0.5rem;
+  padding-bottom: var(--space-sm);
 }
 
 .jobs-listings-heading {
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-lg);
 }
 
 .jobs-listings-groups {
@@ -80,7 +80,7 @@
 
   @media (width >= 768px) {
     grid-template-columns: 3fr 1fr;
-    column-gap: 3rem;
+    column-gap: var(--space-xl);
   }
 }
 
@@ -95,13 +95,15 @@
 
 .jobs-listings-list {
   column-count: 2;
-  column-gap: 2rem;
+  column-gap: var(--space-lg-wide);
   padding-left: 0;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   margin-bottom: 2.5rem;
   list-style: none;
 }
 
 .jobs-listings-list li {
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding: 0.15rem 0;
   white-space: nowrap;
   break-inside: avoid;

@@ -25,11 +25,11 @@
 
 .logos .logos-item {
   min-height: calc(var(--logo-size) * 0.4);
-  margin: 0 calc(var(--logo-size) * 0.1) 0.1rem;
+  margin: 0 calc(var(--logo-size) * 0.1) var(--space-2xs);
 
   @media (width >= 576px) {
     min-height: calc(var(--logo-size) * 0.6);
-    margin: 0 calc(var(--logo-size) * 0.3) 0.3rem;
+    margin: 0 calc(var(--logo-size) * 0.3) var(--space-xs-wide);
   }
 }
 
@@ -79,5 +79,5 @@
 */
 
 .logos.homepage {
-  padding-left: 0.75rem;
+  padding-left: var(--space-sm-wide);
 }

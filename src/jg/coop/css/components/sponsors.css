@@ -22,7 +22,7 @@
 
 .sponsors-avatars {
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
 .sponsors-avatars-item {
@@ -39,6 +39,6 @@
 
 .sponsors-note {
   margin: var(--space-md) 0;
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
   color: var(--color-text-secondary);
 }

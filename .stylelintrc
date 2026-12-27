@@ -16,6 +16,15 @@
         "color-no-hex": null,
         "declaration-property-value-disallowed-list": null
       }
+    },
+    {
+      "files": ["**/image_templates/**"],
+      "rules": {
+        "value-type-custom-property-required-list": [
+          ["color"],
+          { "ignoreValues": ["transparent", "currentcolor"] }
+        ]
+      }
     }
   ],
   "rules": {
@@ -35,9 +44,21 @@
     "color-named": "never",
     "color-no-hex": true,
     "value-type-custom-property-required-list": [
-      ["color"],
-      { "ignoreValues": ["transparent", "currentcolor"] }
+      ["color", "length", "integer"],
+      {
+        "ignoreValues": ["0", "/^-?1px$/", "transparent", "currentcolor"],
+        "ignoreProperties": {
+          "length": ["/^(?!(margin|padding|gap|row-gap|column-gap|font-size$|border(-[a-z]+)*-radius$)).*/"],
+          "integer": ["/^(?!z-index$).*/"]
+        }
+      }
     ],
+    "declaration-property-custom-property-allowed-list": {
+      "/^(margin|padding|gap|row-gap|column-gap)/": ["/^--(?!color-|font-|radius-)/"],
+      "/^border(-[a-z]+)*-radius$/": ["/^--(?!color-|font-|space-)/"],
+      "font-size": ["/^--(?!color-|space-|radius-)/"],
+      "/color$/": ["/^--(?!space-|font-|radius-)/"]
+    },
     "declaration-property-value-disallowed-list": [
       { "/^--/": ["/\\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(\\s*[-+.\\d]/i"] },
       {

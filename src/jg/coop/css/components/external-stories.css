@@ -6,7 +6,7 @@
 
 .external-stories {
   margin-top: var(--space-lg);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-sm);
 }
 
 .external-stories-item {
