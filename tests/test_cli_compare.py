@@ -342,3 +342,13 @@ def test_compare_launches_the_chromium_given_by_the_environment(monkeypatch, tmp
 
     with pytest.raises(PlaywrightError, match="nothing"):
         list_properties([tmp_path], "chromium")
+
+
+def test_compare_fails_on_a_page_which_never_finishes(monkeypatch, tmp_path):
+    monkeypatch.setattr(compare, "PAGE_TIMEOUT", 2)
+    before, after = build_pages(tmp_path, "", "", "<script>while(true){}</script>")
+
+    with pytest.raises(TimeoutError, match="index.html didn't finish in 2 seconds"):
+        compare_styles(
+            before, after, "chromium", (375,), "none", "", ["order"], ["index.html"]
+        )
