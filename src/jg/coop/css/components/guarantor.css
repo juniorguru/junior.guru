@@ -17,6 +17,6 @@
   padding-left: var(--space-md);
 }
 
-.guarantor-body *:last-child {
+.guarantor-footnote {
   margin-bottom: 0;
 }
