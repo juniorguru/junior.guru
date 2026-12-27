@@ -198,7 +198,7 @@ def check(
     with worker_pool(workers) as executor:
         for result in executor.map(job, chunk(pages, workers * 8)):
             differences.extend(result)
-    broken = report(differences, limit)
+    broken = echo_summary(differences, limit)
     for url in sorted(broken)[:limit]:
         click.echo(f"differs: {url}")
     click.echo(f"checked {len(pages)} pages")
@@ -207,17 +207,30 @@ def check(
         raise SystemExit(1)
 
 
-def report(differences: list[tuple[str, str, str]], limit: int) -> set[str]:
+def echo_summary(differences: list[tuple[str, str, str]], limit: int) -> set[str]:
+    """Prints the summary of differences and returns pages which differ"""
+    lines, broken = summarize_differences(differences, limit)
+    for line in lines:
+        click.echo(line)
+    return broken
+
+
+def summarize_differences(
+    differences: list[tuple[str, str, str]], limit: int
+) -> tuple[list[str], set[str]]:
+    """Returns lines about the most common differences and pages which differ"""
     counter, examples, broken = Counter(), {}, set()
     for url, where, key in differences:
         counter[key] += 1
         examples.setdefault(key, f"{url} @{where}")
         broken.add(url)
-    for key, count in counter.most_common(limit):
-        click.echo(f"{count}x {key}   [{examples[key]}]")
+    lines = [
+        f"{count}x {key}   [{examples[key]}]"
+        for key, count in counter.most_common(limit)
+    ]
     if len(counter) > limit:
-        click.echo(f"and {len(counter) - limit} more kinds of differences")
-    return broken
+        lines.append(f"and {len(counter) - limit} more kinds of differences")
+    return lines, broken
 
 
 def common_options(command: Callable) -> Callable:
@@ -261,7 +274,7 @@ def styles(
     with worker_pool(workers) as executor:
         for result in executor.map(job, chunk(pages, workers * 4)):
             differences.extend(result)
-    broken = report(differences, limit)
+    broken = echo_summary(differences, limit)
     click.echo(
         f"{len(pages)} pages, widths {widths}, state {state}: "
         f"{len(broken)} pages differ"

@@ -31,6 +31,7 @@ from jg.coop.cli.compare import (
     representative_pages,
     sample_pages,
     seed_randomness,
+    summarize_differences,
 )
 
 
@@ -373,4 +374,29 @@ def test_compare_screenshots_saves_pages_which_differ(tmp_path):
         ["index.html @375: slice 0 differs in (0, 0, 375, 900)"],
         750,
         [(255, 0, 0), (0, 0, 255)],
+    )
+
+
+def test_summarize_differences_counts_kinds_with_an_example_page():
+    differences = [
+        ("a.html", "375", "p { order: 1 -> 2 }"),
+        ("b.html", "hover", "a { color: red -> blue }"),
+        ("b.html", "1280", "a { color: red -> blue }"),
+    ]
+
+    assert summarize_differences(differences, limit=40) == (
+        [
+            "2x a { color: red -> blue }   [b.html @hover]",
+            "1x p { order: 1 -> 2 }   [a.html @375]",
+        ],
+        {"a.html", "b.html"},
+    )
+
+
+def test_summarize_differences_says_how_many_kinds_are_left_out():
+    differences = [("a.html", "375", key) for key in ["x", "y", "z"]]
+
+    assert summarize_differences(differences, limit=1) == (
+        ["1x x   [a.html @375]", "and 2 more kinds of differences"],
+        {"a.html"},
     )
