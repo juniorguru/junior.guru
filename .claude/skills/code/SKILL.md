@@ -35,7 +35,7 @@ Files are split into folders, which `index.css` imports in this order:
 - `layout/`: the frame around the content, such as navigation or footer.
 - `standout.css`: comes last, as it overrides margins of components.
 
-Every rule has one obvious file. Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). If a rule needs to win over another, make it more specific, don't move the import.
+Every rule has one obvious file. Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). Stylelint checks it (`jg/index-imports`): a stylesheet which `index.css` misses, imports twice, or imports out of this order is reported. If a rule needs to win over another, make it more specific, don't move the import.
 
 ### Writing rules
 
