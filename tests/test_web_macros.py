@@ -312,3 +312,21 @@ def parse_attributes(html: str, tag: str) -> dict[str, str]:
     """
     attributes = re.search(rf"<{tag}\b([^>]*)>", html).group(1)
     return dict(re.findall(r'([\w-]+)(?:="([^"]*)")?', attributes))
+
+
+@pytest.mark.parametrize(
+    "placement, classes",
+    [
+        ("jobs", "github-profile github-profile-jobs"),
+        ("homepage", "github-profile homepage"),
+        ("handbook", "github-profile"),
+    ],
+)
+def test_github_profile_form_has_only_classes_with_styles(placement: str, classes: str):
+    html = render_macro(
+        "github_profile_form",
+        f"github_profile_form('{placement}', boxed=False)",
+        pages=[],
+    )
+
+    assert f'<fieldset class="{classes}">' in html
