@@ -109,6 +109,8 @@ const PATTERNS = {
 };
 // Commented out markup doesn't use any names
 const MARKUP_COMMENTS = /\{#[\s\S]*?#\}|<!--[\s\S]*?-->/g;
+// Only comments on lines of their own, or strings such as URLs would get cut
+const LINE_COMMENTS = { ".py": /^\s*#.*$/gm, ".js": /^\s*\/\/.*$/gm };
 const NAME_PATTERN = /(--)?[A-Za-z_][\w-]*/g;
 
 // Names which a template, a Markdown page or code may use
@@ -117,8 +119,9 @@ export function extractNames(text, extension) {
     throw new Error(`Unknown extension of a source: "${extension}"`);
   }
   const patterns = PATTERNS[extension];
-  const code =
-    patterns === MARKUP_PATTERNS ? text.replace(MARKUP_COMMENTS, " ") : text;
+  const comments =
+    patterns === MARKUP_PATTERNS ? MARKUP_COMMENTS : LINE_COMMENTS[extension];
+  const code = text.replace(comments, " ");
   const parts = patterns.flatMap((pattern) => code.match(pattern));
   return new Set(parts.flatMap((part) => part?.match(NAME_PATTERN) ?? []));
 }

@@ -124,6 +124,25 @@ describe("extractNames", () => {
     );
   });
 
+  test.each([
+    [".py", '# "banana"\nx = "apple"'],
+    [".py", 'def f():\n    # not "banana", it\'s gone\n    return "apple"'],
+    [".js", '// "banana"\nconst x = "apple";'],
+    [".js", '  // `banana`\n  const x = "apple";'],
+  ])("ignores whole-line comments in %s: %s", (extension, text) => {
+    const names = extractNames(text, extension);
+    expect(["apple", "banana"].filter((name) => names.has(name))).toEqual([
+      "apple",
+    ]);
+  });
+
+  test.each([
+    [".py", 'x = "#apple"'],
+    [".js", 'const x = "//apple";'],
+  ])("keeps comment signs within a line of %s", (extension, text) => {
+    expect(extractNames(text, extension).has("apple")).toBe(true);
+  });
+
   test.each([".html", ".jinja", ".md"])(
     "ignores commented out markup in %s",
     (extension) => {
