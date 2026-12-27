@@ -85,3 +85,47 @@ function singularize(name) {
   }
   return name.replace(/s$/, "");
 }
+
+// Parts of markup which can mention a name. Plain text doesn't count, or words
+// such as "note" would always look used
+// A value of an attribute may contain Jinja with quotes of its own. The
+// alternatives never match the same text, or an unclosed value would take forever
+const JINJA = String.raw`\{%(?:(?!%\}).)*%\}|\{\{(?:(?!\}\}).)*\}\}|\{(?![%{])`;
+const VALUE = `"(?:${JINJA}|[^"{])*"|'(?:${JINJA}|[^'{])*'`;
+const MARKUP_PATTERNS = [
+  new RegExp(String.raw`class\s*=\s*(${VALUE})`, "g"),
+  new RegExp(String.raw`style\s*=\s*(${VALUE})`, "g"),
+  /\{:?[^{}%\n]*\.[a-z][^{}\n]*\}/g, // {: .name }
+  /\{[{%][\s\S]*?[%}]\}/g, // Jinja
+  /<script[\s\S]*?<\/script>/g,
+];
+const STRING_PATTERNS = [/"[^"\n]*"|'[^'\n]*'|`[^`]*`/g];
+const PATTERNS = {
+  ".html": MARKUP_PATTERNS,
+  ".jinja": MARKUP_PATTERNS,
+  ".md": MARKUP_PATTERNS,
+  ".py": STRING_PATTERNS,
+  ".js": STRING_PATTERNS,
+};
+const NAME_PATTERN = /(--)?[A-Za-z_][\w-]*/g;
+
+// Names which a template, a Markdown page or code may use
+export function extractNames(text, extension) {
+  if (!(extension in PATTERNS)) {
+    throw new Error(`Unknown extension of a source: "${extension}"`);
+  }
+  const parts = PATTERNS[extension].flatMap((pattern) => text.match(pattern));
+  return new Set(parts.flatMap((part) => part?.match(NAME_PATTERN) ?? []));
+}
+
+// Variables and keyframes which a stylesheet uses
+export function extractCssNames(css) {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, " ");
+  const variables = [...code.matchAll(/var\(\s*(--[\w-]+)/g)].map(
+    (match) => match[1],
+  );
+  const animations = [
+    ...code.matchAll(/(?<![\w-])animation(?:-name)?\s*:([^;{}]+)/g),
+  ].flatMap((match) => match[1].match(NAME_PATTERN) ?? []);
+  return new Set([...variables, ...animations]);
+}

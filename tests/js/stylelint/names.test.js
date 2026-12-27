@@ -1,7 +1,12 @@
 // @vitest-environment node
 import { describe, expect, test } from "vitest";
 
-import { findOwner, sortImports } from "../../../stylelint-plugin/names.js";
+import {
+  extractCssNames,
+  extractNames,
+  findOwner,
+  sortImports,
+} from "../../../stylelint-plugin/names.js";
 
 describe("sortImports", () => {
   const expected = [
@@ -79,5 +84,76 @@ describe("findOwner", () => {
     expect(findOwner("diary-date", ["pages/diaries.css"])).toBe(
       "pages/diaries.css",
     );
+  });
+});
+
+describe("extractNames", () => {
+  test.each([
+    [".html", '<p class="note wide">text</p>', ["note", "wide"], ["text"]],
+    [".jinja", "{{ img(path, class='card-image') }}", ["card-image"], []],
+    [".jinja", '<li class="{% if x %}open{% endif %}">', ["open"], []],
+    [".html", "<script>el.classList.add('seen')</script>", ["seen"], []],
+    [
+      ".html",
+      '<fieldset class="profile {% if placement == "jobs" %}profile-jobs{% endif %}">',
+      ["profile", "profile-jobs"],
+      ["fieldset"],
+    ],
+    [
+      ".html",
+      '<div style="{{ styles["a"] }}; --gap: 1px">text</div>',
+      ["--gap"],
+      ["text"],
+    ],
+    [".md", "Text {: .lead }", ["lead"], ["Text"]],
+    [".md", "just a note", [], ["note"]],
+    [
+      ".md",
+      '<div style="--student-pass-color: red">',
+      ["--student-pass-color"],
+      [],
+    ],
+    [".py", 'x = "tooltip above"', ["tooltip", "above"], []],
+    [".js", "const x = `tooltip above`;", ["tooltip", "above"], []],
+    [".py", "const above = 1", [], ["above", "const"]],
+    [".js", "const above = 1", [], ["above", "const"]],
+  ])("finds names in %s: %s", (extension, text, present, absent) => {
+    const names = extractNames(text, extension);
+    expect([...present, ...absent].filter((name) => names.has(name))).toEqual(
+      present,
+    );
+  });
+
+  test("gives up quickly on an unclosed value full of Jinja", () => {
+    const text = `class="${"{% if x %}{{ y }}".repeat(100)}`;
+    expect(extractNames(text, ".html").has("y")).toBe(true);
+  });
+
+  test("throws on an unknown extension", () => {
+    expect(() => extractNames("", ".txt")).toThrow(/\.txt/);
+  });
+});
+
+describe("extractCssNames", () => {
+  test("finds variables used with var(), also as a fallback", () => {
+    expect([...extractCssNames("a { color: var(--a, var(--b)) }")]).toEqual([
+      "--a",
+      "--b",
+    ]);
+  });
+
+  test("doesn't count a definition of a variable as its use", () => {
+    expect(extractCssNames("a { --c: 1 }").has("--c")).toBe(false);
+  });
+
+  test.each(["a { animation: 1s pulse }", "a { animation-name: pulse }"])(
+    "finds keyframes in %s",
+    (css) => {
+      expect(extractCssNames(css).has("pulse")).toBe(true);
+    },
+  );
+
+  test("ignores comments", () => {
+    expect(extractCssNames("/* var(--a) */").has("--a")).toBe(false);
   });
 });

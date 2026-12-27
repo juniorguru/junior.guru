@@ -117,6 +117,22 @@
       }
     ],
     "jg/index-imports": true,
+    "jg/no-unused": [
+      true,
+      {
+        "generated": [
+          "brand-btn-apple",
+          "brand-btn-discord",
+          "brand-btn-spotify",
+          "brand-btn-youtube",
+          "document-toc",
+          "headerlink",
+          "logos-image",
+          "logos-link",
+          "sponsors-logos-image"
+        ]
+      }
+    ],
     "jg/class-ownership": [
       true,
       {
