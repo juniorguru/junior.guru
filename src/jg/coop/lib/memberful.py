@@ -13,7 +13,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import httpx2
-from gql import Client, gql
+from gql import Client, GraphQLRequest
 from gql.transport.exceptions import TransportConnectionFailed
 from gql.transport.httpx import HTTPXTransport
 from lxml import html
@@ -124,7 +124,8 @@ class MemberfulAPI:
 
     def mutate(self, mutation: str, variable_values: dict) -> dict[str, Any]:
         logger.debug("Sending a mutation")
-        return self.client.execute(gql(mutation), variable_values=variable_values)
+        request = GraphQLRequest(mutation, variable_values=variable_values)
+        return self.client.execute(request)
 
     def get_nodes(
         self, query: str, variable_values: dict | None = None
@@ -163,11 +164,12 @@ class MemberfulAPI:
 
     @cache(expire=timedelta(hours=1), ignore=(0,), tag="memberful-api")
     @retry(retry=retry_if_exception_type(TransportConnectionFailed))
-    def _execute_query(self, query: str, variable_values: dict) -> dict:
+    def _execute_query(self, query: str, variable_values: dict | None) -> dict:
         logger.debug(
             f"Querying Memberful API, variable values: {json.dumps(variable_values)}"
         )
-        return self.client.execute(gql(query), variable_values=variable_values)
+        request = GraphQLRequest(query, variable_values=variable_values)
+        return self.client.execute(request)
 
 
 class DownloadError(Exception):
