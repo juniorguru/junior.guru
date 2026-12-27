@@ -24,6 +24,8 @@ description: Implement or modify Python, JavaScript, CSS, templates, CLI, HTTP, 
 
 CSS is plain, no preprocessor or framework. It lives in `src/jg/coop/css/`.
 
+Stylelint checks most of the rules below, and `.stylelintrc` has the exact limits and exceptions. `uv run jg test` runs it, and so does `.githooks/pre-commit` whenever a commit stages CSS, templates, Markdown, Python, JS or the linter's setup. The hook lints all CSS as staged, image templates included, so changing only a template can fail it.
+
 ### Where a rule goes
 
 Files are split into folders, which `index.css` imports in this order:
@@ -35,34 +37,36 @@ Files are split into folders, which `index.css` imports in this order:
 - `layout/`: the frame around the content, such as navigation or footer.
 - `standout.css`: comes last, as it overrides margins of components.
 
-A class belongs to the file whose name it starts with: `.logos` and `.logos-item` to `logos.css`, `.link-card-title` to `link-cards.css` (a plural name matches the singular), and the longest name wins, so `.card-badge` isn't a class of `card.css`. Stylelint checks it (`jg/class-ownership`, except in `reset.css` and `helpers.css`):
+A class belongs to the file whose name it starts with: `.logos` and `.logos-item` to `logos.css`, `.link-card-title` to `link-cards.css` (a plural name matches the singular), and the longest name wins, so `.card-badge` isn't a class of `card.css`. The rule is `jg/class-ownership`, which skips `reset.css` and `helpers.css`:
 
 - Every selector with classes has one of its own file.
 - In `base/` and `components/`, the element being styled (the last part of the selector) has only classes of the file. To change an element of another component, give it a class of yours as well (`class="members masthead-avatars"`), or let the other component read a custom property, as testimonials do with `--blockquote-bg`. Files in `pages/` and `layout/` may restyle classes of other files under their own class.
 - A class which no file owns and isn't shared is reported in every folder, anywhere in the selector, so a variant of one component starts with its name (`brand-btn brand-btn-rss`, not `brand-btn rss`).
 - Exempt are classes listed as `shared` in `.stylelintrc`: states (`above`, `active`, `animated`, `disabled`, `highlighted`, `is-animating`, `is-preparing`, `matching`, `muted`, `noscript`, `open`), variants (`avatars`, `homepage`, `single`, `wide`), helpers which Markdown needs (`headerlink`, `lead`, `small`) and `bi` of the icon font. Add to the list only a state, or a variant used by at least two components. They never stand alone.
 
-Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). Stylelint checks it (`jg/index-imports`): a stylesheet which `index.css` misses, imports twice, or imports out of this order is reported. If a rule needs to win over another, make it more specific, don't move the import.
+Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). If a rule needs to win over another, make it more specific, don't move the import.
 
 ### Writing rules
 
 - Before writing a pattern again, look for a shared class in `base/` (`btn`, `card`, `card-grid`, `box`, `badge`, `container-*`, `form-*`, `nav`…). Put it in the template next to the element's own class: `class="btn btn-primary comments-button"`.
 - `card`, `box` and `btn` take their colors from custom properties (`--card-bg`, `--box-bg`, `--btn-color`…). Set those in a variant rather than `background` or `border`.
-- Use the variables from `base/variables.css` for colors, spacing, font sizes, radii, and z-index. Spacing means `margin`, `padding`, `gap` and their sides; the variables are `--space-*`, `--font-size-*`, `--radius-*` and `--z-index-*`. Use the variable whose value equals the one you need, and for a negative value write `calc(-1 * var(--space-md))`. Stylelint enforces this.
+- Use the variables from `base/variables.css` for colors, spacing, font sizes, radii, and z-index. Spacing means `margin`, `padding`, `gap` and their sides; the variables are `--space-*`, `--font-size-*`, `--radius-*` and `--z-index-*`. Use the variable whose value equals the one you need, and for a negative value write `calc(-1 * var(--space-md))`. Image templates need variables only for colors.
 - A `/* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */` comment marks a value which is not on the scale yet. These comments are leftovers, not examples: don't write new values that way. Use a variable, or add one to the scale in the same change.
-- Write colors only in `base/variables.css`, named by their use (`--color-<component>-<purpose>`), and in `components/brand-btn.css` for the colors of other brands. Everywhere else use a variable, `rgb(var(--color-white-rgb) / 20%)` for a transparent version of one, or `transparent`. Stylelint enforces this.
-- Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested, stylelint checks it.
+- Write colors only in `base/variables.css`, named by their use (`--color-<component>-<purpose>`), and in `components/brand-btn.css` for the colors of other brands. Everywhere else use a variable, `rgb(var(--color-white-rgb) / 20%)` for a transparent version of one, or `transparent`.
+- Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested.
 - Keep selectors small: at most 3 classes, 2 combinators and specificity `0,3,0`. Drop ancestors which aren't needed, or wrap a condition in `:where()`, which adds no specificity (classes inside it still count towards the limit of 3). Check that nothing weaker starts to win.
-- Style classes, not tags: no tag selectors, no `*`, and no class qualified by a tag (`a.link`). Give the element a class starting with the component's name (`.media-card-title-link`, not `.media-card-title a`), and add it everywhere which produces the component: templates, `generated_docs/`, macros, Python filters and Markdown pages. Write `<tbody>` in HTML tables if a rule needs it. A rule for a plain tag belongs in `base/reset.css`. Stylelint enforces this.
+- Style classes, not tags: no tag selectors, no `*`, and no class qualified by a tag (`a.link`). Give the element a class starting with the component's name (`.media-card-title-link`, not `.media-card-title a`), and add it everywhere which produces the component: templates, `generated_docs/`, macros, Python filters and Markdown pages. Write `<tbody>` in HTML tables if a rule needs it. A rule for a plain tag belongs in `base/reset.css`.
 - Exempt are `base/`, image templates, and `club-section`, `comparison`, `document`, `document-toc`, `masthead`, `note`, `numbers` and `topics` in `components/`, which style HTML generated from Markdown (see #2108). Elsewhere, where a single rule styles such HTML (`.article-lead p`, `.blockquote-footer a`, `.team-member-body > *:last-child`…), disable the rule for that line with the reason `HTML from Markdown`.
-- Within a file, a less specific selector goes above a more specific one for the same element. Stylelint checks it.
-- Don't use `!important`, except in the helper classes in `base/helpers.css`. Where only `!important` can win, such as over an inline style set by a script, disable the rule with a reason.
+- Within a file, a less specific selector goes above a more specific one for the same element.
+- Don't use `!important`, except in the helper classes in `base/helpers.css`. Where only `!important` can win, such as over an inline style set by a script, disable the rule.
 - Don't write `line-height` with units or `%`, only as a number, and don't write `font-size` in `px`.
-- CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
+- CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`.
 - Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.
-- Every class, custom property and keyframes must be used, stylelint checks it (`jg/no-unused`). It looks for names in `web`, `lib`, `sync`, `models`, `cli`, `js` and `image_templates`: in `class` and `style` attributes, `<script>`, Jinja tags and `{: .name }` of HTML, Jinja and Markdown (plain text doesn't count), and in strings of Python and JS. Variables and keyframes may also be used only in CSS. A class which a template, a macro or config puts together goes to `generated` in `.stylelintrc`, after checking that something really does. Before deleting a class reported as unused, `git grep` its prefix (such as `brand-btn-`), not only the whole name. The rule only finds names nobody mentions: it can't tell that a selector never matches, such as `.a .b` when `.b` is never inside `.a`, and a name mentioned in an unrelated string looks used.
+- Every class, custom property and keyframes must be used (`jg/no-unused`). It looks for names in `web`, `lib`, `sync`, `models`, `cli`, `js` and `image_templates`: in `class` and `style` attributes, `<script>`, Jinja tags and `{: .name }` of HTML, Jinja and Markdown (plain text doesn't count), and in strings of Python and JS. Variables and keyframes may also be used only in CSS. A class which a template, a macro or config puts together goes to `generated` in `.stylelintrc`, after checking that something really does. Before deleting a class reported as unused, `git grep` its prefix (such as `brand-btn-`), not only the whole name. The rule only finds names nobody mentions: it can't tell that a selector never matches, such as `.a .b` when `.b` is never inside `.a`, and a name mentioned in an unrelated string looks used.
+- Use only CSS features which are widely available ([Baseline](https://web.dev/baseline)). `user-select`, `text-size-adjust` and `backdrop-filter` are exempt.
+- A `stylelint-disable` comment is the last resort. It names the rule and gives a reason after `--`.
 - Declarations are in the order of `stylelint-config-recess-order`. Don't order them by hand: `uv run jg tidy --code` fixes the order, and stops with errors for what it can't fix.
-- Custom properties set by JS or by a template aren't defined in CSS, so stylelint flags them. Disable the rule with a reason, as the last resort: `/* stylelint-disable-next-line no-unknown-custom-properties -- set by JS */` in front of the declaration, or `/* stylelint-disable no-unknown-custom-properties -- set by the template */` at the top of a file.
+- Custom properties set by JS or by a template aren't defined in CSS, so stylelint flags them. Disable the rule: `/* stylelint-disable-next-line no-unknown-custom-properties -- set by JS */` in front of the declaration, or `/* stylelint-disable no-unknown-custom-properties -- set by the template */` at the top of a file.
 
 ### Checking looks
 

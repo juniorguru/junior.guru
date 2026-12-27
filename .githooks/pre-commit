@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Lints CSS as staged. All of it, because our rules compare it with templates and scripts
+set -euo pipefail
+
+relevant='^(src/jg/coop/.*\.(css|html|jinja|js|md|py)|stylelint-plugin/.*|\.stylelintrc|package(-lock)?\.json)$'
+changed="$(git -c core.quotePath=false diff --cached --name-only --no-renames)"
+grep -qE "$relevant" <<<"$changed" || exit 0
+
+root="$(git rev-parse --show-toplevel)"
+staged="$(cd "$(mktemp -d)" && pwd -P)"
+trap 'rm -rf "$staged"' EXIT
+git ls-files --cached -z | grep -zE "$relevant" | git checkout-index -z --stdin --prefix="$staged/"
+ln -s "$root/node_modules" "$staged/node_modules"
+cd "$staged"
+npx --no-install stylelint "src/jg/coop/css/**/*.css" "src/jg/coop/image_templates/*.css"
