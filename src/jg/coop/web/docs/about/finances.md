@@ -21,17 +21,7 @@ Cílem není zbohatnout, ale dlouhodobě pomáhat juniorům, pohodlně živit ro
     <tr>
         <th class="table-cell finances-mood-half finances-mood-heading">{{ profit_ttm|thousands }} Kč <small class="finances-mood-half">čistého</small></th>
         <td class="table-cell finances-mood-half finances-mood-face">
-            {% if profit_ttm < 20000 %}
-                😱
-            {% elif profit_ttm < 40000 %}
-                😰
-            {% elif profit_ttm < 60000 %}
-                🤨
-            {% elif profit_ttm < 80000 %}
-                😀
-            {% else %}
-                🤩
-            {% endif %}
+            {{ finances_face }}
         </td>
     </tr>
 </tbody></table>

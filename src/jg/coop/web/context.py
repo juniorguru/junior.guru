@@ -64,6 +64,11 @@ logger = loggers.from_path(__file__)
 # monthly net profit in CZK and how Honza feels about it
 FINANCES_GOALS = [(40_000, "🤨"), (60_000, "😀"), (80_000, "🤩")]
 
+# how Honza feels below the first goal
+FINANCES_WORST_FACE = "😱"
+
+FINANCES_STEPS_BELOW_GOALS = [(20_000, "😰")]
+
 
 ####################################################################
 # SHARED DOCS AND THEME CONTEXT                                    #
@@ -85,6 +90,7 @@ def on_shared_context(context):
     profit_ttm = Transaction.profit_ttm(today)
     context["profit_ttm"] = profit_ttm
     context["finances_goals"] = build_finances_goals(profit_ttm)
+    context["finances_face"] = choose_finances_face(profit_ttm)
     context["revenue_ttm_breakdown"] = Transaction.revenue_ttm_breakdown(today)
 
     # about/*.md
@@ -114,6 +120,15 @@ def build_finances_goals(profit_ttm: int) -> list[dict]:
             }
         )
     return goals
+
+
+def choose_finances_face(profit_ttm: int) -> str:
+    """How Honza feels about the monthly net profit"""
+    face = FINANCES_WORST_FACE
+    for amount, step_face in FINANCES_STEPS_BELOW_GOALS + FINANCES_GOALS:
+        if profit_ttm >= amount:
+            face = step_face
+    return face
 
 
 def on_shared_page_context(context, page, config, files):
