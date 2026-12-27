@@ -71,6 +71,7 @@
   margin-bottom: var(--space-xl);
 }
 
+/* stylelint-disable-next-line selector-max-type -- HTML from Markdown */
 .article-lead p {
   margin-bottom: 0;
 }

@@ -32,6 +32,7 @@
   margin-top: var(--space-md);
 }
 
+/* stylelint-disable-next-line selector-max-universal -- HTML from Markdown */
 .media-card-richtext > *:last-child {
   margin-bottom: 0;
 }

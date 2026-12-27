@@ -53,10 +53,12 @@
   content: "\2014\a0";
 }
 
+/* stylelint-disable-next-line selector-max-type -- HTML from Markdown */
 .blockquote-footer a {
   color: var(--color-gray);
 }
 
+/* stylelint-disable-next-line selector-max-type -- HTML from Markdown */
 .blockquote-footer cite {
   font-style: normal;
 }

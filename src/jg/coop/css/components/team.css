@@ -18,6 +18,7 @@
   padding-left: var(--space-md);
 }
 
+/* stylelint-disable-next-line selector-max-universal -- HTML from Markdown */
 .team-member-body > *:last-child {
   margin-bottom: 0;
 }
