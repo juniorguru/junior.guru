@@ -8,6 +8,7 @@ import peewee
 import pytest
 from click.testing import CliRunner
 from PIL import Image
+from playwright.sync_api import Error as PlaywrightError
 
 from jg.coop.cli import compare
 from jg.coop.cli.compare import (
@@ -221,8 +222,8 @@ def test_check_pages_compares_differing_pages_again(
         return next(results)
 
     browser = SimpleNamespace(close=lambda: None)
-    playwright = SimpleNamespace(chromium=SimpleNamespace(launch=lambda: browser))
-    monkeypatch.setattr(compare, "sync_playwright", lambda: nullcontext(playwright))
+    monkeypatch.setattr(compare, "sync_playwright", lambda: nullcontext())
+    monkeypatch.setattr(compare, "launch_browser", lambda *args: browser)
     monkeypatch.setattr(compare, "open_pages", lambda *args: [])
     monkeypatch.setattr(compare, "start_page", lambda url: None)
     monkeypatch.setattr(compare, "stop_timer", lambda: None)
@@ -300,3 +301,10 @@ def test_compare_styles_reports_differences_as_text(tmp_path):
     )
 
     assert differences == [("index.html", "375", "p { order: 1 -> 2 }")]
+
+
+def test_compare_launches_the_chromium_given_by_the_environment(monkeypatch, tmp_path):
+    monkeypatch.setenv("JG_CHROMIUM_EXECUTABLE_PATH", str(tmp_path / "nothing"))
+
+    with pytest.raises(PlaywrightError, match="nothing"):
+        list_properties([tmp_path], "chromium")

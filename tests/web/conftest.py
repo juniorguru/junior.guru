@@ -7,7 +7,6 @@ macros, wraps it in a minimal HTML document with the real JS and CSS bundle,
 and serves it to Playwright as if it was https://junior.guru/<path>.
 """
 
-import os
 import subprocess
 from collections.abc import Callable, Generator
 from pathlib import Path
@@ -27,6 +26,7 @@ from playwright.sync_api import (
 )
 from web.helpers import create_listing_pages
 
+from jg.coop.lib.browser import launch_browser
 from jg.coop.models.jobs_listing import JobsListingPage
 from jg.coop.web.context import get_candidates_context, get_jobs_context
 from jg.coop.web.generators import build_listing_meta
@@ -114,10 +114,8 @@ def wrap_html(html: str) -> str:
 @pytest.fixture(scope="module")
 def browser() -> Generator[Browser]:
     with sync_playwright() as playwright:
-        # Allows using a browser build other than the one pinned by playwright
-        executable_path = os.getenv("JG_CHROMIUM_EXECUTABLE_PATH") or None
         try:
-            browser = playwright.chromium.launch(executable_path=executable_path)
+            browser = launch_browser(playwright)
         except PlaywrightError as e:
             if "Executable doesn't exist" in str(e):
                 e.add_note(

@@ -39,6 +39,7 @@ from playwright.sync_api import Browser, Page, Route, sync_playwright
 
 from jg.coop.cli.web import main as web
 from jg.coop.lib import loggers
+from jg.coop.lib.browser import launch_browser
 
 
 logger = loggers.from_path(__file__)
@@ -499,7 +500,7 @@ def compare_styles(
 ) -> list[tuple[str, str, str]]:
     result = []
     with sync_playwright() as playwright:
-        browser = getattr(playwright, browser_name).launch()
+        browser = launch_browser(playwright, browser_name)
         states = [state] if state != "none" else []
         pages = open_pages(browser, (before, after), states, properties)
         for url in urls:
@@ -573,7 +574,7 @@ def check_pages(
 ) -> list[tuple[str, str, str]]:
     result = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = launch_browser(playwright)
         pages = open_pages(
             browser, (before, after), list(STATES), properties, JS_CLASSES
         )
@@ -636,7 +637,7 @@ def prepare(page: Page, measurement: Measurement, on: bool) -> None:
 
 def list_at_rules(root: Path, browser_name: str) -> Counter[str]:
     with sync_playwright() as playwright:
-        browser = getattr(playwright, browser_name).launch()
+        browser = launch_browser(playwright, browser_name)
         page = open_page(browser, root)
         page.goto(f"{ORIGIN}/index.html", wait_until="load")
         rules = page.evaluate("listAtRules()")
@@ -673,7 +674,7 @@ def list_properties(
     """Returns all compared properties and those which can differ between states"""
     names, state_names = set(), set()
     with sync_playwright() as playwright:
-        browser = getattr(playwright, browser_name).launch()
+        browser = launch_browser(playwright, browser_name)
         for root in roots:
             page = open_page(browser, root, list(STATES), JS_CLASSES)
             page.goto(f"{ORIGIN}/index.html", wait_until="load")
@@ -711,7 +712,7 @@ def compare_screenshots(
 ) -> list[str]:
     result = []
     with sync_playwright() as playwright:
-        browser = getattr(playwright, browser_name).launch()
+        browser = launch_browser(playwright, browser_name)
         pages = [open_page(browser, root) for root in (before, after)]
         for url, width in product(urls, widths):
             start_page(url)
