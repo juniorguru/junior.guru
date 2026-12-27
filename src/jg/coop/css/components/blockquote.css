@@ -34,11 +34,11 @@
   font-size: var(--font-size-md);
 }
 
-.blockquote p:first-child::before {
+.blockquote-text:first-child::before {
   content: "„";
 }
 
-.blockquote p:first-child::after {
+.blockquote-text:first-child::after {
   content: "“";
 }
 
@@ -105,7 +105,7 @@
   margin-bottom: 0;
 }
 
-.blockquotes-roll .blockquote-container figure {
+.blockquotes-roll .blockquote-content {
   margin-bottom: 0;
 }
 

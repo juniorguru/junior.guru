@@ -66,7 +66,7 @@
   <div class="blockquote-container{% if class %} {{ class }}{% endif %}">
     <figure class="blockquote-content">
       <blockquote class="blockquote">
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {% if caption %}
@@ -85,7 +85,7 @@
     <figure class="blockquote-content">
       {{ img('static/avatars-quotes/' + avatar_filename, avatar_alt, 50, 50, class='blockquote-avatar', lazy=lazy) }}
       <blockquote class="blockquote">
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {% if caption %}
@@ -104,7 +104,7 @@
     <figure class="blockquote-content">
       {{ 'x-circle'|icon(classes='blockquote-icon') }}
       <blockquote class="blockquote"{% if url %} cite="{{ url }}"{% endif %}>
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {{ caption }}
