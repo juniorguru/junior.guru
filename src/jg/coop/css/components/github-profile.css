@@ -94,7 +94,7 @@
   align-items: flex-start;
 }
 
-.homepage .github-profile-title h4,
+.homepage .github-profile-heading,
 .homepage .github-profile-title .bi {
   min-width: 0;
   margin: 0;
@@ -133,7 +133,7 @@
   font-size: var(--font-size-lg);
 }
 
-.jobs .github-profile-title h4 {
+.jobs .github-profile-heading {
   margin: 0;
   font-size: inherit;
   font-weight: 700;

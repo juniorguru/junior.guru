@@ -316,12 +316,12 @@
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
-        <h4>Můžeš si už hledat práci? Otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Můžeš si už hledat práci? Otestuj si GitHub profil</h4>
         {{ img('static/chick-icon.svg', '', 207, 165, class='github-profile-chick', lazy=False) }}
       {% elif placement == "jobs" %}
-        <h4>Než pošleš CV, otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Než pošleš CV, otestuj si GitHub profil</h4>
       {% else %}
-        <h4>Otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Otestuj si GitHub profil</h4>
       {% endif %}
     </legend>
     {% if placement == "jobs" %}
