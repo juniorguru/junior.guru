@@ -26,7 +26,7 @@
   }
 }
 
-.catalog-filters dd {
+.catalog-filters-values {
   vertical-align: middle;
 }
 
@@ -154,7 +154,7 @@
   gap: var(--space-md);
 }
 
-.catalog-body > * {
+.catalog-body-item {
   margin: 0;
 }
 

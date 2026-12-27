@@ -68,22 +68,22 @@ template: main.html
         </div>
         <div class="catalog-body">
           {{ catalog_title(candidate.name, candidate.github_url) }}
-          <p class="catalog-info">
+          <p class="catalog-info catalog-body-item">
             <span class="catalog-info-item">{{ "geo-alt"|icon }} {{ candidate.location_text|default("všudezdejší", true) }}</span>
           </p>
-          <p class="candidates-badges">
+          <p class="candidates-badges catalog-body-item">
             {% for badge in candidate.badges %}
               <button class="badge candidates-badge" title="{{ badge.help_text }}">
                 {{- badge.icon|icon }} {{ badge.label -}}
               </button>
             {% endfor %}
           </p>
-          <p class="catalog-tags">
+          <p class="catalog-tags catalog-body-item">
             {% for tag in candidate.tags %}
               {{ catalog_item_tag(tag) }}
             {% endfor %}
           </p>
-          <div class="card-grid candidates-projects" data-openable-visible="open" hidden>
+          <div class="card-grid candidates-projects catalog-body-item" data-openable-visible="open" hidden>
             {% for project in candidate.projects[:2] %}
               <div class="card candidates-project">
                 {% if project.thumbnail_path %}
