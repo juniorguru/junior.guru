@@ -10,13 +10,13 @@
   background-position: 3.25rem center;
 }
 
-.stage-illustration {
+.stage-card-illustration {
   padding: var(--space-md) 0;
   margin: var(--space-lg) 0;
   background: var(--color-white);
 }
 
-.stage-illustration-image {
+.stage-card-illustration-image {
   display: block;
   width: 6.5rem;
   height: 6.5rem;
