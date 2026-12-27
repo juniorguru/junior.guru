@@ -7,7 +7,7 @@
 }
 
 .breadcrumb,
-.breadcrumb a,
+.breadcrumb-link,
 .breadcrumb-item,
 .breadcrumb-item + .breadcrumb-item::before {
   color: var(--color-gray);
