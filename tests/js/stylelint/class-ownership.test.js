@@ -63,6 +63,14 @@ describe("jg/class-ownership", () => {
     ]);
   });
 
+  test("sees a restyled class inside a pseudo-class of the element", async () => {
+    expect(
+      await lint("components/logos.css", ".logos-item:not(.card) {}"),
+    ).toEqual([
+      '".logos-item:not(.card)" styles "card" from base/card.css, give the element its own class',
+    ]);
+  });
+
   test("reports a variant not named after the file", async () => {
     expect(await lint("components/logos.css", ".logos.big {}")).toEqual([
       '".logos.big" styles "big", name it "logos-big"',
