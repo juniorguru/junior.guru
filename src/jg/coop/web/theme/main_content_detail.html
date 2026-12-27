@@ -4,7 +4,7 @@
 
 {% block main %}
   <div class="main container-lg main-simple">
-    <main class="content document">
+    <main class="document">
       {{ breadcrumbs(
         parent_title=page.meta.breadcrumb_parent,
         parent_href=(page|parent_page).url|url,

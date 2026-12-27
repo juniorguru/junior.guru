@@ -6,6 +6,11 @@ from playwright.sync_api import Page, expect
 from web.conftest import render
 
 
+STATES_SELECTOR = (
+    "#email-form:visible, #email-subscribed:visible, #email-confirmed:visible"
+)
+
+
 @pytest.fixture
 def news_page(serve: Callable[[str], None]) -> None:
     context = {"newsletter_subscribers_count": 42, "newsletter_issues": []}
@@ -23,18 +28,14 @@ def news_page(serve: Callable[[str], None]) -> None:
 def test_shows_state_from_url(page: Page, news_page, url: str, visible_id: str):
     page.goto(url)
 
-    expect(page.locator(".newsletter-container:visible")).to_have_attribute(
-        "id", visible_id
-    )
+    expect(page.locator(STATES_SELECTOR)).to_have_attribute("id", visible_id)
 
 
 def test_reset_shows_form(page: Page, news_page):
     page.goto("/news/?email_address=confirmed")
     page.locator("#email-reset").click()
 
-    expect(page.locator(".newsletter-container:visible")).to_have_attribute(
-        "id", "email-form"
-    )
+    expect(page.locator(STATES_SELECTOR)).to_have_attribute("id", "email-form")
 
 
 def test_reset_keeps_hash(page: Page, news_page):
@@ -51,6 +52,4 @@ def test_back_button_restores_state(page: Page, news_page):
 
     page.go_back()
 
-    expect(page.locator(".newsletter-container:visible")).to_have_attribute(
-        "id", "email-confirmed"
-    )
+    expect(page.locator(STATES_SELECTOR)).to_have_attribute("id", "email-confirmed")

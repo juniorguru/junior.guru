@@ -105,7 +105,7 @@
 
   {% block main %}
   <div class="main container-lg main-simple">
-    <main class="content document">
+    <main class="document">
       {% block content %}{{ page.content }}{% endblock %}
     </main>
   </div>
@@ -139,7 +139,7 @@
       </div>
       <div class="footer-column wide">
         <h3 class="footer-heading">{{ 'envelope-paper-fill'|icon }} Novinky pravidelně v mailu</h3>
-        <form class="newsletter-container" id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
+        <form id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
           <fieldset>
             <label class="newsletter-label" for="newsletter-email">
               Zadej e-mail a přidej se k <strong>{{ newsletter_subscribers_count }} lidem</strong>, kteří sledují newsletter z junior.guru:
