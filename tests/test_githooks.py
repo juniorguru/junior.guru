@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -76,6 +77,17 @@ class Repo:
         env = self.env | {"NPX_EXIT_CODE": str(npx_exit_code)} | env_vars
         process = subprocess.run([str(HOOK)], cwd=self.path, env=env, check=False)
         return process.returncode
+
+    def run_hook_with_stderr(self) -> tuple[int, str]:
+        process = subprocess.run(
+            [str(HOOK)],
+            cwd=self.path,
+            env=self.env | {"NPX_EXIT_CODE": "0"},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return process.returncode, process.stderr
 
     @property
     def is_linted(self) -> bool:
@@ -163,6 +175,15 @@ def test_pre_commit_lints_css_when_only_the_setup_is_staged(repo: Repo, name: st
 
     assert repo.run_hook() == 0
     assert repo.read_seen(name) == "[]\n"
+
+
+def test_pre_commit_asks_to_install_missing_packages(repo: Repo):
+    shutil.rmtree(repo.path / "node_modules")
+    repo.stage(CSS_PATH, ".staged {}\n")
+
+    code, stderr = repo.run_hook_with_stderr()
+
+    assert (code, "Run npm ci first" in stderr, repo.is_linted) == (1, True, False)
 
 
 def test_pre_commit_skips_unrelated_files(repo: Repo):

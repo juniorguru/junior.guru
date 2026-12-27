@@ -7,6 +7,10 @@ changed="$(git -c core.quotePath=false diff --cached --name-only --no-renames)"
 grep -qE "$relevant" <<<"$changed" || exit 0
 
 root="$(git rev-parse --show-toplevel)"
+if [[ ! -d "$root/node_modules" ]]; then
+  echo "pre-commit: can't lint CSS without node_modules. Run npm ci first." >&2
+  exit 1
+fi
 staged="$(cd "$(mktemp -d)" && pwd -P)"
 trap 'rm -rf "$staged"' EXIT
 git ls-files --cached -z | grep -zE "$relevant" | git checkout-index -z --stdin --prefix="$staged/"
