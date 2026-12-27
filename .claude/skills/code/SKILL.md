@@ -24,7 +24,7 @@ description: Implement or modify Python, JavaScript, CSS, templates, CLI, HTTP, 
 
 CSS is plain, no preprocessor or framework. It lives in `src/jg/coop/css/`.
 
-Stylelint checks most of the rules below, and `.stylelintrc` has the exact limits and exceptions. `uv run jg test` runs it, and so does `.githooks/pre-commit` whenever a commit stages CSS, templates, Markdown, Python, JS or the linter's setup. The hook lints all CSS as staged, image templates included, so changing only a template can fail it.
+Stylelint checks most of the rules below, and `.stylelintrc` has the exact limits and exceptions. `uv run jg test` runs it, and so does `.githooks/pre-commit` whenever a commit stages CSS, templates, Markdown, Python, JS or the linter's setup. The hook lints all CSS as staged, image templates included, so changing only a template can fail it. Git runs the hook only if it is set up to call `.githooks/`: in a clone without other hooks, run `git config core.hooksPath .githooks`.
 
 ### Where a rule goes
 
