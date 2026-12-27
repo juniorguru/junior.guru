@@ -41,6 +41,10 @@
     {
       "files": ["**/css/base/helpers.css"],
       "rules": { "declaration-no-important": null }
+    },
+    {
+      "files": ["**/css/base/{reset,helpers}.css"],
+      "rules": { "jg/class-ownership": null }
     }
   ],
   "rules": {
@@ -72,19 +76,25 @@
       {
         "ignoreValues": ["0", "/^-?1px$/", "transparent", "currentcolor"],
         "ignoreProperties": {
-          "length": ["/^(?!(margin|padding|gap|row-gap|column-gap|font-size$|border(-[a-z]+)*-radius$)).*/"],
+          "length": [
+            "/^(?!(margin|padding|gap|row-gap|column-gap|font-size$|border(-[a-z]+)*-radius$)).*/"
+          ],
           "integer": ["/^(?!z-index$).*/"]
         }
       }
     ],
     "declaration-property-custom-property-allowed-list": {
-      "/^(margin|padding|gap|row-gap|column-gap)/": ["/^--(?!color-|font-|radius-)/"],
+      "/^(margin|padding|gap|row-gap|column-gap)/": [
+        "/^--(?!color-|font-|radius-)/"
+      ],
       "/^border(-[a-z]+)*-radius$/": ["/^--(?!color-|font-|space-)/"],
       "font-size": ["/^--(?!color-|space-|radius-)/"],
       "/color$/": ["/^--(?!space-|font-|radius-)/"]
     },
     "declaration-property-value-disallowed-list": [
-      { "/^--/": ["/\\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(\\s*[-+.\\d]/i"] },
+      {
+        "/^--/": ["/\\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(\\s*[-+.\\d]/i"]
+      },
       {
         "message": "Write colors in base/variables.css, then use a variable or rgb(var(--color-white-rgb) / 20%)"
       }
@@ -106,6 +116,32 @@
         }
       }
     ],
-    "jg/index-imports": true
+    "jg/index-imports": true,
+    "jg/class-ownership": [
+      true,
+      {
+        "shared": [
+          "above",
+          "active",
+          "animated",
+          "disabled",
+          "highlighted",
+          "is-animating",
+          "is-preparing",
+          "matching",
+          "muted",
+          "noscript",
+          "open",
+          "avatars",
+          "homepage",
+          "single",
+          "wide",
+          "headerlink",
+          "lead",
+          "small",
+          "bi"
+        ]
+      }
+    ]
   }
 }

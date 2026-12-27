@@ -51,3 +51,37 @@ export function parseImports(css) {
     (match) => match[1],
   );
 }
+
+// A class belongs to the file whose name it starts with. A plural name matches
+// the singular too, and the longest match wins
+export function findOwner(className, paths) {
+  let owner = null;
+  let ownerLength = 0;
+  for (const path of paths) {
+    const name = getFileName(path);
+    for (const prefix of [name, singularize(name)]) {
+      const matches =
+        className === prefix || className.startsWith(`${prefix}-`);
+      // the exact name comes first, so it beats a singular of the same length
+      const isBetter =
+        prefix.length > ownerLength ||
+        (prefix.length === ownerLength && prefix === name);
+      if (matches && isBetter) {
+        owner = path;
+        ownerLength = prefix.length;
+      }
+    }
+  }
+  return owner;
+}
+
+export function getFileName(path) {
+  return path.slice(path.lastIndexOf("/") + 1).replace(/\.css$/, "");
+}
+
+function singularize(name) {
+  if (name.endsWith("ies")) {
+    return `${name.slice(0, -"ies".length)}y`;
+  }
+  return name.replace(/s$/, "");
+}

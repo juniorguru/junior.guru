@@ -28,7 +28,8 @@
     flex-basis: var(--toc-width);
     order: -1;
     width: var(--toc-width);
-    padding: var(--space-xl) var(--space-sm-wide) var(--space-xl) var(--space-lg);
+    padding: var(--space-xl) var(--space-sm-wide) var(--space-xl)
+      var(--space-lg);
   }
 }
 
