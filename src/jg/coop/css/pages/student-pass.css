@@ -120,12 +120,14 @@
 .student-pass-ticket-button {
   --btn-bg: var(--student-pass-color);
   --btn-border-color: var(--student-pass-color);
+  /* stylelint-disable-next-line plugin/use-baseline -- newer than the esbuild targets, kept not to change looks */
   --btn-hover-bg: color-mix(
     in srgb,
     var(--student-pass-color),
     var(--color-black) 15%
   );
   --btn-hover-border-color: var(--btn-hover-bg);
+  /* stylelint-disable-next-line plugin/use-baseline -- newer than the esbuild targets, kept not to change looks */
   --btn-active-bg: color-mix(
     in srgb,
     var(--student-pass-color),

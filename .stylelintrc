@@ -99,6 +99,27 @@
         "message": "Write colors in base/variables.css, then use a variable or rgb(var(--color-white-rgb) / 20%)"
       }
     ],
+    "at-rule-disallowed-list": ["layer", "container", "scope"],
+    "unit-disallowed-list": [
+      "dvh",
+      "dvw",
+      "dvi",
+      "dvb",
+      "dvmin",
+      "dvmax",
+      "lvh",
+      "lvw",
+      "lvi",
+      "lvb",
+      "lvmin",
+      "lvmax",
+      "svh",
+      "svw",
+      "svi",
+      "svb",
+      "svmin",
+      "svmax"
+    ],
     "no-unknown-animations": true,
     "no-unknown-custom-properties": true,
     "selector-max-id": 0,
@@ -108,11 +129,13 @@
     "plugin/use-baseline": [
       true,
       {
-        "available": "widely",
+        "available": 2022,
         "ignoreProperties": {
           "/user-select$/": ["/.*/"],
           "/text-size-adjust$/": ["/.*/"],
-          "/backdrop-filter$/": ["/.*/"]
+          "/backdrop-filter$/": ["/.*/"],
+          "/^outline$/": ["/.*/"],
+          "/^hyphens$/": ["/.*/"]
         }
       }
     ],
