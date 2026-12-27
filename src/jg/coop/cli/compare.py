@@ -21,20 +21,21 @@ import signal
 import threading
 import time
 from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import partial
 from itertools import product
 from pathlib import Path
+from types import FrameType
 from urllib.parse import unquote, urljoin, urlparse
 
 import click
 import peewee
 from lxml import html as lxml_html
 from PIL import Image, ImageChops
-from playwright.sync_api import Page, Route, sync_playwright
+from playwright.sync_api import Browser, Page, Route, sync_playwright
 
 from jg.coop.cli.web import main as web
 from jg.coop.lib import loggers
@@ -46,7 +47,7 @@ ORIGIN = "http://site.test"
 
 BUILDS_DIR = Path(".compare")
 
-# comparing takes all the cores, so it yields to the rest of the machine
+# comparing keeps several cores busy for long, so it yields to the rest of the machine
 NICE = 10
 
 DEFAULT_WORKERS = 3
@@ -123,6 +124,8 @@ HIDE_CSS = """
 canvas, audio, svg.rough-annotation { visibility: hidden !important }
 """
 
+BROWSERS = ["chromium", "firefox", "webkit"]
+
 REDIRECT_RE = re.compile(r"http-equiv=.?refresh|window\.location", re.IGNORECASE)
 
 # added to the compared pages, holds what runs in the browser
@@ -130,13 +133,13 @@ INIT_JS = Path(__file__).with_name("compare.js").read_text()
 
 
 @click.group()
-def main():
+def main() -> None:
     os.nice(NICE)
 
 
 @main.command()
 @click.argument("output", type=click.Path(path_type=Path))
-def build(output: Path):
+def build(output: Path) -> None:
     """Builds the site with seeded randomness, replacing OUTPUT"""
     if not output.resolve().is_relative_to(BUILDS_DIR.resolve()):
         raise click.BadParameter(f"must be under {BUILDS_DIR}/", param_hint="OUTPUT")
@@ -144,12 +147,12 @@ def build(output: Path):
     web(["build", str(output)])
 
 
-def seed_randomness():
+def seed_randomness() -> None:
     random.seed(0)
     # random order of candidates comes from SQLite, which can't be seeded
     _getattr = type(peewee.fn).__getattr__
 
-    def getattr_(self, name):
+    def getattr_(self: object, name: str) -> Callable:
         return (
             (lambda: peewee.SQL("1"))
             if name.lower() == "random"
@@ -178,7 +181,7 @@ def check(
     all_pages: bool,
     workers: int,
     limit: int,
-):
+) -> None:
     """Compares styles of pages at several widths and in all states"""
     pages = list_pages(before, after, pattern, sample=False)
     if not all_pages and pattern == ".":
@@ -216,11 +219,11 @@ def report(differences: list[tuple[str, str, str]], limit: int) -> set[str]:
     return broken
 
 
-def common_options(command):
+def common_options(command: Callable) -> Callable:
     for option in [
         click.argument("before", type=click.Path(exists=True, path_type=Path)),
         click.argument("after", type=click.Path(exists=True, path_type=Path)),
-        click.option("--browser", default="chromium"),
+        click.option("--browser", type=click.Choice(BROWSERS), default="chromium"),
         click.option("--width", "widths", type=int, multiple=True, default=[1280]),
         click.option("--page", "pattern", default=".", help="Regex to filter pages"),
         click.option("--sample", is_flag=True, help="Only a few pages of each type"),
@@ -239,14 +242,15 @@ def styles(
     before: Path,
     after: Path,
     browser: str,
-    widths: tuple[int],
+    widths: tuple[int, ...],
     pattern: str,
     sample: bool,
     workers: int,
     state: str,
     script: str,
     limit: int,
-):
+) -> None:
+    """Compares styles of pages at given widths, optionally in a state"""
     pages = list_pages(before, after, pattern, sample)
     properties, _ = list_properties([before, after], browser)
     job = partial(
@@ -272,12 +276,13 @@ def screenshots(
     before: Path,
     after: Path,
     browser: str,
-    widths: tuple[int],
+    widths: tuple[int, ...],
     pattern: str,
     sample: bool,
     workers: int,
     output: Path,
-):
+) -> None:
+    """Compares screenshots of pages at given widths, saving those which differ to OUTPUT"""
     output.mkdir(parents=True, exist_ok=True)
     pages = list_pages(before, after, pattern, sample)
     job = partial(compare_screenshots, before, after, browser, widths, output)
@@ -345,30 +350,30 @@ def worker_pool(workers: int) -> Iterator[ProcessPoolExecutor]:
 PARENT_PID: int | None = None
 
 
-def remember_parent():
+def remember_parent() -> None:
     """Starts a worker which exits as soon as the comparison is gone, and so its browsers with it"""
     global PARENT_PID
     PARENT_PID = os.getppid()
     threading.Thread(target=exit_when_orphaned, daemon=True).start()
 
 
-def exit_when_orphaned():
+def exit_when_orphaned() -> None:
     while os.getppid() == PARENT_PID:
         time.sleep(1)
     os._exit(1)
 
 
-def start_page(url: str):
+def start_page(url: str) -> None:
     """Fails if the page takes too long, instead of hanging"""
 
-    def expire(signum, frame):
+    def expire(signum: int, frame: FrameType | None) -> None:
         raise TimeoutError(f"{url} didn't finish in {PAGE_TIMEOUT} seconds")
 
     signal.signal(signal.SIGALRM, expire)
     signal.alarm(PAGE_TIMEOUT)
 
 
-def stop_timer():
+def stop_timer() -> None:
     signal.alarm(0)
 
 
@@ -376,7 +381,7 @@ def page_features(content: str) -> frozenset[str]:
     """Tags, classes and attributes of elements, and which element is in which, without text and repetition"""
     features: set[str] = set()
 
-    def visit(element, parent: str):
+    def visit(element: lxml_html.HtmlElement, parent: str) -> None:
         classes = sorted(element.get("class", "").split())
         name = element.tag + "".join(f".{cls}" for cls in classes)
         features.add(name)
@@ -425,7 +430,7 @@ def representative_pages(before: Path, after: Path, pages: list[str]) -> list[st
     return chosen
 
 
-def force_states(css: str, states: list[str], classes: Sequence[str] = ()) -> str:
+def force_states(css: str, states: Sequence[str], classes: Sequence[str] = ()) -> str:
     """Turns pseudo-classes and classes to classes with the same specificity"""
     for name in classes:
         css = re.sub(rf"\.{re.escape(name)}(?![\w-])", f".forced-class-{name}", css)
@@ -435,7 +440,9 @@ def force_states(css: str, states: list[str], classes: Sequence[str] = ()) -> st
     return css
 
 
-def serve(root: Path, states: list[str], classes: Sequence[str], route: Route):
+def serve(
+    root: Path, states: Sequence[str], classes: Sequence[str], route: Route
+) -> None:
     url = urlparse(route.request.url)
     path = root / unquote(url.path).lstrip("/")
     if path.is_dir():
@@ -451,7 +458,10 @@ def serve(root: Path, states: list[str], classes: Sequence[str], route: Route):
 
 
 def open_page(
-    browser, root: Path, states: Sequence[str] = (), classes: Sequence[str] = ()
+    browser: Browser,
+    root: Path,
+    states: Sequence[str] = (),
+    classes: Sequence[str] = (),
 ) -> Page:
     context = browser.new_context(reduced_motion="reduce")
     page = context.new_page()
@@ -461,7 +471,7 @@ def open_page(
     return page
 
 
-def load(page: Page, url: str, width: int, script: str = ""):
+def load(page: Page, url: str, width: int, script: str = "") -> None:
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(f"{ORIGIN}/{url}", wait_until="load")
     page.add_style_tag(content=HIDE_CSS)
@@ -481,12 +491,12 @@ def compare_styles(
     before: Path,
     after: Path,
     browser_name: str,
-    widths: tuple[int],
+    widths: tuple[int, ...],
     state: str,
     script: str,
     properties: list[str],
     urls: list[str],
-) -> list[tuple[str, int, str]]:
+) -> list[tuple[str, str, str]]:
     result = []
     with sync_playwright() as playwright:
         browser = getattr(playwright, browser_name).launch()
@@ -502,7 +512,8 @@ def compare_styles(
                     )
             for width in widths:
                 result.extend(
-                    (url, width, key) for key in compare_pages(pages, width, properties)
+                    (url, str(width), key)
+                    for key in compare_pages(pages, width, properties)
                 )
         stop_timer()
         browser.close()
@@ -510,7 +521,7 @@ def compare_styles(
 
 
 def open_pages(
-    browser,
+    browser: Browser,
     roots: tuple[Path, Path],
     states: list[str],
     properties: list[str],
@@ -612,7 +623,7 @@ def check_page(
     return result
 
 
-def prepare(page: Page, measurement: Measurement, on: bool):
+def prepare(page: Page, measurement: Measurement, on: bool) -> None:
     if measurement.forced:
         page.evaluate(
             "([names, on]) => toggleState(names, on)", [list(measurement.forced), on]
@@ -646,7 +657,9 @@ def hash_urls(css: str, base_url: str, root: Path) -> str:
     return re.sub(r'url\("([^"]*)"\)', replace, css)
 
 
-def diff_at_rules(before: Counter[str], after: Counter[str]) -> list[tuple]:
+def diff_at_rules(
+    before: Counter[str], after: Counter[str]
+) -> list[tuple[str, str, str]]:
     return [
         ("stylesheets", "rules", f"{sign} {css[:200]}")
         for sign, rules in (("-", before - after), ("+", after - before))
@@ -692,7 +705,7 @@ def compare_screenshots(
     before: Path,
     after: Path,
     browser_name: str,
-    widths: tuple[int],
+    widths: tuple[int, ...],
     output: Path,
     urls: list[str],
 ) -> list[str]:
@@ -743,7 +756,7 @@ def diff_slices(before: list[Image.Image], after: list[Image.Image]) -> str | No
     return None
 
 
-def save_difference(shots: list[list[Image.Image]], path: Path):
+def save_difference(shots: list[list[Image.Image]], path: Path) -> None:
     for before, after in zip(*shots):
         if before.size != after.size or diff_slices([before], [after]):
             width = before.width + after.width
