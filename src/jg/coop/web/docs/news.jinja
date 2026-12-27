@@ -33,7 +33,7 @@ template: main_subnav.html
       </div>
       <p class="form-text newsletter-note">
         {{ 'info-circle'|icon }} Tvůj e-mail se použije jen a pouze na zasílání novinek, které si můžeš kdykoliv zase odhlásit.
-        <a href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
+        <a class="newsletter-note-link" href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
       </p>
     </fieldset>
   </form>
@@ -44,7 +44,7 @@ template: main_subnav.html
       Teď už jen prosím potvrď odběr přes odkaz v e-mailu, který ti přijde.
     </p>
     <p class="form-text newsletter-note">
-      {{ 'info-circle'|icon }} Maily chodí z adresy <a href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
+      {{ 'info-circle'|icon }} Maily chodí z adresy <a class="newsletter-note-link" href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
       Pokud nechceš, aby ti novinky padaly do spamu, přidej si kuře do kontaktů.
     </p>
   </div>
@@ -55,7 +55,7 @@ template: main_subnav.html
     </p>
     <button class="btn btn-primary newsletter-button" id="email-reset">Hotovo</button>
     <p class="form-text newsletter-note">
-      {{ 'info-circle'|icon }} Maily chodí z adresy <a href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
+      {{ 'info-circle'|icon }} Maily chodí z adresy <a class="newsletter-note-link" href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
       Pokud nechceš, aby ti novinky padaly do spamu, přidej si kuře do kontaktů.
     </p>
   </div>

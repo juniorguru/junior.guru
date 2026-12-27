@@ -2,10 +2,6 @@
   --box-bg: var(--color-yellow);
 }
 
-.newsletter-container *:last-child {
-  margin-bottom: 0;
-}
-
 .newsletter-heading {
   margin-top: 0;
   margin-bottom: var(--space-md);
@@ -25,10 +21,11 @@
 
 .newsletter-note {
   margin-top: var(--space-md);
+  margin-bottom: 0;
   color: var(--color-text-secondary);
 }
 
-.newsletter-note a {
+.newsletter-note-link {
   color: var(--color-text-secondary);
 }
 
