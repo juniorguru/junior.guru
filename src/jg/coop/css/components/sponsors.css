@@ -14,7 +14,7 @@
   gap: var(--space-md);
 }
 
-.sponsors-logos-item img {
+.sponsors-logos-image {
   display: block;
   width: 100%;
   height: auto;
@@ -30,7 +30,7 @@
   justify-content: center;
 }
 
-.sponsors-avatars-item img {
+.sponsors-avatars-image {
   width: 100%;
   height: auto;
   background: var(--color-white);
