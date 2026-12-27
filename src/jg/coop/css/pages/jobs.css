@@ -102,7 +102,7 @@
   list-style: none;
 }
 
-.jobs-listings-list li {
+.jobs-listings-item {
   /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding: 0.15rem 0;
   white-space: nowrap;

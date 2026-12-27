@@ -63,7 +63,7 @@
 }
 
 .pricing-note,
-.pricing-note a {
+.pricing-note-link {
   color: var(--color-text-secondary);
   white-space: normal;
 }

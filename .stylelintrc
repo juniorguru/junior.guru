@@ -30,8 +30,7 @@
       "files": [
         "**/css/base/**",
         "**/image_templates/**",
-        "**/css/components/{club-section,comparison,document,document-toc,masthead,note,numbers,topics}.css",
-        "**/css/{pages,layout}/**"
+        "**/css/components/{club-section,comparison,document,document-toc,masthead,note,numbers,topics}.css"
       ],
       "rules": {
         "selector-max-type": null,

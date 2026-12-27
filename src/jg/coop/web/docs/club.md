@@ -165,7 +165,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
 
 <p class="pricing-note">
   <small>
-    <sup>*</sup> Žádný háček, ani skrytá podmínka. Tohle je jen poznámka na okraj, že pokud by se ti v klubu líbilo, ale 299 Kč měsíčně je na tebe moc, můžeš <a href="{{ pages|docs_url('finaid.md')|url }}">požádat o roční stipendium</a>.
+    <sup>*</sup> Žádný háček, ani skrytá podmínka. Tohle je jen poznámka na okraj, že pokud by se ti v klubu líbilo, ale 299 Kč měsíčně je na tebe moc, můžeš <a class="pricing-note-link" href="{{ pages|docs_url('finaid.md')|url }}">požádat o roční stipendium</a>.
   </small>
 </p>
 </section></div>

@@ -199,13 +199,13 @@
           </div>
           <p class="footer-goal">
             <span>Teď</span>
-            <strong class="h4">{{ profit_ttm|thousands }} Kč/měs</strong>
+            <strong class="h4 footer-closing">{{ profit_ttm|thousands }} Kč/měs</strong>
           </p>
           <p class="footer-goal">
             <span>Cíl</span>
             <span>80.000 Kč/měs</span>
           </p>
-          <p class="sponsors-note">
+          <p class="sponsors-note footer-closing">
             Zdroje příjmů:
             {% for name, value_pct in revenue_ttm_breakdown|money_breakdown_ptc|revenue_categories %}
               {{ value_pct }} % {{ name }}
@@ -215,7 +215,7 @@
           </p>
         </div>
         <div class="footer-subcolumn-narrow footer-love">
-          {{ img('static/heart-i.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat") }}
+          {{ img('static/heart-i.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat footer-love-image") }}
           <a href="{{ pages|docs_url("love.jinja")|url }}" class="btn btn-lg stretched-link love-btn">
             <!-- {{ 'heart-fill'|icon }} -->
             Pošli LOVE
@@ -230,11 +230,11 @@
         {{ img('static/logo-i.svg', 'Logo junior.guru', 90, 40, class='footer-logo') }}
 
         <ul class="footer-list">
-          <li>
+          <li class="footer-list-item">
             <strong class="footer-list-heading">E-mail</strong>
             <span class="footer-list-data"><a href="mailto:{{ brand.CONTACT_EMAIL }}">{{ brand.CONTACT_EMAIL }}</a></span>
           </li>
-          <li>
+          <li class="footer-list-item">
             <strong class="footer-list-heading">IČO</strong>
             <span class="footer-list-data"><a href="https://ares.gov.cz/ekonomicke-subjekty?ico=74279858" target="_blank" rel="noopener">74279858</a></span>
           </li>
@@ -290,7 +290,7 @@
             <a href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
           </li>
         </ul>
-        <p class="small">
+        <p class="small footer-closing">
           Licence obsahu: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a>
         </p>
       </div>
@@ -310,7 +310,7 @@
               Z party nadšenců okolo projektu se pak zrodila komunita.
               Všechna čísla jsou veřejná, licence obsahu i kódu je otevřená.
             </p>
-            <p class="small">
+            <p class="small footer-closing">
               Honza to táhne na volné noze a na většinu věcí je sám.
               Úspěchy i selhání upřímně každý týden popisuje
               na <a href="https://honzajavorek.cz/blog/" target="_blank" rel="noopener noreferrer">svém blogu</a>.
@@ -318,7 +318,7 @@
             </p>
           </div>
           <div class="footer-subcolumn-narrow footer-avatar">
-            {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100) }}
+            {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, class='footer-avatar-image') }}
           </div>
         </div>
     </footer>

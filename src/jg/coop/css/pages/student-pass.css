@@ -82,13 +82,13 @@
 }
 
 /* A thin diagonal line, so that the price stays readable */
-.student-pass-price del {
+.student-pass-price-old {
   position: relative;
   display: inline-block;
   text-decoration: none;
 }
 
-.student-pass-price del::after {
+.student-pass-price-old::after {
   position: absolute;
   top: 50%;
   right: -0.15em;
@@ -177,7 +177,7 @@
 }
 
 .student-pass-note,
-.student-pass-note a {
+.student-pass-note-link {
   color: var(--color-text-secondary);
 }
 

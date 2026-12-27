@@ -580,7 +580,7 @@
 <h3 class="small jobs-listings-group-heading">{{ nav_group.heading }}</h3>
 <ul class="jobs-listings-list">
   {% for link in nav_group.links %}
-    <li>
+    <li class="jobs-listings-item">
       <a
         href="{{ pages|docs_url(link.doc_path)|url }}"
         class="jobs-listings-link{% if link.is_current %} active{% endif %}"

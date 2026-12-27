@@ -7,7 +7,7 @@
       <h4 class="student-pass-heading">{{ 'gift-fill'|icon }} Získej měsíc v klubu zdarma</h4>
       {{ img('static/' + course_provider.logo_path, 'Logo ' + course_provider.name, class='student-pass-logo', lazy=False) }}
     </div>
-    <p class="student-pass-price"><del>299 Kč/měs</del></p>
+    <p class="student-pass-price"><del class="student-pass-price-old">299 Kč/měs</del></p>
     <label for="{{ id }}-input" class="form-label student-pass-label">Jaký kurz od {{ course_provider.name }} studuješ nebo máš za sebou?</label>
     <div class="input-group student-pass-row">
       <input id="{{ id }}-input" class="form-control student-pass-input" required maxlength="200" placeholder="Název kurzu nebo odkaz na něj">
@@ -28,11 +28,11 @@
     <a class="btn btn-primary btn-lg student-pass-ticket-button" href="{{ course_provider.student_pass_checkout_url }}">Přidat se do klubu {{ "arrow-right"|icon }}</a>
     <p class="student-pass-note"><small>Kartu nezadáváš. Pokud ti klub nesedne, prostě akorát nedoplníš platební údaje a systém tě po šesti týdnech automaticky odebere.</small></p>
     <p class="student-pass-note"><small>
-      <a href="{{ pages|docs_url('tos.md')|url }}">Obchodní podmínky</a>
+      <a class="student-pass-note-link" href="{{ pages|docs_url('tos.md')|url }}">Obchodní podmínky</a>
       –
-      <a href="{{ pages|docs_url('coc.md')|url }}">Pravidla chování</a>
+      <a class="student-pass-note-link" href="{{ pages|docs_url('coc.md')|url }}">Pravidla chování</a>
       –
-      <a href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
+      <a class="student-pass-note-link" href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
     </small></p>
   </div>
 </div>

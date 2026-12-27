@@ -18,8 +18,8 @@
   line-height: 2;
 }
 
-/* The element is needed, so that the cursor wins over the one of all buttons */
-button.candidates-badge {
+/* Two classes, so that the cursor wins over the one of all buttons */
+.candidates-badges .candidates-badge {
   position: relative;
   z-index: var(--z-index-above-link); /* above the stretched title link */
   font-size: var(--font-size-sm);

@@ -43,13 +43,27 @@ def test_brand_iban_matches_account():
 
 
 def test_qr_payment_svg_is_inline_svg():
-    svg = qr_payment_svg("2501717332/2010", "FIOBCZPPXXX", 499, "444222", "LOVE")
+    svg = qr_payment_svg(
+        "2501717332/2010", "FIOBCZPPXXX", 499, "444222", "LOVE", css_class="qr"
+    )
 
     assert svg.startswith("<svg ")
 
 
+def test_qr_payment_svg_has_css_class():
+    svg = qr_payment_svg(
+        "2501717332/2010", "FIOBCZPPXXX", 499, "444222", "LOVE", css_class="qr"
+    )
+
+    assert svg.startswith('<svg class="qr" ')
+
+
 def test_qr_payment_svg_encodes_payment():
-    svg_499 = qr_payment_svg("2501717332/2010", "FIOBCZPPXXX", 499, "444222", "LOVE")
-    svg_500 = qr_payment_svg("2501717332/2010", "FIOBCZPPXXX", 500, "444222", "LOVE")
+    svg_499 = qr_payment_svg(
+        "2501717332/2010", "FIOBCZPPXXX", 499, "444222", "LOVE", css_class="qr"
+    )
+    svg_500 = qr_payment_svg(
+        "2501717332/2010", "FIOBCZPPXXX", 500, "444222", "LOVE", css_class="qr"
+    )
 
     assert svg_499 != svg_500

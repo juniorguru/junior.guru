@@ -67,7 +67,7 @@ U každé fáze je v popisku naznačeno, s jakými problémy ti junior.guru mů�
   </div>
   {% endfor %}
   <div class="stage-illustration">
-    {{ img('static/chick' + loop.index|string + '.svg', 'Kuře', 50, 50, lazy=False) }}
+    {{ img('static/chick' + loop.index|string + '.svg', 'Kuře', 50, 50, lazy=False, class='stage-illustration-image') }}
   </div>
 {% endfor %}
 </div>

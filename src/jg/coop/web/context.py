@@ -215,6 +215,7 @@ def build_love_context(
                 DONATION_AMOUNT_CZK,
                 brand.DONATIONS_VARIABLE_SYMBOL,
                 DONATION_MESSAGE,
+                css_class="love-donate-qr-image",
             )
         ),
         "donations_coverage_ptc": coverage_ptc(
