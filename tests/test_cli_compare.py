@@ -18,6 +18,7 @@ from jg.coop.cli.compare import (
     check_pages,
     choose_pages,
     chunk,
+    compare_screenshots,
     compare_styles,
     diff_at_rules,
     diff_slices,
@@ -352,3 +353,24 @@ def test_compare_fails_on_a_page_which_never_finishes(monkeypatch, tmp_path):
         compare_styles(
             before, after, "chromium", (375,), "none", "", ["order"], ["index.html"]
         )
+
+
+def test_compare_screenshots_saves_pages_which_differ(tmp_path):
+    before, after = build_pages(
+        tmp_path,
+        "body { background: #f00 }",
+        "body { background: #00f }",
+        "<p>x</p>",
+    )
+
+    lines = compare_screenshots(
+        before, after, "chromium", (375,), tmp_path, ["index.html"]
+    )
+
+    with Image.open(tmp_path / "index-chromium-375.png") as image:
+        colors = [image.getpixel((0, 0)), image.getpixel((375, 0))]
+    assert (lines, image.size[0], colors) == (
+        ["index.html @375: slice 0 differs in (0, 0, 375, 900)"],
+        750,
+        [(255, 0, 0), (0, 0, 255)],
+    )
