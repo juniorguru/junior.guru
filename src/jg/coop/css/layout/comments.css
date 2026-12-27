@@ -23,8 +23,6 @@
 }
 
 .comments-sidebar .comments-container {
-  max-width: var(--document-width);
-
   @media (width >= 992px) {
     display: grid;
     grid-template-columns: var(--toc-width) minmax(0, var(--document-width));
