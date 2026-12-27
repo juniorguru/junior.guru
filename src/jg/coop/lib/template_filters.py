@@ -362,7 +362,7 @@ def bio_link(url: str) -> Markup:
         )
     return Markup(
         f'<a class="icon-link" href="{url}" target="_blank" rel="nofollow noopener noreferrer">'
-        f"<span>{icon(icon_name)}</span> <span>{text}</span></a>"
+        f'<span>{icon(icon_name)}</span> <span class="icon-link-label">{text}</span></a>'
     )
 
 

@@ -17,6 +17,6 @@
   text-underline-offset: 0.25em;
 }
 
-.icon-link span:last-child {
+.icon-link-label {
   text-decoration: underline;
 }
