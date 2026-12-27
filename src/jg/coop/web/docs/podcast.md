@@ -27,7 +27,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 <div class="team-member">
   {{ img('static/avatars-participants/pavlina-fronkova.jpg', 'Pája Froňková', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Pája Froňková
       <a class="team-member-link" href="https://www.linkedin.com/in/pavlinafronkova/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -42,7 +42,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 <div class="team-member">
   {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Honza Javorek
       <a class="team-member-link" href="{{ brand.FOUNDER_LINKEDIN_URL }}" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}

@@ -52,7 +52,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Honza Javorek
       <a class="team-member-link" href="{{ brand.FOUNDER_LINKEDIN_URL }}" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -67,7 +67,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/tana-vachova.jpg', 'Táňa Váchová', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Táňa Váchová
       <a class="team-member-link" href="https://www.linkedin.com/in/t%C3%A1%C5%88a-v%C3%A1chov%C3%A1-512981330/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -83,7 +83,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/patrik-brnusak.jpg', 'Patrik Brnušák', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Patrik Brnušák
       <a class="team-member-link" href="https://www.linkedin.com/in/patrik-brnusak-cz/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
