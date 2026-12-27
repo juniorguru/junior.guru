@@ -260,3 +260,18 @@ def test_check_pages_reports_a_color_which_differs_in_a_real_browser(tmp_path):
 
     assert ("index.html", "hover") in {(url, where) for url, where, _ in differences}
     assert all("rgb(255, 0, 0) -> rgb(0, 0, 255)" in key for *_, key in differences)
+
+
+def test_check_pages_reports_an_inline_style_which_no_stylesheet_sets(tmp_path):
+    before, after = build_pages(
+        tmp_path,
+        "",
+        "",
+        '<p style="letter-spacing: 1px">x</p>',
+    )
+    page = after / "index.html"
+    page.write_text(page.read_text().replace("1px", "2px"))
+
+    differences = check_builds(before, after)
+
+    assert any("letter-spacing: 1px -> 2px" in key for *_, key in differences)

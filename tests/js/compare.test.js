@@ -58,6 +58,18 @@ describe("compare.js", () => {
     });
   });
 
+  describe("listInlineProperties()", () => {
+    it("lists properties of style attributes, but not custom ones", () => {
+      document.body.innerHTML =
+        '<p style="letter-spacing: 1px; --gap: 2px"></p><p style="order: 1; letter-spacing: 0"></p>';
+
+      expect(window.listInlineProperties()).toEqual([
+        "letter-spacing",
+        "order",
+      ]);
+    });
+  });
+
   describe("listProperties()", () => {
     it("lists properties of stylesheets and those which differ between states", () => {
       document.head.innerHTML =

@@ -526,6 +526,8 @@ def open_pages(
 
 
 def compare_pages(pages: list[Page], width: int, properties: list[str]) -> list[str]:
+    inline = [page.evaluate("listInlineProperties()") for page in pages]
+    properties = sorted(set(properties).union(*inline))
     hashes = []
     for page in pages:
         page.set_viewport_size({"width": width, "height": 900})

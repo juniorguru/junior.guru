@@ -29,6 +29,16 @@ window.listProperties = () => {
   );
   return [[...names], state];
 };
+// elements can set properties which no stylesheet does
+window.listInlineProperties = () => {
+  const names = new Set();
+  for (const element of document.querySelectorAll("[style]")) {
+    for (const name of element.style) {
+      if (!name.startsWith("--")) names.add(name);
+    }
+  }
+  return [...names];
+};
 window.listAtRules = () => {
   const result = [];
   const visit = (rules, href) => {
