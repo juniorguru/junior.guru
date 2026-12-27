@@ -107,6 +107,8 @@ const PATTERNS = {
   ".py": STRING_PATTERNS,
   ".js": STRING_PATTERNS,
 };
+// Commented out markup doesn't use any names
+const MARKUP_COMMENTS = /\{#[\s\S]*?#\}|<!--[\s\S]*?-->/g;
 const NAME_PATTERN = /(--)?[A-Za-z_][\w-]*/g;
 
 // Names which a template, a Markdown page or code may use
@@ -114,7 +116,10 @@ export function extractNames(text, extension) {
   if (!(extension in PATTERNS)) {
     throw new Error(`Unknown extension of a source: "${extension}"`);
   }
-  const parts = PATTERNS[extension].flatMap((pattern) => text.match(pattern));
+  const patterns = PATTERNS[extension];
+  const code =
+    patterns === MARKUP_PATTERNS ? text.replace(MARKUP_COMMENTS, " ") : text;
+  const parts = patterns.flatMap((pattern) => code.match(pattern));
   return new Set(parts.flatMap((part) => part?.match(NAME_PATTERN) ?? []));
 }
 

@@ -124,6 +124,23 @@ describe("extractNames", () => {
     );
   });
 
+  test.each([".html", ".jinja", ".md"])(
+    "ignores commented out markup in %s",
+    (extension) => {
+      const text = `
+        {# <p class="jinja-gone">
+          text</p> #}
+        <!-- <p class="html-gone">
+          text</p> -->
+        <p class="kept">text</p>
+      `;
+      const names = extractNames(text, extension);
+      expect(
+        ["jinja-gone", "html-gone", "kept"].filter((name) => names.has(name)),
+      ).toEqual(["kept"]);
+    },
+  );
+
   test("gives up quickly on an unclosed value full of Jinja", () => {
     const text = `class="${"{% if x %}{{ y }}".repeat(100)}`;
     expect(extractNames(text, ".html").has("y")).toBe(true);

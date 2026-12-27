@@ -93,6 +93,7 @@
   --btn-focus-color: rgb(113 124 244 / 50%);
 }
 
+/* stylelint-disable-next-line jg/no-unused -- its markup is commented out in news.jinja */
 .brand-btn-buttondown {
   --btn-color: var(--color-white);
   --btn-bg: #046afe;
