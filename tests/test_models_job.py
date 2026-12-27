@@ -93,8 +93,13 @@ def test_tags_by_type_of_given_jobs(test_db: SqliteDatabase):
     }
 
 
-def location(region: str) -> dict:
-    return {"raw": region, "place": region, "region": region, "country_code": "CZ"}
+def location(region: str, country_code: str = "CZ") -> dict:
+    return {
+        "raw": region,
+        "place": region,
+        "region": region,
+        "country_code": country_code,
+    }
 
 
 @pytest.mark.parametrize(
@@ -113,6 +118,33 @@ def test_thread_name(regions: list[str], remote: bool, expected: str):
         locations=[location(region) for region in regions],
         remote=remote,
     )
+
+    assert job.thread_name == expected
+
+
+@pytest.mark.parametrize(
+    "locations, expected",
+    [
+        ([location("Slovensko", "SK")], "Analytics Engineer · SK"),
+        ([location("Česko", "CZ")], "Analytics Engineer · CZ"),
+        (
+            [location("Spojené království", "GB"), location("Praha", "CZ")],
+            "Analytics Engineer · GB, PHA",
+        ),
+        (
+            [location("Polsko", "PL"), location("Plzeň", "CZ")],
+            "Analytics Engineer · PL, Polsko",
+        ),
+        (
+            [location("Slovensko", "SK"), location("Slovensko", "SK")],
+            "Analytics Engineer · SK",
+        ),
+    ],
+)
+def test_thread_name_uses_country_if_region_has_no_abbreviation(
+    locations: list[dict], expected: str
+):
+    job = ListedJob(title="Analytics Engineer", locations=locations)
 
     assert job.thread_name == expected
 

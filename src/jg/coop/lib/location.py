@@ -406,6 +406,20 @@ def get_region_name(country: ResponseCountry, regions: list[ResponseRegion]) -> 
     return country.name
 
 
+def abbreviate_region(region: str, country_code: str) -> str:
+    """Abbreviates region, or its country if the location isn't more specific
+
+    Some country codes mean a region already, e.g. PL is Plzeň, not Poland. In such
+    case returns the region unchanged, because get_region_name() sets it to the name
+    of the country.
+    """
+    if region in REGION_ABBREVIATIONS:
+        return REGION_ABBREVIATIONS[region]
+    if country_code in REGION_ABBREVIATIONS.values():
+        return region
+    return country_code
+
+
 def is_universal_location(location_raw: str) -> bool:
     return location_raw.strip().lower() in UNIVERSAL_LOCATIONS
 
