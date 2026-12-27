@@ -15,12 +15,12 @@ function lint(path, css) {
 }
 
 describe("jg/class-ownership", () => {
-  test.each([
-    ".logos-item.active .bi {}",
-    ".logos > :first-child {}",
-  ])("accepts %s", async (css) => {
-    expect(await lint("components/logos.css", css)).toEqual([]);
-  });
+  test.each([".logos-item.active .bi {}", ".logos > :first-child {}"])(
+    "accepts %s",
+    async (css) => {
+      expect(await lint("components/logos.css", css)).toEqual([]);
+    },
+  );
 
   test.each(["audio", ":root", "[hidden]"])(
     "reports %s without a class",
@@ -39,11 +39,14 @@ describe("jg/class-ownership", () => {
     ["components/logos.css", '.logos[class=""]'],
     ["components/logos.css", '.logos:not([class*="big"])'],
     ["base/card.css", '[class^="card"]'],
-  ])("reports matching the class attribute in %s: %s", async (path, selector) => {
-    expect(await lint(path, `${selector} {}`)).toEqual([
-      `"${selector}" matches the class attribute as text, use a class selector`,
-    ]);
-  });
+  ])(
+    "reports matching the class attribute in %s: %s",
+    async (path, selector) => {
+      expect(await lint(path, `${selector} {}`)).toEqual([
+        `"${selector}" matches the class attribute as text, use a class selector`,
+      ]);
+    },
+  );
 
   test.each([".foo", ".active"])(
     "reports %s without a class of the file",

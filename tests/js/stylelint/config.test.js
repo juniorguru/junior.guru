@@ -20,8 +20,14 @@ async function lint(path, code) {
 describe(".stylelintrc", () => {
   test.each([
     ["@layer a;", "at-rule-disallowed-list"],
-    ["@container (width >= 576px) {\n  .logos {\n    top: 0;\n  }\n}", "at-rule-disallowed-list"],
-    ["@scope (.logos) {\n  .logos-item {\n    top: 0;\n  }\n}", "at-rule-disallowed-list"],
+    [
+      "@container (width >= 576px) {\n  .logos {\n    top: 0;\n  }\n}",
+      "at-rule-disallowed-list",
+    ],
+    [
+      "@scope (.logos) {\n  .logos-item {\n    top: 0;\n  }\n}",
+      "at-rule-disallowed-list",
+    ],
     [".logos:has(.logos-item) {\n  top: 0;\n}", "plugin/use-baseline"],
     [".logos {\n  height: 100dvh;\n}", "unit-disallowed-list"],
     [".logos {\n  width: 100svw;\n}", "unit-disallowed-list"],
