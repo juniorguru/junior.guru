@@ -48,6 +48,6 @@ When a change isn't supposed to change looks, prove it. Build the site before an
     uv run jg compare build .compare/after     # from the code after it
     uv run jg compare check .compare/before .compare/after
 
-The check must end with `0 pages differ`. By default it compares one page per distinct structure, which covers every class and tag combination and every inline style of both builds. Representatives ignore the position of an element among its siblings, its deeper ancestors, and the length of text, so run `check --all` before finishing, especially after changing position or descendant selectors. `--page REGEX` compares only some pages.
+The check must end with `0 pages differ`. By default it compares one page per distinct structure, which covers every class and tag combination, every inline style and every value of `type` and `role` of both builds. Values of other attributes are ignored, so add an attribute to `STYLED_ATTRIBUTES` in `cli/compare.py` when a selector matches its value. Representatives ignore the position of an element among its siblings, its deeper ancestors, and the length of text, so run `check --all` before finishing, especially after changing position or descendant selectors. `--page REGEX` compares only some pages.
 
 Classes which JS toggles are forced on all elements, so add them to `JS_CLASSES` in `cli/compare.py` (a test requires it). The check doesn't see classes which are on no page or which JS gives to elements it creates, nor image templates, so compare rules for those by reading them.

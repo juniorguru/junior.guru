@@ -388,3 +388,14 @@ def test_summarize_differences_says_how_many_kinds_are_left_out():
         ["1x x   [a.html @375]", "and 2 more kinds of differences"],
         {"a.html"},
     )
+
+
+@pytest.mark.parametrize(
+    "before, after",
+    [
+        ('<button type="submit">', '<button type="button">'),
+        ('<a role="button">', '<a role="link">'),
+    ],
+)
+def test_page_features_tell_apart_values_which_styles_select(before: str, after: str):
+    assert page_features(before) != page_features(after)

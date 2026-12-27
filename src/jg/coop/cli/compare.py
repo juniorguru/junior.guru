@@ -71,6 +71,9 @@ IGNORED_ATTRIBUTES = {
     "width",
 }
 
+# attributes whose values stylesheets select, see base/reset.css
+STYLED_ATTRIBUTES = {"role", "type"}
+
 STATES = {
     "hover": [":hover"],
     "focus": [":focus-visible", ":focus-within", ":focus"],
@@ -393,8 +396,8 @@ def stop_timer() -> None:
 
 def page_features(content: str) -> frozenset[str]:
     """
-    Tags, classes, attributes and inline styles of elements, and which element
-    is in which, without text and repetition
+    Tags, classes, attributes, inline styles and styled values of elements, and
+    which element is in which, without text and repetition
     """
     features: set[str] = set()
 
@@ -407,6 +410,8 @@ def page_features(content: str) -> frozenset[str]:
         for attribute in element.attrib:
             if attribute != "class" and attribute not in IGNORED_ATTRIBUTES:
                 features.add(f"{name}[{attribute}]")
+            if attribute in STYLED_ATTRIBUTES:
+                features.add(f"{name}[{attribute}={element.get(attribute)}]")
         if style := element.get("style"):
             features.add(f"{name}[style={style}]")
         for child in element:
