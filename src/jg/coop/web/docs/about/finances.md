@@ -45,7 +45,7 @@ Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své 
 <table class="table finances-goals"><tbody class="table-body">
     <tr class="finances-goals-labels">
     {% for goal in finances_goals %}
-        <th class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">{{ goal.amount|thousands }} Kč</th>
+        <th class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">{{ goal.amount|thousands }} Kč</th>
     {% endfor %}
     </tr>
     <tr class="finances-goals-faces">
@@ -57,7 +57,7 @@ Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své 
     {% for goal in finances_goals %}
         <td class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">
             <div class="progress">
-                <div class="progress-bar" style="width: {{ goal.progress_ptc }}%">{{ goal.progress_ptc }} %</div>
+                <div class="progress-bar" style="width: {{ goal.progress_ptc }}%">{{ goal.progress_ptc }} %</div>
             </div>
         </td>
     {% endfor %}
