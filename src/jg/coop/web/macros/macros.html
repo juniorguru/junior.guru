@@ -856,7 +856,7 @@
       {{ juniors_candidate(candidate) }}
     {% endfor %}
     <p class="small juniors-listing-link">
-      <a href="{{ pages|docs_url('candidates.jinja')|url }}">
+      <a class="juniors-listing-anchor" href="{{ pages|docs_url('candidates.jinja')|url }}">
         {% set remaining_candidates_count = candidates_count - candidates_promo|length %}
         {{ remaining_candidates_count|nplurals("Další", "Další", "Dalších") }}
         {{ remaining_candidates_count }}
@@ -871,7 +871,7 @@
       {{ juniors_story(story_page) }}
     {% endfor %}
     <p class="small juniors-listing-link">
-      <a href="{{ pages|docs_url('stories.md')|url }}#pribehy-z-juniorguru">
+      <a class="juniors-listing-anchor" href="{{ pages|docs_url('stories.md')|url }}#pribehy-z-juniorguru">
         {% set remaining_stories_count = stories_pages|length - listing_size %}
         {% if remaining_stories_count < 10 %}
           Další příběhy
