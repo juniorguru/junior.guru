@@ -102,6 +102,7 @@
 @import "./layout/main-simple.css";
 @import "./layout/mainnav.css";
 @import "./layout/related.css";
+@import "./layout/section.css";
 @import "./layout/subnav.css";
 @import "./layout/toc.css";
 
