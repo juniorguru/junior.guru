@@ -88,7 +88,7 @@ window.visitStyles = (properties, visit) => {
     }
   }
 };
-window.hashStyles = (properties = window.comparedProperties) => {
+window.hashStyles = (properties) => {
   document.getAnimations().forEach((animation) => animation.cancel());
   const hashes = [];
   // most elements look like many others, so each distinct style is hashed only once
@@ -108,7 +108,7 @@ window.hashStyles = (properties = window.comparedProperties) => {
   return hashes;
 };
 // call right after hashStyles(), in the same state of the page
-window.describeStyles = (indexes, properties = window.comparedProperties) => {
+window.describeStyles = (indexes, properties) => {
   const wanted = new Set(indexes);
   const result = [];
   let index = 0;

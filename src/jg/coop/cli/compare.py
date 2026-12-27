@@ -507,7 +507,7 @@ def compare_styles(
     with sync_playwright() as playwright:
         browser = launch_browser(playwright, browser_name)
         states = [state] if state != "none" else []
-        pages = open_pages(browser, (before, after), states, properties)
+        pages = open_pages(browser, (before, after), states)
         for url in urls:
             start_page(url)
             for page in pages:
@@ -530,15 +530,11 @@ def open_pages(
     browser: Browser,
     roots: tuple[Path, Path],
     states: list[str],
-    properties: list[str],
     classes: Sequence[str] = (),
 ) -> list[Page]:
     pages = [open_page(browser, root, states, classes) for root in roots]
     for page in pages:
-        page.add_init_script(
-            f"window.comparedProperties = {json.dumps(properties)};"
-            f"window.jsClasses = {json.dumps(list(classes))}"
-        )
+        page.add_init_script(f"window.jsClasses = {json.dumps(list(classes))}")
     return pages
 
 
@@ -580,9 +576,7 @@ def check_pages(
     result = []
     with sync_playwright() as playwright:
         browser = launch_browser(playwright)
-        pages = open_pages(
-            browser, (before, after), list(STATES), properties, JS_CLASSES
-        )
+        pages = open_pages(browser, (before, after), list(STATES), JS_CLASSES)
         for url in urls:
             start_page(url)
             measurements = CHECK_MEASUREMENTS
