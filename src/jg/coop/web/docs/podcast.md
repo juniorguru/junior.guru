@@ -60,7 +60,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 
 Poučky praví, že podcast se stává kvalitním a slavným, až když se autoři zajedou a vymluví, což trvá přibližně 100 epizod. Chceme vydávat zhruba **jednu epizodu měsíčně**, takže špičkové kvality a věčné slávy plánujeme dosáhnout kolem roku 2030. Znělku nám na míru složil [Patrik Veltruský](https://veltrusky.net/), děkujeme!
 
-<div class="link-cards compact">
+<div class="link-cards link-cards-compact">
 {% for podcast_episode in podcast_episodes %}
   {{
     link_card(

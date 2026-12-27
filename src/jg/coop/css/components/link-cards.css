@@ -55,7 +55,7 @@
   border-radius: 50%;
 }
 
-.link-card.grayscale .link-card-image {
+.link-card-grayscale .link-card-image {
   opacity: 0.5;
   filter: grayscale(100%);
 }
@@ -82,7 +82,7 @@
   font-size: var(--font-size-lg);
 }
 
-.link-cards.compact .link-card-title {
+.link-cards-compact .link-card-title {
   font-size: var(--font-size-md);
 }
 

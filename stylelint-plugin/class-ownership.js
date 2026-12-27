@@ -29,27 +29,24 @@ function checkSelector(selector, path, paths, shared) {
   if (!classes.some(isOwn)) {
     return messages.noOwnClass(text, name);
   }
-  const foreign = MAY_RESTYLE.some((folder) => path.startsWith(folder))
-    ? classes.find(
-        (className) =>
-          findOwner(className, paths) === null && !shared.includes(className),
-      )
-    : getSubject(selector)
-        .flatMap((node) =>
-          node.type === "class"
-            ? [node.value]
-            : node.walk
-              ? getClasses(node)
-              : [],
-        )
-        .find((className) => !isOwn(className) && !shared.includes(className));
-  if (foreign === undefined) {
+  const unnamed = classes.find(
+    (className) =>
+      findOwner(className, paths) === null && !shared.includes(className),
+  );
+  if (unnamed !== undefined) {
+    return messages.unnamed(text, unnamed, name);
+  }
+  if (MAY_RESTYLE.some((folder) => path.startsWith(folder))) {
     return null;
   }
-  const owner = findOwner(foreign, paths);
-  return owner === null
-    ? messages.unnamed(text, foreign, name)
-    : messages.restyles(text, foreign, owner);
+  const restyled = getSubject(selector)
+    .flatMap((node) =>
+      node.type === "class" ? [node.value] : node.walk ? getClasses(node) : [],
+    )
+    .find((className) => !isOwn(className) && !shared.includes(className));
+  return restyled === undefined
+    ? null
+    : messages.restyles(text, restyled, findOwner(restyled, paths));
 }
 
 const rule =

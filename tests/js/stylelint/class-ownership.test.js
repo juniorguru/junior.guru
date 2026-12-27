@@ -59,6 +59,22 @@ describe("jg/class-ownership", () => {
     ]);
   });
 
+  test.each([
+    ["base/card.css", "card"],
+    ["components/logos.css", "logos"],
+  ])("reports a variant of an ancestor in %s", async (path, name) => {
+    const selector = `.${name}.big .${name}-item`;
+    expect(await lint(path, `${selector} {}`)).toEqual([
+      `"${selector}" styles "big", name it "${name}-big"`,
+    ]);
+  });
+
+  test("accepts a class of another file on an ancestor", async () => {
+    expect(await lint("components/logos.css", ".card .logos-item {}")).toEqual(
+      [],
+    );
+  });
+
   test("lets pages restyle others under their own class", async () => {
     expect(await lint("pages/love.css", ".love .card {}")).toEqual([]);
   });

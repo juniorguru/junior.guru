@@ -28,7 +28,7 @@
   );
 }
 
-.toxic .blockquote-content {
+.blockquote-container-toxic .blockquote-content {
   border-color: var(--color-red);
 }
 
@@ -44,7 +44,7 @@
   margin-bottom: 0;
 }
 
-.toxic .blockquote {
+.blockquote-container-toxic .blockquote {
   color: var(--color-red);
 }
 
@@ -86,8 +86,8 @@
   filter: contrast(1.1);
 }
 
-.blockquote-container.avatar .blockquote,
-.blockquote-container.avatar .blockquote-footer {
+.blockquote-container-avatar .blockquote,
+.blockquote-container-avatar .blockquote-footer {
   padding-left: var(--space-2xl);
 }
 
@@ -98,11 +98,11 @@
   line-height: 1;
 }
 
-.toxic .blockquote-icon {
+.blockquote-container-toxic .blockquote-icon {
   color: var(--color-red);
 }
 
-.blockquote-container.icon .blockquote,
-.blockquote-container.icon .blockquote-footer {
+.blockquote-container-icon .blockquote,
+.blockquote-container-icon .blockquote-footer {
   padding-left: var(--space-2xl);
 }

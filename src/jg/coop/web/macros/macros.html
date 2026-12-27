@@ -81,7 +81,7 @@
 
 
 {% macro blockquote_avatar(quote, avatar_filename, avatar_alt, caption=none, lazy=True) %}
-  <div class="blockquote-container avatar">
+  <div class="blockquote-container blockquote-container-avatar">
     <figure class="blockquote-content">
       {{ img('static/avatars-quotes/' + avatar_filename, avatar_alt, 50, 50, class='blockquote-avatar', lazy=lazy) }}
       <blockquote class="blockquote">
@@ -100,7 +100,7 @@
 
 
 {% macro blockquote_toxic(quote, caption, url=none) %}
-  <div class="blockquote-container toxic icon">
+  <div class="blockquote-container blockquote-container-toxic blockquote-container-icon">
     <figure class="blockquote-content">
       {{ 'x-circle'|icon(classes='blockquote-icon') }}
       <blockquote class="blockquote"{% if url %} cite="{{ url }}"{% endif %}>
