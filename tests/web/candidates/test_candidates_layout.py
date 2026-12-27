@@ -15,11 +15,11 @@ def test_close_button_stays_at_top_of_wrapped_title(page: Page, candidates_page)
     page.set_viewport_size({"width": 600, "height": 800})
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
 
-    title = item.locator(".candidates-title-text").bounding_box()
-    close = item.locator(".candidates-close i").bounding_box()
+    title = item.locator(".catalog-title-text").bounding_box()
+    close = item.locator(".catalog-close i").bounding_box()
     assert title["height"] > close["height"] * 2, "title should wrap"
     assert abs(close["y"] - title["y"]) < 8
 
@@ -50,7 +50,7 @@ def test_no_horizontal_scroll_on_mobile(page: Page, candidates_page):
     create_candidate_project(candidate)
     candidates_page()
     page.goto("/candidates/")
-    page.locator(".candidates-item.tagged .candidates-title-link").click()
+    page.locator(".catalog-item.tagged .catalog-title-link").click()
 
     scroll_width = page.evaluate("document.documentElement.scrollWidth")
     assert scroll_width <= 360

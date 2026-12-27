@@ -15,7 +15,7 @@ Prohrabáváš se archivem zdejšího newsletteru a koukáš na jedno ze starš�
 Pokud chceš, aby ti takové e-maily chodily za čerstva, [přihlaš se k odebírání](../news.jinja)!
 {% endcall %}
 
-<div class="newsletter-issue">
+<div class="box box-bordered newsletter-issue">
 <p class="newsletter-issue-date">Odesláno {{ "{:%-d.%-m.%Y}".format(newsletter_issue.published_on) }}</p>
 {{ newsletter_issue.content_html }}
 </div>

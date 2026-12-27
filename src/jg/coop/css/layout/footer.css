@@ -11,11 +11,9 @@
   background-color: var(--color-yellow);
 }
 
-.footer-dark-bg,
-.footer-yellow-bg {
-  a {
-    color: inherit;
-  }
+.footer-dark-bg a,
+.footer-yellow-bg a {
+  color: inherit;
 }
 
 .footer-section {
@@ -175,14 +173,13 @@
 }
 
 .footer-sponsors {
+  --box-bg: var(--color-white);
+
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
   align-items: center;
-  padding: var(--space-md);
   color: var(--color-dark);
-  background-color: var(--color-white);
-  border-radius: var(--radius-md);
 
   @media (width >= 576px) {
     padding: 2rem;

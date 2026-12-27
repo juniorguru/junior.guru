@@ -10,14 +10,16 @@ def test_form_box_follows_second_regular_job(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    expect(page.locator(".jobs-item.form + .jobs-item")).to_contain_text("Regular 3")
+    expect(page.locator(".catalog-item.form + .catalog-item")).to_contain_text(
+        "Regular 3"
+    )
 
 
 def test_form_box_is_present_without_jobs(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    expect(page.locator(".jobs-item.form #github-profile-form")).to_be_visible()
+    expect(page.locator(".catalog-item.form #github-profile-form")).to_be_visible()
 
 
 def test_form_box_is_not_counted_as_job(page: Page, jobs_page):
@@ -26,9 +28,9 @@ def test_form_box_is_not_counted_as_job(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    page.locator(".jobs-filters [data-jobs-tag='python']").click()
+    page.locator(".catalog-filters [data-tag='python']").click()
 
-    expect(page.locator(".jobs-item.tagged:visible")).to_have_count(1)
+    expect(page.locator(".catalog-item.tagged:visible")).to_have_count(1)
 
 
 def test_form_box_moves_after_second_visible_regular_job(page: Page, jobs_page):
@@ -42,7 +44,9 @@ def test_form_box_moves_after_second_visible_regular_job(page: Page, jobs_page):
     jobs_page()
     page.goto("/jobs/")
 
-    page.locator(".jobs-filters [data-jobs-tag='python']").click()
+    page.locator(".catalog-filters [data-tag='python']").click()
 
-    expect(page.locator(".jobs-item.form")).to_be_visible()
-    expect(page.locator(".jobs-item.form + .jobs-item")).to_contain_text("Regular 4")
+    expect(page.locator(".catalog-item.form")).to_be_visible()
+    expect(page.locator(".catalog-item.form + .catalog-item")).to_contain_text(
+        "Regular 4"
+    )

@@ -64,10 +64,9 @@
   content: "";
 }
 
-/* Leaves the content to screen readers */
+/* Leaves the content to screen readers. The .headerlink is generated from Markdown */
 .visually-hidden,
-.section .headerlink,
-.github-profile.jobs .github-profile-label {
+.section .headerlink {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;

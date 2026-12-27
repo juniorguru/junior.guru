@@ -1,0 +1,15 @@
+@keyframes heartbeat {
+  0%,
+  30%,
+  100% {
+    scale: 0.9;
+  }
+
+  15% {
+    scale: 1;
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 5s ease-in-out infinite;
+}

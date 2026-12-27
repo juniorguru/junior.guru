@@ -2,6 +2,17 @@
   "extends": "stylelint-config-standard",
   "rules": {
     "import-notation": "string",
-    "no-descending-specificity": null
+    "no-descending-specificity": null,
+    "media-feature-name-value-allowed-list": {
+      "width": ["576px", "768px", "992px", "1200px", "1400px"]
+    },
+    "max-nesting-depth": [
+      1,
+      { "message": "Write flat selectors, only media queries can be nested" }
+    ],
+    "selector-nested-pattern": [
+      "(?!)",
+      { "message": "Write flat selectors, only media queries can be nested" }
+    ]
   }
 }

@@ -1,0 +1,9 @@
+.love-btn {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-pink);
+  --btn-hover-bg: #ba528a;
+  --btn-hover-border-color: #af4e82;
+  --btn-active-bg: #af4e82;
+  --btn-active-border-color: #a44979;
+  --btn-focus-color: rgb(224 121 176 / 50%);
+}

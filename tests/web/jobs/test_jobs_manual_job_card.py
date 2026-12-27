@@ -17,7 +17,7 @@ def manual_job_page(serve: Callable[[str], None]) -> None:
     """
     source = (
         "{% from 'macros.html' import discord_dialog, manual_job_card with context %}"
-        '<ul class="jobs-list">{{ manual_job_card(job, 1) }}</ul>'
+        '<ul class="catalog-list">{{ manual_job_card(job, 1) }}</ul>'
         "{{ discord_dialog() }}"
     )
     job = SimpleNamespace(
@@ -34,7 +34,7 @@ def manual_job_page(serve: Callable[[str], None]) -> None:
 
 def test_clicking_title_opens_job_without_dialog(page: Page, manual_job_page):
     page.goto("/jobs/")
-    page.locator(".jobs-title-link").click()
+    page.locator(".catalog-title-link").click()
 
     expect(page.locator(".jobs-club")).to_be_visible()
     expect(page.locator(".discord-dialog")).to_be_hidden()
@@ -42,7 +42,7 @@ def test_clicking_title_opens_job_without_dialog(page: Page, manual_job_page):
 
 def test_button_leads_to_job_thread_through_dialog(page: Page, manual_job_page):
     page.goto("/jobs/")
-    page.locator(".jobs-title-link").click()
+    page.locator(".catalog-title-link").click()
     page.locator(".club-teaser-button").click()
 
     expect(page.locator(".discord-dialog")).to_be_visible()
@@ -59,7 +59,7 @@ def test_avatars_load_lazily(page: Page, manual_job_page):
 
 def test_dialog_club_link_carries_utm_params(page: Page, manual_job_page):
     page.goto("/jobs/")
-    page.locator(".jobs-title-link").click()
+    page.locator(".catalog-title-link").click()
     page.locator(".club-teaser-button").click()
 
     expect(page.locator(".discord-dialog-club")).to_have_attribute(

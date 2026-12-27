@@ -1,0 +1,81 @@
+.interests {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: space-around;
+}
+
+.interests-item {
+  --box-bg: var(--color-blue-white);
+  --box-border-color: var(--color-blue-light);
+
+  display: flex;
+  flex-direction: column;
+  width: 10em;
+  text-align: center;
+}
+
+/* Hot topics stand out in yellow */
+.interests-item.hot {
+  --box-bg: var(--color-yellow-light);
+  --box-border-color: var(--color-yellow);
+}
+
+.interests-item.hot .interests-icon-container {
+  border-color: var(--color-yellow);
+}
+
+.interests-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--space-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-blue-light);
+  border-radius: 50%;
+}
+
+.interests-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  filter: brightness(0) saturate(100%);
+  opacity: 1;
+}
+
+.interests-icon.bi {
+  width: auto;
+  height: auto;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-dark);
+  filter: none;
+}
+
+.interests-name {
+  font-size: var(--font-size-lg);
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.interests-note {
+  margin-top: auto;
+  line-height: 2;
+}
+
+.interests-badge {
+  align-self: center;
+  margin-top: auto;
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-white);
+  user-select: none;
+  background: var(--color-blue);
+  border: 0;
+}

@@ -1,0 +1,126 @@
+.jobs .catalog-details {
+  margin-top: var(--space-md);
+}
+
+.jobs .catalog-details-heading {
+  font-weight: 400;
+}
+
+.jobs-action-club {
+  gap: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.jobs-club {
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.jobs-club-heading {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.jobs-club-text {
+  margin-bottom: var(--space-md);
+}
+
+.jobs-subscribe {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-yellow);
+}
+
+.jobs-subscribe-text {
+  height: 0%;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  hyphens: none;
+
+  @media (width >= 576px) {
+    font-size: var(--font-size-md);
+    text-align: center;
+  }
+}
+
+.jobs-subscribe-button {
+  white-space: nowrap;
+}
+
+.jobs-listings {
+  background: var(--color-blue-light);
+}
+
+.jobs-listings-container {
+  max-width: var(--document-width);
+  padding-top: var(--space-xl);
+  padding-bottom: 0.5rem;
+}
+
+.jobs-listings-heading {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.jobs-listings-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0;
+
+  @media (width >= 768px) {
+    grid-template-columns: 3fr 1fr;
+    column-gap: 3rem;
+  }
+}
+
+.jobs-listings-group-heading {
+  font-family: var(--font-mono);
+  word-spacing: -0.5ch;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  font-weight: 400;
+}
+
+.jobs-listings-list {
+  padding-left: 0;
+  list-style: none;
+  column-gap: 2rem;
+  margin-bottom: 2.5rem;
+  column-count: 2;
+}
+
+.jobs-listings-list li {
+  padding: 0.15rem 0;
+  white-space: nowrap;
+  break-inside: avoid;
+}
+
+.jobs-listings-group.regions .jobs-listings-list {
+  @media (width >= 576px) {
+    column-count: 3;
+  }
+}
+
+.jobs-listings-group.technologies .jobs-listings-list {
+  @media (width >= 768px) {
+    column-count: 1;
+  }
+}
+
+.jobs-listings-link.active {
+  font-weight: 700;
+  color: var(--color-dark);
+  text-decoration: none;
+}

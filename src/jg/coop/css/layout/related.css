@@ -16,9 +16,9 @@
 
 .related-pages-title {
   font-weight: 600;
+}
 
-  &::after {
-    font-weight: 600;
-    content: ":";
-  }
+.related-pages-title::after {
+  font-weight: 600;
+  content: ":";
 }

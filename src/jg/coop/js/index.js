@@ -1,6 +1,7 @@
 import "./annotations";
 import "./blockquotes";
 import "./candidates";
+import "./catalog";
 import "./charts";
 import "./checkout-utm";
 import "./discord";

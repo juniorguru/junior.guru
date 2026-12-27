@@ -11,14 +11,14 @@ def test_candidates_are_closed_initially(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
+    item = page.locator(".catalog-item.tagged")
     expect(item).not_to_have_class(re.compile(r"\bopen\b"))
-    expect(item.locator(".candidates-title-link")).to_be_visible()
-    expect(item.locator(".candidates-open")).to_be_visible()
-    expect(item.locator(".candidates-close")).to_be_hidden()
-    expect(item.locator(".candidates-actions")).to_be_hidden()
+    expect(item.locator(".catalog-title-link")).to_be_visible()
+    expect(item.locator(".catalog-open")).to_be_visible()
+    expect(item.locator(".catalog-close")).to_be_hidden()
+    expect(item.locator(".catalog-actions")).to_be_hidden()
     expect(item.locator(".candidates-projects")).to_be_hidden()
-    expect(item.locator(".candidates-details")).to_be_hidden()
+    expect(item.locator(".catalog-details")).to_be_hidden()
     expect(item.locator(".candidates-action-email")).to_be_hidden()
 
 
@@ -28,20 +28,20 @@ def test_clicking_title_opens_candidate(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
 
     expect(page).to_have_url(re.compile(r"/candidates/$"))
     assert len(page.context.pages) == 1
     expect(item).to_have_class(re.compile(r"\bopen\b"))
-    expect(item.locator(".candidates-title-link")).to_be_hidden()
-    expect(item.locator(".candidates-open")).to_be_hidden()
-    expect(item.locator(".candidates-title-text")).to_be_visible()
-    expect(item.locator(".candidates-title-text")).to_have_text("Ada Lovelace")
-    expect(item.locator(".candidates-close")).to_be_visible()
-    expect(item.locator(".candidates-actions")).to_be_visible()
+    expect(item.locator(".catalog-title-link")).to_be_hidden()
+    expect(item.locator(".catalog-open")).to_be_hidden()
+    expect(item.locator(".catalog-title-text")).to_be_visible()
+    expect(item.locator(".catalog-title-text")).to_have_text("Ada Lovelace")
+    expect(item.locator(".catalog-close")).to_be_visible()
+    expect(item.locator(".catalog-actions")).to_be_visible()
     expect(item.locator(".candidates-projects")).to_be_visible()
-    expect(item.locator(".candidates-details")).to_be_visible()
+    expect(item.locator(".catalog-details")).to_be_visible()
 
 
 def test_clicking_close_closes_candidate(page: Page, candidates_page):
@@ -50,18 +50,18 @@ def test_clicking_close_closes_candidate(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
-    item.locator(".candidates-close").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
+    item.locator(".catalog-close").click()
 
     expect(item).not_to_have_class(re.compile(r"\bopen\b"))
-    expect(item.locator(".candidates-title-link")).to_be_visible()
-    expect(item.locator(".candidates-open")).to_be_visible()
-    expect(item.locator(".candidates-title-text")).to_be_hidden()
-    expect(item.locator(".candidates-close")).to_be_hidden()
-    expect(item.locator(".candidates-actions")).to_be_hidden()
+    expect(item.locator(".catalog-title-link")).to_be_visible()
+    expect(item.locator(".catalog-open")).to_be_visible()
+    expect(item.locator(".catalog-title-text")).to_be_hidden()
+    expect(item.locator(".catalog-close")).to_be_hidden()
+    expect(item.locator(".catalog-actions")).to_be_hidden()
     expect(item.locator(".candidates-projects")).to_be_hidden()
-    expect(item.locator(".candidates-details")).to_be_hidden()
+    expect(item.locator(".catalog-details")).to_be_hidden()
     expect(item.locator(".candidates-action-email")).to_be_hidden()
 
 
@@ -71,13 +71,13 @@ def test_opening_one_candidate_leaves_others_closed(page: Page, candidates_page)
     candidates_page()
     page.goto("/candidates/")
 
-    ada = page.locator(".candidates-item.tagged", has_text="Ada Lovelace")
-    grace = page.locator(".candidates-item.tagged", has_text="Grace Hopper")
-    ada.locator(".candidates-title-link").click()
+    ada = page.locator(".catalog-item.tagged", has_text="Ada Lovelace")
+    grace = page.locator(".catalog-item.tagged", has_text="Grace Hopper")
+    ada.locator(".catalog-title-link").click()
 
     expect(ada).to_have_class(re.compile(r"\bopen\b"))
     expect(grace).not_to_have_class(re.compile(r"\bopen\b"))
-    expect(grace.locator(".candidates-actions")).to_be_hidden()
+    expect(grace.locator(".catalog-actions")).to_be_hidden()
 
 
 def test_clicking_anywhere_on_candidate_opens_it(page: Page, candidates_page):
@@ -85,8 +85,8 @@ def test_clicking_anywhere_on_candidate_opens_it(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    location = item.locator(".candidates-info").get_by_text("Brno")
+    item = page.locator(".catalog-item.tagged")
+    location = item.locator(".catalog-info").get_by_text("Brno")
     box = location.bounding_box()
     page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
 
@@ -107,7 +107,7 @@ def test_title_links_to_github(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    expect(page.locator(".candidates-title-link")).to_have_attribute(
+    expect(page.locator(".catalog-title-link")).to_have_attribute(
         "href", "https://github.com/ada"
     )
 
@@ -167,9 +167,9 @@ def test_contact_buttons(
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
-    actions = item.locator(".candidates-action-button")
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
+    actions = item.locator(".catalog-action-button")
     expect(actions).to_have_text(buttons)
     assert [a.get_attribute("href") for a in actions.all()] == hrefs
     expect(actions.last).to_have_class(re.compile(r"\bbtn-primary\b"))
@@ -186,16 +186,14 @@ def test_email_is_shown_only_when_open(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
+    item = page.locator(".catalog-item.tagged")
     email = item.locator(".candidates-action-email")
     expect(email).to_be_hidden()
-    item.locator(".candidates-title-link").click()
+    item.locator(".catalog-title-link").click()
 
     expect(email).to_be_visible()
     expect(email).to_have_text("ada@example.com")
-    expect(item.locator(".candidates-actions-list")).not_to_contain_text(
-        "ada@example.com"
-    )
+    expect(item.locator(".catalog-actions-list")).not_to_contain_text("ada@example.com")
 
 
 def test_email_is_obfuscated(page: Page, candidates_page):
@@ -212,17 +210,17 @@ def test_candidate_without_email_has_no_email_box(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     expect(item.locator(".candidates-action-email")).to_have_count(0)
 
 
 @pytest.mark.parametrize(
     "selector",
     [
-        ".candidates-action-button",
+        ".catalog-action-button",
         ".candidates-project-link",
-        ".candidates-details a",
+        ".catalog-details a",
     ],
 )
 def test_open_candidate_links_are_clickable(page: Page, candidates_page, selector: str):
@@ -235,8 +233,8 @@ def test_open_candidate_links_are_clickable(page: Page, candidates_page, selecto
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     link = item.locator(selector).first
     href = link.get_attribute("href")
     requested_urls = []
@@ -255,8 +253,8 @@ def test_open_candidate_badges_show_tooltips(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
-    item.locator(".candidates-title-link").click()
+    item = page.locator(".catalog-item.tagged")
+    item.locator(".catalog-title-link").click()
     item.locator(".candidates-badge", has_text="IT VŠ").hover()
 
     tooltip = page.locator(".tooltip")
@@ -269,12 +267,12 @@ def test_modifier_click_on_title_opens_candidate(page: Page, candidates_page):
     candidates_page()
     page.goto("/candidates/")
 
-    item = page.locator(".candidates-item.tagged")
+    item = page.locator(".catalog-item.tagged")
     new_pages = []
     page.context.on("page", lambda new_page: new_pages.append(new_page))
-    item.locator(".candidates-title-link").click(modifiers=["ControlOrMeta"])
+    item.locator(".catalog-title-link").click(modifiers=["ControlOrMeta"])
 
     expect(item).to_have_class(re.compile(r"\bopen\b"))
-    expect(item.locator(".candidates-actions")).to_be_visible()
+    expect(item.locator(".catalog-actions")).to_be_visible()
     expect(page).to_have_url(re.compile(r"/candidates/$"))
     assert new_pages == []

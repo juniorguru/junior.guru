@@ -10,7 +10,6 @@ from jg.coop.models.job import (
     ListedJob,
     Tag,
     TagType,
-    group_tags_by_type,
 )
 
 from testing_utils import prepare_test_db
@@ -91,22 +90,6 @@ def test_tags_by_type_of_given_jobs(test_db: SqliteDatabase):
     assert ListedJob.tags_by_type(jobs) == {
         "location": [Tag(slug="brno", type=TagType.LOCATION)],
         "technology": [Tag(slug="python", type=TagType.TECHNOLOGY)],
-    }
-
-
-def test_group_tags_by_type():
-    tags = [
-        Tag(slug="python", type=TagType.TECHNOLOGY),
-        Tag(slug="brno", type=TagType.LOCATION),
-        Tag(slug="java", type=TagType.TECHNOLOGY),
-    ]
-
-    assert group_tags_by_type(tags) == {
-        "location": [Tag(slug="brno", type=TagType.LOCATION)],
-        "technology": [
-            Tag(slug="python", type=TagType.TECHNOLOGY),
-            Tag(slug="java", type=TagType.TECHNOLOGY),
-        ],
     }
 
 

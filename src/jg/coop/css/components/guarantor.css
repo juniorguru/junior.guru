@@ -1,0 +1,22 @@
+.guarantor {
+  display: flex;
+  margin: 0 auto var(--space-md);
+  border-radius: var(--radius-sm);
+}
+
+.guarantor-image {
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  filter: contrast(1.1);
+  border-radius: 100%;
+}
+
+.guarantor-body {
+  padding-left: var(--space-md);
+}
+
+.guarantor-body *:last-child {
+  margin-bottom: 0;
+}
