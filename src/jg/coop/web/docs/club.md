@@ -138,7 +138,7 @@ Potkáš u nás samozřejmě i **stejné začátečníky, jako jsi ty**. Každý
 {{ club_advice_section() }}
 
 
-<div id="cenik" class="section-background yellow"><section class="container-lg section">
+<div id="cenik" class="section-background section-background-yellow"><section class="container-lg section">
 
 <h2>Přidej se k nám</h2>
 {% call lead() %}
@@ -150,7 +150,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
     <h3 class="pricing-heading">Zdarma na 14 dní</h3>
     <p class="pricing-subheading">Potom <strong>299 Kč</strong> měsíčně<sup>*</sup></p>
     <ul class="pricing-benefits">
-      {# <li class="pricing-benefits-item price"><strong>Zdarma na 14 dní</strong></li> #}
+      {# <li class="pricing-benefits-item pricing-benefits-item-price"><strong>Zdarma na 14 dní</strong></li> #}
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} Bez zadávání karty, bez placení</li>
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} Po 2 týdnech se rozhodneš</li>
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} I potom to jde kdykoliv zrušit</li>

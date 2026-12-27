@@ -71,12 +71,12 @@
       </a>
 
       <div class="mainnav-buttons">
-        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="btn btn-sm mainnav-btn account">
+        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="btn btn-sm mainnav-btn mainnav-btn-account">
           {{ 'gear-fill'|icon }} Účet
         </a>
         {% set club_nav_item = main_nav_items|selectattr("url", "equalto", "club/")|first %}
         {% if not club_nav_item.is_active %}
-          <a class="btn btn-sm btn-dark mainnav-btn club" href="{{ club_nav_item.url|url }}">
+          <a class="btn btn-sm btn-dark mainnav-btn mainnav-btn-club" href="{{ club_nav_item.url|url }}">
             {{ 'plus-circle-fill'|icon }} Zkus klub
           </a>
         {% endif %}

@@ -75,7 +75,7 @@
   }
 }
 
-.mainnav-btn.account {
+.mainnav-btn-account {
   --btn-color: var(--color-dark);
   --btn-border-color: var(--color-yellow-dark);
   --btn-hover-color: var(--color-black);
@@ -84,7 +84,7 @@
   --btn-focus-color: var(--color-mainnav-account-focus);
 }
 
-.mainnav-btn.club {
+.mainnav-btn-club {
   --btn-color: var(--color-yellow);
   --btn-hover-bg: var(--color-mainnav-club-hover);
   --btn-hover-border-color: var(--color-mainnav-club-hover-border);

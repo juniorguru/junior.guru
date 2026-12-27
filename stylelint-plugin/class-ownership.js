@@ -15,7 +15,7 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
     `"${selector}" styles "${className}", name it "${name}-${className}"`,
 });
 
-// Files in these folders may restyle classes of others under their own class
+// Files in these folders may restyle classes of other files under their own class
 const MAY_RESTYLE = ["pages/", "layout/"];
 
 function checkSelector(selector, path, paths, shared) {
@@ -29,14 +29,20 @@ function checkSelector(selector, path, paths, shared) {
   if (!classes.some(isOwn)) {
     return messages.noOwnClass(text, name);
   }
-  if (MAY_RESTYLE.some((folder) => path.startsWith(folder))) {
-    return null;
-  }
-  const foreign = getSubject(selector)
-    .flatMap((node) =>
-      node.type === "class" ? [node.value] : node.walk ? getClasses(node) : [],
-    )
-    .find((className) => !isOwn(className) && !shared.includes(className));
+  const foreign = MAY_RESTYLE.some((folder) => path.startsWith(folder))
+    ? classes.find(
+        (className) =>
+          findOwner(className, paths) === null && !shared.includes(className),
+      )
+    : getSubject(selector)
+        .flatMap((node) =>
+          node.type === "class"
+            ? [node.value]
+            : node.walk
+              ? getClasses(node)
+              : [],
+        )
+        .find((className) => !isOwn(className) && !shared.includes(className));
   if (foreign === undefined) {
     return null;
   }

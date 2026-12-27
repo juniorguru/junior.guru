@@ -46,7 +46,7 @@
       </ul>
       {% if course_provider.cz_business_id %}
       <h5 class="details-heading">Provozovatel v Česku</h5>
-      <ul class="details-items compact">
+      <ul class="details-items details-items-compact">
         {% if course_provider.cz_name %}
         <li class="details-item">
           {{ course_provider.cz_name }}
@@ -73,7 +73,7 @@
       {% endif %}
       {% if course_provider.sk_business_id %}
       <h5 class="details-heading">Provozovatel na Slovensku</h5>
-      <ul class="details-items compact">
+      <ul class="details-items details-items-compact">
         {% if course_provider.sk_name %}
         <li class="details-item">
           {{ course_provider.sk_name }}

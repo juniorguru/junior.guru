@@ -563,10 +563,10 @@
   <div class="container-lg jobs-listings-container">
     <h2 id="jobs-listings-heading" class="jobs-listings-heading">Nabídky podle místa a zaměření</h2>
     <div class="jobs-listings-groups">
-      <div class="jobs-listings-group regions">
+      <div class="jobs-listings-group jobs-listings-group-regions">
         {{ jobs_listings_group(nav_groups[0]) }}
       </div>
-      <div class="jobs-listings-group technologies">
+      <div class="jobs-listings-group jobs-listings-group-technologies">
         {% for nav_group in nav_groups[1:] %}
           {{ jobs_listings_group(nav_group) }}
         {% endfor %}
@@ -1082,7 +1082,7 @@ Další zájmy jsou třeba {{ other_interests[:-1]|join(', ')|replace(' a ', ' a
 
 
 {% macro club_events_section(limit=8, all_button=True) %}
-<div class="section-background blue-light"><section class="container-lg section">
+<div class="section-background section-background-blue-light"><section class="container-lg section">
 <h2>Užívej si přednášky pro začátečníky</h2>
 {% call lead() %}
 Jednou za měsíc máme na Discordu **živou online akci**. Bývají večer a trvají 1 až 2h. Můžeš pokládat dotazy přes chat, nebo si to jen pustit do uší při vaření večeře. Téma i pojetí je vždy **vyloženě pro začátečníky**. Žádná záplava odborných „termitů“, které ti nikdo nevysvětlil!
@@ -1203,7 +1203,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 
 
 {% macro club_safety_section(student_pass=False) %}
-<div class="section-background blue-light"><section class="container-lg section">
+<div class="section-background section-background-blue-light"><section class="container-lg section">
 <h2>Ptej se bez obav</h2>
 {% call lead() %}
 Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloupé otázky neexistují,** nemáme potřebu někoho stírat. **Uslintané vtipy nikoho nezajímají,** mezi členy jsou ženy, muži, staří, mladí.

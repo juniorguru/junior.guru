@@ -67,6 +67,25 @@ describe("jg/class-ownership", () => {
     expect(await lint("layout/footer.css", ".footer .card {}")).toEqual([]);
   });
 
+  test.each(["pages/love.css", "layout/love.css"])(
+    "reports a variant not named after its component in %s",
+    async (path) => {
+      expect(await lint(path, ".love.big {}")).toEqual([
+        '".love.big" styles "big", name it "love-big"',
+      ]);
+    },
+  );
+
+  test("reports a variant of an ancestor in pages", async () => {
+    expect(await lint("pages/love.css", ".love.big .love-item {}")).toEqual([
+      '".love.big .love-item" styles "big", name it "love-big"',
+    ]);
+  });
+
+  test("lets pages use shared classes on the element", async () => {
+    expect(await lint("pages/love.css", ".love.active {}")).toEqual([]);
+  });
+
   test("reports a page restyling others without its own class", async () => {
     expect(await lint("pages/love.css", ".card {}")).toEqual([
       '".card" has no class starting with "love"',

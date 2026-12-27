@@ -2,7 +2,7 @@
   background: var(--color-blue-light);
 }
 
-.comments.sidebar {
+.comments-sidebar {
   background: var(--color-white);
   border-top: 0 none;
 
@@ -22,7 +22,7 @@
   padding-bottom: var(--space-xl);
 }
 
-.comments.sidebar .comments-container {
+.comments-sidebar .comments-container {
   max-width: var(--document-width);
 
   @media (width >= 992px) {
@@ -33,7 +33,7 @@
   }
 }
 
-.comments.sidebar .comments-content {
+.comments-sidebar .comments-content {
   background: var(--color-white);
 
   @media (width >= 992px) {

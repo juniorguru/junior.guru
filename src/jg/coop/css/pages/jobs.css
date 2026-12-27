@@ -109,13 +109,13 @@
   break-inside: avoid;
 }
 
-.jobs-listings-group.regions .jobs-listings-list {
+.jobs-listings-group-regions .jobs-listings-list {
   @media (width >= 576px) {
     column-count: 3;
   }
 }
 
-.jobs-listings-group.technologies .jobs-listings-list {
+.jobs-listings-group-technologies .jobs-listings-list {
   @media (width >= 768px) {
     column-count: 1;
   }

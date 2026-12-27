@@ -89,7 +89,7 @@
   border-bottom-width: 0;
 }
 
-.details-items.compact .details-item {
+.details-items-compact .details-item {
   padding: var(--space-xs) var(--space-md);
   font-size: var(--font-size-sm);
 }

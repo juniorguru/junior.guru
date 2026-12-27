@@ -58,7 +58,7 @@
   color: var(--color-green);
 }
 
-.pricing-benefits-item.price {
+.pricing-benefits-item-price {
   font-size: var(--font-size-lg);
 }
 
