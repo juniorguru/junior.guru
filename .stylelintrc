@@ -169,7 +169,6 @@
         "shared": [
           "above",
           "active",
-          "animated",
           "disabled",
           "highlighted",
           "is-animating",

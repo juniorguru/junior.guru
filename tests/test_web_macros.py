@@ -144,6 +144,14 @@ def test_club_testimonials_are_a_box_unless_with_people(call: str, is_box: bool)
     assert ("box" in parse_classes(html, "div")) is is_box
 
 
+def test_club_testimonials_are_an_animated_roll():
+    html = render_macro("club_testimonials", "club_testimonials()")
+
+    assert {"blockquotes-roll", "blockquotes-roll-animated"} <= parse_classes(
+        html, "div"
+    )
+
+
 @pytest.mark.parametrize(
     "call, is_box",
     [

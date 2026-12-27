@@ -11,7 +11,7 @@
   }
 }
 
-.blockquotes-roll.animated {
+.blockquotes-roll.blockquotes-roll-animated {
   --blockquotes-roll-step-duration: 6s;
   --blockquotes-roll-swipe-duration: 500ms;
   --blockquotes-roll-stage-height: auto;
@@ -23,7 +23,7 @@
   gap: var(--space-md) 0;
 }
 
-.blockquotes-roll.animated .blockquotes-roll-stage {
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-stage {
   position: relative;
   grid-area: stage;
   min-height: var(--blockquotes-roll-stage-height);
@@ -39,7 +39,7 @@
   }
 }
 
-.blockquotes-roll.animated .blockquotes-roll-track {
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-track {
   display: flex;
   gap: var(--space-md);
   will-change: transform;
@@ -57,7 +57,7 @@
   }
 }
 
-.blockquotes-roll.animated .blockquotes-roll-dots {
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-dots {
   display: flex;
   grid-area: dots;
   gap: var(--space-sm);
@@ -89,7 +89,7 @@
 }
 
 /* People as controls above the testimonials instead of dots below them */
-.blockquotes-roll.animated.avatars {
+.blockquotes-roll.blockquotes-roll-animated.avatars {
   grid-template-areas:
     "dots"
     "stage";

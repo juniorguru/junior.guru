@@ -277,7 +277,7 @@ export function debounce(fn, ms) {
 
 function setupBlockquotesRolls() {
   document
-    .querySelectorAll(".blockquotes-roll.animated")
+    .querySelectorAll(".blockquotes-roll.blockquotes-roll-animated")
     .forEach(setupAnimatedBlockquotesRoll);
 }
 

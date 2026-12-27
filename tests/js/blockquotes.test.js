@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 import {
@@ -75,6 +76,30 @@ describe("blockquotes.js", () => {
       vi.advanceTimersByTime(100);
 
       expect(fn.mock.calls).toEqual([[2]]);
+    });
+  });
+
+  describe("setup", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      document.body.innerHTML = "";
+    });
+
+    it("turns animated rolls to carousels", () => {
+      vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener: () => {},
+      }));
+      document.body.innerHTML = `
+        <div class="blockquotes-roll blockquotes-roll-animated">
+          <div class="blockquote-container">a</div>
+          <div class="blockquote-container">b</div>
+        </div>
+      `;
+
+      document.dispatchEvent(new Event("DOMContentLoaded"));
+
+      expect(document.querySelector(".blockquotes-roll-stage")).not.toBeNull();
     });
   });
 });
