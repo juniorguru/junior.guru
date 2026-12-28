@@ -1,8 +1,7 @@
-import inspect
 import json
 from types import SimpleNamespace
 
-import httpx
+import httpx2
 import pytest
 import pytest_asyncio
 from diskcache import Cache
@@ -10,7 +9,7 @@ from openai import AsyncOpenAI
 from openai.types.responses import Response
 from pydantic import BaseModel
 
-from jg.coop.lib import cache, llm
+from jg.coop.lib import cache, llm, mutations
 from jg.coop.lib.llm import (
     describe_response,
     is_empty_incomplete_response,
@@ -158,14 +157,17 @@ def test_describe_response_output_text(text, expected):
 
 
 @pytest_asyncio.fixture
-async def requests_sent(monkeypatch):
+async def requests_sent(monkeypatch, tmp_path, request):
+    first_response = getattr(request, "param", "success")
     requests = []
 
     def respond(request):
         body = json.loads(request.content)
         requests.append(body)
-        incomplete = "text" in body and len(requests) == 1
+        incomplete = first_response == "incomplete" and len(requests) == 1
         text = "" if incomplete else '{"reason":"OK","is_relevant":true}'
+        if first_response == "invalid" and len(requests) == 1:
+            text = "{}"
         response = create_response(
             model=body["model"],
             status="incomplete" if incomplete else "completed",
@@ -179,22 +181,25 @@ async def requests_sent(monkeypatch):
                 "output_tokens_details": {"reasoning_tokens": 0},
             },
         )
-        return httpx.Response(200, json=response.model_dump(mode="json"))
+        return httpx2.Response(200, json=response.model_dump(mode="json"))
 
     async with AsyncOpenAI(
         api_key="test",
-        http_client=httpx.AsyncClient(transport=httpx.MockTransport(respond)),
+        http_client=httpx2.AsyncClient(transport=httpx2.MockTransport(respond)),
     ) as client:
         monkeypatch.setattr(llm, "get_client", lambda: client)
         monkeypatch.setattr(llm, "count_tokens", lambda text: 1)
-        yield requests
+        # The production decorator captures the cache instance at import time.
+        with Cache(tmp_path) as storage:
+            storage.set(mutations.CACHE_KEY, {"openai"})
+            monkeypatch.setattr(cache.get_cache(), "get", storage.get)
+            monkeypatch.setattr(cache.get_cache(), "set", storage.set)
+            yield requests
 
 
 @pytest.mark.asyncio
-async def test_job_opinion_uses_luna_even_for_fallback(
-    requests_sent, monkeypatch, caplog
-):
-    monkeypatch.setattr(llm_opinion, "ask_llm", inspect.unwrap(llm.ask_llm))
+@pytest.mark.parametrize("requests_sent", ["incomplete"], indirect=True)
+async def test_job_opinion_uses_luna_even_for_fallback(requests_sent, caplog):
     caplog.set_level("INFO", logger=llm.logger.name)
     item = await llm_opinion.process(
         {"title": "Private title", "description_text": "Private description"}
@@ -214,7 +219,7 @@ async def test_job_opinion_uses_luna_even_for_fallback(
 
 @pytest.mark.asyncio
 async def test_default_model_omits_reasoning(requests_sent):
-    await inspect.unwrap(llm.ask_llm)("system", "user")
+    await llm.ask_llm("system", "user")
 
     assert requests_sent[0]["model"] == "gpt-4o-mini"
     assert "reasoning" not in requests_sent[0]
@@ -233,19 +238,23 @@ def test_build_input_for_fallback():
     ]
 
 
-def test_log_retry(caplog):
-    state = SimpleNamespace(
-        args=("private", "private", llm.LLMModel.luna, llm_opinion.LLMOpinion),
-        kwargs={"reasoning_effort": "none"},
-        attempt_number=1,
-        outcome=SimpleNamespace(exception=lambda: llm.LLMResponseError("private")),
-    )
+@pytest.mark.asyncio
+@pytest.mark.parametrize("requests_sent", ["invalid"], indirect=True)
+async def test_job_opinion_retries_validation_and_caches_success(requests_sent, caplog):
     caplog.set_level("INFO", logger=llm.logger.name)
-    llm.log_retry(state)
+    for _ in range(2):
+        item = await llm_opinion.process(
+            {"title": "Private title", "description_text": "Private description"}
+        )
+        assert item["llm_opinion"] == {"reason": "OK", "is_relevant": True}
 
-    assert caplog.messages == [
+    assert len(requests_sent) == 2
+    assert requests_sent[0] == requests_sent[1]
+    assert (
         "LLM retry task=LLMOpinion model=gpt-6-luna attempt=2 error=LLMResponseError"
-    ]
+        in caplog.messages
+    )
+    assert "Private" not in caplog.text
 
 
 def test_describe_usage_missing():
@@ -256,29 +265,20 @@ def test_describe_usage_missing():
 
 
 @pytest.mark.asyncio
-async def test_cached_job_opinion_distinguishes_model_and_effort(
-    requests_sent, monkeypatch, tmp_path, caplog
-):
-
+async def test_cached_job_opinion_distinguishes_model_and_effort(requests_sent, caplog):
     caplog.set_level("INFO", logger=llm.logger.name)
-    with Cache(tmp_path) as storage:
-        monkeypatch.setattr(cache, "get_cache", lambda: storage)
-        ask = cache.cache()(inspect.unwrap(llm.ask_llm))
-        schema = llm_opinion.LLMOpinion
-        await ask("classify", "job", schema=schema)
-        await ask("classify", "job", schema=schema, model=llm.LLMModel.luna)
-        for _ in range(2):
-            opinion = await ask(
-                "classify",
-                "job",
-                schema=schema,
-                model=llm.LLMModel.luna,
-                reasoning_effort="none",
-            )
+    schema = llm_opinion.LLMOpinion
+    await llm.ask_llm("classify", "job", schema=schema)
+    await llm.ask_llm("classify", "job", schema=schema, model=llm.LLMModel.luna)
+    await llm.ask_llm(
+        "classify",
+        "job",
+        schema=schema,
+        model=llm.LLMModel.luna,
+        reasoning_effort="none",
+    )
 
-    assert opinion == schema(reason="OK", is_relevant=True)
     assert [(r["model"], r.get("reasoning")) for r in requests_sent] == [
-        ("gpt-4o-mini", None),
         ("gpt-4o-mini", None),
         ("gpt-6-luna", None),
         ("gpt-6-luna", {"effort": "none"}),
