@@ -283,7 +283,7 @@ async def test_cached_job_opinion_distinguishes_model_and_effort(requests_sent, 
         "classify",
         "job",
         schema=schema,
-        model=llm.LLMModel.luna,
+        model=llm.LLMModel.simple,
         reasoning_effort="none",
     )
 

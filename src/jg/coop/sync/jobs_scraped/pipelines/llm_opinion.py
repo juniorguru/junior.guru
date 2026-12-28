@@ -37,7 +37,7 @@ async def process(item: dict) -> dict:
                 - is_relevant (bool) - Is the job relevant based on the above?
             """,
             f"{item['title']}\n\n{item['description_text']}",
-            model=LLMModel.luna,
+            model=LLMModel.simple,
             reasoning_effort="none",
             schema=LLMOpinion,
         )

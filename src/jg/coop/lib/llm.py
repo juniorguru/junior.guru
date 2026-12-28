@@ -36,7 +36,7 @@ logger = loggers.from_path(__file__)
 
 
 class LLMModel(StrEnum):
-    luna = "gpt-6-luna"
+    simple = "gpt-6-luna"
     advanced = "gpt-4.1"
 
 
@@ -60,7 +60,7 @@ def get_client() -> AsyncOpenAI:
 async def ask_llm(
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.luna,
+    model: LLMModel = LLMModel.simple,
     schema: None = None,
     *,
     reasoning_effort: ReasoningEffort = None,
@@ -71,7 +71,7 @@ async def ask_llm(
 async def ask_llm[Schema: BaseModel](
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.luna,
+    model: LLMModel = LLMModel.simple,
     schema: type[Schema] = ...,
     *,
     reasoning_effort: ReasoningEffort = None,
@@ -82,13 +82,13 @@ async def ask_llm[Schema: BaseModel](
 async def ask_llm[Schema: BaseModel](
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.luna,
+    model: LLMModel = LLMModel.simple,
     schema: type[Schema] | None = None,
     *,
     reasoning_effort: ReasoningEffort = None,
 ) -> Schema | str:
     # Resolve defaults before diskcache builds its key from the supplied arguments.
-    if model == LLMModel.luna and reasoning_effort is None:
+    if model == LLMModel.simple and reasoning_effort is None:
         reasoning_effort = "none"
     return await _ask_llm(
         system_prompt,
