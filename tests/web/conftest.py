@@ -27,6 +27,7 @@ from playwright.sync_api import (
     sync_playwright,
 )
 
+from jg.coop.lib import brand
 from jg.coop.lib.browser import launch_browser
 from jg.coop.models.jobs_listing import JobsListingPage
 from jg.coop.web.context import get_candidates_context, get_jobs_context
@@ -40,7 +41,7 @@ WEB_DIR = Path("src/jg/coop/web")
 
 DOCS_DIR = WEB_DIR / "docs"
 
-BASE_URL = "https://junior.guru"
+BASE_URL = brand.SITE_URL.removesuffix("/")
 
 
 # Pages are served from memory, so there's no need to wait long
