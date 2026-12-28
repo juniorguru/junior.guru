@@ -1,5 +1,4 @@
 import asyncio
-import inspect
 import json
 import os
 import re
@@ -38,8 +37,6 @@ logger = loggers.from_path(__file__)
 
 class LLMModel(StrEnum):
     luna = "gpt-6-luna"
-    simple = "gpt-4o-mini"
-    medium = "gpt-4.1-mini"
     advanced = "gpt-4.1"
 
 
@@ -63,7 +60,7 @@ def get_client() -> AsyncOpenAI:
 async def ask_llm(
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.simple,
+    model: LLMModel = LLMModel.luna,
     schema: None = None,
     *,
     reasoning_effort: ReasoningEffort = None,
@@ -74,11 +71,32 @@ async def ask_llm(
 async def ask_llm[Schema: BaseModel](
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.simple,
+    model: LLMModel = LLMModel.luna,
     schema: type[Schema] = ...,
     *,
     reasoning_effort: ReasoningEffort = None,
 ) -> Schema: ...
+
+
+@mutates("openai", raises=True)
+async def ask_llm[Schema: BaseModel](
+    system_prompt: str,
+    user_prompt: str,
+    model: LLMModel = LLMModel.luna,
+    schema: type[Schema] | None = None,
+    *,
+    reasoning_effort: ReasoningEffort = None,
+) -> Schema | str:
+    # Resolve defaults before diskcache builds its key from the supplied arguments.
+    if model == LLMModel.luna and reasoning_effort is None:
+        reasoning_effort = "none"
+    return await _ask_llm(
+        system_prompt,
+        user_prompt,
+        model=model,
+        schema=schema,
+        reasoning_effort=reasoning_effort,
+    )
 
 
 VALIDATION_ATTEMPTS = 3
@@ -105,19 +123,16 @@ def log_and_reraise_validation_error(retry_state: RetryCallState) -> None:
 
 
 def log_retry(state: RetryCallState) -> None:
-    bound = inspect.signature(ask_llm).bind(*state.args, **state.kwargs)
-    bound.apply_defaults()
-    schema = bound.arguments["schema"]
+    schema = state.kwargs["schema"]
     logger.info(
         "LLM retry task=%s model=%s attempt=%s error=%s",
         schema.__name__ if schema else "text",
-        bound.arguments["model"],
+        state.kwargs["model"],
         state.attempt_number + 1,
         type(state.outcome.exception()).__name__,
     )
 
 
-@mutates("openai", raises=True)
 @retry(
     retry=(
         retry_if_exception_type(RateLimitError)
@@ -151,13 +166,13 @@ def log_retry(state: RetryCallState) -> None:
     retry_error_callback=log_and_reraise_validation_error,
 )
 @cache(expire=timedelta(days=60), tag="llm")
-async def ask_llm[Schema: BaseModel](
+async def _ask_llm[Schema: BaseModel](
     system_prompt: str,
     user_prompt: str,
-    model: LLMModel = LLMModel.simple,
-    schema: type[Schema] | None = None,
     *,
-    reasoning_effort: ReasoningEffort = None,
+    model: LLMModel,
+    schema: type[Schema] | None,
+    reasoning_effort: ReasoningEffort,
 ) -> Schema | str:
     reasoning = {"effort": reasoning_effort} if reasoning_effort is not None else omit
     client = get_client()

@@ -18,7 +18,12 @@ This is needed for decrypting backups:
 $ brew install gpg
 ```
 
-## Checking job relevance after a model change
+## Checking OpenAI model changes
+
+Job relevance, fuzzy location parsing and newsletter emoji selection use GPT-6 Luna
+with reasoning disabled. Newsletter summaries, message ID corrections and prose
+editing still use GPT-4.1. Check location results for remote and multi-city postings
+and look for duplicate or unrelated emojis in the newsletter draft.
 
 In production, compare a sample of published jobs with the reasons for jobs dropped as
 `Not relevant`. Check both missed beginner roles and accepted senior roles, especially
@@ -27,7 +32,7 @@ can generate random opinions.
 
 In CI, filter for `LLM task=LLMOpinion` to see token counts per response, including
 plain JSON fallbacks. Look for `LLM retry task=LLMOpinion` for application retries.
-Local cache hits generate no usage line. Changing the explicit model or reasoning
+Local cache hits generate no usage line. Changing the effective model or reasoning
 effort starts a fresh set of cached opinions, so expect more requests on the first run.
 
 ## Screenshotting

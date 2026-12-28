@@ -218,10 +218,18 @@ async def test_job_opinion_uses_luna_even_for_fallback(requests_sent, caplog):
 
 
 @pytest.mark.asyncio
-async def test_default_model_omits_reasoning(requests_sent):
+async def test_default_model_is_luna_without_reasoning(requests_sent):
     await llm.ask_llm("system", "user")
 
-    assert requests_sent[0]["model"] == "gpt-4o-mini"
+    assert requests_sent[0]["model"] == "gpt-6-luna"
+    assert requests_sent[0]["reasoning"] == {"effort": "none"}
+
+
+@pytest.mark.asyncio
+async def test_advanced_model_omits_reasoning(requests_sent):
+    await llm.ask_llm("system", "user", model=llm.LLMModel.advanced)
+
+    assert requests_sent[0]["model"] == "gpt-4.1"
     assert "reasoning" not in requests_sent[0]
 
 
@@ -269,7 +277,8 @@ async def test_cached_job_opinion_distinguishes_model_and_effort(requests_sent, 
     caplog.set_level("INFO", logger=llm.logger.name)
     schema = llm_opinion.LLMOpinion
     await llm.ask_llm("classify", "job", schema=schema)
-    await llm.ask_llm("classify", "job", schema=schema, model=llm.LLMModel.luna)
+    await llm.ask_llm("classify", "job", schema=schema, model=llm.LLMModel.advanced)
+    await llm.ask_llm("classify", "job", schema=schema, reasoning_effort="low")
     await llm.ask_llm(
         "classify",
         "job",
@@ -279,8 +288,8 @@ async def test_cached_job_opinion_distinguishes_model_and_effort(requests_sent, 
     )
 
     assert [(r["model"], r.get("reasoning")) for r in requests_sent] == [
-        ("gpt-4o-mini", None),
-        ("gpt-6-luna", None),
         ("gpt-6-luna", {"effort": "none"}),
+        ("gpt-4.1", None),
+        ("gpt-6-luna", {"effort": "low"}),
     ]
     assert caplog.text.count("task=LLMOpinion model=gpt-6-luna fallback=False") == 2
