@@ -1,6 +1,6 @@
 import asyncio
+import inspect
 import json
-import logging
 import os
 import re
 from datetime import timedelta
@@ -10,12 +10,12 @@ from typing import overload
 from weakref import WeakKeyDictionary
 
 import tiktoken
-from openai import AsyncOpenAI, InternalServerError, RateLimitError
+from openai import AsyncOpenAI, InternalServerError, RateLimitError, omit
 from openai.types.responses import Response
+from openai.types.shared import ReasoningEffort
 from pydantic import BaseModel, ValidationError
 from tenacity import (
     RetryCallState,
-    before_sleep_log,
     retry_if_exception,
     retry_if_exception_type,
     stop_after_attempt,
@@ -37,6 +37,7 @@ logger = loggers.from_path(__file__)
 
 
 class LLMModel(StrEnum):
+    luna = "gpt-6-luna"
     simple = "gpt-4o-mini"
     medium = "gpt-4.1-mini"
     advanced = "gpt-4.1"
@@ -64,6 +65,8 @@ async def ask_llm(
     user_prompt: str,
     model: LLMModel = LLMModel.simple,
     schema: None = None,
+    *,
+    reasoning_effort: ReasoningEffort = None,
 ) -> str: ...
 
 
@@ -73,6 +76,8 @@ async def ask_llm[Schema: BaseModel](
     user_prompt: str,
     model: LLMModel = LLMModel.simple,
     schema: type[Schema] = ...,
+    *,
+    reasoning_effort: ReasoningEffort = None,
 ) -> Schema: ...
 
 
@@ -99,6 +104,19 @@ def log_and_reraise_validation_error(retry_state: RetryCallState) -> None:
     raise exception
 
 
+def log_retry(state: RetryCallState) -> None:
+    bound = inspect.signature(ask_llm).bind(*state.args, **state.kwargs)
+    bound.apply_defaults()
+    schema = bound.arguments["schema"]
+    logger.info(
+        "LLM retry task=%s model=%s attempt=%s error=%s",
+        schema.__name__ if schema else "text",
+        bound.arguments["model"],
+        state.attempt_number + 1,
+        type(state.outcome.exception()).__name__,
+    )
+
+
 @mutates("openai", raises=True)
 @retry(
     retry=(
@@ -107,6 +125,7 @@ def log_and_reraise_validation_error(retry_state: RetryCallState) -> None:
     ),
     wait=wait_random_exponential(min=1, max=60),
     stop=stop_after_attempt(5),
+    before_sleep=log_retry,
 )
 @retry(
     retry=(
@@ -115,19 +134,20 @@ def log_and_reraise_validation_error(retry_state: RetryCallState) -> None:
     ),
     wait=wait_random_exponential(min=60, max=5 * 60),
     stop=stop_after_attempt(5),
+    before_sleep=log_retry,
 )
 @retry(
     retry=retry_if_exception_type(InternalServerError),
     wait=wait_random_exponential(min=60, max=5 * 60),
     stop=stop_after_attempt(5),
+    before_sleep=log_retry,
 )
 @retry(
     retry=retry_if_exception_type(LLMResponseError),
     stop=stop_after_attempt(VALIDATION_ATTEMPTS),
     # A bad response is deterministic, so re-ask immediately instead of backing off.
     wait=wait_none(),
-    # Warn before each further attempt; error on the final one (see callback).
-    before_sleep=before_sleep_log(logger, logging.WARNING),
+    before_sleep=log_retry,
     retry_error_callback=log_and_reraise_validation_error,
 )
 @cache(expire=timedelta(days=60), tag="llm")
@@ -136,17 +156,17 @@ async def ask_llm[Schema: BaseModel](
     user_prompt: str,
     model: LLMModel = LLMModel.simple,
     schema: type[Schema] | None = None,
+    *,
+    reasoning_effort: ReasoningEffort = None,
 ) -> Schema | str:
+    reasoning = {"effort": reasoning_effort} if reasoning_effort is not None else omit
     client = get_client()
     async with limit(4):
         logger.debug(
             f"Prompt lengths: {count_tokens(system_prompt)}"
             f" + {count_tokens(user_prompt)} tokens"
         )
-        llm_input = [
-            {"role": "developer", "content": prompt(system_prompt)},
-            {"role": "user", "content": prompt(user_prompt)},
-        ]
+        llm_input = build_input(system_prompt, user_prompt)
         if schema:
             # Go through with_raw_response so that, when the SDK fails to parse
             # the structured output, we still have the raw response to inspect
@@ -154,10 +174,13 @@ async def ask_llm[Schema: BaseModel](
             # "invalid JSON: EOF" error. The happy path still uses the SDK's own
             # parsing (raw_response.parse()), so we don't reimplement it.
             raw_response = await client.responses.with_raw_response.parse(
-                model=str(model), input=llm_input, text_format=schema
+                model=str(model),
+                reasoning=reasoning,
+                input=llm_input,
+                text_format=schema,
             )
             try:
-                return raw_response.parse().output_parsed
+                parsed = raw_response.parse()
             except ValidationError as validation_error:
                 try:
                     response = Response.model_validate_json(raw_response.text)
@@ -166,6 +189,7 @@ async def ask_llm[Schema: BaseModel](
                         "LLM response failed schema validation; could not describe "
                         f"response: {diagnostic_error}"
                     ) from validation_error
+                logger.info(describe_usage(response, schema))
                 if is_empty_incomplete_response(response):
                     # OpenAI Structured Outputs occasionally returns an empty
                     # incomplete response for large inputs. Plain text generation
@@ -174,20 +198,11 @@ async def ask_llm[Schema: BaseModel](
                         "Structured output failed, retrying as plain text: "
                         f"{describe_response(response)}"
                     )
-                    fallback_input = [
-                        {
-                            "role": "developer",
-                            "content": (
-                                f"{prompt(system_prompt)}\n\n"
-                                "Return only valid JSON matching this JSON Schema:\n"
-                                f"{json.dumps(schema.model_json_schema())}"
-                            ),
-                        },
-                        {"role": "user", "content": prompt(user_prompt)},
-                    ]
+                    fallback_input = build_input(system_prompt, user_prompt, schema)
                     response = await client.responses.create(
-                        model=str(model), input=fallback_input
+                        model=str(model), reasoning=reasoning, input=fallback_input
                     )
+                    logger.info(describe_usage(response, schema, fallback=True))
                     try:
                         return parse_llm_json(response.output_text, schema)
                     except ValidationError as fallback_validation_error:
@@ -199,9 +214,44 @@ async def ask_llm[Schema: BaseModel](
                     "LLM response failed schema validation: "
                     f"{describe_response(response)}"
                 ) from validation_error
-        return (
-            await client.responses.create(model=str(model), input=llm_input)
-        ).output_text
+            logger.info(describe_usage(parsed, schema))
+            return parsed.output_parsed
+        response = await client.responses.create(
+            model=str(model), reasoning=reasoning, input=llm_input
+        )
+        logger.info(describe_usage(response, schema))
+        return response.output_text
+
+
+def build_input(
+    system_prompt: str, user_prompt: str, fallback_schema: type[BaseModel] | None = None
+) -> list[dict[str, str]]:
+    instructions = prompt(system_prompt)
+    if fallback_schema:
+        instructions += (
+            "\n\nReturn only valid JSON matching this JSON Schema:\n"
+            f"{json.dumps(fallback_schema.model_json_schema())}"
+        )
+    return [
+        {"role": "developer", "content": instructions},
+        {"role": "user", "content": prompt(user_prompt)},
+    ]
+
+
+def describe_usage(
+    response: Response, schema: type[BaseModel] | None, *, fallback: bool = False
+) -> str:
+    task = schema.__name__ if schema else "text"
+    prefix = f"LLM task={task} model={response.model} fallback={fallback}"
+    if response.usage is None:
+        return f"{prefix} usage=unavailable"
+    usage = response.usage
+    return (
+        f"{prefix} input={usage.input_tokens} output={usage.output_tokens}"
+        f" cached={usage.input_tokens_details.cached_tokens}"
+        f" reasoning={usage.output_tokens_details.reasoning_tokens}"
+        f" cache_write={usage.input_tokens_details.cache_write_tokens}"
+    )
 
 
 def parse_llm_json[Schema: BaseModel](text: str, schema: type[Schema]) -> Schema:

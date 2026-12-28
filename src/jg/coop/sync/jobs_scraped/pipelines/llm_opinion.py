@@ -3,7 +3,7 @@ import random
 from pydantic import BaseModel
 
 from jg.coop.lib import loggers
-from jg.coop.lib.llm import ask_llm
+from jg.coop.lib.llm import LLMModel, ask_llm
 from jg.coop.lib.mutations import MutationsNotAllowedError, is_allowed
 from jg.coop.sync.jobs_scraped import DropItem
 
@@ -37,6 +37,8 @@ async def process(item: dict) -> dict:
                 - is_relevant (bool) - Is the job relevant based on the above?
             """,
             f"{item['title']}\n\n{item['description_text']}",
+            model=LLMModel.luna,
+            reasoning_effort="none",
             schema=LLMOpinion,
         )
     except MutationsNotAllowedError:
