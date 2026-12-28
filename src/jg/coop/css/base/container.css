@@ -9,8 +9,8 @@
 .container-xxl,
 .container-fluid {
   width: 100%;
-  padding-right: 0.75rem;
-  padding-left: 0.75rem;
+  padding-right: var(--space-sm-wide);
+  padding-left: var(--space-sm-wide);
   margin-right: auto;
   margin-left: auto;
 }

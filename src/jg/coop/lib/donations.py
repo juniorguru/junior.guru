@@ -21,7 +21,12 @@ def coverage_ptc(
 
 
 def qr_payment_svg(
-    account: str, bic: str, amount: int, variable_symbol: str, message: str
+    account: str,
+    bic: str,
+    amount: int,
+    variable_symbol: str,
+    message: str,
+    css_class: str,
 ) -> str:
     """Czech QR payment code as an SVG element suitable for inlining into HTML"""
     stream = io.BytesIO()
@@ -29,7 +34,8 @@ def qr_payment_svg(
         stream
     )
     svg = stream.getvalue().decode()
-    return svg[svg.index("<svg") :]
+    svg = svg[svg.index("<svg ") :]
+    return svg.replace("<svg ", f'<svg class="{css_class}" ', 1)
 
 
 def get_generator(

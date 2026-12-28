@@ -1,3 +1,5 @@
+/* stylelint-disable no-unknown-custom-properties -- set by the template */
+
 /*
   Card in the masthead, made to look like the GitHub profile form on the homepage.
   The template sets --student-pass-color to the course provider's brand color.
@@ -20,13 +22,13 @@
 
 /* The form again at the end of the page, with extra room around it */
 .section.student-pass-section {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
 }
 
 /* Standard section spacing between the longest testimonial and the form */
 .student-pass-section .blockquotes-roll {
-  margin-bottom: 6rem;
+  margin-bottom: var(--space-3xl);
 }
 
 .student-pass-bottom {
@@ -73,20 +75,20 @@
 
 /* The regular price, crossed out */
 .student-pass-price {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg-wide);
   font-size: var(--font-size-lg);
   font-weight: 700;
   text-align: center;
 }
 
 /* A thin diagonal line, so that the price stays readable */
-.student-pass-price del {
+.student-pass-price-old {
   position: relative;
   display: inline-block;
   text-decoration: none;
 }
 
-.student-pass-price del::after {
+.student-pass-price-old::after {
   position: absolute;
   top: 50%;
   right: -0.15em;
@@ -118,12 +120,14 @@
 .student-pass-ticket-button {
   --btn-bg: var(--student-pass-color);
   --btn-border-color: var(--student-pass-color);
+  /* stylelint-disable-next-line plugin/use-baseline -- newer than the esbuild targets, kept not to change looks */
   --btn-hover-bg: color-mix(
     in srgb,
     var(--student-pass-color),
     var(--color-black) 15%
   );
   --btn-hover-border-color: var(--btn-hover-bg);
+  /* stylelint-disable-next-line plugin/use-baseline -- newer than the esbuild targets, kept not to change looks */
   --btn-active-bg: color-mix(
     in srgb,
     var(--student-pass-color),
@@ -140,12 +144,7 @@
   margin: 0;
 }
 
-/* Fills the card, so that the spinner ends up in its vertical middle */
-.student-pass.is-preparing .student-pass-status {
-  display: flex;
-  flex-grow: 1;
-  gap: var(--space-sm);
-  align-items: center;
+.student-pass-ticket .student-pass-heading {
   justify-content: center;
 }
 
@@ -158,12 +157,17 @@
   outline: none;
 }
 
-.student-pass-status .spinner-border {
-  flex-shrink: 0;
+/* Fills the card, so that the spinner ends up in its vertical middle */
+.student-pass.is-preparing .student-pass-status {
+  display: flex;
+  flex-grow: 1;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
 }
 
-.student-pass-ticket .student-pass-heading {
-  justify-content: center;
+.student-pass-status .spinner-border {
+  flex-shrink: 0;
 }
 
 .student-pass-ticket {
@@ -175,7 +179,7 @@
 }
 
 .student-pass-note,
-.student-pass-note a {
+.student-pass-note-link {
   color: var(--color-text-secondary);
 }
 

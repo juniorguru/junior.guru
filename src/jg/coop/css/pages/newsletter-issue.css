@@ -11,10 +11,10 @@
 }
 
 .newsletter-issue-date {
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   margin-bottom: var(--space-xl);
+  font-family: var(--font-mono);
   color: var(--color-gray);
   text-align: center;
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 }

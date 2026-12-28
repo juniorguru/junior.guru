@@ -17,31 +17,31 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 
 <div class="standout">
   <a
-    class="btn brand-btn google"
+    class="btn brand-btn brand-btn-google"
     target="_blank"
     rel="noopener" href="https://calendar.google.com/calendar/u/0/r?cid=cc8h31glt4bj55c8arf8jvqivf5q6vkd%40import.calendar.google.com">
     {{ 'google'|icon }} Google Kalendář
   </a>
   <a
-    class="btn brand-btn microsoft"
+    class="btn brand-btn brand-btn-microsoft"
     target="_blank"
     rel="noopener" href="https://outlook.live.com/calendar/0/addcalendar?url=webcal%3A%2F%2Fjunior.guru%2Fapi%2Fevents.ics">
     {{ 'microsoft'|icon }} Outlook Kalendář
   </a>
   <a
-    class="btn brand-btn apple"
+    class="btn brand-btn brand-btn-apple"
     target="_blank"
     rel="noopener" href="webcal://junior.guru/api/events.ics">
     {{ 'apple'|icon }} Apple Kalendář
   </a>
   <a
-    class="btn brand-btn youtube"
+    class="btn brand-btn brand-btn-youtube"
     target="_blank"
     rel="noopener" href="{{ brand.YOUTUBE_URL }}">
     {{ 'youtube'|icon }} YouTube
   </a>
   <a
-    class="btn brand-btn email"
+    class="btn brand-btn brand-btn-email"
     href="{{ pages|docs_url('news.jinja')|url }}">
     {{ 'envelope-paper-fill'|icon }} Newsletter
   </a>
@@ -52,7 +52,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Honza Javorek
       <a class="team-member-link" href="{{ brand.FOUNDER_LINKEDIN_URL }}" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -67,7 +67,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/tana-vachova.jpg', 'Táňa Váchová', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Táňa Váchová
       <a class="team-member-link" href="https://www.linkedin.com/in/t%C3%A1%C5%88a-v%C3%A1chov%C3%A1-512981330/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -83,7 +83,7 @@ Pojetí akcí je vždy vyloženě pro začátečníky.
 <div class="team-member">
   {{ img('static/avatars-participants/patrik-brnusak.jpg', 'Patrik Brnušák', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Patrik Brnušák
       <a class="team-member-link" href="https://www.linkedin.com/in/patrik-brnusak-cz/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}

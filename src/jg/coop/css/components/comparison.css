@@ -19,8 +19,8 @@
 
 .comparison th,
 .comparison td {
-  text-align: center;
   vertical-align: top;
+  text-align: center;
 
   @media (width >= 768px) {
     min-width: 15rem;
@@ -28,7 +28,7 @@
 }
 
 .comparison td {
-  padding: 0.5rem;
+  padding: var(--space-sm);
   font-size: var(--font-size-sm);
 
   @media (width >= 576px) {
@@ -38,24 +38,22 @@
 }
 
 .comparison th {
-  padding: 0.5rem;
-  font-size: 1.25rem;
+  padding: var(--space-sm);
+  font-size: var(--font-size-lg);
   font-weight: 500;
   line-height: 1;
 
   @media (width >= 576px) {
     padding: var(--space-md);
-    padding-bottom: 0.5rem;
+    padding-bottom: var(--space-sm);
+    /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
     font-size: 1.5rem;
   }
 
   @media (width >= 768px) {
+    /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
     font-size: 1.75rem;
   }
-}
-
-.comparison tr:last-child td {
-  padding-bottom: var(--space-md);
 }
 
 .comparison th:nth-child(1),
@@ -77,8 +75,12 @@
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-.comparison tr:last-child td:nth-child(2) {
+.comparison :where(tr:last-child) td:nth-child(2) {
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.comparison tr:last-child td {
+  padding-bottom: var(--space-md);
 }
 
 .comparison i {

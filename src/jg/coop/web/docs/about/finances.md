@@ -17,24 +17,14 @@ Transparentně o zisku, příjmech, výdajích. Čísla a grafy. Data se každý
 
 Cílem není zbohatnout, ale dlouhodobě pomáhat juniorům, pohodlně živit rodinu a žít při tom šťastný život. Vlevo vidíte měsíční čistý zisk junior.guru a vpravo jak se na to Honza tváří.
 
-<table class="table table-mood">
+<table class="table finances-mood"><tbody class="table-body">
     <tr>
-        <th>{{ profit_ttm|thousands }} Kč <small>čistého</small></th>
-        <td>
-            {% if profit_ttm < 20000 %}
-                😱
-            {% elif profit_ttm < 40000 %}
-                😰
-            {% elif profit_ttm < 60000 %}
-                🤨
-            {% elif profit_ttm < 80000 %}
-                😀
-            {% else %}
-                🤩
-            {% endif %}
+        <th class="table-cell finances-mood-half finances-mood-heading">{{ profit_ttm|thousands }} Kč <small class="finances-mood-half">čistého</small></th>
+        <td class="table-cell finances-mood-half finances-mood-face">
+            {{ finances_face }}
         </td>
     </tr>
-</table>
+</tbody></table>
 
 Mezi lety 2019–2024 mohl Honza dělat junior.guru na plný úvazek. Kvůli ekonomickým změnám na trhu po roce 2023 si pak našel částečný úvazek v [Apify](https://apify.com/), čímž vykrývá nedostatečné příjmy z junior.guru.
 
@@ -42,38 +32,27 @@ Honza žije s rodinou v Praze, na Žižkově. Děti má, auto nemá, hypotéku m
 Seniorní programátor s [jeho zkušenostmi]({{ brand.FOUNDER_LINKEDIN_URL }}), který pracuje pro pražskou nebo zahraniční firmu, vydělává běžně 100.000 Kč měsíčně čistého a víc.
 Honzu ale práce na junior.guru hodně naplňuje, a tak se tomu za podpory své rodiny věnuje i přesto, že vydělá méně.
 
-<table class="table table-goals">
-    {% set progress_40_ptc = ((profit_ttm * 100) / 40000)|round|int %}
-    {% set progress_60_ptc = ((profit_ttm * 100) / 60000)|round|int %}
-    {% set progress_80_ptc = ((profit_ttm * 100) / 80000)|round|int %}
-    <tr>
-        <th class="goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">40.000 Kč</th>
-        <th class="goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">60.000 Kč</th>
-        <th class="goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">80.000 Kč</th>
+<table class="table finances-goals"><tbody class="table-body">
+    <tr class="finances-goals-labels">
+    {% for goal in finances_goals %}
+        <th class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">{{ goal.amount|thousands }} Kč</th>
+    {% endfor %}
+    </tr>
+    <tr class="finances-goals-faces">
+    {% for goal in finances_goals %}
+        <td class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">{{ goal.face }}</td>
+    {% endfor %}
     </tr>
     <tr>
-        <td class="goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">🤨</td>
-        <td class="goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">😀</td>
-        <td class="goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">🤩</td>
+    {% for goal in finances_goals %}
+        <td class="table-cell finances-goal{% if goal.is_reached %} finances-goal-reached{% endif %}">
+            <div class="progress">
+                <div class="progress-bar" style="width: {{ goal.progress_ptc }}%">{{ goal.progress_ptc }} %</div>
+            </div>
+        </td>
+    {% endfor %}
     </tr>
-    <tr>
-        <td class="goal{% if progress_40_ptc >= 100 %} goal-reached{% endif %}">
-            <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_40_ptc }}%">{{ progress_40_ptc }} %</div>
-            </div>
-        </td>
-        <td class="goal{% if progress_60_ptc >= 100 %} goal-reached{% endif %}">
-            <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_60_ptc }}%">{{ progress_60_ptc }} %</div>
-            </div>
-        </td>
-        <td class="goal{% if progress_80_ptc >= 100 %} goal-reached{% endif %}">
-            <div class="progress">
-                <div class="progress-bar" style="width: {{ progress_80_ptc }}%">{{ progress_80_ptc }} %</div>
-            </div>
-        </td>
-    </tr>
-</table>
+</tbody></table>
 
 Částky nelze přímočaře srovnávat se mzdou. Jako podnikatel potřebuje velkou rezervu, aby se nemusel strachovat s každou změnou rodinných nákladů, jestli může pokračovat. Také si musí sám zařídit dovolenou, nemocenskou, spořit na důchod, apod.
 
@@ -243,14 +222,14 @@ Tabulka v podstatě říká, kdo je na junior.guru zákazník, komu projekt slou
 Čím víc procent jde z členství v klubu nebo dobrovolných příspěvků, tím víc si junior.guru platí samotní junioři nebo fanoušci a tím spíš je nezpochybnitelná Honzova motivace dělat vše pro ně.
 Čím víc procent jde ze sponzorských příspěvků, tím spíš se bude Honza věnovat závazkům vůči firmám a dbát na jejich pohled na věc.
 
-<div class="table-responsive"><table class="table">
+<div class="table-responsive"><table class="table"><tbody class="table-body">
 {% for name, value_pct in revenue_ttm_breakdown|money_breakdown_ptc|revenue_categories %}
   <tr>
-    <th>{{ value_pct }} %</th>
-    <td>{{ name }}</td>
+    <th class="table-cell">{{ value_pct }} %</th>
+    <td class="table-cell">{{ name }}</td>
   </tr>
 {% endfor %}
-</table></div>
+</tbody></table></div>
 
 ## MRR z individuálních členství
 

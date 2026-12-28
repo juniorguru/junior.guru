@@ -7,12 +7,9 @@
   margin: 0;
 }
 
-.c2a > * {
-  margin: 0;
-}
-
 .c2a-button {
   width: fit-content;
+  margin: 0;
 }
 
 .c2a-text {

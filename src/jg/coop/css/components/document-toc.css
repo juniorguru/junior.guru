@@ -1,6 +1,7 @@
 .document-toc {
   position: relative;
   padding: var(--space-lg);
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding-top: 1.8rem;
   margin-bottom: var(--space-xl);
   border: 2px solid var(--color-blue);
@@ -20,10 +21,10 @@
 }
 
 .document-toc ul {
-  padding-left: 0;
-  list-style: none;
-  margin: 0;
   columns: auto 30ch;
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .document-toc li {

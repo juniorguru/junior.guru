@@ -1,52 +1,51 @@
 .footer-dark-bg {
-  --color-text-secondary: #ccc;
+  --color-text-secondary: var(--color-footer-dark-text-secondary);
+  --color-link: currentcolor;
+  --color-link-hover: currentcolor;
 
   color: var(--color-white);
   background-color: var(--color-dark);
 }
 
 .footer-yellow-bg {
-  --color-text-secondary: #676767;
+  --color-text-secondary: var(--color-footer-yellow-text-secondary);
+  --color-link: currentcolor;
+  --color-link-hover: currentcolor;
 
   background-color: var(--color-yellow);
 }
 
-.footer-dark-bg a,
-.footer-yellow-bg a {
-  color: inherit;
-}
-
 .footer-section {
-  padding: var(--space-xl) 2rem;
+  padding: var(--space-xl) var(--space-lg-wide);
 }
 
 .footer-heading {
-  font-size: var(--font-size-h4);
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   display: flex;
-  gap: 1rem;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-h4);
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 }
 
 .footer-subheading {
-  font-size: 0.875em;
-  font-family: var(--font-mono);
-  word-spacing: -0.5ch;
-  text-transform: uppercase;
   margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-em-sm);
+  text-transform: uppercase;
+  word-spacing: -0.5ch;
 }
 
 .footer-list {
-  padding-left: 0;
-  list-style: none;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-sm) 2rem;
+  gap: var(--space-sm) var(--space-lg-wide);
+  padding-left: 0;
   margin-bottom: var(--space-md);
+  list-style: none;
 }
 
-.footer-list li {
+.footer-list-item {
   display: contents;
 }
 
@@ -61,13 +60,13 @@
 }
 
 .footer-hr {
-  border-bottom: 1px solid rgb(255 255 255 / 20%);
+  border-bottom: 1px solid rgb(var(--color-white-rgb) / 20%);
 }
 
 .footer-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4rem 2rem;
+  gap: var(--space-2xl) var(--space-lg-wide);
 
   @media (width >= 576px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -79,14 +78,15 @@
 }
 
 .footer-column .footer-subheading {
-  margin-top: 2rem;
+  margin-top: var(--space-lg-wide);
 }
 
 .footer-column .footer-subheading:first-of-type {
   margin-top: 0;
 }
 
-.footer-column *:last-child {
+/* Last elements of the columns */
+.footer-closing {
   margin-bottom: 0;
 }
 
@@ -100,33 +100,33 @@
   width: 100%;
   max-width: 10rem;
   height: auto;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg-wide);
 }
 
 .footer-icons {
+  display: flex;
+  gap: var(--space-sm);
   padding-left: 0;
-  list-style: none;
+  margin: var(--space-lg-wide) 0 0;
   font-size: var(--font-size-h3);
   font-weight: 500;
   line-height: 1.2;
-  display: flex;
-  gap: var(--space-sm);
-  margin: 2rem 0;
+  list-style: none;
 }
 
 .footer-links {
-  padding-left: 0;
-  list-style: none;
-  font-size: 0.875em;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  padding-left: 0;
+  font-size: var(--font-size-em-sm);
+  list-style: none;
 }
 
 .footer-progress {
   height: 1.8rem;
   margin: var(--space-md) 0;
-  background-color: #884a6b;
+  background-color: var(--color-footer-progress);
 }
 
 .footer-progress-bar {
@@ -160,7 +160,7 @@
 }
 
 .footer-featured-link:hover {
-  color: #1a1a1a;
+  color: var(--color-footer-featured-link-hover);
   text-decoration: underline;
 }
 
@@ -182,7 +182,7 @@
   color: var(--color-dark);
 
   @media (width >= 576px) {
-    padding: 2rem;
+    padding: var(--space-lg-wide);
   }
 
   @media (width >= 992px) {
@@ -190,13 +190,13 @@
   }
 
   @media (width >= 1200px) {
-    padding: 2rem;
+    padding: var(--space-lg-wide);
   }
 }
 
 .footer-subcolumns {
   display: flex;
-  gap: 2rem;
+  gap: var(--space-lg-wide);
 }
 
 .footer-subcolumn-wide {
@@ -212,10 +212,10 @@
   justify-content: center;
 }
 
-.footer-love img {
+.footer-love-image {
   width: 8rem;
   height: auto;
-  margin-top: -2rem;
+  margin-top: calc(-1 * var(--space-lg-wide));
   margin-bottom: var(--space-lg);
 
   @media (width >= 576px) {
@@ -229,7 +229,7 @@
   justify-content: center;
 }
 
-.footer-avatar img {
+.footer-avatar-image {
   width: 8rem;
   height: 8rem;
   border-radius: 100%;

@@ -1,10 +1,10 @@
 .love-donate {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: var(--space-lg-wide);
   align-items: flex-start;
   justify-content: center;
-  padding: 2rem;
+  padding: var(--space-lg-wide);
   margin-bottom: var(--space-md);
 }
 
@@ -16,15 +16,15 @@
   border-radius: var(--radius-md);
 }
 
-.love-donate-qr svg {
+.love-donate-qr-image {
   display: block;
   width: 100%;
   height: auto;
 }
 
 .love-donate-heading {
-  font-size: var(--font-size-h4);
   margin-top: 0;
+  font-size: var(--font-size-h4);
 }
 
 .love-donate-details {
@@ -36,12 +36,12 @@
   margin-bottom: 0;
 }
 
-.love-donate-account dt {
-  color: var(--color-text-secondary);
+.love-donate-account-term {
   font-weight: 400;
+  color: var(--color-text-secondary);
 }
 
-.love-donate-account dd {
+.love-donate-account-value {
   margin-bottom: var(--space-sm);
   font-weight: 700;
   user-select: all;
@@ -59,7 +59,7 @@
   max-width: 30rem;
   height: 1.8rem;
   margin: var(--space-md) 0;
-  background-color: #f8dfec;
+  background-color: var(--color-love-progress);
 }
 
 .love-progress-bar {
@@ -77,40 +77,4 @@
   font-size: var(--font-size-h4);
   font-weight: 700;
   color: var(--color-pink);
-}
-
-.offer-card {
-  --card-bg: var(--color-blue-white);
-  --card-border-color: var(--color-blue-light);
-
-  overflow: hidden;
-}
-
-.offer-card-header {
-  font-size: var(--font-size-lg);
-  background: var(--color-blue-light);
-  border-color: var(--color-blue-light-border);
-}
-
-.offer-card-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  padding-top: var(--space-md);
-  margin-bottom: 0;
-  text-align: right;
-  background-color: var(--color-blue-light);
-  border-color: var(--color-blue-light-border);
-}
-
-.offer-card-price {
-  font-size: var(--font-size-lg);
-  width: 100%;
-  margin-bottom: var(--space-sm);
-}
-
-.offer-card-footer :is(small, .small) {
-  width: 100%;
-  margin-top: var(--space-sm);
 }

@@ -5,8 +5,8 @@
 
 .jobs-inline-list {
   padding-left: 0;
-  list-style: none;
   margin-bottom: var(--space-md);
+  list-style: none;
 }
 
 .jobs-inline-item {

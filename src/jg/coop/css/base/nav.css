@@ -8,7 +8,7 @@
 
 .nav-link {
   display: block;
-  padding: 0.5rem 1rem;
+  padding: var(--space-sm) var(--space-md);
   color: var(--color-dark);
   text-decoration: none;
   transition:

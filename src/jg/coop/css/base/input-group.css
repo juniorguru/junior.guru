@@ -1,0 +1,36 @@
+/* A field and its button side by side, looking like one element */
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-group > .input-group-field {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+
+.input-group > .input-group-button {
+  position: relative;
+  z-index: var(--z-index-field-button);
+}
+
+.input-group > .input-group-field:focus,
+.input-group > .input-group-button:focus {
+  z-index: var(--z-index-field-focus);
+}
+
+.input-group > :not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group > :not(:first-child) {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

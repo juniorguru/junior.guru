@@ -17,10 +17,10 @@
   font-size: var(--btn-font-size);
   font-weight: 400;
   line-height: 1.5;
+  vertical-align: middle;
   color: var(--btn-color);
   text-align: center;
   text-decoration: none;
-  vertical-align: middle;
   cursor: pointer;
   user-select: none;
   background-color: var(--btn-bg);
@@ -46,9 +46,9 @@
 /* Separate, because Safari < 15.4 drops rules with :focus-visible */
 .btn:focus-visible {
   color: var(--btn-hover-color, var(--btn-color));
+  outline: 0;
   background-color: var(--btn-hover-bg);
   border-color: var(--btn-hover-border-color, var(--btn-hover-bg));
-  outline: 0;
   box-shadow: 0 0 0 0.25rem var(--btn-focus-color);
 }
 
@@ -73,31 +73,31 @@
 .btn-primary {
   --btn-color: var(--color-white);
   --btn-bg: var(--color-blue);
-  --btn-hover-bg: #1448b2;
-  --btn-hover-border-color: #1244a7;
-  --btn-active-bg: #1244a7;
-  --btn-active-border-color: #11409d;
-  --btn-focus-color: rgb(58 111 216 / 50%);
+  --btn-hover-bg: var(--color-btn-primary-hover);
+  --btn-hover-border-color: var(--color-btn-primary-hover-border);
+  --btn-active-bg: var(--color-btn-primary-active);
+  --btn-active-border-color: var(--color-btn-primary-active-border);
+  --btn-focus-color: var(--color-btn-primary-focus);
 }
 
 .btn-success {
   --btn-color: var(--color-white);
   --btn-bg: var(--color-green);
-  --btn-hover-bg: #157347;
-  --btn-hover-border-color: #146c43;
-  --btn-active-bg: #146c43;
-  --btn-active-border-color: #13653f;
-  --btn-focus-color: rgb(60 153 110 / 50%);
+  --btn-hover-bg: var(--color-btn-success-hover);
+  --btn-hover-border-color: var(--color-btn-success-hover-border);
+  --btn-active-bg: var(--color-btn-success-active);
+  --btn-active-border-color: var(--color-btn-success-active-border);
+  --btn-focus-color: var(--color-btn-success-focus);
 }
 
 .btn-dark {
   --btn-color: var(--color-white);
   --btn-bg: var(--color-dark);
-  --btn-hover-bg: #525252;
-  --btn-hover-border-color: #484848;
-  --btn-active-bg: #5d5d5d;
-  --btn-active-border-color: #484848;
-  --btn-focus-color: rgb(82 82 82 / 50%);
+  --btn-hover-bg: var(--color-btn-dark-hover);
+  --btn-hover-border-color: var(--color-btn-dark-hover-border);
+  --btn-active-bg: var(--color-btn-dark-active);
+  --btn-active-border-color: var(--color-btn-dark-active-border);
+  --btn-focus-color: var(--color-btn-dark-focus);
 }
 
 .btn-outline-primary {

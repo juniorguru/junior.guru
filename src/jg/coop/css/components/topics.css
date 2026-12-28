@@ -1,11 +1,11 @@
 .topics ul {
-  padding-left: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
   justify-content: space-around;
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
 .topics li {
@@ -28,6 +28,7 @@
   display: block;
   padding: 0;
   margin: 0;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 2.5rem;
   line-height: 1.5;
   color: var(--color-blue);

@@ -49,6 +49,10 @@
   }
 }
 
+.logobar-list .logos-item {
+  margin-bottom: 0;
+}
+
 .logobar-list .logos-item:first-child {
   margin-left: 0;
 }
@@ -57,12 +61,8 @@
   margin-right: 0;
 }
 
-.logobar-list .logos-item {
-  margin-bottom: 0;
-}
-
 .logobar-list .logos-link {
-  padding: 0.5rem 0;
+  padding: var(--space-sm) 0;
 }
 
 .logobar-list .logos-image {

@@ -1,9 +1,9 @@
 .link-cards {
-  margin-top: var(--space-lg);
-  margin-bottom: 0.5rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
 
   @media (width >= 576px) {
     grid-template-columns: repeat(2, 1fr);
@@ -55,9 +55,9 @@
   border-radius: 50%;
 }
 
-.link-card.grayscale .link-card-image {
-  filter: grayscale(100%);
+.link-card-grayscale .link-card-image {
   opacity: 0.5;
+  filter: grayscale(100%);
 }
 
 .avatars .link-card-badge {
@@ -68,21 +68,21 @@
   position: relative;
 }
 
-.link-card.has-stretched-link {
+.link-card-stretched {
   position: relative;
 }
 
-.link-card.has-stretched-link .link-card-header {
+.link-card-stretched .link-card-header {
   position: static;
 }
 
 .link-card-title {
-  font-size: var(--font-size-lg);
   padding-bottom: var(--space-sm);
   margin: 0;
+  font-size: var(--font-size-lg);
 }
 
-.link-cards.compact .link-card-title {
+.link-cards-compact .link-card-title {
   font-size: var(--font-size-md);
 }
 

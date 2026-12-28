@@ -15,11 +15,11 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 {% endcall %}
 
 <div class="standout">
-  <a class="btn brand-btn youtube" target="_blank" rel="noopener" href="{{ brand.YOUTUBE_URL }}">{{ 'youtube'|icon }} YouTube</a>
-  <a class="btn brand-btn spotify" target="_blank" rel="noopener" href="{{ brand.PODCAST_SPOTIFY_URL }}">{{ 'spotify'|icon }} Spotify</a>
-  <a class="btn brand-btn apple-podcasts" target="_blank" rel="noopener" href="{{ brand.PODCAST_APPLE_URL }}">{{ 'apple'|icon }} Apple</a>
-  <a class="btn brand-btn rss" target="_blank" rel="noopener" href="{{ brand.PODCAST_FEED_URL }}">{{ 'rss-fill'|icon }} RSS</a>
-  <a class="btn brand-btn email" href="{{ pages|docs_url('news.jinja')|url }}">{{ 'envelope-paper-fill'|icon }} Newsletter</a>
+  <a class="btn brand-btn brand-btn-youtube" target="_blank" rel="noopener" href="{{ brand.YOUTUBE_URL }}">{{ 'youtube'|icon }} YouTube</a>
+  <a class="btn brand-btn brand-btn-spotify" target="_blank" rel="noopener" href="{{ brand.PODCAST_SPOTIFY_URL }}">{{ 'spotify'|icon }} Spotify</a>
+  <a class="btn brand-btn brand-btn-apple-podcasts" target="_blank" rel="noopener" href="{{ brand.PODCAST_APPLE_URL }}">{{ 'apple'|icon }} Apple</a>
+  <a class="btn brand-btn brand-btn-rss" target="_blank" rel="noopener" href="{{ brand.PODCAST_FEED_URL }}">{{ 'rss-fill'|icon }} RSS</a>
+  <a class="btn brand-btn brand-btn-email" href="{{ pages|docs_url('news.jinja')|url }}">{{ 'envelope-paper-fill'|icon }} Newsletter</a>
 </div>
 
 <div class="team">
@@ -27,7 +27,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 <div class="team-member">
   {{ img('static/avatars-participants/pavlina-fronkova.jpg', 'Pája Froňková', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Pája Froňková
       <a class="team-member-link" href="https://www.linkedin.com/in/pavlinafronkova/" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -42,7 +42,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 <div class="team-member">
   {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, lazy=False, class='team-member-photo') }}
   <div class="team-member-body">
-    <h3>
+    <h3 class="team-member-name">
       Honza Javorek
       <a class="team-member-link" href="{{ brand.FOUNDER_LINKEDIN_URL }}" target="_blank" rel="noopener">
         {{ 'linkedin'|icon }}
@@ -60,7 +60,7 @@ Podcast pro juniory v IT! Jak začít s programováním? Jak najít práci v 
 
 Poučky praví, že podcast se stává kvalitním a slavným, až když se autoři zajedou a vymluví, což trvá přibližně 100 epizod. Chceme vydávat zhruba **jednu epizodu měsíčně**, takže špičkové kvality a věčné slávy plánujeme dosáhnout kolem roku 2030. Znělku nám na míru složil [Patrik Veltruský](https://veltrusky.net/), děkujeme!
 
-<div class="link-cards compact">
+<div class="link-cards link-cards-compact">
 {% for podcast_episode in podcast_episodes %}
   {{
     link_card(

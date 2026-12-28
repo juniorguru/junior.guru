@@ -15,6 +15,9 @@ from PIL import Image
 from jg.coop.lib import loggers
 
 
+# .githooks/pre-commit lints the same
+STYLELINT_PATHS = ["src/jg/coop/css/**/*.css", "src/jg/coop/image_templates/*.css"]
+
 JINJA_IMPORT_RE = re.compile(
     r"""
         {%\s*
@@ -98,16 +101,7 @@ def fix_js():
 def fix_css():
     try:
         logger.info("Fixing CSS code")
-        subprocess.run(
-            [
-                "npx",
-                "stylelint",
-                "src/jg/coop/css/**/*.css",
-                "src/jg/coop/image_templates/*.css",
-                "--fix",
-            ],
-            check=True,
-        )
+        subprocess.run(["npx", "stylelint", *STYLELINT_PATHS, "--fix"], check=True)
     except subprocess.CalledProcessError:
         raise click.Abort()
 

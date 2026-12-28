@@ -44,76 +44,76 @@ Tady je posledních pět článků:
 
 Je pouhou iluzí, že by šlo celé junior.guru dělat v jednom člověku. Tady jsou všichni, kteří se nějakou větší měrou podílí, nebo historicky podíleli na úspěchu projektu – ať už jde o dobrovolníky, nebo kontraktory.
 
-<table class="table">
+<table class="table"><tbody class="table-body">
   <tr>
-    <td><a href="https://coreskill.cz/">Dan Srb</a></td>
-    <td>moderování klubu a rady kolem CVček</td>
+    <td class="table-cell"><a href="https://coreskill.cz/">Dan Srb</a></td>
+    <td class="table-cell">moderování klubu a rady kolem CVček</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/veronika-%C4%8Damborov%C3%A1/">Veronika Čamborová</a></td>
-    <td>moderování klubu</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/veronika-%C4%8Damborov%C3%A1/">Veronika Čamborová</a></td>
+    <td class="table-cell">moderování klubu</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/berankova-pavla/">Pavla Beránková</a></td>
-    <td>moderování klubu</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/berankova-pavla/">Pavla Beránková</a></td>
+    <td class="table-cell">moderování klubu</td>
   </tr>
   <tr>
-    <td><a href="https://nelaprovazi.cz/">Nela
+    <td class="table-cell"><a href="https://nelaprovazi.cz/">Nela
         Slezáková</a></td>
-    <td>moderování klubu a klubová psycholožka</td>
+    <td class="table-cell">moderování klubu a klubová psycholožka</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/fusatytata/">Šimon Kořený</a></td>
-    <td>moderování klubu a vítání klubových nováčků</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/fusatytata/">Šimon Kořený</a></td>
+    <td class="table-cell">moderování klubu a vítání klubových nováčků</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/t%C3%A1%C5%88a-v%C3%A1chov%C3%A1-512981330/">Táňa Váchová</a></td>
-    <td>virtuální asistentka – produkce online akcí, rozhovorů, aj.</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/t%C3%A1%C5%88a-v%C3%A1chov%C3%A1-512981330/">Táňa Váchová</a></td>
+    <td class="table-cell">virtuální asistentka – produkce online akcí, rozhovorů, aj.</td>
   </tr>
   <tr>
-    <td>Tinuki</td>
-    <td>produkce videozáznamů</td>
+    <td class="table-cell">Tinuki</td>
+    <td class="table-cell">produkce videozáznamů</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/patrik-brnusak-cz/">Patrik Brnušák</a></td>
-    <td>produkce videozáznamů</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/patrik-brnusak-cz/">Patrik Brnušák</a></td>
+    <td class="table-cell">produkce videozáznamů</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/pavlinafronkova/">Pavlína Froňková</a></td>
-    <td>produkce podcastu</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/pavlinafronkova/">Pavlína Froňková</a></td>
+    <td class="table-cell">produkce podcastu</td>
   </tr>
   <tr>
-    <td>Radka Slezáčková</td>
-    <td>vítání klubových nováčků</td>
+    <td class="table-cell">Radka Slezáčková</td>
+    <td class="table-cell">vítání klubových nováčků</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/tom%C3%A1%C5%A1-k%C3%A1ra-81b2111a1/">Tomáš Kára</a></td>
-    <td>vítání klubových nováčků</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/tom%C3%A1%C5%A1-k%C3%A1ra-81b2111a1/">Tomáš Kára</a></td>
+    <td class="table-cell">vítání klubových nováčků</td>
   </tr>
   <tr>
-    <td><a href="https://geekpower.cz/">Veronika Rychlá</a>
+    <td class="table-cell"><a href="https://geekpower.cz/">Veronika Rychlá</a>
     </td>
-    <td>výuka angličtiny v klubu</td>
+    <td class="table-cell">výuka angličtiny v klubu</td>
   </tr>
   <tr>
-    <td>Vítězslav Irein</td>
-    <td>účetnictví</td>
+    <td class="table-cell">Vítězslav Irein</td>
+    <td class="table-cell">účetnictví</td>
   </tr>
   <tr>
-    <td><a href="http://popitchimentoring.cz">Terézia Palaščáková</a></td>
-    <td>copywriting a marketingové konzultace</td>
+    <td class="table-cell"><a href="http://popitchimentoring.cz">Terézia Palaščáková</a></td>
+    <td class="table-cell">copywriting a marketingové konzultace</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/dolejsovajana/">Jana Dolejšová</a></td>
-    <td>marketingové konzultace</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/dolejsovajana/">Jana Dolejšová</a></td>
+    <td class="table-cell">marketingové konzultace</td>
   </tr>
   <tr>
-    <td><a href="https://www.linkedin.com/in/adelapavlun/">Adéla Pavlun</a></td>
-    <td>produkce rozhovorů</td>
+    <td class="table-cell"><a href="https://www.linkedin.com/in/adelapavlun/">Adéla Pavlun</a></td>
+    <td class="table-cell">produkce rozhovorů</td>
   </tr>
   <tr>
-    <td><a href="https://www.obrjen.net/">Anna Obrjen</a>
+    <td class="table-cell"><a href="https://www.obrjen.net/">Anna Obrjen</a>
     </td>
-    <td>právní služby</td>
+    <td class="table-cell">právní služby</td>
   </tr>
-</table>
+</tbody></table>

@@ -46,7 +46,7 @@
       </ul>
       {% if course_provider.cz_business_id %}
       <h5 class="details-heading">Provozovatel v Česku</h5>
-      <ul class="details-items compact">
+      <ul class="details-items details-items-compact">
         {% if course_provider.cz_name %}
         <li class="details-item">
           {{ course_provider.cz_name }}
@@ -73,7 +73,7 @@
       {% endif %}
       {% if course_provider.sk_business_id %}
       <h5 class="details-heading">Provozovatel na Slovensku</h5>
-      <ul class="details-items compact">
+      <ul class="details-items details-items-compact">
         {% if course_provider.sk_name %}
         <li class="details-item">
           {{ course_provider.sk_name }}
@@ -161,17 +161,17 @@ Poradíme!
 Úřad práce ČR přispívá na kurzy, které má ve svém katalogu [Jsem v kurzu](https://mpsv.gov.cz/jsem-v-kurzu).
 {%- if courses_up %}
 Provozovatel {{ course_provider.name }} tam nabízí tyto kurzy:
-<table class="table">
+<table class="table"><tbody class="table-body">
 {% for course in courses_up %}
   <tr>
-    <td>
+    <td class="table-cell">
       <a href="{{ course.url }}" rel="nofollow noopener" target="_blank">
         {{ course.name }}
       </a>
     </td>
   </tr>
 {% endfor %}
-</table>
+</tbody></table>
 {% else %}
 {{ course_provider.name }} tam žádné kurzy nenabízí.
 {% endif %}

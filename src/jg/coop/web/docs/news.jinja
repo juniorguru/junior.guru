@@ -15,47 +15,47 @@ template: main_subnav.html
 
 {#
 <div class="standout">
-  <a class="btn brand-btn buttondown" target="_blank" rel="noopener" href="https://buttondown.com/juniorguru">{{ 'envelope-paper-fill'|icon }} Buttondown</a>
-  <a class="btn brand-btn rss" target="_blank" rel="noopener" href="{{ brand.PODCAST_FEED_URL }}">{{ 'rss-fill'|icon }} RSS</a>
+  <a class="btn brand-btn brand-btn-buttondown" target="_blank" rel="noopener" href="https://buttondown.com/juniorguru">{{ 'envelope-paper-fill'|icon }} Buttondown</a>
+  <a class="btn brand-btn brand-btn-rss" target="_blank" rel="noopener" href="{{ brand.PODCAST_FEED_URL }}">{{ 'rss-fill'|icon }} RSS</a>
 </div>
 #}
 
 <div class="box newsletter">
-  <form class="newsletter-container" id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
+  <form id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
     <h2 class="newsletter-heading">Novinky pravidelně v mailu</h2>
     <fieldset>
       <label class="newsletter-label" for="newsletter-email">
         Zadej e-mail a přidej se k <strong>{{ newsletter_subscribers_count }} lidem</strong>, kteří sledují newsletter z junior.guru:
       </label>
       <div class="input-group newsletter-controls">
-        <input class="form-control newsletter-email-control" type="email" id="newsletter-email" name="email">
-        <input class="btn btn-primary newsletter-submit-control" type="submit" value="Odebírat">
+        <input class="form-control input-group-field newsletter-email-control" type="email" id="newsletter-email" name="email">
+        <input class="btn btn-primary input-group-button newsletter-submit-control" type="submit" value="Odebírat">
       </div>
       <p class="form-text newsletter-note">
         {{ 'info-circle'|icon }} Tvůj e-mail se použije jen a pouze na zasílání novinek, které si můžeš kdykoliv zase odhlásit.
-        <a href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
+        <a class="newsletter-note-link" href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
       </p>
     </fieldset>
   </form>
-  <div class="newsletter-container" id="email-subscribed" hidden>
+  <div id="email-subscribed" hidden>
     <h2 class="newsletter-heading">Novinky pravidelně v mailu: Ještě potvrdit</h2>
     <p class="newsletter-message">
       Super, tvoje adresa je zaznamenána!
       Teď už jen prosím potvrď odběr přes odkaz v e-mailu, který ti přijde.
     </p>
     <p class="form-text newsletter-note">
-      {{ 'info-circle'|icon }} Maily chodí z adresy <a href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
+      {{ 'info-circle'|icon }} Maily chodí z adresy <a class="newsletter-note-link" href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
       Pokud nechceš, aby ti novinky padaly do spamu, přidej si kuře do kontaktů.
     </p>
   </div>
-  <div class="newsletter-container" id="email-confirmed" hidden>
+  <div id="email-confirmed" hidden>
     <h2 class="newsletter-heading">Novinky pravidelně v mailu: Potvrzeno!</h2>
     <p class="newsletter-message">
       A je to! Díky za důvěru. Snad tě novinky budou bavit.
     </p>
     <button class="btn btn-primary newsletter-button" id="email-reset">Hotovo</button>
     <p class="form-text newsletter-note">
-      {{ 'info-circle'|icon }} Maily chodí z adresy <a href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
+      {{ 'info-circle'|icon }} Maily chodí z adresy <a class="newsletter-note-link" href="mailto:juniorguru@buttondown.email">juniorguru@buttondown.email</a>, posílá je místní robot zvaný <strong>kuře</strong>.
       Pokud nechceš, aby ti novinky padaly do spamu, přidej si kuře do kontaktů.
     </p>
   </div>
@@ -89,7 +89,7 @@ template: main_subnav.html
       newsletter_issue.published_on,
     ),
     screenshot=false,
-    class='has-stretched-link',
+    class='link-card-stretched',
   ) }}
 {% endfor %}
 </div>

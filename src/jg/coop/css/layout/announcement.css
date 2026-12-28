@@ -1,7 +1,8 @@
+/* stylelint-disable-next-line jg/no-unused -- its markup is commented out in main.html */
 .announcement {
-  font-size: 0.875em;
   display: block;
   padding: var(--space-xs);
+  font-size: var(--font-size-em-sm);
   text-align: center;
   text-decoration: none;
   background: var(--color-link);

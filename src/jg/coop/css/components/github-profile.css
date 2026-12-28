@@ -11,13 +11,13 @@
 }
 
 .github-profile-title .bi {
-  font-size: var(--font-size-h4);
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  line-height: 1.2;
   flex-grow: 0;
   flex-shrink: 0;
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-h4);
+  font-weight: 500;
+  line-height: 1.2;
   color: var(--color-blue);
 }
 
@@ -39,7 +39,83 @@
   margin: 0;
 }
 
-.github-profile.homepage {
+/* Mimics the avatar roll of the club teaser, see .members */
+.github-profile-illustration {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+.github-profile-illustration-chick {
+  width: auto;
+  height: 100%;
+}
+
+.github-profile-illustration-tilde {
+  font-size: var(--font-size-em-xs);
+  font-weight: 700;
+  color: var(--color-github-profile-tilde);
+}
+
+.github-profile-illustration .bi {
+  display: block;
+  color: var(--color-dark);
+}
+
+.github-profile-chick {
+  display: block;
+}
+
+/* Inside a box in the jobs listing, see .catalog-item.catalog-box */
+.github-profile-jobs {
+  margin: 0;
+}
+
+.github-profile-jobs .github-profile-title {
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.github-profile-jobs .github-profile-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.github-profile-text {
+  margin-bottom: var(--space-md);
+}
+
+.github-profile-jobs .github-profile-row {
+  max-width: 32rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.github-profile-jobs .github-profile-button {
+  @media (width >= 576px) {
+    --btn-padding-y: 0.5rem;
+    --btn-padding-x: 1rem;
+    --btn-font-size: var(--font-size-lg);
+    --btn-radius: var(--radius-lg);
+  }
+}
+
+.github-profile-jobs .github-profile-input {
+  @media (width >= 576px) {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-lg);
+  }
+}
+
+.github-profile.github-profile-homepage {
   --chick-size: 23%;
   --box-bg: var(--color-white);
 
@@ -58,17 +134,17 @@
   }
 }
 
-.github-profile.homepage .github-profile-title {
+.github-profile.github-profile-homepage .github-profile-title {
   align-items: flex-start;
 }
 
-.github-profile.homepage .github-profile-title h4,
-.github-profile.homepage .github-profile-title .bi {
+.github-profile-homepage .github-profile-heading,
+.github-profile-homepage .github-profile-title .bi {
   min-width: 0;
   margin: 0;
 }
 
-.github-profile.homepage .github-profile-chick {
+.github-profile.github-profile-homepage .github-profile-chick {
   position: static;
   z-index: auto;
   align-self: flex-start;
@@ -83,85 +159,9 @@
     position: absolute;
     top: var(--space-lg);
     right: var(--space-md);
-    z-index: 1;
+    z-index: var(--z-index-above);
     width: var(--chick-size);
     max-height: calc(var(--chick-size) * 2);
     transform: rotate(0deg);
-  }
-}
-
-.github-profile-chick {
-  display: block;
-}
-
-/* Inside a box in the jobs listing, see .catalog-item.catalog-box */
-.github-profile.jobs {
-  margin: 0;
-}
-
-.github-profile.jobs .github-profile-title {
-  font-size: var(--font-size-lg);
-  justify-content: center;
-  margin-bottom: var(--space-sm);
-}
-
-.github-profile.jobs .github-profile-title h4 {
-  margin: 0;
-  font-size: inherit;
-  font-weight: 700;
-  color: var(--color-dark);
-}
-
-.github-profile-text {
-  margin-bottom: var(--space-md);
-}
-
-/* Mimics the avatar roll of the club teaser, see .members */
-.github-profile-illustration {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-  justify-content: center;
-  height: 3rem;
-  margin-bottom: var(--space-md);
-  font-size: 3rem;
-  line-height: 1;
-}
-
-.github-profile-illustration-chick {
-  width: auto;
-  height: 100%;
-}
-
-.github-profile-illustration-tilde {
-  font-size: 0.75em;
-  font-weight: 700;
-  color: #adb5bd;
-}
-
-.github-profile-illustration .bi {
-  display: block;
-  color: var(--color-dark);
-}
-
-.github-profile.jobs .github-profile-row {
-  max-width: 32rem;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.github-profile.jobs .github-profile-button {
-  @media (width >= 576px) {
-    --btn-padding-y: 0.5rem;
-    --btn-padding-x: 1rem;
-    --btn-font-size: var(--font-size-lg);
-    --btn-radius: var(--radius-lg);
-  }
-}
-
-.github-profile.jobs .github-profile-input {
-  @media (width >= 576px) {
-    padding: 0.5rem 1rem;
-    font-size: var(--font-size-lg);
   }
 }

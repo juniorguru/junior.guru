@@ -1,6 +1,6 @@
 .masthead {
   position: relative;
-  padding: var(--space-xl) 0 6rem;
+  padding: var(--space-xl) 0 var(--space-3xl);
   margin-bottom: var(--space-md);
   overflow: hidden;
   background: var(--color-yellow);
@@ -66,13 +66,18 @@
   gap: var(--space-md);
 }
 
+.masthead-members {
+  display: block;
+  overflow: hidden;
+}
+
+.masthead-body p + p {
+  margin-top: var(--space-md);
+}
+
 .masthead-body .lead p,
 .masthead-body .masthead-members {
   margin-bottom: 0;
-}
-
-.masthead-body .lead p + p {
-  margin-top: var(--space-md);
 }
 
 .masthead-body .lead strong {
@@ -90,12 +95,7 @@
   flex-shrink: 0;
 }
 
-.masthead-members {
-  display: block;
-  overflow: hidden;
-}
-
-.masthead-members .members {
+.masthead-members .masthead-avatars {
   flex-wrap: nowrap;
   margin-bottom: 0;
 }
@@ -121,9 +121,10 @@
   }
 }
 
-.club-video {
+.masthead-video {
   width: 100%;
   height: auto;
+  /* stylelint-disable-next-line declaration-no-important -- beats the inline style set by the video embed script */
   background-image: url("../../images/club-video-thumbnail.webp") !important;
   border-radius: var(--radius-md);
 }

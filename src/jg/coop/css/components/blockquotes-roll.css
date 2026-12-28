@@ -1,0 +1,158 @@
+.blockquotes-roll {
+  --blockquote-margin-bottom: 0;
+  --blockquote-content-margin-bottom: 0;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+
+  @media (width >= 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.blockquotes-roll.blockquotes-roll-animated {
+  --blockquotes-roll-step-duration: 6s;
+  --blockquotes-roll-swipe-duration: 500ms;
+  --blockquotes-roll-stage-height: auto;
+
+  grid-template-areas:
+    "stage"
+    "dots";
+  grid-template-columns: 1fr;
+  gap: var(--space-md) 0;
+}
+
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-stage {
+  position: relative;
+  grid-area: stage;
+  min-height: var(--blockquotes-roll-stage-height);
+  overflow: hidden;
+}
+
+.blockquotes-roll-track {
+  --blockquote-flex-shrink: 0;
+  --blockquote-flex-basis: 100%;
+
+  @media (width >= 768px) {
+    --blockquote-flex-basis: calc((100% - var(--space-md)) / 2);
+  }
+}
+
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-track {
+  display: flex;
+  gap: var(--space-md);
+  will-change: transform;
+}
+
+.blockquotes-roll-track.is-animating {
+  transition: transform var(--blockquotes-roll-swipe-duration) ease-in-out;
+}
+
+/* Always one testimonial at a time, e.g. in a narrow column */
+.blockquotes-roll.single,
+.blockquotes-roll.single .blockquotes-roll-track {
+  @media (width >= 768px) {
+    --blockquote-flex-basis: 100%;
+  }
+}
+
+.blockquotes-roll.blockquotes-roll-animated .blockquotes-roll-dots {
+  display: flex;
+  grid-area: dots;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.blockquotes-roll-dot {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--color-blockquotes-roll-dot);
+  border: 0;
+  border-radius: 50%;
+  transition:
+    transform 160ms ease-in-out,
+    background-color 160ms ease-in-out;
+}
+
+.blockquotes-roll-dot:hover,
+.blockquotes-roll-dot.active {
+  background-color: var(--color-blue);
+  transform: scale(1.2);
+}
+
+.blockquotes-roll-dot:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* People as controls above the testimonials instead of dots below them */
+.blockquotes-roll.blockquotes-roll-animated.avatars {
+  grid-template-areas:
+    "dots"
+    "stage";
+  max-width: 48rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.blockquotes-roll.avatars .blockquotes-roll-dots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-sm);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.blockquotes-roll-person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  place-self: start center;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--space-xs);
+  font-size: var(--font-size-sm);
+  line-height: 1.25;
+  color: var(--color-dark);
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.blockquotes-roll-person-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  filter: contrast(1.1);
+  transition: border-color 160ms ease-in-out;
+}
+
+/* Without the media query, the hover border sticks after a tap on touch screens */
+@media (hover: hover) {
+  .blockquotes-roll-person:hover .blockquotes-roll-person-avatar {
+    border-color: rgb(var(--color-blue-rgb) / 40%);
+  }
+}
+
+.blockquotes-roll-person.active .blockquotes-roll-person-avatar {
+  border-color: var(--color-blue);
+}
+
+.blockquotes-roll-person:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blockquotes-roll-track.is-animating {
+    transition: none;
+  }
+}

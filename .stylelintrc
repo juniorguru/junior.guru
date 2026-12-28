@@ -1,8 +1,70 @@
 {
-  "extends": "stylelint-config-standard",
+  "extends": ["stylelint-config-standard", "stylelint-config-recess-order"],
+  "plugins": ["stylelint-plugin-use-baseline", "./stylelint-plugin/index.js"],
+  "reportDescriptionlessDisables": true,
+  "reportInvalidScopeDisables": true,
+  "reportNeedlessDisables": true,
+  "reportUnscopedDisables": true,
+  "referenceFiles": [
+    "src/jg/coop/css/**/*.css",
+    "src/jg/coop/image_templates/variables.css"
+  ],
+  "overrides": [
+    {
+      "files": ["**/variables.css", "**/css/components/brand-btn.css"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["**/css/{components,pages,layout}/**"],
+      "rules": {
+        "property-disallowed-list": ["/^--(space|font|radius|z-index)-/"]
+      }
+    },
+    {
+      "files": ["**/image_templates/**"],
+      "rules": {
+        "value-type-custom-property-required-list": [
+          ["color"],
+          { "ignoreValues": ["transparent", "currentcolor"] }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/css/base/**",
+        "**/image_templates/**",
+        "**/css/components/{club-section,comparison,document,document-toc,masthead,note,numbers,topics}.css"
+      ],
+      "rules": {
+        "selector-max-type": null,
+        "selector-max-universal": null,
+        "selector-no-qualifying-type": null
+      }
+    },
+    {
+      "files": ["**/css/base/helpers.css"],
+      "rules": { "declaration-no-important": null }
+    },
+    {
+      "files": ["**/css/base/{reset,helpers}.css"],
+      "rules": { "jg/class-ownership": null }
+    }
+  ],
   "rules": {
     "import-notation": "string",
-    "no-descending-specificity": null,
+    "no-descending-specificity": true,
+    "declaration-no-important": true,
+    "declaration-property-unit-disallowed-list": {
+      "font-size": ["px", "vw", "vh", "%"],
+      "line-height": ["px", "rem", "em", "%", "vw", "vh"]
+    },
+    "declaration-property-value-allowed-list": { "font": ["inherit"] },
+    "selector-max-class": 3,
+    "selector-max-combinators": 2,
+    "selector-max-specificity": "0,3,0",
     "media-feature-name-value-allowed-list": {
       "width": ["576px", "768px", "992px", "1200px", "1400px"]
     },
@@ -13,6 +75,117 @@
     "selector-nested-pattern": [
       "(?!)",
       { "message": "Write flat selectors, only media queries can be nested" }
+    ],
+    "color-named": "never",
+    "color-no-hex": true,
+    "value-type-custom-property-required-list": [
+      ["color", "length", "integer"],
+      {
+        "ignoreValues": ["0", "/^-?1px$/", "transparent", "currentcolor"],
+        "ignoreProperties": {
+          "length": [
+            "/^(?!(margin|padding|gap|row-gap|column-gap|font-size$|border(-[a-z]+)*-radius$)).*/"
+          ],
+          "integer": ["/^(?!z-index$).*/"]
+        }
+      }
+    ],
+    "declaration-property-custom-property-allowed-list": {
+      "/^(margin|padding|gap|row-gap|column-gap)/": [
+        "/^--(?!color-|font-|radius-)/"
+      ],
+      "/^border(-[a-z]+)*-radius$/": ["/^--(?!color-|font-|space-)/"],
+      "font-size": ["/^--(?!color-|space-|radius-)/"],
+      "/color$/": ["/^--(?!space-|font-|radius-)/"]
+    },
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^--/": ["/\\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(\\s*[-+.\\d]/i"]
+      },
+      {
+        "message": "Write colors in base/variables.css, then use a variable or rgb(var(--color-white-rgb) / 20%)"
+      }
+    ],
+    "at-rule-disallowed-list": ["layer", "container", "scope"],
+    "unit-disallowed-list": [
+      "dvh",
+      "dvw",
+      "dvi",
+      "dvb",
+      "dvmin",
+      "dvmax",
+      "lvh",
+      "lvw",
+      "lvi",
+      "lvb",
+      "lvmin",
+      "lvmax",
+      "svh",
+      "svw",
+      "svi",
+      "svb",
+      "svmin",
+      "svmax"
+    ],
+    "no-unknown-animations": true,
+    "no-unknown-custom-properties": true,
+    "selector-max-id": 0,
+    "selector-max-type": 0,
+    "selector-max-universal": 0,
+    "selector-no-qualifying-type": true,
+    "plugin/use-baseline": [
+      true,
+      {
+        "available": 2022,
+        "ignoreProperties": {
+          "/user-select$/": ["/.*/"],
+          "/text-size-adjust$/": ["/.*/"],
+          "/backdrop-filter$/": ["/.*/"],
+          "/^outline$/": ["/.*/"],
+          "/^hyphens$/": ["/.*/"]
+        }
+      }
+    ],
+    "jg/index-imports": true,
+    "jg/no-unused": [
+      true,
+      {
+        "generated": [
+          "brand-btn-apple",
+          "brand-btn-discord",
+          "brand-btn-spotify",
+          "brand-btn-youtube",
+          "document-toc",
+          "headerlink",
+          "logos-image",
+          "logos-link",
+          "sponsors-logos-image"
+        ]
+      }
+    ],
+    "jg/class-ownership": [
+      true,
+      {
+        "shared": [
+          "above",
+          "active",
+          "disabled",
+          "highlighted",
+          "is-animating",
+          "is-preparing",
+          "matching",
+          "muted",
+          "noscript",
+          "open",
+          "avatars",
+          "single",
+          "wide",
+          "headerlink",
+          "lead",
+          "small",
+          "bi"
+        ]
+      }
     ]
   }
 }

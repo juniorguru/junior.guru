@@ -2,7 +2,7 @@
   background: var(--color-blue-light);
 }
 
-.comments.sidebar {
+.comments-sidebar {
   background: var(--color-white);
   border-top: 0 none;
 
@@ -16,9 +16,13 @@
   }
 }
 
-.comments.sidebar .comments-container {
+.comments-container {
   max-width: var(--document-width);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
 
+.comments-sidebar .comments-container {
   @media (width >= 992px) {
     display: grid;
     grid-template-columns: var(--toc-width) minmax(0, var(--document-width));
@@ -27,7 +31,7 @@
   }
 }
 
-.comments.sidebar .comments-content {
+.comments-sidebar .comments-content {
   background: var(--color-white);
 
   @media (width >= 992px) {
@@ -36,12 +40,6 @@
     padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-xl);
     margin: 0;
   }
-}
-
-.comments-container {
-  max-width: var(--document-width);
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-xl);
 }
 
 .comments-actions {

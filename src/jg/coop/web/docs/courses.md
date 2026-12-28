@@ -35,7 +35,7 @@ Komunity a malé subjekty, s nimiž má junior.guru domluvenou nějakou oboustra
 
 ## Hřbitov
 Subjekty, které v minulosti kurzy poskytovaly, ale dnes už neposkytují. V katalogu jsou jen pro úplnost, kdyby je někdo ještě hledal.
-{% set card_class = 'grayscale' %}
+{% set card_class = 'link-card-grayscale' %}
 
   {% else %}
 

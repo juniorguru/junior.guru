@@ -1,12 +1,12 @@
 .sponsors-logos,
 .sponsors-avatars {
-  padding-left: 0;
-  list-style: none;
   display: grid;
   align-items: center;
   justify-content: center;
   width: 100%;
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
 .sponsors-logos {
@@ -14,7 +14,7 @@
   gap: var(--space-md);
 }
 
-.sponsors-logos-item img {
+.sponsors-logos-image {
   display: block;
   width: 100%;
   height: auto;
@@ -22,7 +22,7 @@
 
 .sponsors-avatars {
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
 .sponsors-avatars-item {
@@ -30,7 +30,7 @@
   justify-content: center;
 }
 
-.sponsors-avatars-item img {
+.sponsors-avatars-image {
   width: 100%;
   height: auto;
   background: var(--color-white);
@@ -38,7 +38,7 @@
 }
 
 .sponsors-note {
-  font-size: 0.875em;
   margin: var(--space-md) 0;
+  font-size: var(--font-size-em-sm);
   color: var(--color-text-secondary);
 }

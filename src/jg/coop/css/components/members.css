@@ -1,21 +1,23 @@
 .members {
   display: inline-flex;
   flex-wrap: wrap;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   padding-left: 0.6rem;
   margin-bottom: var(--space-md);
   overflow: hidden;
   vertical-align: middle;
 }
 
-.members img {
+.members-avatar {
   display: inline-block;
   width: 3rem;
   height: 3rem;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   margin-left: -0.6rem;
   background: var(--color-white);
   border-radius: 100%;
 }
 
-.members.centered {
+.members-centered {
   justify-content: center;
 }

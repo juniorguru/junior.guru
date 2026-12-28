@@ -2,16 +2,3 @@
   padding-right: 0;
   padding-left: 0;
 }
-
-.section {
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-xl);
-}
-
-.section-background.blue-light {
-  background: var(--color-blue-light);
-}
-
-.section-background.yellow {
-  background: var(--color-yellow);
-}

@@ -30,12 +30,12 @@ thumbnail_button_icon: heart
 </div>
 
 <div class="standout text-center">
-  <span class="members centered mb-0">
+  <span class="members members-centered mb-0">
   {% for sponsor in sponsors_github|sample(5) %}
-    {{ img('static/' + sponsor.avatar_path, 'Profilovka sponzora', 50, 50, lazy=False) }}
+    {{ img('static/' + sponsor.avatar_path, 'Profilovka sponzora', 50, 50, lazy=False, class='members-avatar') }}
   {% endfor %}
   {% for member in members|sample(10) %}
-    {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
+    {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False, class='members-avatar') }}
   {% endfor %}
   </span>
 </div>
@@ -52,14 +52,14 @@ thumbnail_button_icon: heart
       Příspěvek je anonymní.
     </p>
     <dl class="love-donate-account">
-      <dt>Číslo účtu</dt>
-      <dd>{{ brand.BANK_ACCOUNT }}</dd>
-      <dt>Variabilní symbol</dt>
-      <dd>{{ brand.DONATIONS_VARIABLE_SYMBOL }}</dd>
-      <dt>IBAN</dt>
-      <dd>{{ brand.BANK_IBAN }}</dd>
-      <dt>BIC</dt>
-      <dd>{{ brand.BANK_BIC }}</dd>
+      <dt class="love-donate-account-term">Číslo účtu</dt>
+      <dd class="love-donate-account-value">{{ brand.BANK_ACCOUNT }}</dd>
+      <dt class="love-donate-account-term">Variabilní symbol</dt>
+      <dd class="love-donate-account-value">{{ brand.DONATIONS_VARIABLE_SYMBOL }}</dd>
+      <dt class="love-donate-account-term">IBAN</dt>
+      <dd class="love-donate-account-value">{{ brand.BANK_IBAN }}</dd>
+      <dt class="love-donate-account-term">BIC</dt>
+      <dd class="love-donate-account-value">{{ brand.BANK_BIC }}</dd>
     </dl>
   </div>
 </div>
@@ -81,7 +81,7 @@ thumbnail_button_icon: heart
     </a>
     {% set sponsors_count = sponsors_github|length %}
     {% if sponsors_count %}
-    <small>
+    <small class="offer-card-footnote">
       jako
       {{ sponsors_count }}+
       {{ sponsors_count|nplurals("další", "další", "dalších") }}
@@ -106,7 +106,7 @@ thumbnail_button_icon: heart
       {{ 'person-circle'|icon }}
       Zkus klub
     </a>
-    <small>
+    <small class="offer-card-footnote">
       jako
       {{ members_total_count }}
       {{ members_total_count|nplurals("další", "další", "dalších") }}
@@ -135,7 +135,7 @@ thumbnail_button_icon: heart
       Napiš na <span>{{ brand.CONTACT_EMAIL }}</span>
     </a>
     {% set sponsors_total_count = sponsors|length + sponsors_past|length %}
-    <small>
+    <small class="offer-card-footnote">
       jako
       {{ sponsors_total_count }}
       {{ sponsors_total_count|nplurals("sponzor", "sponzoři", "sponzorů") }}

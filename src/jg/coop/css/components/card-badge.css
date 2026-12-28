@@ -2,14 +2,14 @@
   position: absolute;
   top: var(--space-sm);
   right: var(--space-sm);
-  z-index: 1;
+  z-index: var(--z-index-above);
   font-weight: 400;
   color: var(--color-white);
   background: var(--color-dark);
   box-shadow: rgb(var(--color-dark-rgb) / 24%) 0 var(--space-xs) var(--space-xs);
 }
 
-.card-badge.lg,
+.card-badge-lg,
 .link-cards.wide .card-badge {
   top: var(--space-md);
   right: var(--space-md);

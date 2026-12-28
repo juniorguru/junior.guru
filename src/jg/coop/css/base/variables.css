@@ -23,11 +23,53 @@
   --color-yellow-rgb: 255 250 114;
   --color-blue-rgb: 23 85 209;
   --color-dark-rgb: 52 52 52;
+  --color-white-rgb: 255 255 255;
+  --color-black-rgb: 0 0 0;
+  --color-border-rgb: 222 226 230;
   --color-blue-light-border: #ebf1fd;
   --color-border: #dee2e6;
   --color-tag-border: #f5f6f8;
   --color-link: var(--color-blue);
   --color-link-hover: var(--color-blue-dark);
+
+  /* Colors of components, named by their use */
+  --color-btn-primary-hover: #1448b2;
+  --color-btn-primary-hover-border: #1244a7;
+  --color-btn-primary-active: #1244a7;
+  --color-btn-primary-active-border: #11409d;
+  --color-btn-primary-focus: rgb(58 111 216 / 50%);
+  --color-btn-success-hover: #157347;
+  --color-btn-success-hover-border: #146c43;
+  --color-btn-success-active: #146c43;
+  --color-btn-success-active-border: #13653f;
+  --color-btn-success-focus: rgb(60 153 110 / 50%);
+  --color-btn-dark-hover: #525252;
+  --color-btn-dark-hover-border: #484848;
+  --color-btn-dark-active: #5d5d5d;
+  --color-btn-dark-active-border: #484848;
+  --color-btn-dark-focus: rgb(82 82 82 / 50%);
+  --color-love-btn-hover: #ba528a;
+  --color-love-btn-hover-border: #af4e82;
+  --color-love-btn-active: #af4e82;
+  --color-love-btn-active-border: #a44979;
+  --color-love-btn-focus: rgb(224 121 176 / 50%);
+  --color-mainnav-account-focus: rgb(229 223 103 / 50%);
+  --color-mainnav-club-hover: #52523d;
+  --color-mainnav-club-hover-border: #48483a;
+  --color-mainnav-club-active: #5d5c40;
+  --color-mainnav-club-active-border: #48483a;
+  --color-form-focus-border: #8baae8;
+  --color-blockquotes-roll-dot: #ced4da;
+  --color-finances-mood-border: #cccbb5;
+  --color-github-profile-tilde: #adb5bd;
+  --color-footer-dark-text-secondary: #ccc;
+  --color-footer-yellow-text-secondary: #676767;
+  --color-footer-progress: #884a6b;
+  --color-footer-featured-link-hover: #1a1a1a;
+  --color-love-progress: #f8dfec;
+
+  /* Used only by image templates */
+  --color-sponsor-shadow: rgb(149 157 165 / 20%);
 
   /* Differs on dark or yellow backgrounds, see .footer-dark-bg */
   --color-text-secondary: var(--color-gray);
@@ -43,18 +85,32 @@
   --font-size-h2: calc(1.325rem + 0.9vw);
   --font-size-h3: calc(1.3rem + 0.6vw);
   --font-size-h4: calc(1.275rem + 0.3vw);
+  --font-size-xl: 3rem;
   --font-size-lg: 1.25rem;
   --font-size-md: 1rem;
   --font-size-sm: 0.875rem;
   --font-size-xs: 0.75rem;
+  --font-size-em-sm: 0.875em;
+  --font-size-em-xs: 0.75em;
+  --space-2xs: 0.1rem;
   --space-xs: 0.25rem;
+  --space-xs-wide: 0.3rem;
   --space-sm: 0.5rem;
+  --space-sm-wide: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
+  --space-lg-wide: 2rem;
   --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
+  --z-index-above: 1;
+  --z-index-above-link: 2; /* above a stretched link */
+  --z-index-field-button: 2;
+  --z-index-field-focus: 5;
+  --z-index-fixed: 1030;
   --focus-ring: 0 0 0 0.25rem rgb(var(--color-blue-rgb) / 25%);
   --toc-width: 25%;
   --document-width: 50rem;

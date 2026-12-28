@@ -17,7 +17,7 @@
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item">
-      <a href="{{ parent_href }}">
+      <a class="breadcrumb-link" href="{{ parent_href }}">
         {{ parent_title }}
       </a>
     </li>
@@ -66,7 +66,7 @@
   <div class="blockquote-container{% if class %} {{ class }}{% endif %}">
     <figure class="blockquote-content">
       <blockquote class="blockquote">
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {% if caption %}
@@ -81,11 +81,11 @@
 
 
 {% macro blockquote_avatar(quote, avatar_filename, avatar_alt, caption=none, lazy=True) %}
-  <div class="blockquote-container avatar">
+  <div class="blockquote-container blockquote-container-avatar">
     <figure class="blockquote-content">
       {{ img('static/avatars-quotes/' + avatar_filename, avatar_alt, 50, 50, class='blockquote-avatar', lazy=lazy) }}
       <blockquote class="blockquote">
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {% if caption %}
@@ -100,11 +100,11 @@
 
 
 {% macro blockquote_toxic(quote, caption, url=none) %}
-  <div class="blockquote-container toxic icon">
+  <div class="blockquote-container blockquote-container-toxic blockquote-container-icon">
     <figure class="blockquote-content">
       {{ 'x-circle'|icon(classes='blockquote-icon') }}
       <blockquote class="blockquote"{% if url %} cite="{{ url }}"{% endif %}>
-        <p>{{ quote }}</p>
+        <p class="blockquote-text">{{ quote }}</p>
       </blockquote>
       <figcaption class="blockquote-footer">
         {{ caption }}
@@ -183,7 +183,7 @@
     <div class="media-card-image-cover">
       {{ img(thumbnail_url, title, 640, 360, class='card-img-top media-card-image') }}
       {% if badge_icon and badge_text %}
-        <div class="badge card-badge lg media-card-badge">
+        <div class="badge card-badge card-badge-lg media-card-badge">
           {{ badge_icon|icon }} {{ badge_text }}
         </div>
       {% endif %}
@@ -192,8 +192,8 @@
         <span class="media-card-duration">{{ duration }}</span>
       </div>
     </div>
-    <h4 class="card-title card-body media-card-title{% if not (caption or caller is defined or note) %} standalone{% endif %}">
-      <a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a>
+    <h4 class="card-title card-body media-card-title{% if not (caption or caller is defined or note) %} media-card-standalone{% endif %}">
+      <a class="media-card-title-link" href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a>
     </h4>
   </div>
   {% if caption or caller is defined or note %}
@@ -227,7 +227,7 @@
     <div class="media-card-image-cover">
       {{ img("static/" + event.plain_poster_path, event.get_full_title(), 1280, 720, class='card-img-top media-card-image') }}
       {% if video.badge_icon %}
-        <div class="badge card-badge lg media-card-badge">
+        <div class="badge card-badge card-badge-lg media-card-badge">
           {{ video.badge_icon|icon }}{% if video.badge_text %} {{ video.badge_text }}{% endif %}
         </div>
       {% endif %}
@@ -312,16 +312,16 @@
 
 {% macro github_profile_form(placement, boxed=True) %}
 <form id="github-profile-form" action="https://github.com/juniorguru/eggtray/issues/new" target="_blank" data-placement="{{ placement }}">
-  <fieldset class="{% if boxed %}box box-bordered box-yellow {% endif %}github-profile {{ placement }}">
+  <fieldset class="{% if boxed %}box box-bordered box-yellow {% endif %}github-profile{% if placement == "jobs" %} github-profile-jobs{% elif placement == "homepage" %} github-profile-homepage{% endif %}">
     <legend class="github-profile-title">
       {% if placement != "jobs" %}{{ "check-circle-fill"|icon }}{% endif %}
       {% if placement == "homepage" %}
-        <h4>Můžeš si už hledat práci? Otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Můžeš si už hledat práci? Otestuj si GitHub profil</h4>
         {{ img('static/chick-icon.svg', '', 207, 165, class='github-profile-chick', lazy=False) }}
       {% elif placement == "jobs" %}
-        <h4>Než pošleš CV, otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Než pošleš CV, otestuj si GitHub profil</h4>
       {% else %}
-        <h4>Otestuj si GitHub profil</h4>
+        <h4 class="github-profile-heading">Otestuj si GitHub profil</h4>
       {% endif %}
     </legend>
     {% if placement == "jobs" %}
@@ -331,8 +331,8 @@
     {% endif %}
     <label for="github-profile-input" class="form-label github-profile-label{% if placement == 'jobs' %} visually-hidden{% endif %}">Adresa tvého GitHub profilu:</label>
     <div class="input-group github-profile-row">
-      <input id="github-profile-input" class="form-control github-profile-input" required placeholder="https://github.com/username">
-      <input type="submit" value="Otestovat" class="btn btn-primary github-profile-button">
+      <input id="github-profile-input" class="form-control input-group-field github-profile-input" required placeholder="https://github.com/username">
+      <input type="submit" value="Otestovat" class="btn btn-primary input-group-button github-profile-button">
     </div>
     {% if placement == "jobs" %}
     <div class="github-profile-illustration" aria-hidden="true">
@@ -357,10 +357,10 @@
 {% macro see_also(page) %}
   <div class="see-also standout-top">
     <h2>Související</h2>
-    <ul>
+    <ul class="see-also-list">
       {% for nav_item in page.parent.children %}
         {% if nav_item != page %}
-          <li><a href="{{ nav_item.url|url }}"{% if nav_item.is_link %} target="_blank" rel="noopener"{% endif %}>
+          <li class="see-also-item"><a href="{{ nav_item.url|url }}"{% if nav_item.is_link %} target="_blank" rel="noopener"{% endif %}>
             {{- nav_item.title -}}
           </a></li>
         {% endif %}
@@ -465,8 +465,8 @@
 {% endmacro %}
 
 
-{% macro note(standout=False) %}
-<div class="note{% if standout %} standout{% endif %}" role="alert">
+{% macro note(standout=False, class=none) %}
+<div class="note{% if standout %} standout{% endif %}{% if class %} {{ class }}{% endif %}" role="alert">
   {{ caller()|md }}
 </div>
 {% endmacro %}
@@ -482,7 +482,7 @@
     <p>
       {{ caller()|md|remove_p }}
     </p>
-    <p>
+    <p class="guarantor-footnote">
       <small class="guarantor-note">{{ 'info-circle'|icon }}
         Jak přesně funguje spolupráce na této kapitole? <a href="{{ pages|docs_url('about/handbook.md')|url }}#garanti">Více o garantech</a>
       </small>
@@ -506,7 +506,7 @@
 
 
 {% macro club_teaser(button_text, extra_text='', utm_source=None, utm_content=None, url=None, lazy=False, boxed=True) %}
-<div class="{% if boxed %}box {% endif %}club-teaser">
+<div class="{% if boxed %}box club-teaser-boxed {% endif %}club-teaser">
   {% if url %}
   <a class="btn btn-lg btn-primary club-teaser-button" href="{{ url }}" rel="nofollow noopener" target="_blank"
     {%- if utm_source %} {{ discord_dialog_utm(utm_source, utm_content) }}{% endif %}>
@@ -516,9 +516,9 @@
     {{ 'discord'|icon }} {{ button_text }}
   </a>
   <div class="club-teaser-members">
-    <span class="members" aria-hidden="true">
+    <span class="members club-teaser-avatars" aria-hidden="true">
     {% for member in members|sample(10) %}
-      {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=lazy) }}
+      {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=lazy, class='members-avatar') }}
     {% endfor %}
     </span>
     <small class="club-teaser-note">
@@ -563,10 +563,10 @@
   <div class="container-lg jobs-listings-container">
     <h2 id="jobs-listings-heading" class="jobs-listings-heading">Nabídky podle místa a zaměření</h2>
     <div class="jobs-listings-groups">
-      <div class="jobs-listings-group regions">
+      <div class="jobs-listings-group jobs-listings-group-regions">
         {{ jobs_listings_group(nav_groups[0]) }}
       </div>
-      <div class="jobs-listings-group technologies">
+      <div class="jobs-listings-group jobs-listings-group-technologies">
         {% for nav_group in nav_groups[1:] %}
           {{ jobs_listings_group(nav_group) }}
         {% endfor %}
@@ -580,7 +580,7 @@
 <h3 class="small jobs-listings-group-heading">{{ nav_group.heading }}</h3>
 <ul class="jobs-listings-list">
   {% for link in nav_group.links %}
-    <li>
+    <li class="jobs-listings-item">
       <a
         href="{{ pages|docs_url(link.doc_path)|url }}"
         class="jobs-listings-link{% if link.is_current %} active{% endif %}"
@@ -622,7 +622,7 @@
 {% endmacro %}
 
 {% macro catalog_title(title, url, is_external=true) %}
-<h3 class="catalog-title">
+<h3 class="catalog-title catalog-body-item">
   <a class="stretched-link catalog-title-link"
     data-openable-action="open"
     data-openable-visible="closed"
@@ -637,7 +637,7 @@
 {% endmacro %}
 
 {% macro catalog_details(heading) %}
-<div class="catalog-details" data-openable-visible="open" hidden>
+<div class="catalog-details catalog-body-item" data-openable-visible="open" hidden>
   <h4 class="catalog-details-heading">{{ heading }}</h4>
   {{ caller() }}
 </div>
@@ -647,7 +647,7 @@
 <dl class="catalog-filters standout noscript">
   {% for filter in filters.values() %}
     <dt class="catalog-filters-heading">{{ filter.icon|icon }} {{ filter.heading }}:</dt>
-    <dd class="catalog-tags">
+    <dd class="catalog-tags catalog-filters-values">
       {% for tag in filter.tags %}
         {{ catalog_filter_tag(tag) }}
       {% endfor %}
@@ -677,13 +677,13 @@
     </div>
     <div class="catalog-body">
       {{ catalog_title(job.title, job_url, is_external=is_external) }}
-      <p class="catalog-info">
+      <p class="catalog-info catalog-body-item">
         <strong class="catalog-info-item">{{ job.company_name }}</strong>
         {% if job.location_text %}
           <span class="catalog-info-item">{{ "geo-alt"|icon }} {{ job.location_text }}</span>
         {% endif %}
       </p>
-      <p class="catalog-tags">
+      <p class="catalog-tags catalog-body-item">
         {% for tag in job.tags %}
           {{ catalog_item_tag(tag) }}
         {% endfor %}
@@ -698,7 +698,7 @@
               class="icon-link jobs-company-link"
             >
               <span>{{ "linkedin"|icon }}</span>
-              <span>LinkedIn</span>
+              <span class="icon-link-label">LinkedIn</span>
             </a>
           </li>
           <li>
@@ -709,7 +709,7 @@
               class="icon-link jobs-company-link"
             >
               <span>{{ "zoom-in"|icon }}</span>
-              <span>Atmoskop</span>
+              <span class="icon-link-label">Atmoskop</span>
             </a>
           </li>
           <li>
@@ -720,7 +720,7 @@
               class="icon-link jobs-company-link"
             >
               <span>{{ "suitcase-lg"|icon }}</span>
-              <span>Jaký byl pohovor?</span>
+              <span class="icon-link-label">Jaký byl pohovor?</span>
             </a>
           </li>
           <li>
@@ -731,7 +731,7 @@
               class="icon-link jobs-company-link"
             >
               <span>{{ "google"|icon }}</span>
-              <span>Google</span>
+              <span class="icon-link-label">Google</span>
             </a>
           </li>
           {% if job.company_url %}
@@ -743,7 +743,7 @@
                 class="icon-link jobs-company-link"
               >
                 <span>{{ "house"|icon }}</span>
-                <span>Web</span>
+                <span class="icon-link-label">Web</span>
               </a>
             </li>
           {% endif %}
@@ -802,7 +802,7 @@
     </div>
     <div class="catalog-body">
       {{ catalog_title(job.title, job.url) }}
-      <p class="catalog-info">
+      <p class="catalog-info catalog-body-item">
         <span class="catalog-info-item">
           Děkujeme <strong>{{ job.author.initials }}</strong> za sdílení!
         </span>
@@ -856,7 +856,7 @@
       {{ juniors_candidate(candidate) }}
     {% endfor %}
     <p class="small juniors-listing-link">
-      <a href="{{ pages|docs_url('candidates.jinja')|url }}">
+      <a class="juniors-listing-anchor" href="{{ pages|docs_url('candidates.jinja')|url }}">
         {% set remaining_candidates_count = candidates_count - candidates_promo|length %}
         {{ remaining_candidates_count|nplurals("Další", "Další", "Dalších") }}
         {{ remaining_candidates_count }}
@@ -871,7 +871,7 @@
       {{ juniors_story(story_page) }}
     {% endfor %}
     <p class="small juniors-listing-link">
-      <a href="{{ pages|docs_url('stories.md')|url }}#pribehy-z-juniorguru">
+      <a class="juniors-listing-anchor" href="{{ pages|docs_url('stories.md')|url }}#pribehy-z-juniorguru">
         {% set remaining_stories_count = stories_pages|length - listing_size %}
         {% if remaining_stories_count < 10 %}
           Další příběhy
@@ -1045,7 +1045,7 @@ V klubu se diskutuje o všem, co souvisí se světem juniorů. Tady máš seřaz
 {% if top_topic_discussions %}
 <ul class="interests standout">
 {% for topic_discussion in top_topic_discussions %}
-  <li class="box box-bordered interests-item{% if topic_discussion.is_hot %} hot{% endif %}">
+  <li class="box box-bordered interests-item{% if topic_discussion.is_hot %} interests-item-hot{% endif %}">
     <span class="interests-icon-container">
       {{ topic_discussion.icon|icon('interests-icon', alt='Ikona tématu: ' + topic_discussion.name) }}
     </span>
@@ -1082,7 +1082,7 @@ Další zájmy jsou třeba {{ other_interests[:-1]|join(', ')|replace(' a ', ' a
 
 
 {% macro club_events_section(limit=8, all_button=True) %}
-<div class="section-background blue-light"><section class="container-lg section">
+<div class="section-background section-background-blue-light"><section class="container-lg section">
 <h2>Užívej si přednášky pro začátečníky</h2>
 {% call lead() %}
 Jednou za měsíc máme na Discordu **živou online akci**. Bývají večer a trvají 1 až 2h. Můžeš pokládat dotazy přes chat, nebo si to jen pustit do uší při vaření večeře. Téma i pojetí je vždy **vyloženě pro začátečníky**. Žádná záplava odborných „termitů“, které ti nikdo nevysvětlil!
@@ -1126,7 +1126,7 @@ Pokud akci nestihneš, můžeš se podívat na záznam. V archivu máme už **{{
 
 
 {% macro club_testimonials(people=False) %}
-<div class="{% if not people %}box {% endif %}blockquotes-roll animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
+<div class="{% if not people %}box {% endif %}blockquotes-roll blockquotes-roll-animated {{ 'single avatars standout-bottom' if people else 'standout-top' }}">
 {{ blockquote_avatar(
   'Jsem rád za junior.guru. Už minulý rok nám to doporučovali na kurzu, ale tehdy jsem to ještě nedokázal docenit. Získal jsem svou vysněnou práci a skvělí lidi z klubu na tom mají svůj podíl.',
   'josef-b.jpg',
@@ -1203,7 +1203,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 
 
 {% macro club_safety_section(student_pass=False) %}
-<div class="section-background blue-light"><section class="container-lg section">
+<div class="section-background section-background-blue-light"><section class="container-lg section">
 <h2>Ptej se bez obav</h2>
 {% call lead() %}
 Respektujeme se, pomáháme si, jsme k sobě laskaví a profesionální. **Hloupé otázky neexistují,** nemáme potřebu někoho stírat. **Uslintané vtipy nikoho nezajímají,** mezi členy jsou ženy, muži, staří, mladí.
@@ -1274,7 +1274,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 
 
 {% macro club_video() %}
-  <lite-youtube class="video club-video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
+  <lite-youtube class="video masthead-video" videoid="d5Uu1jhaaBg" playlabel="Přehrát představení klubu" params="rel=0&modestbranding=1">
     <a href="https://www.youtube.com/watch?v=d5Uu1jhaaBg" target="_blank" rel="noopener noreferrer" class="lyt-playbtn" title="Přehrát představení klubu">
       <span class="lyt-visually-hidden">Přehrát představení klubu</span>
     </a>
@@ -1334,7 +1334,7 @@ Rady kolemjdoucích ve veřejných skupinách jsou náchylné k fanouškovství,
 {% if cta %}
 <p class="club-section-cta">
   <a href="{{ pages|docs_url('club.md')|url }}" class="btn btn-lg btn-primary">Zjistit víc o klubu {{ "arrow-right"|icon }}</a>
-  <small class="text-muted">14 dní zdarma, bez zadávání karty</small>
+  <small class="text-muted club-section-cta-note">14 dní zdarma, bez zadávání karty</small>
 </p>
 {% endif %}
 </div>

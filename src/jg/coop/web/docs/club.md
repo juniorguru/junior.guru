@@ -31,9 +31,9 @@ Začátečníci, kteří to myslí vážně. Profesionálové s chutí pomáha
 
 <div class="masthead-row">
 <a class="btn btn-lg btn-primary masthead-button" href="#cenik">Přidej se</a>
-<div class="masthead-members"><span class="members">
+<div class="masthead-members"><span class="members masthead-avatars">
     {% for member in members|sample(8) %}
-      {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
+      {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False, class='members-avatar') }}
     {% endfor %}
 </span></div>
 </div>
@@ -68,7 +68,7 @@ Jsme **online komunita** na [Discordu](https://discord.com/). Občas pořádáme
 - {{ 'hand-thumbs-up'|icon }} Podporuješ junior.guru
 {% endcall %}
 </div></div>
-<div class="box blockquotes-roll animated">
+<div class="box blockquotes-roll blockquotes-roll-animated">
 {{ blockquote_avatar(
   'Jemně popostrkující a nějakou činnost vyvolávající a podněcující síla, kterou jsem potřebovala. Nacpat se sem byl moc dobrej napád.',
   'radka.jpg',
@@ -138,7 +138,7 @@ Potkáš u nás samozřejmě i **stejné začátečníky, jako jsi ty**. Každý
 {{ club_advice_section() }}
 
 
-<div id="cenik" class="section-background yellow"><section class="container-lg section">
+<div id="cenik" class="section-background section-background-yellow"><section class="container-lg section">
 
 <h2>Přidej se k nám</h2>
 {% call lead() %}
@@ -150,7 +150,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
     <h3 class="pricing-heading">Zdarma na 14 dní</h3>
     <p class="pricing-subheading">Potom <strong>299 Kč</strong> měsíčně<sup>*</sup></p>
     <ul class="pricing-benefits">
-      {# <li class="pricing-benefits-item price"><strong>Zdarma na 14 dní</strong></li> #}
+      {# <li class="pricing-benefits-item pricing-benefits-item-price"><strong>Zdarma na 14 dní</strong></li> #}
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} Bez zadávání karty, bez placení</li>
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} Po 2 týdnech se rozhodneš</li>
       <li class="pricing-benefits-item">{{ 'check-circle-fill'|icon }} I potom to jde kdykoliv zrušit</li>
@@ -165,7 +165,7 @@ Zaregistruj se a nakoukni, jak to u nás vypadá. Kartu nezadáváš. Klidně si
 
 <p class="pricing-note">
   <small>
-    <sup>*</sup> Žádný háček, ani skrytá podmínka. Tohle je jen poznámka na okraj, že pokud by se ti v klubu líbilo, ale 299 Kč měsíčně je na tebe moc, můžeš <a href="{{ pages|docs_url('finaid.md')|url }}">požádat o roční stipendium</a>.
+    <sup>*</sup> Žádný háček, ani skrytá podmínka. Tohle je jen poznámka na okraj, že pokud by se ti v klubu líbilo, ale 299 Kč měsíčně je na tebe moc, můžeš <a class="pricing-note-link" href="{{ pages|docs_url('finaid.md')|url }}">požádat o roční stipendium</a>.
   </small>
 </p>
 </section></div>

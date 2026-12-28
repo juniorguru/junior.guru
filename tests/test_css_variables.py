@@ -25,25 +25,38 @@ def find_fill(svg_text):
         raise ValueError("Could not find the fill declaration in given SVG")
 
 
+VARS_WEB = {
+    match.group(1): match.group(2)
+    for match in parse(
+        (PACKAGE_DIR / "css/base/variables.css").read_text(), CSS_VARIABLE_RE
+    )
+    if match.group(1).startswith("--color-")
+}
+
+RGB_NAMES = [name for name in VARS_WEB if name.endswith("-rgb")]
+
+
 @pytest.fixture
 def source_of_truth():
-    path = PACKAGE_DIR / "css/base/variables.css"
-    return {
-        match.group(1): match.group(2)
-        for match in parse(path.read_text(), CSS_VARIABLE_RE)
-        if match.group(1).startswith("--color-")
-    }
+    return VARS_WEB
 
 
 def test_source_of_truth_variables_exist(source_of_truth):
     assert source_of_truth
 
 
-@pytest.mark.parametrize("name", ["yellow", "blue", "dark"])
-def test_rgb_variables(name, source_of_truth):
-    rgb = " ".join(map(str, bytes.fromhex(source_of_truth[f"--color-{name}"][1:])))
+def test_rgb_variables_exist():
+    assert RGB_NAMES
 
-    assert source_of_truth[f"--color-{name}-rgb"] == rgb
+
+@pytest.mark.parametrize("name", RGB_NAMES)
+def test_rgb_variables(name, source_of_truth):
+    value = source_of_truth[name.removesuffix("-rgb")][1:]
+    if len(value) == 3:
+        value = "".join(char * 2 for char in value)
+    rgb = " ".join(map(str, bytes.fromhex(value)))
+
+    assert source_of_truth[name] == rgb
 
 
 VARS_IMAGE_TEMPLATES = [

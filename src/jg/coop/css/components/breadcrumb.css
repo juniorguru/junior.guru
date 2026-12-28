@@ -7,14 +7,14 @@
 }
 
 .breadcrumb,
-.breadcrumb a,
+.breadcrumb-link,
 .breadcrumb-item,
 .breadcrumb-item + .breadcrumb-item::before {
   color: var(--color-gray);
 }
 
 .breadcrumb-item {
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
 }
 
 .breadcrumb-item + .breadcrumb-item {

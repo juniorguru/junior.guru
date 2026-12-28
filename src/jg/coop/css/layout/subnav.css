@@ -1,9 +1,9 @@
 .subnav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  position: relative;
   padding: var(--space-sm) 0;
   background-color: var(--color-blue-light);
 
@@ -36,8 +36,9 @@
 }
 
 .subnav-link {
-  padding: 0.25rem 1rem;
-  margin: 0.2rem 0.1rem;
+  padding: var(--space-xs) var(--space-md);
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
+  margin: 0.2rem var(--space-2xs);
   border: 1px solid transparent;
   transition: none;
 
@@ -66,7 +67,9 @@
   border-radius: var(--radius-md);
 
   @media (width >= 576px) {
+    /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
     padding-top: 0.35rem;
+    /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
     padding-bottom: 0.15rem;
     background-color: var(--color-white);
     border-color: var(--color-border);

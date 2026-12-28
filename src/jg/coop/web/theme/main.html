@@ -71,12 +71,12 @@
       </a>
 
       <div class="mainnav-buttons">
-        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="btn btn-sm mainnav-btn account">
+        <a href="https://juniorguru.memberful.com/" target="_blank" rel="noopener" class="btn btn-sm mainnav-btn mainnav-btn-account">
           {{ 'gear-fill'|icon }} Účet
         </a>
         {% set club_nav_item = main_nav_items|selectattr("url", "equalto", "club/")|first %}
         {% if not club_nav_item.is_active %}
-          <a class="btn btn-sm btn-dark mainnav-btn club" href="{{ club_nav_item.url|url }}">
+          <a class="btn btn-sm btn-dark mainnav-btn mainnav-btn-club" href="{{ club_nav_item.url|url }}">
             {{ 'plus-circle-fill'|icon }} Zkus klub
           </a>
         {% endif %}
@@ -105,7 +105,7 @@
 
   {% block main %}
   <div class="main container-lg main-simple">
-    <main class="content document">
+    <main class="document">
       {% block content %}{{ page.content }}{% endblock %}
     </main>
   </div>
@@ -139,18 +139,18 @@
       </div>
       <div class="footer-column wide">
         <h3 class="footer-heading">{{ 'envelope-paper-fill'|icon }} Novinky pravidelně v mailu</h3>
-        <form class="newsletter-container" id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
+        <form id="email-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/juniorguru">
           <fieldset>
             <label class="newsletter-label" for="newsletter-email">
               Zadej e-mail a přidej se k <strong>{{ newsletter_subscribers_count }} lidem</strong>, kteří sledují newsletter z junior.guru:
             </label>
             <div class="input-group newsletter-controls">
-              <input class="form-control newsletter-email-control" type="email" id="newsletter-email" name="email">
-              <input class="btn btn-primary newsletter-submit-control" type="submit" value="Odebírat">
+              <input class="form-control input-group-field newsletter-email-control" type="email" id="newsletter-email" name="email">
+              <input class="btn btn-primary input-group-button newsletter-submit-control" type="submit" value="Odebírat">
             </div>
             <p class="form-text newsletter-note">
               {{ 'info-circle'|icon }} Tvůj e-mail se použije jen a pouze na zasílání novinek, které si můžeš kdykoliv zase odhlásit.
-              <a href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
+              <a class="newsletter-note-link" href="{{ pages|docs_url('privacy.md')|url }}"> Zásady ochrany osobních údajů</a> popisují, jaká data o tobě junior.guru má a jak s nimi zachází.
             </p>
           </fieldset>
         </form>
@@ -178,7 +178,7 @@
           {% for sponsor in sponsors_github|shuffle %}
             <li class="sponsors-avatars-item">
               <a href="{{ sponsor.url }}" target="_blank" rel="noopener">
-                {{ img('static/' + sponsor.avatar_path, sponsor.name, 50, 50) }}
+                {{ img('static/' + sponsor.avatar_path, sponsor.name, 50, 50, class='sponsors-avatars-image') }}
               </a>
             </li>
           {% endfor %}
@@ -199,13 +199,13 @@
           </div>
           <p class="footer-goal">
             <span>Teď</span>
-            <strong class="h4">{{ profit_ttm|thousands }} Kč/měs</strong>
+            <strong class="h4 footer-closing">{{ profit_ttm|thousands }} Kč/měs</strong>
           </p>
           <p class="footer-goal">
             <span>Cíl</span>
             <span>80.000 Kč/měs</span>
           </p>
-          <p class="sponsors-note">
+          <p class="sponsors-note footer-closing">
             Zdroje příjmů:
             {% for name, value_pct in revenue_ttm_breakdown|money_breakdown_ptc|revenue_categories %}
               {{ value_pct }} % {{ name }}
@@ -215,7 +215,7 @@
           </p>
         </div>
         <div class="footer-subcolumn-narrow footer-love">
-          {{ img('static/heart-i.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat") }}
+          {{ img('static/heart-i.svg', 'srdíčko', 80, 80, lazy=False, class="heartbeat footer-love-image") }}
           <a href="{{ pages|docs_url("love.jinja")|url }}" class="btn btn-lg stretched-link love-btn">
             <!-- {{ 'heart-fill'|icon }} -->
             Pošli LOVE
@@ -230,11 +230,11 @@
         {{ img('static/logo-i.svg', 'Logo junior.guru', 90, 40, class='footer-logo') }}
 
         <ul class="footer-list">
-          <li>
+          <li class="footer-list-item">
             <strong class="footer-list-heading">E-mail</strong>
             <span class="footer-list-data"><a href="mailto:{{ brand.CONTACT_EMAIL }}">{{ brand.CONTACT_EMAIL }}</a></span>
           </li>
-          <li>
+          <li class="footer-list-item">
             <strong class="footer-list-heading">IČO</strong>
             <span class="footer-list-data"><a href="https://ares.gov.cz/ekonomicke-subjekty?ico=74279858" target="_blank" rel="noopener">74279858</a></span>
           </li>
@@ -290,7 +290,7 @@
             <a href="{{ pages|docs_url('privacy.md')|url }}">Ochrana osobních údajů</a>
           </li>
         </ul>
-        <p class="small">
+        <p class="small footer-closing">
           Licence obsahu: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a>
         </p>
       </div>
@@ -310,7 +310,7 @@
               Z party nadšenců okolo projektu se pak zrodila komunita.
               Všechna čísla jsou veřejná, licence obsahu i kódu je otevřená.
             </p>
-            <p class="small">
+            <p class="small footer-closing">
               Honza to táhne na volné noze a na většinu věcí je sám.
               Úspěchy i selhání upřímně každý týden popisuje
               na <a href="https://honzajavorek.cz/blog/" target="_blank" rel="noopener noreferrer">svém blogu</a>.
@@ -318,7 +318,7 @@
             </p>
           </div>
           <div class="footer-subcolumn-narrow footer-avatar">
-            {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100) }}
+            {{ img('static/avatars-participants/honza-javorek.jpg', 'Honza Javorek', 100, 100, class='footer-avatar-image') }}
           </div>
         </div>
     </footer>

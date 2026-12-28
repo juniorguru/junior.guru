@@ -32,53 +32,53 @@ Ačkoliv dělá obchody s firmami, zachovává si nezávislost a nenechává se 
 
 Firmy, které finančně podporují provoz junior.guru.
 
-<div class="table-responsive"><table class="table align-middle">
+<div class="table-responsive"><table class="table align-middle"><tbody class="table-body">
   {% for sponsor in sponsors %}
     <tr>
-      <td>
+      <td class="table-cell">
         {{ utm_link(sponsor.name, sponsor.url, 'about', sponsor.utm_campaign) }}
         {% if sponsor.note %}
         <br><small>{{ sponsor.note|md }}</small>
         {% endif %}
       </td>
-      <td style="width: 5rem">
+      <td class="table-cell" style="width: 5rem">
         {{ sponsor.members_count }}<br>
         <small>{{ sponsor.members_count|nplurals("člen", "členové", "členů") }}</small>
       </td>
-      <td style="width: 5rem">
+      <td class="table-cell" style="width: 5rem">
         <span {% if sponsor.days_until_renew() < 30 %}
-        class="problem-very-soon"
+        class="sponsors-partners-ending-soon"
       {% elif sponsor.days_until_renew() < 60 %}
-        class="problem-soon"
+        class="sponsors-partners-ending"
       {%- endif %}>
           {{ sponsor.days_until_renew() }} dní<br>
           <small>zbývá</small>
         </span>
       </td>
-      <td style="width: 200px" class="table-logo">
-        {{ img('static/' + sponsor.logo_path, sponsor.name, 130, 60) }}
+      <td style="width: 200px" class="table-cell table-logo">
+        {{ img('static/' + sponsor.logo_path, sponsor.name, 130, 60, class='table-logo-img') }}
       </td>
     </tr>
   {% endfor %}
-</table></div>
+</tbody></table></div>
 
 ## GitHub Sponsors
 
 Sponzoři, kteří využívají [GitHub Sponsors](https://github.com/sponsors/honzajavorek/). Převážně jednotlivci, ale i firmy.
 
-<div class="table-responsive"><table class="table">
+<div class="table-responsive"><table class="table"><tbody class="table-body">
   {% for sponsor in sponsors_github %}
     <tr>
-      <td>
+      <td class="table-cell">
         <a href="{{ sponsor.url }}" target="_blank" rel="noopener">@{{ sponsor.slug }}</a>
         {% if sponsor.name %}<br><small>{{ sponsor.name }}</small>{% endif %}
       </td>
-      <td style="width: 200px" class="table-image">
-        {{ img('static/' + sponsor.avatar_path, sponsor.name, 50, 50) }}
+      <td style="width: 200px" class="table-cell table-image">
+        {{ img('static/' + sponsor.avatar_path, sponsor.name, 50, 50, class='table-image-img') }}
       </td>
     </tr>
   {% endfor %}
-</table></div>
+</tbody></table></div>
 
 ## Bývalí sponzoři
 
@@ -118,23 +118,23 @@ Honza si dává pozor na to, aby **žádný konkrétní kurz sám neprotežoval*
 
 Aktuálně junior.guru spolupracuje s **{{ partners|length }} partnery**. Partneři jsou komunity a malé subjekty, s nimiž má junior.guru domluvenou nějakou oboustrannou nefinanční výpomoc.
 
-<div class="table-responsive"><table class="table align-middle">
+<div class="table-responsive"><table class="table align-middle"><tbody class="table-body">
   {% for partner in partners %}
     <tr>
-      <td>
+      <td class="table-cell">
         {{ utm_link(partner.name, partner.url, 'about', partner.utm_campaign) }}
         <br><small>{{ partner.note|md }}</small>
       </td>
-      <td style="width: 5rem">
+      <td class="table-cell" style="width: 5rem">
         {{ partner.members_count }}<br>
         <small>{{ partner.members_count|nplurals("člen", "členové", "členů") }}</small>
       </td>
-      <td style="width: 200px" class="table-logo">
-        {{ img('static/' + partner.logo_path, partner.name, 130, 60) }}
+      <td style="width: 200px" class="table-cell table-logo">
+        {{ img('static/' + partner.logo_path, partner.name, 130, 60, class='table-logo-img') }}
       </td>
     </tr>
   {% endfor %}
-</table></div>
+</tbody></table></div>
 
 ## Partnerství s komunitami
 

@@ -1,7 +1,7 @@
 .card {
   --card-inner-radius: calc(var(--radius-md) - 1px);
   --card-bg: var(--color-white);
-  --card-border-color: rgb(0 0 0 / 17.5%);
+  --card-border-color: rgb(var(--color-black-rgb) / 17.5%);
 
   position: relative;
   display: flex;

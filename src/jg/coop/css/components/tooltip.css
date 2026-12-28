@@ -23,6 +23,7 @@
 .tooltip::before {
   position: absolute;
   bottom: 100%;
+  /* stylelint-disable-next-line no-unknown-custom-properties -- set by JS */
   left: calc(var(--arrow-left) - var(--arrow-height));
   content: "";
   border: solid transparent;

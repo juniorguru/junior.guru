@@ -3,7 +3,7 @@
   border-radius: var(--radius-md);
 }
 
-.candidates .catalog-item .catalog-tag.matching {
+.candidates .catalog-tag.matching {
   border-color: var(--color-dark);
 }
 
@@ -14,10 +14,10 @@
   line-height: 2;
 }
 
-/* The element is needed, so that the cursor wins over the one of all buttons */
-button.candidates-badge {
+/* Two classes, so that the cursor wins over the one of all buttons */
+.candidates-badges .candidates-badge {
   position: relative;
-  z-index: 2; /* above the stretched title link */
+  z-index: var(--z-index-above-link); /* above the stretched title link */
   font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--color-dark);
@@ -54,9 +54,9 @@ button.candidates-badge {
 }
 
 .candidates-project-heading {
-  font-size: var(--font-size-lg);
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
   font-weight: 500;
   line-height: 1.2;
 }

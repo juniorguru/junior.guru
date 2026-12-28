@@ -1,7 +1,7 @@
 .juniors {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6rem;
+  gap: var(--space-3xl);
 
   @media (width >= 768px) {
     grid-template-columns: 1fr 1fr;
@@ -15,12 +15,12 @@
   gap: var(--space-md);
 }
 
-.juniors .juniors-column:first-child::after {
+.juniors-column:first-child::after {
   position: absolute;
   top: calc(100% + 1.5rem);
   left: 50%;
   font-family: bootstrap-icons, sans-serif;
-  font-size: 3rem;
+  font-size: var(--font-size-xl);
   line-height: 1;
   color: var(--color-gray-light);
   content: "\F229"; /* https://icons.getbootstrap.com/icons/caret-down-fill/ */
@@ -49,8 +49,8 @@
 }
 
 .juniors-name {
-  font-size: var(--font-size-lg);
   margin: 0;
+  font-size: var(--font-size-lg);
 }
 
 .juniors-name-link {
@@ -65,7 +65,7 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-xs);
   min-width: 0;
 }
 
@@ -74,13 +74,13 @@
 }
 
 .juniors-details {
-  color: var(--color-text-secondary);
   display: flex;
   flex-wrap: wrap;
+  color: var(--color-text-secondary);
 }
 
 .juniors-details-item {
-  margin-right: 1rem;
+  margin-right: var(--space-md);
 }
 
 .juniors-details-item:last-child {
@@ -92,12 +92,12 @@
 }
 
 .juniors-listing-link {
-  color: var(--color-text-secondary);
   margin: 0;
   margin-top: auto;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
-.juniors-listing-link a {
+.juniors-listing-anchor {
   color: inherit;
 }

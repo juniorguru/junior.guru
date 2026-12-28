@@ -41,12 +41,12 @@
 }
 
 .pricing-benefits {
-  padding-left: 0;
-  list-style: none;
   width: 90%;
+  padding-left: 0;
   margin: var(--space-md) auto var(--space-lg);
   font-size: var(--font-size-sm);
   text-align: left;
+  list-style: none;
 
   @media (width >= 992px) {
     font-size: var(--font-size-md);
@@ -58,12 +58,13 @@
   color: var(--color-green);
 }
 
-.pricing-benefits-item.price {
+/* stylelint-disable-next-line jg/no-unused -- its markup is commented out in club.md */
+.pricing-benefits-item-price {
   font-size: var(--font-size-lg);
 }
 
 .pricing-note,
-.pricing-note a {
+.pricing-note-link {
   color: var(--color-text-secondary);
   white-space: normal;
 }

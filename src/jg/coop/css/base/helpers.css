@@ -9,7 +9,7 @@
 }
 
 .small {
-  font-size: 0.875em;
+  font-size: var(--font-size-em-sm);
 }
 
 .h4 {
@@ -60,7 +60,7 @@
 .stretched-link::after {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-index-above);
   content: "";
 }
 
@@ -73,7 +73,7 @@
   padding: 0 !important;
   margin: -1px !important;
   overflow: hidden !important;
-  clip-path: inset(50%) !important;
   white-space: nowrap !important;
   border: 0 !important;
+  clip-path: inset(50%) !important;
 }

@@ -1,0 +1,8 @@
+.sponsors-partners-ending,
+.sponsors-partners-ending-soon {
+  color: var(--color-red);
+}
+
+.sponsors-partners-ending-soon {
+  font-weight: 700;
+}

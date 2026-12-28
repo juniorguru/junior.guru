@@ -29,10 +29,6 @@ main div {
   padding-bottom: 40vh;
 }
 
-main div:first-child {
-  background: var(--color-white);
-}
-
 main img {
   width: auto;
   max-width: 100%;
@@ -54,6 +50,7 @@ aside {
 
 aside div {
   padding: 3vh 5vh;
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- sized by the height of the rendered image */
   font-size: 4vh;
   font-weight: 400;
   line-height: 1.5;
@@ -61,7 +58,11 @@ aside div {
   text-align: center;
   background: var(--color-blue);
   border-radius: 0.3rem;
-  box-shadow: rgb(149 157 165 / 20%) 0 8px 24px;
+  box-shadow: var(--color-sponsor-shadow) 0 8px 24px;
+}
+
+main div:first-child {
+  background: var(--color-white);
 }
 
 aside img {

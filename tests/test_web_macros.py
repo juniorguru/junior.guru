@@ -89,7 +89,10 @@ def test_github_profile_form_is_a_box_unless_said_otherwise(
 def test_jobs_form_box_is_not_a_box_within_a_box():
     html = render_macro("jobs_form_box", "jobs_form_box()", jobs_form_position=2)
 
-    assert parse_classes(html, "fieldset") == {"github-profile", "jobs"}
+    assert parse_classes(html, "fieldset") == {
+        "github-profile",
+        "github-profile-jobs",
+    }
 
 
 @pytest.mark.parametrize(
@@ -109,6 +112,26 @@ def test_github_profile_form_hides_the_label_only_on_jobs(
 
 
 @pytest.mark.parametrize(
+    "placement, classes",
+    [
+        ("jobs", {"github-profile", "github-profile-jobs"}),
+        ("homepage", {"github-profile", "github-profile-homepage"}),
+        ("handbook", {"github-profile"}),
+    ],
+)
+def test_github_profile_form_adds_a_variant_class_on_jobs_and_homepage(
+    placement: str, classes: set[str]
+):
+    html = render_macro(
+        "github_profile_form",
+        f"github_profile_form('{placement}', boxed=False)",
+        pages=[],
+    )
+
+    assert parse_classes(html, "fieldset") == classes
+
+
+@pytest.mark.parametrize(
     "call, is_box",
     [
         ("club_testimonials()", True),
@@ -119,6 +142,14 @@ def test_club_testimonials_are_a_box_unless_with_people(call: str, is_box: bool)
     html = render_macro("club_testimonials", call)
 
     assert ("box" in parse_classes(html, "div")) is is_box
+
+
+def test_club_testimonials_are_an_animated_roll():
+    html = render_macro("club_testimonials", "club_testimonials()")
+
+    assert {"blockquotes-roll", "blockquotes-roll-animated"} <= parse_classes(
+        html, "div"
+    )
 
 
 @pytest.mark.parametrize(

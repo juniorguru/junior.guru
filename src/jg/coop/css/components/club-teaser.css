@@ -3,7 +3,7 @@
   text-align: center;
 }
 
-.club-teaser.box {
+.club-teaser.club-teaser-boxed {
   padding: var(--space-lg) var(--space-md);
 }
 
@@ -17,7 +17,7 @@
   gap: var(--space-md);
 }
 
-.club-teaser-members .members {
+.club-teaser-members .club-teaser-avatars {
   flex-wrap: nowrap;
   justify-content: center;
   margin: 0;

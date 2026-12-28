@@ -2,17 +2,18 @@
   margin-bottom: var(--space-xs);
 }
 
-.brand-btn.circle {
+.brand-btn-circle {
   align-content: center;
   width: 3rem;
   height: 3rem;
   padding: 0;
+  /* stylelint-disable-next-line value-type-custom-property-required-list -- odd value, see #2107 */
   font-size: 1.5rem;
   text-align: center;
   border-radius: 100%;
 }
 
-.brand-btn.spotify {
+.brand-btn-spotify {
   --btn-color: var(--color-white);
   --btn-bg: #1db954;
   --btn-hover-bg: #199d47;
@@ -22,7 +23,7 @@
   --btn-focus-color: rgb(63 196 110 / 50%);
 }
 
-.brand-btn.google {
+.brand-btn-google {
   --btn-color: var(--color-white);
   --btn-bg: #4285f4;
   --btn-hover-bg: #3871cf;
@@ -32,7 +33,7 @@
   --btn-focus-color: rgb(94 151 246 / 50%);
 }
 
-.brand-btn.microsoft {
+.brand-btn-microsoft {
   --btn-color: var(--color-white);
   --btn-bg: #0083bf;
   --btn-hover-bg: #006fa2;
@@ -42,7 +43,7 @@
   --btn-focus-color: rgb(38 150 201 / 50%);
 }
 
-.brand-btn.apple-podcasts {
+.brand-btn-apple-podcasts {
   --btn-color: var(--color-white);
   --btn-bg: #872ec4;
   --btn-hover-bg: #7327a7;
@@ -52,7 +53,7 @@
   --btn-focus-color: rgb(153 77 205 / 50%);
 }
 
-.brand-btn.apple {
+.brand-btn-apple {
   --btn-color: var(--color-white);
   --btn-bg: #000;
   --btn-hover-bg: #000;
@@ -62,7 +63,7 @@
   --btn-focus-color: rgb(38 38 38 / 50%);
 }
 
-.brand-btn.youtube {
+.brand-btn-youtube {
   --btn-color: var(--color-white);
   --btn-bg: #f00;
   --btn-hover-bg: #d90000;
@@ -72,7 +73,7 @@
   --btn-focus-color: rgb(255 38 38 / 50%);
 }
 
-.brand-btn.rss {
+.brand-btn-rss {
   --btn-color: var(--color-white);
   --btn-bg: #f26522;
   --btn-hover-bg: #ce561d;
@@ -82,7 +83,7 @@
   --btn-focus-color: rgb(244 124 67 / 50%);
 }
 
-.brand-btn.discord {
+.brand-btn-discord {
   --btn-color: var(--color-white);
   --btn-bg: #5865f2;
   --btn-hover-bg: #4b56ce;
@@ -92,7 +93,8 @@
   --btn-focus-color: rgb(113 124 244 / 50%);
 }
 
-.brand-btn.buttondown {
+/* stylelint-disable-next-line jg/no-unused -- its markup is commented out in news.jinja */
+.brand-btn-buttondown {
   --btn-color: var(--color-white);
   --btn-bg: #046afe;
   --btn-hover-bg: #035ad8;
@@ -102,7 +104,7 @@
   --btn-focus-color: rgb(42 128 254 / 50%);
 }
 
-.brand-btn.email {
+.brand-btn-email {
   --btn-color: var(--color-white);
   --btn-bg: var(--color-dark);
   --btn-hover-bg: #2c2c2c;

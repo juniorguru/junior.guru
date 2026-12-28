@@ -1,9 +1,9 @@
 .mainnav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  position: relative;
   padding: var(--space-sm) 0;
   background-color: var(--color-yellow);
 }
@@ -16,24 +16,24 @@
 }
 
 .mainnav-brand {
+  padding: 0;
   margin-right: var(--space-md);
   font-size: var(--font-size-lg);
   color: var(--color-black);
-  text-decoration: none;
   white-space: nowrap;
-  padding: 0;
+  text-decoration: none;
 }
 
 .mainnav-items {
-  justify-content: center;
   position: relative;
   top: 0.5rem;
   flex-wrap: nowrap;
+  justify-content: center;
   width: 100vw;
-  margin-right: -0.75rem;
-  margin-left: -0.75rem;
-  border-top: 1px solid var(--color-yellow-dark);
+  margin-right: calc(-1 * var(--space-sm-wide));
+  margin-left: calc(-1 * var(--space-sm-wide));
   font-size: var(--font-size-sm);
+  border-top: 1px solid var(--color-yellow-dark);
 
   @media (width >= 768px) {
     position: static;
@@ -41,16 +41,16 @@
     width: auto;
     margin-right: auto;
     margin-left: 0;
-    border-top: none;
     font-size: var(--font-size-md);
+    border-top: none;
   }
 }
 
 .mainnav-link {
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-sm) var(--space-sm-wide);
 
   @media (width >= 576px) {
-    padding: 0.5rem 1rem;
+    padding: var(--space-sm) var(--space-md);
   }
 }
 
@@ -75,21 +75,21 @@
   }
 }
 
-.mainnav-btn.account {
+.mainnav-btn-account {
   --btn-color: var(--color-dark);
   --btn-border-color: var(--color-yellow-dark);
   --btn-hover-color: var(--color-black);
   --btn-hover-bg: var(--color-yellow-dark);
   --btn-active-bg: var(--color-yellow-dark);
-  --btn-focus-color: rgb(229 223 103 / 50%);
+  --btn-focus-color: var(--color-mainnav-account-focus);
 }
 
-.mainnav-btn.club {
+.mainnav-btn-club {
   --btn-color: var(--color-yellow);
-  --btn-hover-bg: #52523d;
-  --btn-hover-border-color: #48483a;
-  --btn-active-bg: #5d5c40;
-  --btn-active-border-color: #48483a;
+  --btn-hover-bg: var(--color-mainnav-club-hover);
+  --btn-hover-border-color: var(--color-mainnav-club-hover-border);
+  --btn-active-bg: var(--color-mainnav-club-active);
+  --btn-active-border-color: var(--color-mainnav-club-active-border);
 }
 
 .mainnav-buttons .bi {

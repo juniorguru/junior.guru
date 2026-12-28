@@ -10,6 +10,7 @@ import pytest
 import yaml
 from ghp_import import ghp_import
 
+from jg.coop.cli.tidy import STYLELINT_PATHS
 from jg.coop.lib import loggers
 
 
@@ -130,14 +131,7 @@ def test(verbose: bool):
 
     logger.info("Linting CSS")
     try:
-        run(
-            [
-                "npx",
-                "stylelint",
-                "src/jg/coop/css/**/*.css",
-                "src/jg/coop/image_templates/*.css",
-            ]
-        )
+        run(["npx", "stylelint", *STYLELINT_PATHS])
     except subprocess.CalledProcessError:
         raise click.Abort()
 

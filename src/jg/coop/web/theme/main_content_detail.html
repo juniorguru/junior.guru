@@ -4,7 +4,7 @@
 
 {% block main %}
   <div class="main container-lg main-simple">
-    <main class="content document">
+    <main class="document">
       {{ breadcrumbs(
         parent_title=page.meta.breadcrumb_parent,
         parent_href=(page|parent_page).url|url,
@@ -43,7 +43,7 @@
         </a>
         <div class="members comments-members" aria-hidden="true">
         {% for member in members|sample(10) %}
-          {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False) }}
+          {{ img('static/' + member.avatar_path, 'Profilovka člena klubu', 50, 50, lazy=False, class='members-avatar') }}
         {% endfor %}
         </div>
       </div>

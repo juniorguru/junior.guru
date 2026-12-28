@@ -22,29 +22,7 @@ description: Implement or modify Python, JavaScript, CSS, templates, CLI, HTTP, 
 
 ## CSS
 
-CSS is plain, no preprocessor or framework. It lives in `src/jg/coop/css/`.
-
-### Where a rule goes
-
-Files are split into folders, which `index.css` imports in this order:
-
-- `base/`: variables, reset, and classes shared by everything.
-- Third-party styles (icons, the YouTube embed): after `base/`, so that they win over the reset, and before `components/`, so that our rules can override them with a single class.
-- `components/`: reusable blocks of content, even if only one page uses them now.
-- `pages/`: styles of particular pages.
-- `layout/`: the frame around the content, such as navigation or footer.
-- `standout.css`: comes last, as it overrides margins of components.
-
-Every rule has one obvious file. Within a folder, files are imported alphabetically (except `variables`, `reset` and `helpers` in `base/`). If a rule needs to win over another, make it more specific, don't move the import.
-
-### Writing rules
-
-- Before writing a pattern again, look for a shared class in `base/` (`btn`, `card`, `card-grid`, `box`, `badge`, `container-*`, `form-*`, `nav`…). Put it in the template next to the element's own class: `class="btn btn-primary comments-button"`.
-- `card`, `box` and `btn` take their colors from custom properties (`--card-bg`, `--box-bg`, `--btn-color`…). Set those in a variant rather than `background` or `border`.
-- Use the variables from `base/variables.css` for colors, spacing, font sizes, and radii.
-- Write flat selectors (`.card-header:first-child`, not `&:first-child`). Only media queries are nested, stylelint checks it.
-- CSS can't use variables in media queries, so write breakpoints as numbers, always one of these: `@media (width >= 576px)`, `768px`, `992px`, `1200px`, `1400px`. Ranges between two of these numbers are fine too, such as `(768px <= width < 992px)`. Stylelint checks the numbers.
-- Class names are also produced by macros (`class_prefix + '-image'`), Python (`template_filters.py`), JavaScript and Markdown. Check those before renaming or deleting one.
+Read [css.md](css.md) before changing CSS or class names in templates.
 
 ## Pure core, I/O shell
 

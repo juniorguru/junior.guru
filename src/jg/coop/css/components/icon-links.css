@@ -1,22 +1,22 @@
 .icon-links {
-  padding-left: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-md);
+  padding-left: 0;
   font-size: var(--font-size-sm);
+  list-style: none;
 }
 
 .icon-link {
   display: inline-flex;
   flex-direction: row;
-  gap: 0.3rem;
+  gap: var(--space-xs-wide);
   align-items: center;
+  white-space: nowrap;
   text-decoration: none;
   text-underline-offset: 0.25em;
-  white-space: nowrap;
 }
 
-.icon-link span:last-child {
+.icon-link-label {
   text-decoration: underline;
 }

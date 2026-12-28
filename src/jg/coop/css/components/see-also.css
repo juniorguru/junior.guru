@@ -2,20 +2,20 @@
   border-top: 0.2rem solid var(--color-dark);
 }
 
-.see-also ul {
+.see-also-list {
   padding-left: 0;
-  list-style: none;
   margin-bottom: 0;
+  list-style: none;
 }
 
-.see-also li {
+.see-also-item {
   display: inline;
 }
 
-.see-also li::after {
+.see-also-item::after {
   content: ", ";
 }
 
-.see-also li:last-child::after {
+.see-also-item:last-child::after {
   display: none;
 }

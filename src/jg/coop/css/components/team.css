@@ -18,12 +18,12 @@
   padding-left: var(--space-md);
 }
 
+/* stylelint-disable-next-line selector-max-universal -- HTML from Markdown */
 .team-member-body > *:last-child {
   margin-bottom: 0;
 }
 
-.team-member-body h2,
-.team-member-body h3 {
+.team-member-name {
   margin-top: 0;
 }
 

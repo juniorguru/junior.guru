@@ -78,6 +78,9 @@ google_service_account.json
 # Build
 /public/
 
+# Builds compared by `jg compare`
+.compare/
+
 # Cache
 .scrapy
 .*cache
