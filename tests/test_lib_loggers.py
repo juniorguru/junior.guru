@@ -64,6 +64,8 @@ def test_infer_level(global_value, env, expected):
         (None, {}, False),
         ("", {}, False),
         ("false", {}, False),
+        (True, {"LOG_TIMESTAMP": "false"}, True),
+        (False, {"CI": "true"}, False),
         (None, {"LOG_TIMESTAMP": ""}, False),
         (None, {"LOG_TIMESTAMP": "", "CI": ""}, False),
         (None, {"LOG_TIMESTAMP": "false"}, False),

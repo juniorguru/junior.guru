@@ -159,7 +159,9 @@ def _infer_level(cached_value: str | None, env: dict) -> str:
     return value.upper()
 
 
-def _infer_timestamp(cached_value: bool | None, env: dict) -> bool:
+def _infer_timestamp(cached_value: bool | str | None, env: dict) -> bool:
+    if isinstance(cached_value, bool):
+        return cached_value
     value = cached_value
     if value is None:
         value = env.get("LOG_TIMESTAMP")
