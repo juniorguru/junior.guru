@@ -7,8 +7,8 @@
           {
             "width": 402,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-shrink_720_1280/B4DaJwXpWiIgAo-/0/1797181578245?e=1798768800&v=beta&t=XUYrAUndiFQ_3lfpz7pDVt7lSDp8sjFaZUmYReLA5Ow",
-            "expiresAt": 1798768800000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-shrink_720_1280/B4DaJwXpWiIgAo-/0/1797181578245?e=1799114400&v=beta&t=nFwS5r4m59lei6mzXnXuSAPU_SwWdMUZYDhpK2-virE",
+            "expiresAt": 1799114400000,
             "height": 720
           }
         ],
@@ -19,8 +19,8 @@
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/video-gif-5sec-360/B4DaJwXpWiIgCY-/0/1797181579258?e=1798768800&v=beta&t=XYwAhteGupUz8Kugqy3zGnSl5hRToUcjFMnLC0wwDhE",
-            "expiresAt": 1798768800000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/video-gif-5sec-360/B4DaJwXpWiIgCY-/0/1797181579258?e=1799114400&v=beta&t=3jk89Viu3m_10hXPBbFeJHisXyvpRlZyqzEONcqi_sg",
+            "expiresAt": 1799114400000,
             "height": 640
           }
         ],
@@ -30,8 +30,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-720p-30fp-crf28/B4DaJwXpWiIgCA-/0/1797181584580?e=1798768800&v=beta&t=EL53vsYZqkQbswBOiMIwPAQ2dZXPw0fooIF8CxS45EM",
-              "expiresAt": 1798768800000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-720p-30fp-crf28/B4DaJwXpWiIgCA-/0/1797181584580?e=1799114400&v=beta&t=LBhDD31--G_FtKv8mAAHzkUz2hw0X9GqIOp23Ydz7lg",
+              "expiresAt": 1799114400000
             }
           ],
           "size": 0,
@@ -43,8 +43,8 @@
         {
           "streamingLocations": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-640p-30fp-crf28/B4DaJwXpWiIgB8-/0/1797181584580?e=1798768800&v=beta&t=cuu-o_Z_2wPcGN5FFIkP5EIYCs_UQv_9gBktlePE1E0",
-              "expiresAt": 1798768800000
+              "url": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/mp4-640p-30fp-crf28/B4DaJwXpWiIgB8-/0/1797181584580?e=1799114400&v=beta&t=jlUY7a_3s0suh_spEGcgnf92rjQ2A-P4T9KDkGUY6kg",
+              "expiresAt": 1799114400000
             }
           ],
           "size": 0,
@@ -64,8 +64,8 @@
           "mediaType": "application/vnd.apple.mpegURL",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798768800&v=beta&t=AC6tw6u-c1V-JO09ub5gjBeNikScuUffZ9XJBlU-Qlo",
-              "expiresAt": 1798768800000
+              "url": "https://dms.licdn.com/playlist/vid/dynamic/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1799114400&v=beta&t=5owLCTyplPhfR2xv2v3881pwd3FHbgZ6y97QpU_TqvE",
+              "expiresAt": 1799114400000
             }
           ]
         },
@@ -75,8 +75,8 @@
           "mediaType": "application/dash+xml",
           "masterPlaylists": [
             {
-              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1798768800&v=beta&t=0aG8Q_8mxKhDsuh0nVSYpx-eVEWjjoNIykKIaF7Yw98",
-              "expiresAt": 1798768800000
+              "url": "https://dms.licdn.com/playlist/vid/dash/D4D05AQGl726_J5W07g/CeJxzMnFJ9CqPKAjP9Ex3KdfVcULmh6LxI9H4yWj8fF0A7_EZQQ?e=1799114400&v=beta&t=n3R5XrQkX0iz0odj0_nBOnkWRXvcqTL1cnBAF6BbFSQ",
+              "expiresAt": 1799114400000
             }
           ]
         }
@@ -87,8 +87,8 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-with-play-button-overlay-high/B4DaJwXpWiIgC8-/0/1797181579258?e=1798768800&v=beta&t=ApG_vAbwutoTHNXcAmWFlpEgcRm1bOJKILKfb_aijrk",
-            "expiresAt": 1798768800000,
+            "fileIdentifyingUrlPathSegment": "https://dms.licdn.com/playlist/vid/v2/D4D05AQGl726_J5W07g/thumbnail-with-play-button-overlay-high/B4DaJwXpWiIgC8-/0/1797181579258?e=1799114400&v=beta&t=iIKBJc1SDyvLGDAWlP-aDVQguefgx71pbo_8Pz3fLas",
+            "expiresAt": 1799114400000,
             "height": 1280
           }
         ],
@@ -101,15 +101,15 @@
           {
             "width": 720,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "high/B4DaJwXpWiIgBU-/0/1797181579258?e=1798768800&v=beta&t=2qZrSG8287QzvGRPYlmfbk4a9V12s7MqLtvkpoCLgYo",
-            "expiresAt": 1798768800000,
+            "fileIdentifyingUrlPathSegment": "high/B4DaJwXpWiIgBU-/0/1797181579258?e=1799114400&v=beta&t=80CfSfoKwp6_e9tJNMOWVqTLms5xiTZ_-0vEHPRb_mg",
+            "expiresAt": 1799114400000,
             "height": 1280
           },
           {
             "width": 360,
             "digitalmediaAsset": "urn:li:digitalmediaAsset:urn:li:digitalmediaAsset:D4D05AQGl726_J5W07g",
-            "fileIdentifyingUrlPathSegment": "low/B4DaJwXpWiIgBY-/0/1797181579258?e=1798768800&v=beta&t=XGXH9gQGogaprt-aX4y-_XVd6l4erOTSigm-sbyU4xo",
-            "expiresAt": 1798768800000,
+            "fileIdentifyingUrlPathSegment": "low/B4DaJwXpWiIgBY-/0/1797181579258?e=1799114400&v=beta&t=t1ZclIRLYa-mKOeTyR15XeHVnVqiZnuxflNyudHkw1I",
+            "expiresAt": 1799114400000,
             "height": 640
           }
         ],
@@ -321,7 +321,7 @@
   },
   "authorType": "Company",
   "authorProfileId": "company",
-  "authorFollowersCount": "44,576",
+  "authorFollowersCount": "44,585",
   "authorName": "Na volné noze",
   "authorProfileUrl": "https://www.linkedin.com/company/navolnenoze/posts",
   "authorUrn": "urn:li:company:460097",
