@@ -1,0 +1,367 @@
+{"page": "/", "query": "guru", "clicks": 0, "impressions": 82, "position": 10.79}
+{"page": "/", "query": "it guru", "clicks": 1, "impressions": 11, "position": 6.18}
+{"page": "/", "query": "junior guru", "clicks": 94, "impressions": 144, "position": 1.79}
+{"page": "/", "query": "juniorguru", "clicks": 15, "impressions": 23, "position": 1.09}
+{"page": "/", "query": "tvoje touhy", "clicks": 0, "impressions": 24, "position": 9.08}
+{"page": "/about/club/", "query": "junior guru", "clicks": 0, "impressions": 49, "position": 1}
+{"page": "/about/contact/", "query": "honza javorek", "clicks": 1, "impressions": 10, "position": 5.7}
+{"page": "/club/", "query": "junior guru", "clicks": 0, "impressions": 131, "position": 1}
+{"page": "/club/", "query": "juniorguru", "clicks": 0, "impressions": 21, "position": 1}
+{"page": "/courses/", "query": "junior guru", "clicks": 0, "impressions": 112, "position": 1}
+{"page": "/courses/", "query": "juniorguru", "clicks": 0, "impressions": 21, "position": 1}
+{"page": "/courses/42prague/", "query": "42 prague recenze", "clicks": 1, "impressions": 13, "position": 8.92}
+{"page": "/courses/ajtyvit/", "query": "aj ty v it", "clicks": 0, "impressions": 29, "position": 9.79}
+{"page": "/courses/beeit/", "query": "beeit", "clicks": 1, "impressions": 56, "position": 7.16}
+{"page": "/courses/coderslab/", "query": "coders lab", "clicks": 1, "impressions": 15, "position": 6.87}
+{"page": "/courses/codingbootcamppraha/", "query": "coding bootcamp", "clicks": 0, "impressions": 441, "position": 1.84}
+{"page": "/courses/czechitas/", "query": "czechitas", "clicks": 0, "impressions": 11, "position": 15.09}
+{"page": "/courses/czechitas/", "query": "czechitas kurzy", "clicks": 0, "impressions": 43, "position": 7.81}
+{"page": "/courses/engeto/", "query": "engeto", "clicks": 0, "impressions": 370, "position": 5.44}
+{"page": "/courses/engeto/", "query": "engeto academy", "clicks": 0, "impressions": 63, "position": 4.68}
+{"page": "/courses/engeto/", "query": "engeto kurzy", "clicks": 0, "impressions": 11, "position": 4.09}
+{"page": "/courses/engeto/", "query": "engeto python", "clicks": 0, "impressions": 14, "position": 11.79}
+{"page": "/courses/engeto/", "query": "engeto recenze", "clicks": 2, "impressions": 57, "position": 2.49}
+{"page": "/courses/greenfox/", "query": "green fox academy", "clicks": 1, "impressions": 50, "position": 11.14}
+{"page": "/courses/greenfox/", "query": "greenfox academy", "clicks": 1, "impressions": 4, "position": 16.75}
+{"page": "/courses/hacknisvoubudoucnost/", "query": "david setek", "clicks": 0, "impressions": 31, "position": 7.58}
+{"page": "/courses/hacknisvoubudoucnost/", "query": "david šetek", "clicks": 1, "impressions": 70, "position": 8.66}
+{"page": "/courses/itnetwork/", "query": "it network", "clicks": 0, "impressions": 26, "position": 6.04}
+{"page": "/courses/itnetwork/", "query": "it network recenzie", "clicks": 0, "impressions": 12, "position": 3.75}
+{"page": "/courses/itnetwork/", "query": "itnetwork", "clicks": 1, "impressions": 209, "position": 9.16}
+{"page": "/courses/itnetwork/", "query": "itnetwork recenze", "clicks": 2, "impressions": 63, "position": 5.51}
+{"page": "/courses/itnetwork/", "query": "itnetwork recenzie", "clicks": 1, "impressions": 5, "position": 3.6}
+{"page": "/courses/itnetwork/", "query": "itnetwork sk recenzie", "clicks": 1, "impressions": 6, "position": 4.5}
+{"page": "/courses/itnetwork/", "query": "itnetwork.cz recenze", "clicks": 0, "impressions": 12, "position": 5.5}
+{"page": "/courses/naucsepython/", "query": "rekvalifikace", "clicks": 1, "impressions": 2, "position": 2}
+{"page": "/courses/prahacodingschool/", "query": "praha coding school", "clicks": 1, "impressions": 18, "position": 2.94}
+{"page": "/courses/primakurzy/", "query": "primakurzy", "clicks": 0, "impressions": 44, "position": 6.68}
+{"page": "/courses/primakurzy/", "query": "primakurzy recenze", "clicks": 0, "impressions": 14, "position": 5.5}
+{"page": "/courses/radekkitner/", "query": "kitner", "clicks": 0, "impressions": 33, "position": 4.97}
+{"page": "/courses/radekkitner/", "query": "radek kitner", "clicks": 0, "impressions": 15, "position": 4.13}
+{"page": "/courses/reactgirls/", "query": "react girls", "clicks": 0, "impressions": 15, "position": 5.73}
+{"page": "/courses/robweb/", "query": "yablko", "clicks": 0, "impressions": 21, "position": 7.38}
+{"page": "/courses/sdacademy/", "query": "sdacademy", "clicks": 1, "impressions": 9, "position": 5.56}
+{"page": "/courses/sdacademy/", "query": "software development academy", "clicks": 0, "impressions": 29, "position": 18.1}
+{"page": "/courses/seduo/", "query": "seduo", "clicks": 0, "impressions": 13, "position": 8.08}
+{"page": "/courses/sharpprogrammer/", "query": "andrew sharp", "clicks": 2, "impressions": 200, "position": 8.03}
+{"page": "/courses/sharpprogrammer/", "query": "kdo je andrew sharp", "clicks": 1, "impressions": 27, "position": 2.07}
+{"page": "/courses/sharpprogrammer/", "query": "sharp programmer", "clicks": 2, "impressions": 7, "position": 3.71}
+{"page": "/courses/skillmea/", "query": "skillmea", "clicks": 0, "impressions": 622, "position": 5.77}
+{"page": "/courses/skillmea/", "query": "skillmea recenze", "clicks": 7, "impressions": 51, "position": 2.45}
+{"page": "/courses/skillmea/", "query": "skillmea recenzie", "clicks": 0, "impressions": 35, "position": 6.11}
+{"page": "/courses/step/", "query": "it step academy", "clicks": 0, "impressions": 10, "position": 8.3}
+{"page": "/courses/step/", "query": "step it academy", "clicks": 0, "impressions": 26, "position": 8.81}
+{"page": "/courses/udemy/", "query": "udemy recenze", "clicks": 1, "impressions": 5, "position": 4}
+{"page": "/courses/unicornhatchery/", "query": "unicorn hatchery", "clicks": 0, "impressions": 14, "position": 6.71}
+{"page": "/courses/vita/", "query": "vita academy", "clicks": 0, "impressions": 30, "position": 6.77}
+{"page": "/courses/vita/", "query": "vita academy recenzie", "clicks": 0, "impressions": 12, "position": 6}
+{"page": "/events/", "query": "junior guru", "clicks": 0, "impressions": 16, "position": 1.25}
+{"page": "/events/13/", "query": "libor vanek", "clicks": 0, "impressions": 14, "position": 3.71}
+{"page": "/events/13/", "query": "libor vaněk", "clicks": 0, "impressions": 23, "position": 3.52}
+{"page": "/events/4/", "query": "adina fox", "clicks": 0, "impressions": 11, "position": 3.18}
+{"page": "/events/44/", "query": "lukas pavelka", "clicks": 0, "impressions": 16, "position": 5.75}
+{"page": "/events/44/", "query": "lukáš pavelka", "clicks": 0, "impressions": 16, "position": 5.94}
+{"page": "/events/56/", "query": "jan meissner", "clicks": 0, "impressions": 30, "position": 3.13}
+{"page": "/events/57/", "query": "irena zatloukalová", "clicks": 1, "impressions": 1, "position": 53}
+{"page": "/events/59/", "query": "adam vesecky", "clicks": 0, "impressions": 15, "position": 2.33}
+{"page": "/events/59/", "query": "adam vesecký", "clicks": 0, "impressions": 11, "position": 1.73}
+{"page": "/events/61/", "query": "jakub beránek", "clicks": 1, "impressions": 4, "position": 3}
+{"page": "/events/63/", "query": "adina fox", "clicks": 0, "impressions": 16, "position": 2.75}
+{"page": "/events/65/", "query": "co z toho plyne", "clicks": 0, "impressions": 14, "position": 4.5}
+{"page": "/events/65/", "query": "martin rapavy", "clicks": 2, "impressions": 7, "position": 4.14}
+{"page": "/events/65/", "query": "rapavý", "clicks": 0, "impressions": 14, "position": 4.79}
+{"page": "/events/66/", "query": "david majda", "clicks": 0, "impressions": 23, "position": 5.65}
+{"page": "/handbook/", "query": "junior guru", "clicks": 0, "impressions": 84, "position": 1}
+{"page": "/handbook/", "query": "juniorguru", "clicks": 0, "impressions": 17, "position": 1}
+{"page": "/handbook/candidate/", "query": "jak se stát programátorem", "clicks": 0, "impressions": 20, "position": 8.95}
+{"page": "/handbook/candidate/", "query": "jak začít v it", "clicks": 0, "impressions": 10, "position": 6.9}
+{"page": "/handbook/candidate/", "query": "programator bez zkusenosti", "clicks": 0, "impressions": 12, "position": 13.42}
+{"page": "/handbook/candidate/", "query": "programátor pohovor", "clicks": 0, "impressions": 12, "position": 14.08}
+{"page": "/handbook/certification/", "query": "bezpecnostni certifikaty", "clicks": 0, "impressions": 16, "position": 19.31}
+{"page": "/handbook/certification/", "query": "certifikace", "clicks": 0, "impressions": 16, "position": 12.81}
+{"page": "/handbook/certification/", "query": "it certifikat", "clicks": 1, "impressions": 2, "position": 1.5}
+{"page": "/handbook/community/", "query": "it komunita", "clicks": 0, "impressions": 22, "position": 15.73}
+{"page": "/handbook/cv/", "query": "cv programator", "clicks": 0, "impressions": 18, "position": 6.39}
+{"page": "/handbook/cv/", "query": "it zivotopis", "clicks": 0, "impressions": 22, "position": 8.77}
+{"page": "/handbook/cv/", "query": "it životopis", "clicks": 0, "impressions": 12, "position": 8.67}
+{"page": "/handbook/cv/", "query": "it životopis vzor", "clicks": 0, "impressions": 12, "position": 8}
+{"page": "/handbook/cv/", "query": "programator cv", "clicks": 0, "impressions": 18, "position": 6.17}
+{"page": "/handbook/cv/", "query": "zivotopis it", "clicks": 0, "impressions": 17, "position": 7.12}
+{"page": "/handbook/cv/", "query": "zivotopis it znalosti", "clicks": 0, "impressions": 12, "position": 10.42}
+{"page": "/handbook/cv/", "query": "zivotopis programator", "clicks": 0, "impressions": 12, "position": 8.33}
+{"page": "/handbook/cv/", "query": "zivotopis programatora", "clicks": 0, "impressions": 16, "position": 10.44}
+{"page": "/handbook/cv/", "query": "životopis informatik", "clicks": 0, "impressions": 41, "position": 8.17}
+{"page": "/handbook/cv/", "query": "životopis it", "clicks": 0, "impressions": 15, "position": 8.47}
+{"page": "/handbook/cv/", "query": "životopis it manažer", "clicks": 0, "impressions": 28, "position": 14.71}
+{"page": "/handbook/cv/", "query": "životopis java developera", "clicks": 0, "impressions": 18, "position": 33.56}
+{"page": "/handbook/cv/", "query": "životopis programátor", "clicks": 0, "impressions": 24, "position": 6.38}
+{"page": "/handbook/cv/", "query": "životopis programátora", "clicks": 0, "impressions": 28, "position": 10.93}
+{"page": "/handbook/cv/", "query": "životopis programátorka", "clicks": 0, "impressions": 10, "position": 14.6}
+{"page": "/handbook/cv/", "query": "životopis technik", "clicks": 0, "impressions": 19, "position": 13.53}
+{"page": "/handbook/cv/", "query": "životopis vývojář softwaru", "clicks": 0, "impressions": 22, "position": 6.27}
+{"page": "/handbook/cv/", "query": "životopis webového vývojáře", "clicks": 0, "impressions": 31, "position": 7}
+{"page": "/handbook/cv/#obsah-zivotopisu", "query": "životopis vývojář softwaru", "clicks": 0, "impressions": 13, "position": 10.23}
+{"page": "/handbook/cv/#posilej-papir", "query": "životopis vývojář softwaru", "clicks": 0, "impressions": 13, "position": 10.23}
+{"page": "/handbook/cv/#upravuj-na-miru", "query": "životopis vývojář softwaru", "clicks": 0, "impressions": 13, "position": 10.23}
+{"page": "/handbook/cv/#zacni-s-nasi-prednaskou-a-sablonou", "query": "životopis vývojář softwaru", "clicks": 0, "impressions": 13, "position": 10.23}
+{"page": "/handbook/english/", "query": "angličtina pro it", "clicks": 0, "impressions": 16, "position": 17.56}
+{"page": "/handbook/git/", "query": "co je git", "clicks": 0, "impressions": 129, "position": 8.34}
+{"page": "/handbook/git/", "query": "co je git hub", "clicks": 0, "impressions": 25, "position": 4.48}
+{"page": "/handbook/git/", "query": "co je git?", "clicks": 0, "impressions": 23, "position": 8.09}
+{"page": "/handbook/git/", "query": "co je github", "clicks": 0, "impressions": 353, "position": 6.52}
+{"page": "/handbook/git/", "query": "co je github?", "clicks": 0, "impressions": 33, "position": 6.21}
+{"page": "/handbook/git/", "query": "co je to git", "clicks": 0, "impressions": 54, "position": 10.54}
+{"page": "/handbook/git/", "query": "co je to github", "clicks": 1, "impressions": 102, "position": 7.48}
+{"page": "/handbook/git/", "query": "co je to github?", "clicks": 0, "impressions": 12, "position": 6.25}
+{"page": "/handbook/git/", "query": "co to je github", "clicks": 0, "impressions": 25, "position": 7.2}
+{"page": "/handbook/git/", "query": "git", "clicks": 0, "impressions": 673, "position": 8.5}
+{"page": "/handbook/git/", "query": "git -c", "clicks": 0, "impressions": 13, "position": 6.08}
+{"page": "/handbook/git/", "query": "git co to je", "clicks": 0, "impressions": 22, "position": 8.5}
+{"page": "/handbook/git/", "query": "git hub", "clicks": 0, "impressions": 31, "position": 7.13}
+{"page": "/handbook/git/", "query": "github", "clicks": 2, "impressions": 951, "position": 8.33}
+{"page": "/handbook/git/", "query": "github co to je", "clicks": 0, "impressions": 79, "position": 7.47}
+{"page": "/handbook/git/", "query": "gitu", "clicks": 0, "impressions": 76, "position": 11}
+{"page": "/handbook/git/", "query": "k čemu je github", "clicks": 0, "impressions": 21, "position": 4.9}
+{"page": "/handbook/git/", "query": "na git", "clicks": 0, "impressions": 11, "position": 8.27}
+{"page": "/handbook/git/", "query": "čo je git", "clicks": 0, "impressions": 28, "position": 8.46}
+{"page": "/handbook/git/", "query": "čo je github", "clicks": 0, "impressions": 21, "position": 3.95}
+{"page": "/handbook/git/#co-je-git", "query": "co je git", "clicks": 0, "impressions": 62, "position": 8.76}
+{"page": "/handbook/git/#co-je-git", "query": "co je github", "clicks": 0, "impressions": 48, "position": 9.04}
+{"page": "/handbook/git/#co-je-git", "query": "co je to git", "clicks": 0, "impressions": 22, "position": 9.73}
+{"page": "/handbook/git/#co-je-git", "query": "co je to github", "clicks": 0, "impressions": 14, "position": 10.14}
+{"page": "/handbook/git/#co-je-git", "query": "git co to je", "clicks": 0, "impressions": 18, "position": 8.78}
+{"page": "/handbook/git/#co-je-github", "query": "co je git", "clicks": 0, "impressions": 62, "position": 8.76}
+{"page": "/handbook/git/#co-je-github", "query": "co je github", "clicks": 0, "impressions": 49, "position": 9}
+{"page": "/handbook/git/#co-je-github", "query": "co je to git", "clicks": 0, "impressions": 22, "position": 9.73}
+{"page": "/handbook/git/#co-je-github", "query": "co je to github", "clicks": 0, "impressions": 14, "position": 10.14}
+{"page": "/handbook/git/#co-je-github", "query": "git co to je", "clicks": 0, "impressions": 18, "position": 8.78}
+{"page": "/handbook/git/#jak-se-ucit-git", "query": "co je git", "clicks": 0, "impressions": 62, "position": 8.76}
+{"page": "/handbook/git/#jak-se-ucit-git", "query": "co je github", "clicks": 0, "impressions": 49, "position": 9}
+{"page": "/handbook/git/#jak-se-ucit-git", "query": "co je to git", "clicks": 0, "impressions": 22, "position": 9.73}
+{"page": "/handbook/git/#jak-se-ucit-git", "query": "co je to github", "clicks": 0, "impressions": 14, "position": 10.14}
+{"page": "/handbook/git/#jak-se-ucit-git", "query": "git co to je", "clicks": 0, "impressions": 18, "position": 8.78}
+{"page": "/handbook/git/#jak-se-ucit-github", "query": "co je git", "clicks": 0, "impressions": 62, "position": 8.76}
+{"page": "/handbook/git/#jak-se-ucit-github", "query": "co je github", "clicks": 0, "impressions": 49, "position": 9}
+{"page": "/handbook/git/#jak-se-ucit-github", "query": "co je to git", "clicks": 0, "impressions": 22, "position": 9.73}
+{"page": "/handbook/git/#jak-se-ucit-github", "query": "co je to github", "clicks": 0, "impressions": 14, "position": 10.14}
+{"page": "/handbook/git/#jak-se-ucit-github", "query": "git co to je", "clicks": 0, "impressions": 18, "position": 8.78}
+{"page": "/handbook/git/#ovladani-gitu", "query": "co je git", "clicks": 0, "impressions": 25, "position": 9.4}
+{"page": "/handbook/git/#ovladani-gitu", "query": "co je github", "clicks": 0, "impressions": 12, "position": 9.08}
+{"page": "/handbook/git/#reseni-problemu-s-gitem", "query": "co je git", "clicks": 0, "impressions": 25, "position": 9.4}
+{"page": "/handbook/git/#reseni-problemu-s-gitem", "query": "co je github", "clicks": 0, "impressions": 12, "position": 9.08}
+{"page": "/handbook/interview/", "query": "otazky na pohovore o backend testovani", "clicks": 0, "impressions": 13, "position": 23.54}
+{"page": "/handbook/interview/", "query": "otazky pohovor programator", "clicks": 0, "impressions": 21, "position": 7.38}
+{"page": "/handbook/interview/", "query": "programator pohovor", "clicks": 0, "impressions": 21, "position": 14.86}
+{"page": "/handbook/interview/", "query": "programátor pohovor", "clicks": 0, "impressions": 19, "position": 8.21}
+{"page": "/handbook/learn/", "query": "ako programovať", "clicks": 0, "impressions": 13, "position": 13.38}
+{"page": "/handbook/learn/", "query": "ako sa naucit programovat", "clicks": 0, "impressions": 12, "position": 17.42}
+{"page": "/handbook/learn/", "query": "ako sa naučit programovat", "clicks": 0, "impressions": 11, "position": 19.36}
+{"page": "/handbook/learn/", "query": "ako sa naučiť programovať", "clicks": 0, "impressions": 24, "position": 19.46}
+{"page": "/handbook/learn/", "query": "ako zacat programovat", "clicks": 0, "impressions": 21, "position": 21.48}
+{"page": "/handbook/learn/", "query": "jak naprogramovat", "clicks": 0, "impressions": 12, "position": 3.75}
+{"page": "/handbook/learn/", "query": "jak programovat", "clicks": 2, "impressions": 83, "position": 3.55}
+{"page": "/handbook/learn/", "query": "jak programovat web", "clicks": 0, "impressions": 10, "position": 3.6}
+{"page": "/handbook/learn/", "query": "jak se naucit programovat", "clicks": 0, "impressions": 34, "position": 2.74}
+{"page": "/handbook/learn/", "query": "jak se naučit programovat", "clicks": 3, "impressions": 167, "position": 3.16}
+{"page": "/handbook/learn/", "query": "jak se naučit programovat v pythonu", "clicks": 0, "impressions": 13, "position": 16.62}
+{"page": "/handbook/learn/", "query": "jak se naučit programovat zdarma", "clicks": 1, "impressions": 19, "position": 4.79}
+{"page": "/handbook/learn/", "query": "jak se naučit programování", "clicks": 0, "impressions": 83, "position": 1.18}
+{"page": "/handbook/learn/", "query": "jak se učit programovat", "clicks": 0, "impressions": 13, "position": 1.08}
+{"page": "/handbook/learn/", "query": "jak začít programovat", "clicks": 2, "impressions": 46, "position": 1.87}
+{"page": "/handbook/learn/", "query": "jak začít s programováním", "clicks": 0, "impressions": 33, "position": 1.48}
+{"page": "/handbook/learn/", "query": "kurz programování", "clicks": 0, "impressions": 34, "position": 13.59}
+{"page": "/handbook/learn/", "query": "kurz programování pro začátečníky", "clicks": 0, "impressions": 32, "position": 6.94}
+{"page": "/handbook/learn/", "query": "kurzy it pro začátečníky", "clicks": 0, "impressions": 15, "position": 15.8}
+{"page": "/handbook/learn/", "query": "kurzy programování pro začátečníky", "clicks": 0, "impressions": 23, "position": 9.65}
+{"page": "/handbook/learn/", "query": "naučit se programovat", "clicks": 0, "impressions": 18, "position": 2.22}
+{"page": "/handbook/learn/", "query": "online kurz programování", "clicks": 0, "impressions": 18, "position": 14.06}
+{"page": "/handbook/learn/", "query": "online kurzy programování", "clicks": 0, "impressions": 16, "position": 17.25}
+{"page": "/handbook/learn/", "query": "programovani", "clicks": 1, "impressions": 126, "position": 8.69}
+{"page": "/handbook/learn/", "query": "programovani pro zacatecniky", "clicks": 0, "impressions": 16, "position": 2.31}
+{"page": "/handbook/learn/", "query": "programovaní", "clicks": 0, "impressions": 19, "position": 9}
+{"page": "/handbook/learn/", "query": "programovat", "clicks": 0, "impressions": 23, "position": 5.13}
+{"page": "/handbook/learn/", "query": "programování", "clicks": 1, "impressions": 154, "position": 8.64}
+{"page": "/handbook/learn/", "query": "programování kurz", "clicks": 0, "impressions": 12, "position": 16.25}
+{"page": "/handbook/learn/", "query": "programování pro začátečníky", "clicks": 0, "impressions": 64, "position": 2.31}
+{"page": "/handbook/learn/", "query": "programování pro začátečníky zdarma", "clicks": 0, "impressions": 16, "position": 11.25}
+{"page": "/handbook/learn/", "query": "výuka programování", "clicks": 0, "impressions": 17, "position": 4.47}
+{"page": "/handbook/learn/", "query": "základy programování", "clicks": 6, "impressions": 87, "position": 3.31}
+{"page": "/handbook/linkedin/", "query": "jak vytvořit profil na linkedin", "clicks": 0, "impressions": 15, "position": 11.07}
+{"page": "/handbook/linkedin/", "query": "linkedin profil", "clicks": 0, "impressions": 43, "position": 9.93}
+{"page": "/handbook/linkedin/", "query": "profil linkedin", "clicks": 0, "impressions": 69, "position": 9.78}
+{"page": "/handbook/linkedin/", "query": "správa linkedin profilu", "clicks": 0, "impressions": 16, "position": 10.75}
+{"page": "/handbook/mentoring/", "query": "mentorka", "clicks": 0, "impressions": 29, "position": 7}
+{"page": "/handbook/mentoring/", "query": "mentorování", "clicks": 0, "impressions": 24, "position": 8.21}
+{"page": "/handbook/nocode/", "query": "co je no-code platforma a jak funguje?", "clicks": 0, "impressions": 10, "position": 10.4}
+{"page": "/handbook/nocode/", "query": "low code", "clicks": 0, "impressions": 99, "position": 5.08}
+{"page": "/handbook/nocode/", "query": "low code no code", "clicks": 0, "impressions": 14, "position": 9.36}
+{"page": "/handbook/nocode/", "query": "lowcode", "clicks": 0, "impressions": 18, "position": 8.89}
+{"page": "/handbook/nocode/", "query": "no code", "clicks": 0, "impressions": 41, "position": 28.51}
+{"page": "/handbook/nocode/", "query": "no code low code", "clicks": 0, "impressions": 13, "position": 9.15}
+{"page": "/handbook/projects/", "query": "junior guru", "clicks": 0, "impressions": 10, "position": 1}
+{"page": "/handbook/projects/", "query": "zajímavé it projekty", "clicks": 0, "impressions": 15, "position": 13.33}
+{"page": "/handbook/women/", "query": "it kurzy pro ženy", "clicks": 0, "impressions": 16, "position": 4}
+{"page": "/handbook/women/", "query": "zeny v it", "clicks": 0, "impressions": 40, "position": 7.83}
+{"page": "/handbook/women/", "query": "ženy v it", "clicks": 0, "impressions": 24, "position": 10.5}
+{"page": "/jobs/", "query": "ano oboje prosim", "clicks": 1, "impressions": 1, "position": 2}
+{"page": "/jobs/", "query": "brigáda programování", "clicks": 0, "impressions": 17, "position": 15.24}
+{"page": "/jobs/", "query": "entry it", "clicks": 1, "impressions": 1, "position": 2}
+{"page": "/jobs/", "query": "entry level jobs", "clicks": 1, "impressions": 4265, "position": 3.1}
+{"page": "/jobs/", "query": "firmy vhodné pre junior it pracovníkov na slovensku", "clicks": 0, "impressions": 11, "position": 6}
+{"page": "/jobs/", "query": "is it kde hledat renomovanou uvítací nabídku pro sázení?", "clicks": 0, "impressions": 11, "position": 9}
+{"page": "/jobs/", "query": "it brigády pro studenty", "clicks": 0, "impressions": 11, "position": 16}
+{"page": "/jobs/", "query": "it entry level jobs", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/", "query": "it jobs", "clicks": 0, "impressions": 11, "position": 18.36}
+{"page": "/jobs/", "query": "it junior", "clicks": 0, "impressions": 23, "position": 5.48}
+{"page": "/jobs/", "query": "it junior jobs", "clicks": 1, "impressions": 5, "position": 5}
+{"page": "/jobs/", "query": "it junior pozice", "clicks": 1, "impressions": 14, "position": 5.57}
+{"page": "/jobs/", "query": "it junior prace", "clicks": 1, "impressions": 7, "position": 4.43}
+{"page": "/jobs/", "query": "it programátor", "clicks": 0, "impressions": 32, "position": 11.31}
+{"page": "/jobs/", "query": "it student jobs", "clicks": 1, "impressions": 2, "position": 5}
+{"page": "/jobs/", "query": "it tester", "clicks": 1, "impressions": 3, "position": 13.33}
+{"page": "/jobs/", "query": "it tester bez praxe", "clicks": 0, "impressions": 12, "position": 9.08}
+{"page": "/jobs/", "query": "it tester junior", "clicks": 0, "impressions": 23, "position": 14.04}
+{"page": "/jobs/", "query": "it trainee jobs", "clicks": 1, "impressions": 2, "position": 1.5}
+{"page": "/jobs/", "query": "javascript praca junior", "clicks": 0, "impressions": 12, "position": 13.42}
+{"page": "/jobs/", "query": "junior guru", "clicks": 9, "impressions": 127, "position": 1}
+{"page": "/jobs/", "query": "junior it", "clicks": 0, "impressions": 12, "position": 7.58}
+{"page": "/jobs/", "query": "junior it pozice", "clicks": 1, "impressions": 25, "position": 4.4}
+{"page": "/jobs/", "query": "junior manual tester", "clicks": 0, "impressions": 16, "position": 21.62}
+{"page": "/jobs/", "query": "junior pozice", "clicks": 0, "impressions": 14, "position": 5.07}
+{"page": "/jobs/", "query": "junior programator", "clicks": 1, "impressions": 23, "position": 11.61}
+{"page": "/jobs/", "query": "junior programator práca", "clicks": 0, "impressions": 15, "position": 9.07}
+{"page": "/jobs/", "query": "junior programátor", "clicks": 0, "impressions": 30, "position": 12.9}
+{"page": "/jobs/", "query": "junior qa tester", "clicks": 1, "impressions": 3, "position": 10.33}
+{"page": "/jobs/", "query": "junior software developer", "clicks": 1, "impressions": 1, "position": 3}
+{"page": "/jobs/", "query": "junior tester", "clicks": 1, "impressions": 38, "position": 9.11}
+{"page": "/jobs/", "query": "junior tester bez praxe", "clicks": 0, "impressions": 13, "position": 4.77}
+{"page": "/jobs/", "query": "junior web developer", "clicks": 1, "impressions": 1, "position": 7}
+{"page": "/jobs/", "query": "juniorguru", "clicks": 0, "impressions": 21, "position": 1}
+{"page": "/jobs/", "query": "praca v it", "clicks": 1, "impressions": 4, "position": 21.75}
+{"page": "/jobs/", "query": "praca v it bez skusenosti", "clicks": 0, "impressions": 13, "position": 25.08}
+{"page": "/jobs/", "query": "praca w it", "clicks": 1, "impressions": 1, "position": 44}
+{"page": "/jobs/", "query": "programator bez vysokej skoly", "clicks": 0, "impressions": 10, "position": 25.5}
+{"page": "/jobs/", "query": "programator bez zkusenosti", "clicks": 0, "impressions": 16, "position": 9.12}
+{"page": "/jobs/", "query": "programator junior", "clicks": 0, "impressions": 11, "position": 17.82}
+{"page": "/jobs/", "query": "programátor junior", "clicks": 0, "impressions": 44, "position": 19.82}
+{"page": "/jobs/", "query": "práca v it bez praxe", "clicks": 0, "impressions": 17, "position": 8}
+{"page": "/jobs/", "query": "práce v it bez praxe", "clicks": 1, "impressions": 62, "position": 6.34}
+{"page": "/jobs/", "query": "práce v it junior", "clicks": 0, "impressions": 24, "position": 14}
+{"page": "/jobs/", "query": "práce v it pro začátečníky", "clicks": 8, "impressions": 88, "position": 2.26}
+{"page": "/jobs/", "query": "zamestnanie it junior", "clicks": 0, "impressions": 10, "position": 17.3}
+{"page": "/jobs/ai/", "query": "ai automation junior", "clicks": 1, "impressions": 2, "position": 4}
+{"page": "/jobs/ai/", "query": "ai junior jobs", "clicks": 1, "impressions": 2, "position": 5}
+{"page": "/jobs/ai/", "query": "junior ai engineer", "clicks": 1, "impressions": 15, "position": 8.33}
+{"page": "/jobs/bratislava/", "query": "it junior praca", "clicks": 1, "impressions": 3, "position": 10}
+{"page": "/jobs/brno/", "query": "ano oboje prosim", "clicks": 1, "impressions": 1, "position": 3}
+{"page": "/jobs/brno/", "query": "hpp", "clicks": 1, "impressions": 1, "position": 3}
+{"page": "/jobs/brno/", "query": "it brigada brno", "clicks": 0, "impressions": 11, "position": 9.64}
+{"page": "/jobs/brno/", "query": "it brno", "clicks": 0, "impressions": 18, "position": 9.56}
+{"page": "/jobs/brno/", "query": "it firmy brno", "clicks": 0, "impressions": 11, "position": 18.18}
+{"page": "/jobs/brno/", "query": "it junior brno", "clicks": 2, "impressions": 10, "position": 2.8}
+{"page": "/jobs/brno/", "query": "it pozice brno", "clicks": 0, "impressions": 18, "position": 12.22}
+{"page": "/jobs/brno/", "query": "it prace brno", "clicks": 1, "impressions": 12, "position": 16.92}
+{"page": "/jobs/brno/", "query": "it práce v brně", "clicks": 0, "impressions": 20, "position": 20.5}
+{"page": "/jobs/brno/", "query": "junior developer", "clicks": 1, "impressions": 7, "position": 9}
+{"page": "/jobs/brno/", "query": "junior pozice brno", "clicks": 0, "impressions": 10, "position": 6.9}
+{"page": "/jobs/brno/", "query": "junior programátor", "clicks": 0, "impressions": 10, "position": 14.1}
+{"page": "/jobs/brno/", "query": "junior programátor brno", "clicks": 1, "impressions": 3, "position": 3.33}
+{"page": "/jobs/brno/", "query": "junior tester brno", "clicks": 1, "impressions": 25, "position": 2.72}
+{"page": "/jobs/brno/", "query": "prace it brno", "clicks": 0, "impressions": 12, "position": 10}
+{"page": "/jobs/brno/", "query": "prace v it brno", "clicks": 0, "impressions": 10, "position": 9.5}
+{"page": "/jobs/brno/", "query": "programátor brno", "clicks": 0, "impressions": 10, "position": 7.6}
+{"page": "/jobs/brno/", "query": "programátor junior", "clicks": 0, "impressions": 15, "position": 14.2}
+{"page": "/jobs/brno/", "query": "práce v it brno", "clicks": 0, "impressions": 25, "position": 13.72}
+{"page": "/jobs/brno/", "query": "práce v it pro začátečníky", "clicks": 0, "impressions": 13, "position": 19.77}
+{"page": "/jobs/brno/", "query": "tester brno", "clicks": 3, "impressions": 34, "position": 8.15}
+{"page": "/jobs/java/", "query": "java developer", "clicks": 0, "impressions": 14, "position": 19.86}
+{"page": "/jobs/java/", "query": "java developer job", "clicks": 1, "impressions": 1, "position": 21}
+{"page": "/jobs/java/", "query": "java junior", "clicks": 3, "impressions": 25, "position": 13.48}
+{"page": "/jobs/java/", "query": "java junior developer", "clicks": 1, "impressions": 1, "position": 8}
+{"page": "/jobs/java/", "query": "junior java", "clicks": 2, "impressions": 2, "position": 2.5}
+{"page": "/jobs/java/", "query": "junior java developer", "clicks": 4, "impressions": 24, "position": 7.42}
+{"page": "/jobs/javascript/", "query": "javascript junior", "clicks": 0, "impressions": 10, "position": 5}
+{"page": "/jobs/javascript/", "query": "javascript praca junior", "clicks": 0, "impressions": 15, "position": 14.47}
+{"page": "/jobs/javascript/", "query": "junior javascript developer", "clicks": 1, "impressions": 7, "position": 12.86}
+{"page": "/jobs/kosice/", "query": "praca it junior", "clicks": 2, "impressions": 3, "position": 5.33}
+{"page": "/jobs/kosice/", "query": "где можно посмотреть вакансии?", "clicks": 1, "impressions": 1, "position": 7}
+{"page": "/jobs/liberec/", "query": "без опыта работы", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/olomouc/", "query": "it junior prace", "clicks": 1, "impressions": 1, "position": 3}
+{"page": "/jobs/olomouc/", "query": "it prace olomouc", "clicks": 1, "impressions": 4, "position": 8.25}
+{"page": "/jobs/olomouc/", "query": "tester part time", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/ostrava/", "query": "junior developer", "clicks": 1, "impressions": 1, "position": 2}
+{"page": "/jobs/ostrava/", "query": "junior programátor práce", "clicks": 1, "impressions": 1, "position": 2}
+{"page": "/jobs/part-time/", "query": "brigada it", "clicks": 5, "impressions": 35, "position": 7.2}
+{"page": "/jobs/part-time/", "query": "brigady it", "clicks": 2, "impressions": 32, "position": 5.94}
+{"page": "/jobs/part-time/", "query": "brigáda it", "clicks": 2, "impressions": 24, "position": 6.92}
+{"page": "/jobs/part-time/", "query": "brigáda programování", "clicks": 1, "impressions": 6, "position": 10.83}
+{"page": "/jobs/part-time/", "query": "brigáda v it", "clicks": 2, "impressions": 24, "position": 8.58}
+{"page": "/jobs/part-time/", "query": "brigády it", "clicks": 0, "impressions": 23, "position": 6.22}
+{"page": "/jobs/part-time/", "query": "it brigada", "clicks": 1, "impressions": 33, "position": 7.3}
+{"page": "/jobs/part-time/", "query": "it brigada praha", "clicks": 0, "impressions": 13, "position": 8.08}
+{"page": "/jobs/part-time/", "query": "it brigady", "clicks": 3, "impressions": 27, "position": 5.56}
+{"page": "/jobs/part-time/", "query": "it brigáda", "clicks": 0, "impressions": 32, "position": 11.47}
+{"page": "/jobs/part-time/", "query": "it brigáda pro studenty", "clicks": 0, "impressions": 29, "position": 4.45}
+{"page": "/jobs/part-time/", "query": "it brigáda pro studenty praha", "clicks": 1, "impressions": 7, "position": 5.71}
+{"page": "/jobs/part-time/", "query": "it brigády", "clicks": 0, "impressions": 26, "position": 4.46}
+{"page": "/jobs/part-time/", "query": "it brigády pro studenty", "clicks": 0, "impressions": 20, "position": 5.8}
+{"page": "/jobs/part-time/", "query": "it part time", "clicks": 1, "impressions": 6, "position": 4.17}
+{"page": "/jobs/plzen/", "query": "junior", "clicks": 1, "impressions": 2, "position": 3}
+{"page": "/jobs/praha/", "query": "entry level jobs", "clicks": 0, "impressions": 200, "position": 6.17}
+{"page": "/jobs/praha/", "query": "guru junior", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/praha/", "query": "it", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/praha/", "query": "it jobs prague", "clicks": 0, "impressions": 25, "position": 14.2}
+{"page": "/jobs/praha/", "query": "it pozice praha", "clicks": 0, "impressions": 17, "position": 16.53}
+{"page": "/jobs/praha/", "query": "it prace praha", "clicks": 0, "impressions": 12, "position": 15}
+{"page": "/jobs/praha/", "query": "it praha", "clicks": 0, "impressions": 10, "position": 10}
+{"page": "/jobs/praha/", "query": "it programátor", "clicks": 0, "impressions": 17, "position": 15.12}
+{"page": "/jobs/praha/", "query": "java developer praha", "clicks": 0, "impressions": 16, "position": 12.62}
+{"page": "/jobs/praha/", "query": "java junior", "clicks": 0, "impressions": 13, "position": 10.23}
+{"page": "/jobs/praha/", "query": "junior data engineer", "clicks": 1, "impressions": 1, "position": 10}
+{"page": "/jobs/praha/", "query": "junior developer", "clicks": 1, "impressions": 13, "position": 6.92}
+{"page": "/jobs/praha/", "query": "junior guru", "clicks": 0, "impressions": 35, "position": 1}
+{"page": "/jobs/praha/", "query": "junior it", "clicks": 1, "impressions": 4, "position": 4.75}
+{"page": "/jobs/praha/", "query": "junior java developer", "clicks": 1, "impressions": 21, "position": 9.86}
+{"page": "/jobs/praha/", "query": "junior java programátor", "clicks": 0, "impressions": 19, "position": 8.79}
+{"page": "/jobs/praha/", "query": "junior pozice", "clicks": 1, "impressions": 1, "position": 14}
+{"page": "/jobs/praha/", "query": "junior pozice praha", "clicks": 1, "impressions": 28, "position": 7.39}
+{"page": "/jobs/praha/", "query": "junior programator", "clicks": 1, "impressions": 21, "position": 5.76}
+{"page": "/jobs/praha/", "query": "junior programátor", "clicks": 0, "impressions": 26, "position": 8.88}
+{"page": "/jobs/praha/", "query": "junior programátor praha", "clicks": 1, "impressions": 5, "position": 5.2}
+{"page": "/jobs/praha/", "query": "junior tester praha", "clicks": 0, "impressions": 18, "position": 14.33}
+{"page": "/jobs/praha/", "query": "programator junior", "clicks": 0, "impressions": 15, "position": 5.47}
+{"page": "/jobs/praha/", "query": "programátor junior", "clicks": 0, "impressions": 44, "position": 9.61}
+{"page": "/jobs/praha/", "query": "práce programátor junior", "clicks": 1, "impressions": 3, "position": 8.33}
+{"page": "/jobs/praha/", "query": "práce v it bez praxe", "clicks": 2, "impressions": 35, "position": 10.31}
+{"page": "/jobs/praha/", "query": "práce v it junior", "clicks": 0, "impressions": 15, "position": 24.13}
+{"page": "/jobs/praha/", "query": "práce v it pro začátečníky", "clicks": 0, "impressions": 44, "position": 9.75}
+{"page": "/jobs/praha/", "query": "práce vývojář", "clicks": 0, "impressions": 12, "position": 20}
+{"page": "/jobs/praha/", "query": "vývojáři praha", "clicks": 0, "impressions": 15, "position": 12.07}
+{"page": "/jobs/python/", "query": "find some jobs for me", "clicks": 1, "impressions": 2, "position": 2}
+{"page": "/jobs/python/", "query": "guru python", "clicks": 1, "impressions": 1, "position": 3}
+{"page": "/jobs/python/", "query": "junior python", "clicks": 0, "impressions": 15, "position": 24.07}
+{"page": "/jobs/python/", "query": "junior python developer", "clicks": 0, "impressions": 29, "position": 36.59}
+{"page": "/jobs/python/", "query": "python junior", "clicks": 0, "impressions": 11, "position": 13.82}
+{"page": "/jobs/remote/", "query": "it práce z domova", "clicks": 0, "impressions": 36, "position": 13.22}
+{"page": "/jobs/remote/", "query": "junior remote", "clicks": 1, "impressions": 1, "position": 4}
+{"page": "/jobs/remote/", "query": "nájdi mi konkrétnu ponuku", "clicks": 1, "impressions": 1, "position": 5}
+{"page": "/jobs/remote/", "query": "remote it jobs", "clicks": 1, "impressions": 4, "position": 20.25}
+{"page": "/jobs/remote/", "query": "remote jobs for student", "clicks": 1, "impressions": 1, "position": 8}
+{"page": "/jobs/remote/", "query": "remote práca v it", "clicks": 0, "impressions": 12, "position": 5.83}
+{"page": "/jobs/tester/", "query": "junior qa tester", "clicks": 1, "impressions": 7, "position": 7}
+{"page": "/jobs/tester/", "query": "junior tester", "clicks": 0, "impressions": 14, "position": 16.64}
+{"page": "/jobs/tester/", "query": "junior tester bez praxe", "clicks": 0, "impressions": 10, "position": 12.8}
+{"page": "/jobs/tester/", "query": "qa trainee jobs", "clicks": 1, "impressions": 1, "position": 1}
+{"page": "/jobs/usti-nad-labem/", "query": "začátečník", "clicks": 1, "impressions": 1, "position": 4}
+{"page": "/jobs/zlin/", "query": "programátor zlín", "clicks": 0, "impressions": 10, "position": 18.4}
+{"page": "/news/", "query": "junior guru", "clicks": 0, "impressions": 34, "position": 1}
+{"page": "/podcast/", "query": "it podcast", "clicks": 1, "impressions": 3, "position": 5.33}
+{"page": "/podcast/", "query": "junior guru", "clicks": 0, "impressions": 63, "position": 1}
+{"page": "/podcast/", "query": "juniorguru", "clicks": 0, "impressions": 11, "position": 1}
+{"page": "/podcast/15/", "query": "\"marian kamenistak\" newsletter or substack", "clicks": 0, "impressions": 15, "position": 8}
+{"page": "/podcast/15/", "query": "marian kamenistak", "clicks": 0, "impressions": 14, "position": 8.64}
+{"page": "/stories/lucie-kopecka/", "query": "lucie kopecka", "clicks": 0, "impressions": 21, "position": 3.43}
+{"page": "/stories/lucie-kopecka/", "query": "lucie kopecká", "clicks": 1, "impressions": 32, "position": 1.38}
+{"page": "/stories/marcel-mravec/", "query": "vývojář mobilních aplikací", "clicks": 0, "impressions": 18, "position": 8.06}
+{"page": "https://logo.junior.guru/loga/logo.html", "query": "logo", "clicks": 0, "impressions": 13, "position": 15.08}
+{"page": "https://logo.junior.guru/typography.html", "query": "abcdefghíjklmnopqrstuvwxyz", "clicks": 0, "impressions": 19, "position": 8.11}
